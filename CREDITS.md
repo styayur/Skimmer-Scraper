@@ -129,6 +129,8 @@ The native Windows folder picker uses rfd (MIT, https://github.com/PolyMeilex/rf
 
 The Windows release QA meter uses pycaw and comtypes under MIT, and psutil under BSD-3-Clause. [pycaw](https://github.com/AndreMiras/pycaw) · [comtypes](https://github.com/enthought/comtypes) · [psutil](https://github.com/giampaolo/psutil)
 
+The standalone Windows GPU diagnostic builds against AMD Device Library eXtra SDK 1.5.0.124. Its build verifies AMD’s headers and license agreement at commit `d9f04a9bba022d6cf6333f005dd540b4ad19fb63`. The runtime is provided by the installed AMD driver. [AMD ADLX SDK](https://github.com/GPUOpen-LibrariesAndSDKs/ADLX/tree/d9f04a9bba022d6cf6333f005dd540b4ad19fb63) · [AMD SDK license](https://github.com/GPUOpen-LibrariesAndSDKs/ADLX/blob/d9f04a9bba022d6cf6333f005dd540b4ad19fb63/ADLX%20SDK%20License%20Agreement.pdf)
+
 ### City passage module
 
 The celadon gate GLB and its authoring script in art/world-modules are original Skimmer-Scraper work under AGPL-3.0-only.

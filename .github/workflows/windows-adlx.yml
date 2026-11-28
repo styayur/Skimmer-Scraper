@@ -8,6 +8,8 @@ on:
       - 'scripts/qualification/adlx/sdk.lock.json'
       - 'scripts/qualification/adlx/build.ps1'
       - 'scripts/qualification/adlx/ci-recipient.pem'
+      - 'scripts/qualification/adlx/pair.mjs'
+      - 'scripts/qualification/adlx/report.test.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +25,8 @@ jobs:
       - name: Compile x64 helper and exercise synthetic status handling
         shell: pwsh
         run: ./scripts/qualification/adlx/build.ps1 -OutputDirectory "$env:RUNNER_TEMP/adlx-build"
+      - name: Check synthetic pair readback and time boundaries
+        run: node --test scripts/qualification/adlx/report.test.mjs
       - name: Prepare internal QA handoff
         shell: pwsh
         run: |

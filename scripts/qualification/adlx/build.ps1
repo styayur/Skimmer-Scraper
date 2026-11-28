@@ -1,7 +1,7 @@
 # Build in an x64 Visual Studio C++ development environment. The only executable test is synthetic.
 param([Parameter(Mandatory)][string]$OutputDirectory)
 $ErrorActionPreference = 'Stop'
-$out = [IO.Directory]::CreateDirectory($OutputDirectory).FullName
+$out = (New-Item -ItemType Directory -Path $OutputDirectory -ErrorAction Stop).FullName
 $spec = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'sdk.lock.json') | ConvertFrom-Json
 $upstream = 'https://raw.githubusercontent.com/' + $spec.vendor + '/' + $spec.commit + '/'
 $pins = @{}
