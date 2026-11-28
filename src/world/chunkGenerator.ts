@@ -1,4 +1,5 @@
 import { packGeometry, unpackGeometry, type PackedGeometry } from './packedGeometry';
+import { indexCityDraw } from './indexCityDraw';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -531,11 +532,15 @@ export class CityGeometryGenerator {
 
     const surfaces: Array<[WorldMaterialKey, PackedGeometry]> = [];
     const shadowSurfaces: THREE.BufferGeometry[] = [];
+    const packDraw = (geometry: THREE.BufferGeometry) => {
+      const packet = packGeometry(geometry);
+      return authored ? indexCityDraw(packet) : packet;
+    };
     let renderTriangles = 0;
     for (const [materialKey, geometries] of work.render) {
       const merged = mergeGeometries(geometries, false)!;
       for (const geometry of geometries) geometry.dispose();
-      surfaces.push([materialKey, packGeometry(merged)]);
+      surfaces.push([materialKey, packDraw(merged)]);
       renderTriangles += triangleCount(merged);
       if (denseCity && castsStructuralShadow(materialKey)) {
         const surface = new THREE.BufferGeometry();
@@ -543,7 +548,7 @@ export class CityGeometryGenerator {
         shadowSurfaces.push(surface);
       }
     }
-    const shadow = shadowSurfaces.length ? packGeometry(mergeGeometries(shadowSurfaces, false)!) : null;
+    const shadow = shadowSurfaces.length ? packDraw(mergeGeometries(shadowSurfaces, false)!) : null;
     const mergedCollision = mergeGeometries(work.collision, false);
     for (const geometry of work.collision) geometry.dispose();
     if (!mergedCollision) throw new Error(`Chunk ${key} produced no collision geometry.`);
