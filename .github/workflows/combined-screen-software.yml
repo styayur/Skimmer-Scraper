@@ -1,0 +1,75 @@
+name: Combined fallback three-arm renderer verification
+on:
+  push:
+    branches: [codex/combined-screen-qualification]
+    paths:
+      - .github/workflows/combined-screen-software.yml
+      - acceptance/combined-screen/plan.json
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 67a568705cd0cabe18d467f465ae745e784aa245
+          path: base
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: be3440c6476d3184c51c5c7569993b811a5a0945
+          path: candidate
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.22.3'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - name: Verify candidate scope and install locked dependencies
+        run: |
+          mkdir -p output sites
+          cp acceptance/combined-screen/plan.json acceptance/composer-screen/plan.json
+          test "$(git -C candidate rev-parse 'HEAD^{tree}')" = 545c7fcf0fb50053b980116b46d02d1d5d9dd7c9
+          test "$(git -C base rev-parse 'HEAD^{tree}')" = a04cc7b34ac5369e3b8bf6dce84b7d851df9b1cf
+          test "$(git -C candidate rev-parse HEAD:src/render/GameRenderer.ts)" = 979ee8dda65f2421f2ed90620b745d4e357b4743
+          test "$(git -C candidate rev-parse HEAD^)" = "$(git -C base rev-parse HEAD)"
+          test "$(git -C candidate diff --name-only HEAD^ HEAD)" = src/render/GameRenderer.ts
+          cmp base/package-lock.json candidate/package-lock.json
+          npm --prefix base ci --no-fund --no-audit
+          ln -s "$GITHUB_WORKSPACE/base/node_modules" candidate/node_modules
+          python -m pip install playwright==1.63.0 Pillow==11.3.0
+          python -m playwright install --with-deps chromium
+      - name: Build both clean production games and their paired renderer fixtures
+        run: |
+          for tree in base candidate; do
+            (cd "$tree" && npm run build)
+            mkdir "$tree/.probe"
+            cp acceptance/composer-screen/{fixture.mjs,targets.mjs,index.html,vite.config.mjs} "$tree/.probe/"
+            (cd "$tree" && ./node_modules/.bin/vite build .probe --config .probe/vite.config.mjs --outDir "$GITHUB_WORKSPACE/sites/$tree")
+          done
+          python -B acceptance/composer-screen/provenance.py
+          for checkout in base candidate; do
+            source=$(git -C "$checkout" rev-parse HEAD)
+            manifest="output/$checkout-served-files.json"
+            node "$checkout/scripts/qualification/dist-manifest.mjs" --record "$checkout/dist" "$source" "$manifest"
+            node "$checkout/scripts/qualification/dist-manifest.mjs" --verify "$checkout/dist" "$source" "$manifest"
+            jq -e '(.files | length) == 105' "$manifest"
+          done
+          jq -e '.treeSha256 == "a97acaf4a40bed31ea0c1c123aa0328a0a7dcef17b4ce50a1be665fac397b80f"' output/base-served-files.json
+      - name: Compare baseline, repeated baseline and candidate on one SwiftShader renderer
+        run: python -Bu acceptance/composer-screen/measure.py
+      - name: Retain observations, failures and lossless canvases
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: combined-screen-software-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/
+          retention-days: 30
+          if-no-files-found: warn

@@ -1,0 +1,46 @@
+name: Stage the combined screen-output performance candidate
+on:
+  push:
+    branches: [codex/combined-screen-qualification]
+    paths: ['.github/workflows/combined-screen-web.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: be3440c6476d3184c51c5c7569993b811a5a0945
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.22.3
+          cache: npm
+      - name: Verify the product tree
+        run: |
+          test "$(git rev-parse HEAD)" = be3440c6476d3184c51c5c7569993b811a5a0945
+          test "$(git rev-parse HEAD^)" = 67a568705cd0cabe18d467f465ae745e784aa245
+          test "$(git rev-parse 'HEAD^{tree}')" = 545c7fcf0fb50053b980116b46d02d1d5d9dd7c9
+          test -z "$(git status --porcelain)"
+      - run: npm ci
+      - run: npm run build
+      - name: Verify the clean production identity
+        run: |
+          jq -e '.sourceCommit == "be3440c6476d3184c51c5c7569993b811a5a0945" and .dirty == false and .toolchain.node == "v24.22.3" and .toolchain.platform == "linux" and .toolchain.architecture == "x64"' dist/build-info.json
+          node scripts/qualification/dist-manifest.mjs --record dist be3440c6476d3184c51c5c7569993b811a5a0945 "$RUNNER_TEMP/served-files.json"
+          node scripts/qualification/dist-manifest.mjs --verify dist be3440c6476d3184c51c5c7569993b811a5a0945 "$RUNNER_TEMP/served-files.json"
+          jq -e '(.files | length) == 105' "$RUNNER_TEMP/served-files.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: paired-probe-web-be3440c6476d3184c51c5c7569993b811a5a0945
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: combined-screen-web-seal-be3440c6476d3184c51c5c7569993b811a5a0945
+          path: ${{ runner.temp }}/served-files.json
+          if-no-files-found: error
