@@ -21,6 +21,15 @@ def save(path, data):
     path.write_bytes((json.dumps(data,indent=2,allow_nan=False)+"\n").encode())
 
 
+def save_pixels(row, filename):
+    raw=base64.b64decode(row.pop("rgba"),validate=True)
+    assert len(raw)==row["width"]*row["height"]*4
+    im=Image.frombytes("RGBA",(row["width"],row["height"]),raw)
+    im.transpose(Image.Transpose.FLIP_TOP_BOTTOM).save(filename)
+    row["rgbaSha256"]=hashlib.sha256(raw).hexdigest()
+    row["channelExtrema"]=im.getextrema()
+
+
 def capture(browser, role, url):
     dest=OUT/role
     dest.mkdir()
@@ -46,13 +55,14 @@ def capture(browser, role, url):
         result["initial"]=page.evaluate("window.measure.initial")
         for i,s in enumerate(PLAN["steps"]):
             row=page.evaluate("s=>window.measure.step(s)",{**s,"index":i})
-            raw=base64.b64decode(row.pop("rgba"),validate=True)
-            im=Image.frombytes("RGBA",(row["width"],row["height"]),raw)
-            im.transpose(Image.Transpose.FLIP_TOP_BOTTOM).save(dest/(s["name"]+".png"))
-            row["rgbaSha256"]=hashlib.sha256(raw).hexdigest()
-            row["channelExtrema"]=im.getextrema()
+            save_pixels(row,dest/(s["name"]+".png"))
             result["frames"].append(row)
             save(dest/"observations.json",result)
+        result["occlusion"]={}
+        for name,disabled in (("normal",False),("bypass",True),("restored",False)):
+            row=page.evaluate("b=>window.measure.occlusion(b)",disabled)
+            save_pixels(row,dest/("occlusion-"+name+".png"))
+            result["occlusion"][name]=row
     except Exception:
         result["errors"].append(traceback.format_exc())
     finally:
@@ -64,8 +74,8 @@ def capture(browser, role, url):
     return result
 
 
-def pixels(a,b,name):
-    with Image.open(OUT/a/(name+".png")) as ia, Image.open(OUT/b/(name+".png")) as ib:
+def pixels(a,b,name,other=None):
+    with Image.open(OUT/a/(name+".png")) as ia, Image.open(OUT/b/((other or name)+".png")) as ib:
         if ia.size!=ib.size:
             return {"sizeMismatch":[ia.size,ib.size]}
         chans=ImageChops.difference(ia,ib).split()
