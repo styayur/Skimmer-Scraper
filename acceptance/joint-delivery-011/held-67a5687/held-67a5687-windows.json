@@ -1,0 +1,94 @@
+{
+  "sourceCommit": "67a568705cd0cabe18d467f465ae745e784aa245",
+  "recordedUtc": "2026-11-28T13:49:26.510336+00:00",
+  "disposition": "held",
+  "reason": "The valid stock-first Windows comparison missed the preregistered maximum 5% mean FPS loss. Both valid orders must pass in order to qualify.",
+  "limits": {
+    "meanFpsDrop": 0.05,
+    "p95Increase": 0.1
+  },
+  "platform": "Windows WebView2, 1920x1080 High, Radeon 780M D3D11",
+  "nativeBuildRun": 46141199192,
+  "officialMainCI": 46141030022,
+  "pairs": [
+    {
+      "period": 1,
+      "order": [
+        "final",
+        "stock"
+      ],
+      "measuredGapSeconds": 195.619,
+      "stock": {
+        "meanFps": 101.79263532576496,
+        "p95Ms": 10.599999999976717
+      },
+      "candidate": {
+        "meanFps": 103.27703477547772,
+        "p95Ms": 10.5
+      },
+      "fpsChange": 0.014582581981125164,
+      "p95Change": -0.009433962261975126,
+      "passesMean": true,
+      "passesP95": true,
+      "matchedGpuTiming": {
+        "groups": 311,
+        "stockObservations": 639,
+        "candidateObservations": 656,
+        "candidateToStockRatioOfWithinGroupMedians": {
+          "count": 311,
+          "median": 0.9892758532840333,
+          "p95": 1.02427096427209
+        }
+      },
+      "rendererScriptMsPerFrame": {
+        "stock": 4.2560363499892775,
+        "candidate": 4.031244812751699
+      },
+      "layoutMsPerFrame": {
+        "stock": 0.23556356422903713,
+        "candidate": 0.0021072859302165804
+      }
+    },
+    {
+      "period": 2,
+      "order": [
+        "stock",
+        "final"
+      ],
+      "measuredGapSeconds": 195.476,
+      "stock": {
+        "meanFps": 106.30223343056998,
+        "p95Ms": 10.200000000011642
+      },
+      "candidate": {
+        "meanFps": 99.40512420016721,
+        "p95Ms": 10.900000000023283
+      },
+      "fpsChange": -0.06488207263215728,
+      "p95Change": 0.06862745098145506,
+      "passesMean": false,
+      "passesP95": true,
+      "matchedGpuTiming": {
+        "groups": 313,
+        "stockObservations": 657,
+        "candidateObservations": 627,
+        "candidateToStockRatioOfWithinGroupMedians": {
+          "count": 313,
+          "median": 1.1075717310671194,
+          "p95": 1.148287912501831
+        }
+      },
+      "rendererScriptMsPerFrame": {
+        "stock": 4.314928455684778,
+        "candidate": 4.010028297119757
+      },
+      "layoutMsPerFrame": {
+        "stock": 0.2290266240026255,
+        "candidate": 0.002257661972449854
+      }
+    }
+  ],
+  "webAtHold": "The first stock Web run completed. Its paired candidate failed the idle CPU admission before game launch. The reverse-order block was scheduled separately.",
+  "publicReleaseOrPagesPromoted": false,
+  "frequencyAndTemperatureDuringTheseFlights": null
+}

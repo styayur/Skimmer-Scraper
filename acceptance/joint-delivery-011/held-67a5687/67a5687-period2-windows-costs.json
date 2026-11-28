@@ -1,0 +1,331 @@
+{
+  "definition": "Descriptive only. Match nonbuffering snapshots by seed, draw calls, rendered triangle count, render objects, collision triangles and resident chunk count. GPU values are renderer timer samples, and each matched group receives equal weight. Driver clocks, power and temperature were not recorded. These measurements do not establish a cause.",
+  "stock": {
+    "source": "991138b8c67c188bd47731d6c193142750225818",
+    "rawSha256": "d6a5ef14b57bac0e410f80b9748737906be30061e9346dc5216fb52115bfcc61",
+    "measuredStart": "2026-11-28T13:08:34.255Z",
+    "measuredFinish": "2026-11-28T13:23:52.398Z",
+    "meanFps": 106.30223343056998,
+    "frames": 97506,
+    "p95Ms": 10.200000000011642,
+    "focus": false,
+    "idleHostCpu": {
+      "count": 60,
+      "medianPercent": 4.047384007897337,
+      "p95Percent": 8.108108108108103
+    },
+    "runningHostCpu": {
+      "count": 913,
+      "medianPercent": 13.294797687861271,
+      "p95Percent": 20.01953125
+    },
+    "intervalFractions": {
+      "under12ms": 0.9926876294792115,
+      "12to20ms": 0.006184234816318996,
+      "20msOrLonger": 0.0011281357044694686
+    },
+    "observedRendererThreadMsPerDeliveredFrame": {
+      "ThreadTime": 6.086592055873485,
+      "TaskDuration": 6.044717053309539,
+      "ScriptDuration": 4.314928455684778,
+      "LayoutDuration": 0.2290266240026255,
+      "RecalcStyleDuration": 0.09572704243841405
+    },
+    "oneSecondSamples": {
+      "gpuMs": {
+        "count": 914,
+        "median": 5.84692,
+        "p95": 6.26144
+      },
+      "calls": {
+        "count": 914,
+        "median": 471.0,
+        "p95": 570
+      },
+      "triangles": {
+        "count": 914,
+        "median": 404684.0,
+        "p95": 500904
+      },
+      "loadedChunks": {
+        "count": 914,
+        "median": 33.0,
+        "p95": 36
+      },
+      "heap": {
+        "count": 914,
+        "median": 76886848.5,
+        "p95": 100879669
+      },
+      "residentGeometry": {
+        "count": 914,
+        "median": 40126492.0,
+        "p95": 45119656
+      }
+    },
+    "perSeed": {
+      "334458": {
+        "gpuMs": {
+          "count": 304,
+          "median": 5.81606,
+          "p95": 6.2844
+        },
+        "calls": {
+          "count": 304,
+          "median": 470.0,
+          "p95": 581
+        },
+        "triangles": {
+          "count": 304,
+          "median": 429740.0,
+          "p95": 521552
+        }
+      },
+      "479568308": {
+        "gpuMs": {
+          "count": 305,
+          "median": 5.8738,
+          "p95": 6.24616
+        },
+        "calls": {
+          "count": 305,
+          "median": 472,
+          "p95": 572
+        },
+        "triangles": {
+          "count": 305,
+          "median": 358608,
+          "p95": 422824
+        }
+      },
+      "501763084": {
+        "gpuMs": {
+          "count": 305,
+          "median": 5.84896,
+          "p95": 6.26724
+        },
+        "calls": {
+          "count": 305,
+          "median": 466,
+          "p95": 566
+        },
+        "triangles": {
+          "count": 305,
+          "median": 425804,
+          "p95": 497600
+        }
+      }
+    },
+    "wallClockSegments": [
+      {
+        "startSeconds": 0,
+        "sampledSeconds": 119.98879999999106,
+        "meanFps": 106.25158348113283
+      },
+      {
+        "startSeconds": 120,
+        "sampledSeconds": 120.004,
+        "meanFps": 107.33808873037566
+      },
+      {
+        "startSeconds": 240,
+        "sampledSeconds": 120.0024,
+        "meanFps": 106.33953987586915
+      },
+      {
+        "startSeconds": 360,
+        "sampledSeconds": 120.003,
+        "meanFps": 106.52233694157646
+      },
+      {
+        "startSeconds": 480,
+        "sampledSeconds": 119.99600000000005,
+        "meanFps": 106.47854928497611
+      },
+      {
+        "startSeconds": 600,
+        "sampledSeconds": 120.00009999999997,
+        "meanFps": 105.62491197924004
+      },
+      {
+        "startSeconds": 720,
+        "sampledSeconds": 120.00190000000002,
+        "meanFps": 105.96498888767593
+      },
+      {
+        "startSeconds": 840,
+        "sampledSeconds": 77.2563999999999,
+        "meanFps": 105.67409302012533
+      }
+    ]
+  },
+  "candidate": {
+    "source": "67a568705cd0cabe18d467f465ae745e784aa245",
+    "rawSha256": "15301d3ba657407251e2834bc2c07e343c19c66b361dc0fe1496070d0214fe98",
+    "measuredStart": "2026-11-28T13:27:07.874Z",
+    "measuredFinish": "2026-11-28T13:42:25.000Z",
+    "meanFps": 99.40512420016721,
+    "frames": 91034,
+    "p95Ms": 10.900000000023283,
+    "focus": false,
+    "idleHostCpu": {
+      "count": 60,
+      "medianPercent": 2.4271844660194164,
+      "p95Percent": 7.586206896551728
+    },
+    "runningHostCpu": {
+      "count": 912,
+      "medianPercent": 12.147716229348882,
+      "p95Percent": 20.99609375
+    },
+    "intervalFractions": {
+      "under12ms": 0.9882900894171408,
+      "12to20ms": 0.010677329349473822,
+      "20msOrLonger": 0.0010325812333853285
+    },
+    "observedRendererThreadMsPerDeliveredFrame": {
+      "ThreadTime": 5.1604655403475626,
+      "TaskDuration": 5.11851848759804,
+      "ScriptDuration": 4.010028297119757,
+      "LayoutDuration": 0.002257661972449854,
+      "RecalcStyleDuration": 0.020405496847331766
+    },
+    "oneSecondSamples": {
+      "gpuMs": {
+        "count": 912,
+        "median": 6.46042,
+        "p95": 6.98336
+      },
+      "calls": {
+        "count": 912,
+        "median": 471.0,
+        "p95": 568
+      },
+      "triangles": {
+        "count": 912,
+        "median": 404948.0,
+        "p95": 500860
+      },
+      "loadedChunks": {
+        "count": 912,
+        "median": 33.0,
+        "p95": 36
+      },
+      "heap": {
+        "count": 912,
+        "median": 77551642.0,
+        "p95": 105378525
+      },
+      "residentGeometry": {
+        "count": 912,
+        "median": 40126492.0,
+        "p95": 45119656
+      }
+    },
+    "perSeed": {
+      "334458": {
+        "gpuMs": {
+          "count": 303,
+          "median": 6.50792,
+          "p95": 7.03592
+        },
+        "calls": {
+          "count": 303,
+          "median": 471,
+          "p95": 583
+        },
+        "triangles": {
+          "count": 303,
+          "median": 430312,
+          "p95": 522448
+        }
+      },
+      "479568308": {
+        "gpuMs": {
+          "count": 305,
+          "median": 6.4068,
+          "p95": 6.87268
+        },
+        "calls": {
+          "count": 305,
+          "median": 473,
+          "p95": 570
+        },
+        "triangles": {
+          "count": 305,
+          "median": 360348,
+          "p95": 422824
+        }
+      },
+      "501763084": {
+        "gpuMs": {
+          "count": 304,
+          "median": 6.46518,
+          "p95": 6.92524
+        },
+        "calls": {
+          "count": 304,
+          "median": 465.5,
+          "p95": 566
+        },
+        "triangles": {
+          "count": 304,
+          "median": 428340.0,
+          "p95": 497360
+        }
+      }
+    },
+    "wallClockSegments": [
+      {
+        "startSeconds": 0,
+        "sampledSeconds": 119.9942,
+        "meanFps": 97.62138503360995
+      },
+      {
+        "startSeconds": 120,
+        "sampledSeconds": 119.9964,
+        "meanFps": 99.46131717284852
+      },
+      {
+        "startSeconds": 240,
+        "sampledSeconds": 120.00059999999998,
+        "meanFps": 100.29116521084063
+      },
+      {
+        "startSeconds": 360,
+        "sampledSeconds": 120.00370000000001,
+        "meanFps": 100.15524521327258
+      },
+      {
+        "startSeconds": 480,
+        "sampledSeconds": 120.00339999999997,
+        "meanFps": 100.45548709453234
+      },
+      {
+        "startSeconds": 600,
+        "sampledSeconds": 119.99430000000005,
+        "meanFps": 98.68802101433148
+      },
+      {
+        "startSeconds": 720,
+        "sampledSeconds": 120.00159999999998,
+        "meanFps": 99.2653431287583
+      },
+      {
+        "startSeconds": 840,
+        "sampledSeconds": 75.79359999999998,
+        "meanFps": 99.24320786979379
+      }
+    ]
+  },
+  "matchedGpuTiming": {
+    "groups": 313,
+    "stockObservations": 657,
+    "candidateObservations": 627,
+    "candidateToStockRatioOfWithinGroupMedians": {
+      "count": 313,
+      "median": 1.1075717310671194,
+      "p95": 1.148287912501831
+    }
+  }
+}
