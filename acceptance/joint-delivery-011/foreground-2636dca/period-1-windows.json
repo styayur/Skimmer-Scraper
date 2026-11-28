@@ -1,0 +1,730 @@
+{
+  "mode": "--regression",
+  "left": {
+    "platform": "windows",
+    "source": "991138b8c67c188bd47731d6c193142750225818",
+    "wallSeconds": 916.2,
+    "frames": 92161,
+    "meanFps": 100.59352372910305,
+    "p95Ms": 10.699999999953434,
+    "scriptedCrossings": 2,
+    "naturalCrossings": 0,
+    "initialWorld240s": {
+      "frames": 24353,
+      "meanFps": 101.47256682301656,
+      "p95Ms": 10.60000000000582,
+      "telemetry": {
+        "phaseSamples": {
+          "ASCENT": 239
+        },
+        "seedSamples": {
+          "334458": 239
+        },
+        "resources": {
+          "gpuMs": {
+            "median": 6.35676,
+            "p95": 6.86096
+          },
+          "triangles": {
+            "median": 430624,
+            "p95": 522448
+          },
+          "calls": {
+            "median": 472,
+            "p95": 583
+          },
+          "residentGeometry": {
+            "median": 40798724,
+            "p95": 45119656
+          },
+          "collisionTriangles": {
+            "median": 176436,
+            "p95": 198156
+          },
+          "heap": {
+            "median": 74708683,
+            "p95": 99487205
+          },
+          "activeChunks": {
+            "median": 33,
+            "p95": 36
+          },
+          "bvh": {
+            "median": 33,
+            "p95": 36
+          },
+          "dynamic": {
+            "median": 8,
+            "p95": 8
+          }
+        }
+      }
+    },
+    "resources": {
+      "loadedChunks": {
+        "min": 4,
+        "max": 36,
+        "last": 36
+      },
+      "activeChunks": {
+        "min": 4,
+        "max": 36,
+        "last": 36
+      },
+      "maxLoadedChunks": {
+        "min": 41,
+        "max": 41,
+        "last": 41
+      },
+      "bvh": {
+        "min": 4,
+        "max": 36,
+        "last": 36
+      },
+      "dynamic": {
+        "min": 8,
+        "max": 8,
+        "last": 8
+      },
+      "collisionTriangles": {
+        "min": 19196,
+        "max": 210552,
+        "last": 167968
+      },
+      "geometries": {
+        "min": 22,
+        "max": 474,
+        "last": 453
+      },
+      "textures": {
+        "min": 19,
+        "max": 25,
+        "last": 25
+      },
+      "renderObjects": {
+        "min": 51,
+        "max": 476,
+        "last": 461
+      },
+      "residentGeometry": {
+        "min": 3756456,
+        "max": 48570332,
+        "last": 43465632
+      },
+      "triangles": {
+        "min": 86432,
+        "max": 539136,
+        "last": 396196
+      },
+      "calls": {
+        "min": 99,
+        "max": 593,
+        "last": 496
+      },
+      "gpuMs": {
+        "min": 4.20196,
+        "max": 56.29697,
+        "last": 6.38308
+      },
+      "heap": {
+        "min": 40177492,
+        "max": 122479956,
+        "last": 76821920
+      },
+      "disposedGeometry": {
+        "min": 0,
+        "max": 19021,
+        "last": 17804
+      }
+    },
+    "telemetry": {
+      "phaseSamples": {
+        "ASCENT": 905,
+        "INVERSION": 2,
+        "WORLD_SWAP": 1,
+        "DIVE": 3,
+        "RECOVERY": 1
+      },
+      "seedSamples": {
+        "334458": 303,
+        "479568308": 306,
+        "501763084": 303
+      },
+      "resources": {
+        "gpuMs": {
+          "median": 6.39004,
+          "p95": 6.86104
+        },
+        "triangles": {
+          "median": 404536,
+          "p95": 497600
+        },
+        "calls": {
+          "median": 470,
+          "p95": 569
+        },
+        "residentGeometry": {
+          "median": 40126492,
+          "p95": 45119656
+        },
+        "collisionTriangles": {
+          "median": 172304,
+          "p95": 196684
+        },
+        "heap": {
+          "median": 76711296,
+          "p95": 98804796
+        },
+        "activeChunks": {
+          "median": 33,
+          "p95": 36
+        },
+        "bvh": {
+          "median": 33,
+          "p95": 36
+        },
+        "dynamic": {
+          "median": 8,
+          "p95": 8
+        }
+      }
+    },
+    "perSeed": [
+      {
+        "seed": 334458,
+        "worldSamples": 303,
+        "approximateDwellSeconds": 304.5276000000119,
+        "frames": 30910,
+        "meanFps": 101.50767300802273,
+        "p95Ms": 10.60000000000582,
+        "resources": {
+          "gpuMs": {
+            "median": 6.35124,
+            "p95": 6.84216
+          },
+          "triangles": {
+            "median": 430624,
+            "p95": 522448
+          },
+          "calls": {
+            "median": 471,
+            "p95": 583
+          },
+          "residentGeometry": {
+            "median": 40798724,
+            "p95": 45119656
+          },
+          "collisionTriangles": {
+            "median": 176436,
+            "p95": 198156
+          },
+          "heap": {
+            "median": 75283454,
+            "p95": 99226516
+          },
+          "activeChunks": {
+            "median": 33,
+            "p95": 36
+          },
+          "bvh": {
+            "median": 33,
+            "p95": 36
+          },
+          "dynamic": {
+            "median": 8,
+            "p95": 8
+          }
+        }
+      },
+      {
+        "seed": 479568308,
+        "worldSamples": 306,
+        "approximateDwellSeconds": 307.46520000000004,
+        "frames": 30959,
+        "meanFps": 100.70495747224997,
+        "p95Ms": 10.600000000034925,
+        "resources": {
+          "gpuMs": {
+            "median": 6.39776,
+            "p95": 6.83684
+          },
+          "triangles": {
+            "median": 358608,
+            "p95": 422824
+          },
+          "calls": {
+            "median": 471,
+            "p95": 572
+          },
+          "residentGeometry": {
+            "median": 36975624,
+            "p95": 40599456
+          },
+          "collisionTriangles": {
+            "median": 177072,
+            "p95": 196684
+          },
+          "heap": {
+            "median": 74338328,
+            "p95": 91730184
+          },
+          "activeChunks": {
+            "median": 33,
+            "p95": 36
+          },
+          "bvh": {
+            "median": 33,
+            "p95": 36
+          },
+          "dynamic": {
+            "median": 8,
+            "p95": 8
+          }
+        }
+      },
+      {
+        "seed": 501763084,
+        "worldSamples": 303,
+        "approximateDwellSeconds": 304.20719999998806,
+        "frames": 30292,
+        "meanFps": 99.56596837041748,
+        "p95Ms": 10.800000000046566,
+        "resources": {
+          "gpuMs": {
+            "median": 6.4196,
+            "p95": 6.88704
+          },
+          "triangles": {
+            "median": 428340,
+            "p95": 496512
+          },
+          "calls": {
+            "median": 468,
+            "p95": 567
+          },
+          "residentGeometry": {
+            "median": 41275848,
+            "p95": 44533696
+          },
+          "collisionTriangles": {
+            "median": 160980,
+            "p95": 174372
+          },
+          "heap": {
+            "median": 78840556,
+            "p95": 104438876
+          },
+          "activeChunks": {
+            "median": 33,
+            "p95": 36
+          },
+          "bvh": {
+            "median": 33,
+            "p95": 36
+          },
+          "dynamic": {
+            "median": 8,
+            "p95": 8
+          }
+        }
+      }
+    ],
+    "idleCpu": {
+      "count": 60,
+      "medianPercent": 3.782735208535404,
+      "p95Percent": 8.477842003853564
+    },
+    "measuredCpu": {
+      "count": 912,
+      "medianPercent": 12.524271844660195,
+      "p95Percent": 18.611378977820635
+    },
+    "rendererThreadCpu": {
+      "timeDomain": "threadTicks",
+      "available": true,
+      "seconds": {
+        "ThreadTime": 548.643846,
+        "TaskDuration": 544.461287,
+        "ScriptDuration": 383.170468,
+        "LayoutDuration": 22.697527,
+        "RecalcStyleDuration": 9.429591
+      }
+    }
+  },
+  "right": {
+    "platform": "windows",
+    "source": "2636dcaa7a807c978d745938744dfcfa00758907",
+    "wallSeconds": 917.9558000000119,
+    "frames": 97590,
+    "meanFps": 106.3155511795236,
+    "p95Ms": 10.200000000011642,
+    "scriptedCrossings": 2,
+    "naturalCrossings": 0,
+    "initialWorld240s": {
+      "frames": 25650,
+      "meanFps": 106.8784735503957,
+      "p95Ms": 10.10000000000582,
+      "telemetry": {
+        "phaseSamples": {
+          "ASCENT": 239
+        },
+        "seedSamples": {
+          "334458": 239
+        },
+        "resources": {
+          "gpuMs": {
+            "median": 5.93188,
+            "p95": 6.34236
+          },
+          "triangles": {
+            "median": 429724,
+            "p95": 521552
+          },
+          "calls": {
+            "median": 472,
+            "p95": 581
+          },
+          "residentGeometry": {
+            "median": 29905504,
+            "p95": 33521632
+          },
+          "collisionTriangles": {
+            "median": 176436,
+            "p95": 198156
+          },
+          "heap": {
+            "median": 64993730,
+            "p95": 86635118
+          },
+          "activeChunks": {
+            "median": 33,
+            "p95": 36
+          },
+          "bvh": {
+            "median": 33,
+            "p95": 36
+          },
+          "dynamic": {
+            "median": 8,
+            "p95": 8
+          }
+        }
+      }
+    },
+    "resources": {
+      "loadedChunks": {
+        "min": 12,
+        "max": 36,
+        "last": 36
+      },
+      "activeChunks": {
+        "min": 12,
+        "max": 36,
+        "last": 36
+      },
+      "maxLoadedChunks": {
+        "min": 41,
+        "max": 41,
+        "last": 41
+      },
+      "bvh": {
+        "min": 12,
+        "max": 36,
+        "last": 36
+      },
+      "dynamic": {
+        "min": 8,
+        "max": 8,
+        "last": 8
+      },
+      "collisionTriangles": {
+        "min": 64852,
+        "max": 210552,
+        "last": 167968
+      },
+      "geometries": {
+        "min": 178,
+        "max": 481,
+        "last": 453
+      },
+      "textures": {
+        "min": 22,
+        "max": 24,
+        "last": 24
+      },
+      "renderObjects": {
+        "min": 157,
+        "max": 477,
+        "last": 461
+      },
+      "residentGeometry": {
+        "min": 11717868,
+        "max": 35916828,
+        "last": 32560368
+      },
+      "triangles": {
+        "min": 64564,
+        "max": 545752,
+        "last": 395948
+      },
+      "calls": {
+        "min": 83,
+        "max": 593,
+        "last": 492
+      },
+      "gpuMs": {
+        "min": 3.95656,
+        "max": 9.43984,
+        "last": 6.01076
+      },
+      "heap": {
+        "min": 35166696,
+        "max": 108595190,
+        "last": 73045199
+      },
+      "disposedGeometry": {
+        "min": 0,
+        "max": 18834,
+        "last": 17863
+      }
+    },
+    "telemetry": {
+      "phaseSamples": {
+        "ASCENT": 906,
+        "THRESHOLD": 2,
+        "INVERSION": 2,
+        "DIVE": 2,
+        "RECOVERY": 2
+      },
+      "seedSamples": {
+        "334458": 305,
+        "479568308": 305,
+        "501763084": 304
+      },
+      "resources": {
+        "gpuMs": {
+          "median": 5.94492,
+          "p95": 6.35188
+        },
+        "triangles": {
+          "median": 404324,
+          "p95": 500860
+        },
+        "calls": {
+          "median": 469,
+          "p95": 567
+        },
+        "residentGeometry": {
+          "median": 29519920,
+          "p95": 33191864
+        },
+        "collisionTriangles": {
+          "median": 172200,
+          "p95": 196684
+        },
+        "heap": {
+          "median": 66838651,
+          "p95": 88670547
+        },
+        "activeChunks": {
+          "median": 33,
+          "p95": 36
+        },
+        "bvh": {
+          "median": 33,
+          "p95": 36
+        },
+        "dynamic": {
+          "median": 8,
+          "p95": 8
+        }
+      }
+    },
+    "perSeed": [
+      {
+        "seed": 334458,
+        "worldSamples": 305,
+        "approximateDwellSeconds": 306.4446999999881,
+        "frames": 32738,
+        "meanFps": 106.83683282865437,
+        "p95Ms": 10.10000000000582,
+        "resources": {
+          "gpuMs": {
+            "median": 5.92912,
+            "p95": 6.34896
+          },
+          "triangles": {
+            "median": 428640,
+            "p95": 521136
+          },
+          "calls": {
+            "median": 470,
+            "p95": 581
+          },
+          "residentGeometry": {
+            "median": 30093208,
+            "p95": 33521632
+          },
+          "collisionTriangles": {
+            "median": 176436,
+            "p95": 198156
+          },
+          "heap": {
+            "median": 65467461,
+            "p95": 85964626
+          },
+          "activeChunks": {
+            "median": 33,
+            "p95": 36
+          },
+          "bvh": {
+            "median": 33,
+            "p95": 36
+          },
+          "dynamic": {
+            "median": 8,
+            "p95": 8
+          }
+        }
+      },
+      {
+        "seed": 479568308,
+        "worldSamples": 305,
+        "approximateDwellSeconds": 306.4856,
+        "frames": 32552,
+        "meanFps": 106.21420996818667,
+        "p95Ms": 10.099999999976717,
+        "resources": {
+          "gpuMs": {
+            "median": 5.94824,
+            "p95": 6.3354
+          },
+          "triangles": {
+            "median": 358608,
+            "p95": 416056
+          },
+          "calls": {
+            "median": 471,
+            "p95": 564
+          },
+          "residentGeometry": {
+            "median": 26925568,
+            "p95": 29906208
+          },
+          "collisionTriangles": {
+            "median": 177072,
+            "p95": 196684
+          },
+          "heap": {
+            "median": 64593960,
+            "p95": 83422848
+          },
+          "activeChunks": {
+            "median": 33,
+            "p95": 36
+          },
+          "bvh": {
+            "median": 33,
+            "p95": 36
+          },
+          "dynamic": {
+            "median": 8,
+            "p95": 8
+          }
+        }
+      },
+      {
+        "seed": 501763084,
+        "worldSamples": 304,
+        "approximateDwellSeconds": 305.02550000002384,
+        "frames": 32300,
+        "meanFps": 105.8936886378039,
+        "p95Ms": 10.399999999906868,
+        "resources": {
+          "gpuMs": {
+            "median": 5.94976,
+            "p95": 6.37308
+          },
+          "triangles": {
+            "median": 428340,
+            "p95": 496512
+          },
+          "calls": {
+            "median": 465,
+            "p95": 566
+          },
+          "residentGeometry": {
+            "median": 30814188,
+            "p95": 33191864
+          },
+          "collisionTriangles": {
+            "median": 160980,
+            "p95": 174372
+          },
+          "heap": {
+            "median": 70549953,
+            "p95": 91998591
+          },
+          "activeChunks": {
+            "median": 33,
+            "p95": 36
+          },
+          "bvh": {
+            "median": 33,
+            "p95": 36
+          },
+          "dynamic": {
+            "median": 8,
+            "p95": 8
+          }
+        }
+      }
+    ],
+    "idleCpu": {
+      "count": 60,
+      "medianPercent": 3.609756097560979,
+      "p95Percent": 7.3858114674441255
+    },
+    "measuredCpu": {
+      "count": 914,
+      "medianPercent": 12.159533073929962,
+      "p95Percent": 18.365384615384617
+    },
+    "rendererThreadCpu": {
+      "timeDomain": "threadTicks",
+      "available": true,
+      "seconds": {
+        "ThreadTime": 502.161823,
+        "TaskDuration": 498.121742,
+        "ScriptDuration": 399.058291,
+        "LayoutDuration": 0.197,
+        "RecalcStyleDuration": 1.753823
+      }
+    }
+  },
+  "fpsChange": 0.05688266240508555,
+  "p95Change": -0.04672897195738024,
+  "limits": {
+    "fpsPassed": true,
+    "p95Passed": true
+  },
+  "matchedDraws": {
+    "fields": [
+      "seed",
+      "phase",
+      "triangles",
+      "calls",
+      "activeChunks",
+      "bvh",
+      "dynamic"
+    ],
+    "groups": 269,
+    "stockSamples": 603,
+    "candidateSamples": 596,
+    "gpuTimerRatio": {
+      "p25": 0.9232350803807229,
+      "median": 0.9339262359403611,
+      "p75": 0.9436461043930812
+    }
+  }
+}

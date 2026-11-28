@@ -1,0 +1,787 @@
+{
+  "checkedUtc": "2026-11-28T18:00:59.641867+00:00",
+  "stock": "991138b8c67c188bd47731d6c193142750225818",
+  "source": "2636dcaa7a807c978d745938744dfcfa00758907",
+  "protocol": "https://github.com/styayur/Skimmer-Scraper/blob/52ffe404e3572d852a39ec9ae18d997f7f31c531/acceptance/foreground-qualification/final-repeat.md#cross-period-abba-follow-up",
+  "collectionProtocolSha256": "0d04fe1d972ff46aeb6e0677134290aa228277107716425c9081c9d0473dc579",
+  "comparatorSha256": "68b370e1dcd70be0a150d3959b11dccf6a8a6c9f90c8f744f7aac5f8e3007723",
+  "limits": {
+    "minimumMeanFpsRatio": 0.95,
+    "maximumP95Ratio": 1.1
+  },
+  "pairs": [
+    {
+      "period": 1,
+      "platform": "web",
+      "order": [
+        "stock",
+        "final"
+      ],
+      "gapSeconds": 193.938,
+      "fpsChangePercent": 4.7060777056354475,
+      "p95ChangePercent": -3.049782648645305e-10,
+      "meanPassed": true,
+      "p95Passed": true,
+      "legs": {
+        "stock": {
+          "label": "p1-b1-r1-l1-a6-web-stock",
+          "source": "991138b8c67c188bd47731d6c193142750225818",
+          "platform": "web",
+          "start": "2026-11-28T15:22:49.774Z",
+          "end": "2026-11-28T15:38:07.182Z",
+          "simSeconds": 901.5083333326747,
+          "wallSeconds": 916.1357000000179,
+          "meanFps": 103.2128906409859,
+          "p95Ms": 16.700000000004366,
+          "focusLost": false,
+          "focusSamples": 9130,
+          "musicPlayingSamples": 907,
+          "sampleCount": 913,
+          "companionCount": 3,
+          "scriptedCrossings": 2,
+          "resultSha256": "e921952ac5a04d8c9f0465a622202076021bc6a477600b06b01c7db016358af8",
+          "rawFlightSha256": "479491e1ac49af0c1e935df3581dd9be679d7a3dd945d04a5a9f7c41e651c9d4",
+          "sensorFileSha256": "19e585ad681d45dda9ce0352bd95ed5be6d84c1b2fa2ad64bd02fb0c53b97ec2",
+          "sensorExit": 0,
+          "sensorReadsEntirelyInWindow": 459,
+          "sensors": {
+            "clockMHz": {
+              "count": 459,
+              "median": 2600
+            },
+            "temperatureC": {
+              "count": 459,
+              "median": 71
+            },
+            "powerW": {
+              "count": 459,
+              "median": 46
+            },
+            "activityPct": {
+              "count": 459,
+              "median": 95
+            }
+          }
+        },
+        "final": {
+          "label": "p1-b1-r1-l2-a1-web-final",
+          "source": "2636dcaa7a807c978d745938744dfcfa00758907",
+          "platform": "web",
+          "start": "2026-11-28T15:41:21.120Z",
+          "end": "2026-11-28T15:56:40.923Z",
+          "simSeconds": 901.9833333326745,
+          "wallSeconds": 918.1568000000119,
+          "meanFps": 108.07016947678324,
+          "p95Ms": 16.699999999953434,
+          "focusLost": false,
+          "focusSamples": 9153,
+          "musicPlayingSamples": 908,
+          "sampleCount": 915,
+          "companionCount": 3,
+          "scriptedCrossings": 2,
+          "resultSha256": "88c50ec3f4b58ce0aaa76d9adcaa395df30eff9afc0974bff4b0646f3c56b279",
+          "rawFlightSha256": "b42a0b68e502ea7946d5b3903477d82c497b02b0ba00809a750c925bf176498b",
+          "sensorFileSha256": "f59f92fcc3832a446a1bbb05bb7f6b4c0175056b20165c42a491237a45c3f507",
+          "sensorExit": 0,
+          "sensorReadsEntirelyInWindow": 460,
+          "sensors": {
+            "clockMHz": {
+              "count": 460,
+              "median": 2600.0
+            },
+            "temperatureC": {
+              "count": 460,
+              "median": 70.0
+            },
+            "powerW": {
+              "count": 460,
+              "median": 46.0
+            },
+            "activityPct": {
+              "count": 460,
+              "median": 95.0
+            }
+          }
+        }
+      },
+      "comparison": "period-1-web.json"
+    },
+    {
+      "period": 1,
+      "platform": "windows",
+      "order": [
+        "final",
+        "stock"
+      ],
+      "gapSeconds": 195.708,
+      "fpsChangePercent": 5.688266240508555,
+      "p95ChangePercent": -4.672897195738024,
+      "meanPassed": true,
+      "p95Passed": true,
+      "legs": {
+        "final": {
+          "label": "p1-b2-r1-l1-a1-windows-final",
+          "source": "2636dcaa7a807c978d745938744dfcfa00758907",
+          "platform": "windows",
+          "start": "2026-11-28T15:59:54.828Z",
+          "end": "2026-11-28T16:15:13.902Z",
+          "simSeconds": 902.033333332675,
+          "wallSeconds": 917.9558000000119,
+          "meanFps": 106.3155511795236,
+          "p95Ms": 10.200000000011642,
+          "focusLost": false,
+          "focusSamples": 9148,
+          "musicPlayingSamples": 905,
+          "sampleCount": 914,
+          "companionCount": 3,
+          "scriptedCrossings": 2,
+          "resultSha256": "56d3203018bcf4928fff62f59c2db6c050c8db706640f596125f23f0714b2ee9",
+          "rawFlightSha256": "305d1e5cac1ccf68f7ae4513eead5428883aac91f6df8a0a95eac11bfea97b76",
+          "sensorFileSha256": "f245c629e5adfc2cb8b88d8259fbf7c8ff7e3c2c19fb43c75e4b84530917c0e7",
+          "sensorExit": 0,
+          "sensorReadsEntirelyInWindow": 459,
+          "sensors": {
+            "clockMHz": {
+              "count": 459,
+              "median": 2600
+            },
+            "temperatureC": {
+              "count": 459,
+              "median": 71
+            },
+            "powerW": {
+              "count": 459,
+              "median": 45
+            },
+            "activityPct": {
+              "count": 459,
+              "median": 92
+            }
+          }
+        },
+        "stock": {
+          "label": "p1-b2-r1-l2-a1-windows-stock",
+          "source": "991138b8c67c188bd47731d6c193142750225818",
+          "platform": "windows",
+          "start": "2026-11-28T16:18:29.610Z",
+          "end": "2026-11-28T16:33:46.627Z",
+          "simSeconds": 901.9916666660085,
+          "wallSeconds": 916.2,
+          "meanFps": 100.59352372910305,
+          "p95Ms": 10.699999999953434,
+          "focusLost": false,
+          "focusSamples": 9128,
+          "musicPlayingSamples": 908,
+          "sampleCount": 912,
+          "companionCount": 3,
+          "scriptedCrossings": 2,
+          "resultSha256": "f51eef03b526663b7cc23fb69c6facd9aac3547e1a9242fd347976dae7c9c589",
+          "rawFlightSha256": "92696886fc2104a78ecf7198f2245fbba70af8c726bd96c55216fb630af5ba64",
+          "sensorFileSha256": "42f001d904d1a19520401dd785965df9b3719643eb3e384ff90a3dffeb64bd9e",
+          "sensorExit": 0,
+          "sensorReadsEntirelyInWindow": 458,
+          "sensors": {
+            "clockMHz": {
+              "count": 458,
+              "median": 2600.0
+            },
+            "temperatureC": {
+              "count": 458,
+              "median": 70.0
+            },
+            "powerW": {
+              "count": 458,
+              "median": 45.0
+            },
+            "activityPct": {
+              "count": 458,
+              "median": 90.0
+            }
+          }
+        }
+      },
+      "comparison": "period-1-windows.json"
+    },
+    {
+      "period": 2,
+      "platform": "windows",
+      "order": [
+        "stock",
+        "final"
+      ],
+      "gapSeconds": 194.398,
+      "fpsChangePercent": 0.5575792558275783,
+      "p95ChangePercent": -0.9708737862887729,
+      "meanPassed": true,
+      "p95Passed": true,
+      "legs": {
+        "stock": {
+          "label": "p2-b1-r1-l1-a1-windows-stock",
+          "source": "991138b8c67c188bd47731d6c193142750225818",
+          "platform": "windows",
+          "start": "2026-11-28T16:48:19.490Z",
+          "end": "2026-11-28T17:03:36.916Z",
+          "simSeconds": 902.0416666660084,
+          "wallSeconds": 916.572800000012,
+          "meanFps": 105.68854393049543,
+          "p95Ms": 10.299999999988358,
+          "focusLost": false,
+          "focusSamples": 9132,
+          "musicPlayingSamples": 906,
+          "sampleCount": 913,
+          "companionCount": 3,
+          "scriptedCrossings": 2,
+          "resultSha256": "629f1c02f2f45e878b51907f2fc701a06afd6acfa2dec3515e202c5a60c3ea7d",
+          "rawFlightSha256": "da84df4d9d0b1cfd0d7ebd653208bcacd34820f7144caa2a56129f152d232b28",
+          "sensorFileSha256": "8d82fcfe27dac5a0f93f750c8ca28d57bc78ae6ff51fc55e2f8287e29712c008",
+          "sensorExit": 0,
+          "sensorReadsEntirelyInWindow": 459,
+          "sensors": {
+            "clockMHz": {
+              "count": 459,
+              "median": 2600
+            },
+            "temperatureC": {
+              "count": 459,
+              "median": 70
+            },
+            "powerW": {
+              "count": 459,
+              "median": 46
+            },
+            "activityPct": {
+              "count": 459,
+              "median": 90
+            }
+          }
+        },
+        "final": {
+          "label": "p2-b1-r1-l2-a1-windows-final",
+          "source": "2636dcaa7a807c978d745938744dfcfa00758907",
+          "platform": "windows",
+          "start": "2026-11-28T17:06:51.314Z",
+          "end": "2026-11-28T17:22:09.947Z",
+          "simSeconds": 902.0499999993418,
+          "wallSeconds": 917.7745,
+          "meanFps": 106.2778413272381,
+          "p95Ms": 10.200000000000728,
+          "focusLost": false,
+          "focusSamples": 9143,
+          "musicPlayingSamples": 906,
+          "sampleCount": 914,
+          "companionCount": 3,
+          "scriptedCrossings": 2,
+          "resultSha256": "00094c038bd3eb8b63cda5dc9822b280868651a449f37e6e570dbb6401779837",
+          "rawFlightSha256": "ce936e438ef3b704345b40c04cc7225a9bec0b20ada836e8e7ea3665b8c46e60",
+          "sensorFileSha256": "f7b07a7c635b01f8f58d137725450a79ba642a1407fad11ff0be423b5b707836",
+          "sensorExit": 0,
+          "sensorReadsEntirelyInWindow": 459,
+          "sensors": {
+            "clockMHz": {
+              "count": 459,
+              "median": 2600
+            },
+            "temperatureC": {
+              "count": 459,
+              "median": 71
+            },
+            "powerW": {
+              "count": 459,
+              "median": 45
+            },
+            "activityPct": {
+              "count": 459,
+              "median": 92
+            }
+          }
+        }
+      },
+      "comparison": "period-2-windows.json"
+    },
+    {
+      "period": 2,
+      "platform": "web",
+      "order": [
+        "final",
+        "stock"
+      ],
+      "gapSeconds": 193.414,
+      "fpsChangePercent": -3.698569608639901,
+      "p95ChangePercent": 0.6024096382604593,
+      "meanPassed": true,
+      "p95Passed": true,
+      "legs": {
+        "final": {
+          "label": "p2-b2-r1-l1-a1-web-final",
+          "source": "2636dcaa7a807c978d745938744dfcfa00758907",
+          "platform": "web",
+          "start": "2026-11-28T17:25:23.213Z",
+          "end": "2026-11-28T17:40:41.836Z",
+          "simSeconds": 901.7666666660081,
+          "wallSeconds": 917.751400000006,
+          "meanFps": 108.06417447002568,
+          "p95Ms": 16.699999999953434,
+          "focusLost": false,
+          "focusSamples": 9142,
+          "musicPlayingSamples": 907,
+          "sampleCount": 915,
+          "companionCount": 3,
+          "scriptedCrossings": 2,
+          "resultSha256": "34e96b6f72fa4a4d09a986182625759260fa2f4486f14d9617c3ea8d6ba02339",
+          "rawFlightSha256": "2c4af5295d074632d8c0a13194b5504461f0f21573239ff992ae0a9adce9beda",
+          "sensorFileSha256": "059f6a4a23619923e45856da87f2d7ac7bee8ab6babd1f18d3f01408e8a76d87",
+          "sensorExit": 0,
+          "sensorReadsEntirelyInWindow": 460,
+          "sensors": {
+            "clockMHz": {
+              "count": 460,
+              "median": 2600.0
+            },
+            "temperatureC": {
+              "count": 460,
+              "median": 71.0
+            },
+            "powerW": {
+              "count": 460,
+              "median": 46.0
+            },
+            "activityPct": {
+              "count": 460,
+              "median": 95.0
+            }
+          }
+        },
+        "stock": {
+          "label": "p2-b2-r1-l2-a1-web-stock",
+          "source": "991138b8c67c188bd47731d6c193142750225818",
+          "platform": "web",
+          "start": "2026-11-28T17:43:55.250Z",
+          "end": "2026-11-28T17:59:13.584Z",
+          "simSeconds": 902.4083333326741,
+          "wallSeconds": 917.291400000006,
+          "meanFps": 112.214506088708,
+          "p95Ms": 16.600000000002183,
+          "focusLost": false,
+          "focusSamples": 9137,
+          "musicPlayingSamples": 906,
+          "sampleCount": 914,
+          "companionCount": 3,
+          "scriptedCrossings": 2,
+          "resultSha256": "c6e6a6c07cb9b92714cdc1440fd04dce1301910413a23a574f12922db24a37c0",
+          "rawFlightSha256": "17b7ac3166ea93a91c50e228189da7e1d17f2cc33ab77b7aa25a291befc1e01b",
+          "sensorFileSha256": "6db9aa44a635a3e91d0ccc3f6f67c4e06bcb9ac43b50427d3c0363560b0a36fe",
+          "sensorExit": 0,
+          "sensorReadsEntirelyInWindow": 459,
+          "sensors": {
+            "clockMHz": {
+              "count": 459,
+              "median": 2600
+            },
+            "temperatureC": {
+              "count": 459,
+              "median": 72
+            },
+            "powerW": {
+              "count": 459,
+              "median": 47
+            },
+            "activityPct": {
+              "count": 459,
+              "median": 95
+            }
+          }
+        }
+      },
+      "comparison": "period-2-web.json"
+    }
+  ],
+  "budgetFlights": {
+    "web": {
+      "flight": {
+        "label": "kinetic-web-a1",
+        "source": "2636dcaa7a807c978d745938744dfcfa00758907",
+        "platform": "web",
+        "start": "2026-11-28T16:36:12.396Z",
+        "end": "2026-11-28T16:39:42.851Z",
+        "simSeconds": 180.36666666666412,
+        "wallSeconds": 210.12090000000597,
+        "meanFps": 107.90303719134025,
+        "p95Ms": 16.69999999999709,
+        "focusLost": false,
+        "focusSamples": 2096,
+        "musicPlayingSamples": 210,
+        "sampleCount": 210,
+        "companionCount": 3,
+        "scriptedCrossings": 2,
+        "resultSha256": "c87406efb64f54a19201128a6d43caa8e39a1bb0bc2fc38894d8fefad3ec4bd5",
+        "rawFlightSha256": "a1261a03d0dc50b061e057b76ab2c770482fc4a0e941f6d630627d91e1ca38ed",
+        "sensorFileSha256": "076dee25705dc6b7408357212c5cf21f0c8dd4f79961e2b99cc4dfd3b72e0dab",
+        "sensorExit": 0,
+        "sensorReadsEntirelyInWindow": 105,
+        "sensors": {
+          "clockMHz": {
+            "count": 105,
+            "median": 2600
+          },
+          "temperatureC": {
+            "count": 105,
+            "median": 69
+          },
+          "powerW": {
+            "count": 105,
+            "median": 44
+          },
+          "activityPct": {
+            "count": 105,
+            "median": 97
+          }
+        }
+      },
+      "bufferEntries": 14,
+      "bufferMs": 762.7999999523163,
+      "resources": {
+        "loadedChunks": {
+          "min": 19,
+          "max": 36,
+          "last": 33
+        },
+        "activeChunks": {
+          "min": 19,
+          "max": 36,
+          "last": 33
+        },
+        "maxLoadedChunks": {
+          "min": 41,
+          "max": 41,
+          "last": 41
+        },
+        "bvh": {
+          "min": 19,
+          "max": 36,
+          "last": 33
+        },
+        "dynamic": {
+          "min": 0,
+          "max": 0,
+          "last": 0
+        },
+        "collisionTriangles": {
+          "min": 44186,
+          "max": 102244,
+          "last": 89346
+        },
+        "geometries": {
+          "min": 40,
+          "max": 107,
+          "last": 100
+        },
+        "textures": {
+          "min": 18,
+          "max": 18,
+          "last": 18
+        },
+        "renderObjects": {
+          "min": 49,
+          "max": 103,
+          "last": 94
+        },
+        "residentGeometry": {
+          "min": 7801824,
+          "max": 18004848,
+          "last": 15455400
+        },
+        "triangles": {
+          "min": 11792,
+          "max": 206648,
+          "last": 149720
+        },
+        "calls": {
+          "min": 52,
+          "max": 158,
+          "last": 128
+        },
+        "gpuMs": {
+          "min": 3.8714,
+          "max": 13.62172,
+          "last": 5.76776
+        },
+        "heap": {
+          "min": 29403198,
+          "max": 102518379,
+          "last": 50499112
+        },
+        "disposedGeometry": {
+          "min": 0,
+          "max": 946,
+          "last": 351
+        },
+        "generatedTotal": {
+          "min": 19,
+          "max": 288,
+          "last": 127
+        },
+        "retiredTotal": {
+          "min": 0,
+          "max": 255,
+          "last": 94
+        },
+        "rebaseCount": {
+          "min": 0,
+          "max": 0,
+          "last": 0
+        },
+        "missionRecords": {
+          "min": 0,
+          "max": 0,
+          "last": 0
+        },
+        "runningMissionTargets": {
+          "min": 0,
+          "max": 0,
+          "last": 0
+        },
+        "staleMissionTargets": {
+          "min": 0,
+          "max": 0,
+          "last": 0
+        },
+        "queuedSpeech": {
+          "min": 0,
+          "max": 0,
+          "last": 0
+        },
+        "playbackEvents": {
+          "min": 2,
+          "max": 32,
+          "last": 32
+        }
+      }
+    },
+    "windows": {
+      "flight": {
+        "label": "kinetic-windows-a1",
+        "source": "2636dcaa7a807c978d745938744dfcfa00758907",
+        "platform": "windows",
+        "start": "2026-11-28T16:40:53.754Z",
+        "end": "2026-11-28T16:44:39.236Z",
+        "simSeconds": 180.67499999999777,
+        "wallSeconds": 225.1945,
+        "meanFps": 107.71817415563453,
+        "p95Ms": 11,
+        "focusLost": false,
+        "focusSamples": 2245,
+        "musicPlayingSamples": 225,
+        "sampleCount": 225,
+        "companionCount": 3,
+        "scriptedCrossings": 2,
+        "resultSha256": "ba72a6779ae6ce5182bfe421cc2a2838284e6c2c8d42e5b388736616da80cd1f",
+        "rawFlightSha256": "a8d8945f8d1bcdc385c9906d9de8cc384b320777eff912d7df199faaf18d43d4",
+        "sensorFileSha256": "62bc555e22d0427ee3726e515a23c21dd916f4de7beadbcb102099f7991156b1",
+        "sensorExit": 0,
+        "sensorReadsEntirelyInWindow": 112,
+        "sensors": {
+          "clockMHz": {
+            "count": 112,
+            "median": 2600.0
+          },
+          "temperatureC": {
+            "count": 112,
+            "median": 68.0
+          },
+          "powerW": {
+            "count": 112,
+            "median": 42.0
+          },
+          "activityPct": {
+            "count": 112,
+            "median": 93.5
+          }
+        }
+      },
+      "bufferEntries": 18,
+      "bufferMs": 1130.0999999642372,
+      "resources": {
+        "loadedChunks": {
+          "min": 8,
+          "max": 36,
+          "last": 36
+        },
+        "activeChunks": {
+          "min": 8,
+          "max": 36,
+          "last": 36
+        },
+        "maxLoadedChunks": {
+          "min": 41,
+          "max": 41,
+          "last": 41
+        },
+        "bvh": {
+          "min": 8,
+          "max": 36,
+          "last": 36
+        },
+        "dynamic": {
+          "min": 0,
+          "max": 0,
+          "last": 0
+        },
+        "collisionTriangles": {
+          "min": 16368,
+          "max": 101720,
+          "last": 94508
+        },
+        "geometries": {
+          "min": 24,
+          "max": 106,
+          "last": 100
+        },
+        "textures": {
+          "min": 18,
+          "max": 18,
+          "last": 18
+        },
+        "renderObjects": {
+          "min": 18,
+          "max": 105,
+          "last": 100
+        },
+        "residentGeometry": {
+          "min": 2616504,
+          "max": 18093264,
+          "last": 17404056
+        },
+        "triangles": {
+          "min": 11792,
+          "max": 205956,
+          "last": 180156
+        },
+        "calls": {
+          "min": 52,
+          "max": 164,
+          "last": 134
+        },
+        "gpuMs": {
+          "min": 4.212,
+          "max": 8.36113,
+          "last": 5.9916
+        },
+        "heap": {
+          "min": 29049582,
+          "max": 96213854,
+          "last": 45218431
+        },
+        "disposedGeometry": {
+          "min": 0,
+          "max": 442,
+          "last": 114
+        },
+        "generatedTotal": {
+          "min": 8,
+          "max": 152,
+          "last": 66
+        },
+        "retiredTotal": {
+          "min": 0,
+          "max": 118,
+          "last": 30
+        },
+        "rebaseCount": {
+          "min": 0,
+          "max": 0,
+          "last": 0
+        },
+        "missionRecords": {
+          "min": 0,
+          "max": 0,
+          "last": 0
+        },
+        "runningMissionTargets": {
+          "min": 0,
+          "max": 0,
+          "last": 0
+        },
+        "staleMissionTargets": {
+          "min": 0,
+          "max": 0,
+          "last": 0
+        },
+        "queuedSpeech": {
+          "min": 0,
+          "max": 0,
+          "last": 0
+        },
+        "playbackEvents": {
+          "min": 2,
+          "max": 32,
+          "last": 32
+        }
+      }
+    }
+  },
+  "invalidOrUnstarted": [
+    {
+      "label": "p1-b1-r1-l1-a1-web-stock",
+      "period": 1,
+      "block": 1,
+      "round": 1,
+      "position": 1,
+      "side": "stock",
+      "code": 1,
+      "reason": "Host exceeded the predeclared idle CPU bounds",
+      "unstartedAdmission": true
+    },
+    {
+      "label": "p1-b1-r1-l1-a2-web-stock",
+      "period": 1,
+      "block": 1,
+      "round": 1,
+      "position": 1,
+      "side": "stock",
+      "code": 1,
+      "reason": "Host exceeded the predeclared idle CPU bounds",
+      "unstartedAdmission": true
+    },
+    {
+      "label": "p1-b1-r1-l1-a3-web-stock",
+      "period": 1,
+      "block": 1,
+      "round": 1,
+      "position": 1,
+      "side": "stock",
+      "code": 1,
+      "reason": "Host exceeded the predeclared idle CPU bounds",
+      "unstartedAdmission": true
+    },
+    {
+      "label": "p1-b1-r1-l1-a4-web-stock",
+      "period": 1,
+      "block": 1,
+      "round": 1,
+      "position": 1,
+      "side": "stock",
+      "code": 1,
+      "reason": "Host exceeded the predeclared idle CPU bounds",
+      "unstartedAdmission": true
+    },
+    {
+      "label": "p1-b1-r1-l1-a5-web-stock",
+      "period": 1,
+      "block": 1,
+      "round": 1,
+      "position": 1,
+      "side": "stock",
+      "code": 1,
+      "reason": "Host exceeded the predeclared idle CPU bounds",
+      "unstartedAdmission": true
+    }
+  ],
+  "comparisonFiles": {
+    "period-1-web.json": "40227e16fce846704eaee9859d8f1781abbc12e5ead9ed426b65f691c1ffe49a",
+    "period-1-windows.json": "d610baf3d345b3b0b835fb7f5a2ef433c066cce71f06e143b8e417eb119d8ff5",
+    "period-2-windows.json": "7f7d881168e672043e4d4998dc02b6fcabc6ee89fb46f4aeda1323262d32ba71",
+    "period-2-web.json": "d542df0c94720b41f90393064856786f0d7d9c65eba551e7429d16396a492fdd",
+    "kinetic-budget.json": "85cc3df2eff11435ca76f2478ab82c353014f1ed16d3c666c74213a3a4c9e7fd"
+  },
+  "allRegressionLimitsMet": true
+}
