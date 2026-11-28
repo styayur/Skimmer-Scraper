@@ -1,0 +1,36 @@
+name: Static city geometry prototype
+on:
+  push:
+    branches: [codex/sakura-index-evidence]
+    paths:
+      - '.github/workflows/sakura-index-trial.yml'
+      - 'acceptance/sakura-index-011/tools/packet.mjs'
+      - 'acceptance/sakura-index-011/tools/candidate.txt'
+permissions:
+  contents: read
+jobs:
+  packets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: evidence}
+      - uses: actions/checkout@v4
+        with: {path: base, ref: 67a568705cd0cabe18d467f465ae745e784aa245}
+      - name: Read pinned candidate
+        id: pin
+        run: echo "sha=$(cat evidence/acceptance/sakura-index-011/tools/candidate.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with: {path: candidate, ref: '${{ steps.pin.outputs.sha }}'}
+      - uses: actions/setup-node@v4
+        with: {node-version: 24, cache: npm, cache-dependency-path: candidate/package-lock.json}
+      - name: Install locked packages and run affected tests
+        run: |
+          mkdir out
+          (cd base && npm ci)
+          (cd candidate && npm ci && npm run typecheck && npx vitest run tests/unit/indexCityDraw.test.ts tests/unit/chunkGenerator.test.ts tests/unit/chunkedWorldAdapter.test.ts tests/unit/worldStreamer.test.ts --maxWorkers=2 --reporter=json --outputFile=../out/tests.json)
+      - name: Compare complete packets and time generation
+        run: node evidence/acceptance/sakura-index-011/tools/packet.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'city-index-packets-${{ github.run_id }}', path: out, if-no-files-found: error}
