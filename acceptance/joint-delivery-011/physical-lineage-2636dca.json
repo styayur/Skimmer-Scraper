@@ -1,0 +1,58 @@
+{
+  "sourceOfOperatorObservation": "ac943acd6a2c6d21431aa138327bc3e64ed8552f",
+  "releaseCandidateSource": "2636dcaa7a807c978d745938744dfcfa00758907",
+  "physicalReport": "physical-switchyard-ac943ac.json",
+  "defaultCatalog": "switchyard",
+  "assetSha256FromContractAndPhysicalReceipt": "7227e0cfe7d9c4051ea509e298028c7ae7eece2cde0e1d54b324f7f09197a348",
+  "unchangedSourceObjects": {
+    "src/flight": {
+      "type": "tree",
+      "gitObject": "ac939fac5c998f22ce586fd6a5eb2d20873827e9"
+    },
+    "src/game": {
+      "type": "tree",
+      "gitObject": "1a122a404a2da94077ff75a702f7e53c3391aa3c"
+    },
+    "src/main.ts": {
+      "type": "blob",
+      "gitObject": "f03054648db29918d4d734d0e2dde31f8bed3e94"
+    },
+    "src/world/imports": {
+      "type": "tree",
+      "gitObject": "6123d0b5536775084b439ab89b339e9846ccf7b3"
+    },
+    "src/world/unifiedSurfaceQuery.ts": {
+      "type": "blob",
+      "gitObject": "d293d90976b5aec75e79cb6535d3ef76f5563bf4"
+    },
+    "src/world/dynamicColliderRegistry.ts": {
+      "type": "blob",
+      "gitObject": "eab33c9db61e2eff6271463916de69b3b9d9719f"
+    },
+    "src/platform/worldLibrary.ts": {
+      "type": "blob",
+      "gitObject": "22f5dc15a8c4d3e01b94791073874f00decbdc48"
+    },
+    "src/platform/partnerWorlds.ts": {
+      "type": "blob",
+      "gitObject": "2ad38f44bfe80525ab260ed98acfdf89e79a114f"
+    },
+    "public/contracts/v2wpro-0.4.0.json": {
+      "type": "blob",
+      "gitObject": "fc6875286915137b9e658abab1ba7c2c82d4cfc6"
+    }
+  },
+  "allChangedPaths": [
+    "M\tsrc/ai/SymbiosisRuntime.ts",
+    "M\tsrc/render/GameRenderer.ts",
+    "M\tsrc/ui/GameUI.ts",
+    "M\tsrc/ui/JourneyHud.ts",
+    "M\tsrc/world/chunkGenerator.ts",
+    "A\tsrc/world/indexCityDraw.ts",
+    "M\ttests/e2e/default-experience.spec.ts",
+    "M\ttests/unit/ai.test.ts",
+    "A\ttests/unit/indexCityDraw.test.ts"
+  ],
+  "checkedUtc": "2026-11-28T15:07:28.891294+00:00",
+  "scope": "Git object identity for the named input, controller, game, imported world and catalog code. The physical observation belongs to its recorded build."
+}
