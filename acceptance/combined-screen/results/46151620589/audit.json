@@ -1,0 +1,524 @@
+{
+  "source": {
+    "base": "67a568705cd0cabe18d467f465ae745e784aa245",
+    "baseTree": "a04cc7b34ac5369e3b8bf6dce84b7d851df9b1cf",
+    "candidate": "be3440c6476d3184c51c5c7569993b811a5a0945",
+    "candidateTree": "545c7fcf0fb50053b980116b46d02d1d5d9dd7c9",
+    "cherryPicked": "b84ab55ef543e40f9c345445cb3b8d85089d2b40",
+    "rendererBlob": "979ee8dda65f2421f2ed90620b745d4e357b4743"
+  },
+  "archivedComparison": {
+    "commit": "9b22d2495b9a7aba474c38e8e1b6e18a1dcabe98",
+    "run": 46137729038
+  },
+  "productEntries": {
+    "base": {
+      "file": "assets/index-Bsbba57z.js",
+      "bytes": 1307692,
+      "sha256": "db070a006eb1e672ea92a994987cc563458aa5e2e621b4bafcda737564e8bd98"
+    },
+    "candidate": {
+      "file": "assets/index-BFjkxuSi.js",
+      "bytes": 1307792,
+      "sha256": "2b53ee22f454bd49cd17f9156668f48e39dc3605b913a2d1cc8b32164c3f4e64"
+    }
+  },
+  "stagedWeb": {
+    "run": 46151620622,
+    "artifact": 15265843410,
+    "files": 105,
+    "baseTreeSha256": "a97acaf4a40bed31ea0c1c123aa0328a0a7dcef17b4ce50a1be665fac397b80f",
+    "candidateTreeSha256": "daeb059b8ab655f071276661111e19f6a3d2908b7c9e8f5f8ff95cde0b39a7b4",
+    "linuxArchiveMatchesIndependentCandidateBuild": true,
+    "independentBaseBuildMatchesOfficialTree": true,
+    "commonPathsChanged": [
+      "build-info.json",
+      "index.html"
+    ],
+    "baseOnly": [
+      "assets/index-Bsbba57z.js",
+      "assets/worldCodecs-NCi2rAHh.js"
+    ],
+    "candidateOnly": [
+      "assets/index-BFjkxuSi.js",
+      "assets/worldCodecs-BjU-2cnt.js"
+    ]
+  },
+  "pixelComparison": {
+    "candidate": {
+      "comparedFrames": 15,
+      "comparedPixels": 3006720,
+      "differentPixels": 0,
+      "overOneLsb": 0,
+      "maxChannelDelta": 0,
+      "maxFrameMeanAbsChannelDelta": 0.0
+    },
+    "base-repeat": {
+      "comparedFrames": 15,
+      "comparedPixels": 3006720,
+      "differentPixels": 0,
+      "overOneLsb": 0,
+      "maxChannelDelta": 0,
+      "maxFrameMeanAbsChannelDelta": 0.0
+    }
+  },
+  "fixedPlanChangedKeys": [
+    "base",
+    "candidate"
+  ],
+  "arms": {
+    "base": {
+      "browser": "153.0.8010.12",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "initialSceneEqualsPriorRun": true,
+      "scene": {
+        "chunks": 9,
+        "buildings": 42,
+        "bridges": 18,
+        "islands": 0,
+        "collisionTriangles": 21674,
+        "renderTriangles": 48738
+      },
+      "consoleCount": 5,
+      "frames": [
+        {
+          "name": "first",
+          "rgbaSha256": "9455f3343c16fe3547bfaf77578e6d79d218ede9cfca6cf6ffbae0f2fee96e01",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "second",
+          "rgbaSha256": "ce7973184494e933c01422ebfdb77757f9776eaa8dcc862723846aef05140e2d",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "third",
+          "rgbaSha256": "cd0b0d72b3ce94677669d0c92e657c7e2c8ec07c9be5ebd21780efbd1da4aa41",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "flight",
+          "rgbaSha256": "9873bd63ba84c90ebe98a52444680bb2000ce5fee73d5fef0d7388a05ffd5157",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "resize-first",
+          "rgbaSha256": "8f40c7fe9592612bd5d6bc8d1496b51d3ef3b3210870d58347da00a836a98c13",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "resize-second",
+          "rgbaSha256": "65c5a18ba3383a23462e73286542849e6fb0104b5c386b9cf1fd5982a8e7d685",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "resize-third",
+          "rgbaSha256": "243acc0dcfab2cf521598fc091e07a88b8598dadef47c268946ea940fbd15a2e",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "high-first",
+          "rgbaSha256": "e6cc33a1944f75e5dfdd1c6584dfbedf0a8d3575d3ef8561e7c43029fc0b512d",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "high-second",
+          "rgbaSha256": "0efffa6a03eb64d0f44da26b75348917eaaf77f1eec685801adb949da62e65a3",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "high-third",
+          "rgbaSha256": "c54b4b1dd6a2b56903b0a4c16582e40dae9a4e2c7314cb0c5be498df81741d8c",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "balanced-first",
+          "rgbaSha256": "827a7f214b0fa6078bfbe8a6bd9b49160dfb822d93d2029cdd849e4c9f272dff",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "balanced-second",
+          "rgbaSha256": "b03ec4f6c9486256e78ee7ca338f01a86099fe23447c0526f66cdbc382170290",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "offscreen",
+          "rgbaSha256": "eaf283f65c97491246764dd6bce97ab4f5f6141bdb98ccd871f924d14731e15a",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "appended-copy",
+          "rgbaSha256": "89d8b446ffc97e1f16fc477edf2038fe00eceef711ba48469dbebffae54d4fd9",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "screen-return",
+          "rgbaSha256": "de59115743bbc8494ee668004f5e7549523eec6492dd81069e803655a2afa2c9",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        }
+      ]
+    },
+    "base-repeat": {
+      "browser": "153.0.8010.12",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "initialSceneEqualsPriorRun": true,
+      "scene": {
+        "chunks": 9,
+        "buildings": 42,
+        "bridges": 18,
+        "islands": 0,
+        "collisionTriangles": 21674,
+        "renderTriangles": 48738
+      },
+      "consoleCount": 1,
+      "frames": [
+        {
+          "name": "first",
+          "rgbaSha256": "9455f3343c16fe3547bfaf77578e6d79d218ede9cfca6cf6ffbae0f2fee96e01",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "second",
+          "rgbaSha256": "ce7973184494e933c01422ebfdb77757f9776eaa8dcc862723846aef05140e2d",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "third",
+          "rgbaSha256": "cd0b0d72b3ce94677669d0c92e657c7e2c8ec07c9be5ebd21780efbd1da4aa41",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "flight",
+          "rgbaSha256": "9873bd63ba84c90ebe98a52444680bb2000ce5fee73d5fef0d7388a05ffd5157",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "resize-first",
+          "rgbaSha256": "8f40c7fe9592612bd5d6bc8d1496b51d3ef3b3210870d58347da00a836a98c13",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "resize-second",
+          "rgbaSha256": "65c5a18ba3383a23462e73286542849e6fb0104b5c386b9cf1fd5982a8e7d685",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "resize-third",
+          "rgbaSha256": "243acc0dcfab2cf521598fc091e07a88b8598dadef47c268946ea940fbd15a2e",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "high-first",
+          "rgbaSha256": "e6cc33a1944f75e5dfdd1c6584dfbedf0a8d3575d3ef8561e7c43029fc0b512d",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "high-second",
+          "rgbaSha256": "0efffa6a03eb64d0f44da26b75348917eaaf77f1eec685801adb949da62e65a3",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "high-third",
+          "rgbaSha256": "c54b4b1dd6a2b56903b0a4c16582e40dae9a4e2c7314cb0c5be498df81741d8c",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "balanced-first",
+          "rgbaSha256": "827a7f214b0fa6078bfbe8a6bd9b49160dfb822d93d2029cdd849e4c9f272dff",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "balanced-second",
+          "rgbaSha256": "b03ec4f6c9486256e78ee7ca338f01a86099fe23447c0526f66cdbc382170290",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "offscreen",
+          "rgbaSha256": "eaf283f65c97491246764dd6bce97ab4f5f6141bdb98ccd871f924d14731e15a",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "appended-copy",
+          "rgbaSha256": "89d8b446ffc97e1f16fc477edf2038fe00eceef711ba48469dbebffae54d4fd9",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "screen-return",
+          "rgbaSha256": "de59115743bbc8494ee668004f5e7549523eec6492dd81069e803655a2afa2c9",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        }
+      ]
+    },
+    "candidate": {
+      "browser": "153.0.8010.12",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "initialSceneEqualsPriorRun": true,
+      "scene": {
+        "chunks": 9,
+        "buildings": 42,
+        "bridges": 18,
+        "islands": 0,
+        "collisionTriangles": 21674,
+        "renderTriangles": 48738
+      },
+      "consoleCount": 1,
+      "frames": [
+        {
+          "name": "first",
+          "rgbaSha256": "9455f3343c16fe3547bfaf77578e6d79d218ede9cfca6cf6ffbae0f2fee96e01",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "second",
+          "rgbaSha256": "ce7973184494e933c01422ebfdb77757f9776eaa8dcc862723846aef05140e2d",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "third",
+          "rgbaSha256": "cd0b0d72b3ce94677669d0c92e657c7e2c8ec07c9be5ebd21780efbd1da4aa41",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "flight",
+          "rgbaSha256": "9873bd63ba84c90ebe98a52444680bb2000ce5fee73d5fef0d7388a05ffd5157",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "resize-first",
+          "rgbaSha256": "8f40c7fe9592612bd5d6bc8d1496b51d3ef3b3210870d58347da00a836a98c13",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "resize-second",
+          "rgbaSha256": "65c5a18ba3383a23462e73286542849e6fb0104b5c386b9cf1fd5982a8e7d685",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "resize-third",
+          "rgbaSha256": "243acc0dcfab2cf521598fc091e07a88b8598dadef47c268946ea940fbd15a2e",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "high-first",
+          "rgbaSha256": "e6cc33a1944f75e5dfdd1c6584dfbedf0a8d3575d3ef8561e7c43029fc0b512d",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "high-second",
+          "rgbaSha256": "0efffa6a03eb64d0f44da26b75348917eaaf77f1eec685801adb949da62e65a3",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "high-third",
+          "rgbaSha256": "c54b4b1dd6a2b56903b0a4c16582e40dae9a4e2c7314cb0c5be498df81741d8c",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "balanced-first",
+          "rgbaSha256": "827a7f214b0fa6078bfbe8a6bd9b49160dfb822d93d2029cdd849e4c9f272dff",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "balanced-second",
+          "rgbaSha256": "b03ec4f6c9486256e78ee7ca338f01a86099fe23447c0526f66cdbc382170290",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "offscreen",
+          "rgbaSha256": "eaf283f65c97491246764dd6bce97ab4f5f6141bdb98ccd871f924d14731e15a",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "appended-copy",
+          "rgbaSha256": "89d8b446ffc97e1f16fc477edf2038fe00eceef711ba48469dbebffae54d4fd9",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        },
+        {
+          "name": "screen-return",
+          "rgbaSha256": "de59115743bbc8494ee668004f5e7549523eec6492dd81069e803655a2afa2c9",
+          "decodedRgbaMatchesReadPixels": true,
+          "priorRgbaEqual": true,
+          "priorPngBytesEqual": true,
+          "priorSceneCameraDrawEqual": true,
+          "glError": 0
+        }
+      ]
+    }
+  }
+}
