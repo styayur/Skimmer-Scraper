@@ -1,0 +1,80 @@
+{
+  "candidate": "33c316263d7bb4e1ed54902bcfc83f4bfec452c1",
+  "stock": "991138b8c67c188bd47731d6c193142750225818",
+  "previousMain": "ac943acd6a2c6d21431aa138327bc3e64ed8552f",
+  "registeredUtc": "2026-11-28T10:48:02.322Z",
+  "primaryPlatform": "web",
+  "seconds": 120,
+  "restSeconds": 60,
+  "idleSeconds": 60,
+  "idleMedianMax": 15,
+  "idleP95Max": 25,
+  "maxWithinPairMeasuredGapSeconds": 180,
+  "settings": "Official artifacts. Private profiles. Physical AMD Radeon 780M D3D11, High, 1920x1080 DPR 1, three wedge companions, default music. Same Edge/WebView2 158.0.4370.45. 10 Hz real foreground ownership plus DOM focus.",
+  "seeds": [
+    334458,
+    479568308,
+    501763084
+  ],
+  "inversions": [
+    40,
+    80
+  ],
+  "circuits": [
+    12,
+    24,
+    36,
+    48,
+    60,
+    72,
+    84,
+    96,
+    108
+  ],
+  "platformOrders": {
+    "web": [
+      [
+        "stock",
+        "candidate"
+      ],
+      [
+        "candidate",
+        "stock"
+      ],
+      [
+        "main",
+        "candidate"
+      ],
+      [
+        "candidate",
+        "main"
+      ]
+    ],
+    "windows": [
+      [
+        "stock",
+        "candidate"
+      ],
+      [
+        "candidate",
+        "stock"
+      ],
+      [
+        "main",
+        "candidate"
+      ],
+      [
+        "candidate",
+        "main"
+      ]
+    ]
+  },
+  "ordering": "First complete four Web stock/candidate flights, then Web main/candidate. Windows follows Web. Report each adjacent pair separately. A revised authorization may stop future blocks.",
+  "limits": {
+    "minFpsRatio": 0.95,
+    "maxP95Ratio": 1.1
+  },
+  "decision": "Both valid orders must meet both limits for a comparison to clear this diagnostic. Retain each failed dimension. Report ratios per block, their equal-weight geometric means, fixed-seed dwell, GPU timings, renderer and total CPU. Every valid performance failure counts. Preserve all rejected and interrupted attempts. Only a collection-invalid pair can be repeated, once in its original order.",
+  "formalQualification": false,
+  "officialMainRetest": "A final merged revision requires its own official Web and Windows artifacts and full 901-second qualification."
+}

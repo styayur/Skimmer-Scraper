@@ -1,0 +1,390 @@
+{
+  "sourceCommit": "ac943acd6a2c6d21431aa138327bc3e64ed8552f",
+  "world": "city",
+  "platform": "web",
+  "started": "2026-11-28T11:20:48.268Z",
+  "finished": "2026-11-28T11:24:04.587Z",
+  "status": "passed",
+  "enduranceQualified": false,
+  "identity": {
+    "build": {
+      "version": "0.11.0",
+      "sourceCommit": "ac943acd6a2c6d21431aa138327bc3e64ed8552f",
+      "sourceCommitTime": "2026-11-28T09:13:19Z",
+      "dirty": false,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/ac943acd6a2c6d21431aa138327bc3e64ed8552f",
+      "toolchain": {
+        "node": "v24.22.3",
+        "platform": "linux",
+        "architecture": "x64"
+      }
+    },
+    "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "dpr": 1,
+    "buffer": [
+      1920,
+      1080
+    ],
+    "language": "en-US",
+    "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/ac943acd6a2c6d21431aa138327bc3e64ed8552f",
+    "entry": "assets/index-yT2wa0pU.js",
+    "entrySha256": "176ab1ccad4a48f9aad5a73ca7f99c06d409807db34f5f797c3ad5ccc7a6483a",
+    "edgeSha256": "7b8f341751a1b3ccf73858cf5a5813616976b849748ea3ac6fc796cd93516c0f",
+    "browserVersion": "158.0.4370.45",
+    "profileVerified": true
+  },
+  "runner": {
+    "files": {
+      "qualify-foreground.mjs": "358a61ce257563e2b59ad24ff428cf68a1a1ab52bf5ad1052a4df6b65f5de3fc",
+      "qualification/flight.mjs": "2a5873db4d3f9539050734d76e6db381bcc45d0d653c8238299f5a414c6380a1",
+      "qualification/native-boot.mjs": "b119950cd4e8e62b9cef1c397c3fb0b80ed992960b0f9e444e7658aa2085978f",
+      "qualification/verify-native-profile.ps1": "f0dd82c174a35149613b45900b4e3e5de173569f15fd7eee6919b9c2ec24d353",
+      "qualification/watch-window.py": "778a8ca02b264d2f1722c75ed7baa2a7898dfee00ed70d440ae128af15deb914",
+      "qualification/host_cpu.py": "5155688883f8e0f2b7d91fb3d551f3d86ebb535831131411ab8312c8d49591a9"
+    },
+    "sha256": "e58177268e754ce1648fa61342622fb3be82681128bd6c0204e91b660a652cee"
+  },
+  "focus": {
+    "samples": 1290,
+    "lost": false,
+    "acquisition": {
+      "attempts": 3,
+      "restored": true,
+      "targetInputAttached": true,
+      "accessibilityFocus": false,
+      "captionAction": "clicked verified QA caption"
+    }
+  },
+  "route": "Sakura 12-second circuits with two scheduled Sky Inversions",
+  "quality": "high",
+  "seconds": 120,
+  "method": "Wall-clock foreground animation frames and shipping fixed steps. Scripted keyboard and repeatable approach poses.",
+  "settings": {
+    "mode": "free",
+    "shield": true,
+    "companions": 3,
+    "camera": "chase",
+    "aircraft": "procedural",
+    "worldMode": "stable",
+    "preset": "city",
+    "generator": 4,
+    "language": "en-US",
+    "musicEnabled": true,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "buffer": [
+      1920,
+      1080
+    ],
+    "dpr": 1,
+    "theme": "city",
+    "formation": "wedge",
+    "behavior": "formation",
+    "worldFingerprint": 53102820
+  },
+  "startSeed": 334458,
+  "startCrossings": 0,
+  "flightSeconds": 120.87500000004475,
+  "wallMs": 129323,
+  "frames": 14098,
+  "meanFps": 109.02389663378551,
+  "frameMs": {
+    "p50": 8.30000000000291,
+    "p95": 16.69999999999709,
+    "p99": 16.799999999999272,
+    "worst": 58.10000000000582
+  },
+  "bufferEntries": 11,
+  "bufferMs": 735.8999999910593,
+  "finalAgents": [
+    {
+      "id": 1,
+      "deployed": true,
+      "uncovered": false
+    },
+    {
+      "id": 2,
+      "deployed": true,
+      "uncovered": false
+    },
+    {
+      "id": 3,
+      "deployed": true,
+      "uncovered": false
+    }
+  ],
+  "finalWorldIndex": 2,
+  "finalPhase": "ASCENT",
+  "crossings": 2,
+  "error": null,
+  "scriptedCrossings": 2,
+  "naturalCrossings": 0,
+  "transitions": [
+    {
+      "before": {
+        "seed": 334458,
+        "index": 0,
+        "crossings": 0,
+        "epoch": 2,
+        "charges": 2,
+        "runTime": 44.783333333331434,
+        "phase": "ASCENT"
+      },
+      "after": {
+        "seed": 479568308,
+        "index": 1,
+        "crossings": 1,
+        "epoch": 3,
+        "charges": 2,
+        "phase": "ASCENT",
+        "release": {
+          "seed": 334458,
+          "bvhBefore": 33,
+          "bvhAfter": 0,
+          "dynamicBvhBefore": 8,
+          "dynamicBvhAfter": 0,
+          "rootChildrenAfter": 0,
+          "disposedGeometryCount": 3592
+        },
+        "deployed": 3,
+        "covered": 3,
+        "phases": [
+          "THRESHOLD",
+          "INVERSION",
+          "WORLD_SWAP",
+          "DIVE",
+          "RECOVERY",
+          "ASCENT"
+        ]
+      }
+    },
+    {
+      "before": {
+        "seed": 479568308,
+        "index": 1,
+        "crossings": 1,
+        "epoch": 3,
+        "charges": 2,
+        "runTime": 83.38333333334576,
+        "phase": "ASCENT"
+      },
+      "after": {
+        "seed": 501763084,
+        "index": 2,
+        "crossings": 2,
+        "epoch": 4,
+        "charges": 2,
+        "phase": "ASCENT",
+        "release": {
+          "seed": 479568308,
+          "bvhBefore": 33,
+          "bvhAfter": 0,
+          "dynamicBvhBefore": 8,
+          "dynamicBvhAfter": 0,
+          "rootChildrenAfter": 0,
+          "disposedGeometryCount": 2983
+        },
+        "deployed": 3,
+        "covered": 3,
+        "phases": [
+          "THRESHOLD",
+          "INVERSION",
+          "WORLD_SWAP",
+          "DIVE",
+          "RECOVERY",
+          "ASCENT"
+        ]
+      }
+    }
+  ],
+  "controlledRoute": {
+    "schedule": {
+      "inversions": [
+        40,
+        80
+      ],
+      "circuits": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        84,
+        96,
+        108
+      ],
+      "seeds": [
+        334458,
+        479568308,
+        501763084
+      ]
+    },
+    "circuits": [
+      {
+        "scheduled": 12,
+        "observed": 12.083333333333119,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 24,
+        "observed": 24.08333333333244,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 36,
+        "observed": 36.00833333333176,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 48,
+        "observed": 48.166666666664405,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 60,
+        "observed": 60.13333333333039,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 72,
+        "observed": 72.07500000000591,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 84,
+        "observed": 84.22500000001558,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 96,
+        "observed": 96.2166666666918,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 108,
+        "observed": 108.14166666670128,
+        "worldIndex": 2,
+        "seed": 501763084
+      }
+    ]
+  },
+  "measuredStartedUtc": "2026-11-28T11:21:54.984Z",
+  "measuredFinishedUtc": "2026-11-28T11:24:04.562Z",
+  "rendererThreadCpu": {
+    "timeDomain": "threadTicks",
+    "available": true,
+    "seconds": {
+      "ThreadTime": 90.487103,
+      "TaskDuration": 89.920657,
+      "ScriptDuration": 64.771745,
+      "LayoutDuration": 3.554752,
+      "RecalcStyleDuration": 1.361946
+    }
+  },
+  "resources": {
+    "loadedChunks": {
+      "min": 5,
+      "max": 36,
+      "last": 33
+    },
+    "activeChunks": {
+      "min": 5,
+      "max": 36,
+      "last": 33
+    },
+    "maxLoadedChunks": {
+      "min": 41,
+      "max": 41,
+      "last": 41
+    },
+    "bvh": {
+      "min": 5,
+      "max": 36,
+      "last": 33
+    },
+    "dynamic": {
+      "min": 8,
+      "max": 8,
+      "last": 8
+    },
+    "collisionTriangles": {
+      "min": 23360,
+      "max": 210180,
+      "last": 160980
+    },
+    "geometries": {
+      "min": 22,
+      "max": 474,
+      "last": 400
+    },
+    "textures": {
+      "min": 19,
+      "max": 25,
+      "last": 24
+    },
+    "renderObjects": {
+      "min": 64,
+      "max": 472,
+      "last": 419
+    },
+    "residentGeometry": {
+      "min": 5560788,
+      "max": 48229300,
+      "last": 41275848
+    },
+    "triangles": {
+      "min": 128832,
+      "max": 535436,
+      "last": 357328
+    },
+    "calls": {
+      "min": 124,
+      "max": 591,
+      "last": 408
+    },
+    "gpuMs": {
+      "min": 3.69448,
+      "max": 8.87136,
+      "last": 5.46916
+    },
+    "heap": {
+      "min": 49121811,
+      "max": 113443424,
+      "last": 94499659
+    },
+    "disposedGeometry": {
+      "min": 0,
+      "max": 3150,
+      "last": 2428
+    }
+  },
+  "idleCpu": {
+    "count": 60,
+    "medianPercent": 4.8309178743961345,
+    "p95Percent": 19.01477832512315
+  },
+  "measuredCpu": {
+    "count": 128,
+    "medianPercent": 14.74609375,
+    "p95Percent": 26.53658536585366
+  },
+  "sampleCount": 129,
+  "musicPlayingSamples": 129,
+  "rawSha256": "1fa872efb544b5d8f07c73e677ce5a2643e3c59b9f1e7d3215a594cb11361d5d"
+}

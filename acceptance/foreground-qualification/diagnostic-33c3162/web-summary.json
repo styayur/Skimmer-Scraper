@@ -1,0 +1,128 @@
+{
+  "candidate": "33c316263d7bb4e1ed54902bcfc83f4bfec452c1",
+  "formalQualification": false,
+  "seconds": 120,
+  "registeredUtc": "2026-11-28T10:48:02.322Z",
+  "firstFourSpan": {
+    "fromRegistrationSeconds": 1903.391,
+    "firstPairedStartToFourthFinishSeconds": 912.541
+  },
+  "stock": {
+    "platform": "web",
+    "control": "stock",
+    "shortDiagnosticPassed": true,
+    "geometricMeanFpsChangePercent": 0.11523090933882596,
+    "geometricMeanP95ChangePercent": 0,
+    "pairs": [
+      {
+        "block": 1,
+        "order": [
+          "stock",
+          "candidate"
+        ],
+        "control": "web-1-5-1-stock",
+        "candidate": "web-1-5-2-candidate",
+        "gapSeconds": 132.427,
+        "controlFps": 107.27887018244856,
+        "candidateFps": 107.74872844560022,
+        "fpsChangePercent": 0.4379783850748886,
+        "controlP95Ms": 16.69999999999709,
+        "candidateP95Ms": 16.69999999999709,
+        "p95ChangePercent": 0,
+        "limits": {
+          "fpsPassed": true,
+          "p95Passed": true
+        },
+        "controlMedianGpuMs": 5.88768,
+        "candidateMedianGpuMs": 6.0098,
+        "controlScriptMsPerFrame": 4.637309316233158,
+        "candidateScriptMsPerFrame": 4.209779880549759,
+        "replay": "pairs/web-1.json"
+      },
+      {
+        "block": 2,
+        "order": [
+          "candidate",
+          "stock"
+        ],
+        "control": "web-2-1-2-stock",
+        "candidate": "web-2-1-1-candidate",
+        "gapSeconds": 133.204,
+        "controlFps": 107.04712053223486,
+        "candidateFps": 106.8260902271458,
+        "fpsChangePercent": -0.20647944941452057,
+        "controlP95Ms": 16.69999999999709,
+        "candidateP95Ms": 16.69999999999709,
+        "p95ChangePercent": 0,
+        "limits": {
+          "fpsPassed": true,
+          "p95Passed": true
+        },
+        "controlMedianGpuMs": 5.83556,
+        "candidateMedianGpuMs": 6.03168,
+        "controlScriptMsPerFrame": 4.50046868000867,
+        "candidateScriptMsPerFrame": 4.254043194192377,
+        "replay": "pairs/web-2.json"
+      }
+    ]
+  },
+  "previousMain": {
+    "platform": "web",
+    "control": "ac943acd",
+    "shortDiagnosticPassed": true,
+    "geometricMeanFpsChangePercent": -0.3380807841531941,
+    "geometricMeanP95ChangePercent": 0,
+    "pairs": [
+      {
+        "block": 3,
+        "order": [
+          "main",
+          "candidate"
+        ],
+        "control": "web-3-1-1-main",
+        "candidate": "web-3-1-2-candidate",
+        "gapSeconds": 131.014,
+        "controlFps": 109.02389663378551,
+        "candidateFps": 108.47532252301714,
+        "fpsChangePercent": -0.5031686884307995,
+        "controlP95Ms": 16.69999999999709,
+        "candidateP95Ms": 16.69999999999709,
+        "p95ChangePercent": 0,
+        "limits": {
+          "fpsPassed": true,
+          "p95Passed": true
+        },
+        "controlMedianGpuMs": 5.772,
+        "candidateMedianGpuMs": 5.86884,
+        "controlScriptMsPerFrame": 4.594392467016598,
+        "candidateScriptMsPerFrame": 4.405214663427183,
+        "replay": "pairs/web-3.json"
+      },
+      {
+        "block": 4,
+        "order": [
+          "candidate",
+          "main"
+        ],
+        "control": "web-4-1-2-main",
+        "candidate": "web-4-1-1-candidate",
+        "gapSeconds": 131.251,
+        "controlFps": 108.46819276720923,
+        "candidateFps": 108.28084763116637,
+        "fpsChangePercent": -0.1727189614423974,
+        "controlP95Ms": 16.69999999999709,
+        "candidateP95Ms": 16.69999999999709,
+        "p95ChangePercent": 0,
+        "limits": {
+          "fpsPassed": true,
+          "p95Passed": true
+        },
+        "controlMedianGpuMs": 5.86288,
+        "candidateMedianGpuMs": 5.8816,
+        "controlScriptMsPerFrame": 4.528134984082066,
+        "candidateScriptMsPerFrame": 4.335528581661891,
+        "replay": "pairs/web-4.json"
+      }
+    ]
+  }
+}

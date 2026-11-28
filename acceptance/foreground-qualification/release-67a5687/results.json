@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "source": "67a568705cd0cabe18d467f465ae745e784aa245",
+  "stock": "991138b8c67c188bd47731d6c193142750225818",
+  "registeredUtc": "2026-11-28T11:45:38.908Z",
+  "foregroundReleasedUtc": "2026-11-28T13:54:24.7337205+00:00",
+  "releaseGate": "failed",
+  "windows": {
+    "platform": "windows",
+    "requiredOrders": 2,
+    "validOrders": 2,
+    "meanFpsGate": "failed",
+    "p95FrameTimeGate": "passed",
+    "overall": "failed",
+    "geometricMeanFpsChangePercent": -2.5959774339014197,
+    "geometricMeanP95ChangePercent": 2.885667609088549,
+    "blocks": [
+      {
+        "period": 1,
+        "block": 2,
+        "order": [
+          "final",
+          "stock"
+        ],
+        "measuredGapSeconds": 195.619,
+        "stockFps": 101.79263532576496,
+        "mainFps": 103.27703477547772,
+        "stockP95Ms": 10.599999999976717,
+        "mainP95Ms": 10.5,
+        "fpsChangePercent": 1.4582581981125164,
+        "p95ChangePercent": -0.9433962261975126,
+        "limits": {
+          "fpsPassed": true,
+          "p95Passed": true
+        },
+        "stockScriptMsPerFrame": 4.2560363499892775,
+        "mainScriptMsPerFrame": 4.031244812751699,
+        "stockMedianGpuMs": 6.26356,
+        "mainMedianGpuMs": 6.19008,
+        "matchedDrawGroups": 313,
+        "medianMatchedGpuTimeRatio": 0.9894050635372184,
+        "stockTotalCpu": {
+          "count": 912,
+          "medianPercent": 12.59765625,
+          "p95Percent": 18.493150684931503
+        },
+        "mainTotalCpu": {
+          "count": 912,
+          "medianPercent": 11.512195121951219,
+          "p95Percent": 22.16796875
+        },
+        "rawComparison": "pairs/period-1-windows.json"
+      },
+      {
+        "period": 2,
+        "block": 1,
+        "order": [
+          "stock",
+          "final"
+        ],
+        "measuredGapSeconds": 195.476,
+        "stockFps": 106.30223343056998,
+        "mainFps": 99.40512420016721,
+        "stockP95Ms": 10.200000000011642,
+        "mainP95Ms": 10.900000000023283,
+        "fpsChangePercent": -6.488207263215728,
+        "p95ChangePercent": 6.862745098145506,
+        "limits": {
+          "fpsPassed": false,
+          "p95Passed": true
+        },
+        "stockScriptMsPerFrame": 4.314928455684778,
+        "mainScriptMsPerFrame": 4.010028297119757,
+        "stockMedianGpuMs": 5.84668,
+        "mainMedianGpuMs": 6.46012,
+        "matchedDrawGroups": 315,
+        "medianMatchedGpuTimeRatio": 1.1075717310671194,
+        "stockTotalCpu": {
+          "count": 913,
+          "medianPercent": 13.294797687861271,
+          "p95Percent": 20.01953125
+        },
+        "mainTotalCpu": {
+          "count": 912,
+          "medianPercent": 12.147716229348882,
+          "p95Percent": 20.99609375
+        },
+        "rawComparison": "pairs/period-2-windows.json"
+      }
+    ]
+  },
+  "web": {
+    "platform": "web",
+    "requiredOrders": 2,
+    "validOrders": 0,
+    "meanFpsGate": "incomplete",
+    "p95FrameTimeGate": "incomplete",
+    "overall": "incomplete",
+    "geometricMeanFpsChangePercent": null,
+    "geometricMeanP95ChangePercent": null,
+    "blocks": []
+  },
+  "attempts": {
+    "count": 10,
+    "completedFlights": 5,
+    "completeWindowsPairs": 2,
+    "completeWebPairs": 0,
+    "cpuAdmissionRejections": 4,
+    "schedulingCutoffs": 1
+  },
+  "webCollections": [
+    {
+      "period": 1,
+      "order": [
+        "stock",
+        "final"
+      ],
+      "outcome": "collection invalid",
+      "completedStockFps": 104.47605549114203,
+      "completedStockP95": 16.700000000004366,
+      "finalMeasuredFrames": 0,
+      "finalIdle": {
+        "count": 60,
+        "median": 6.025267249757049,
+        "p95": 31.409001956947158,
+        "over25": 10,
+        "max": 35.83815028901734
+      },
+      "replacement": "deferred at maintainer request"
+    },
+    {
+      "period": 2,
+      "order": [
+        "final",
+        "stock"
+      ],
+      "outcome": "stopped during fourth admission at maintainer request",
+      "measuredFrames": 0,
+      "previousZeroFrameRejections": 3,
+      "cutoff": "p2-b2-r1-l1-a4-web-final"
+    }
+  ],
+  "sampleFiles": "attempts.json",
+  "crossPeriodBoundary": "period-boundary.json",
+  "originalWindowsCheckpoint": "b105773d653031a32c69fd81ae1e4e01ba8a6255",
+  "clocksAndTemperature": "Unavailable from the existing sensor interfaces during these formal flights. ADLX was first tested after release of this foreground reservation."
+}

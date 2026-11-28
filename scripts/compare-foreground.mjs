@@ -6,8 +6,10 @@ import { gunzipSync } from 'node:zlib';
 import { controlledSchedule, cpuSummary, verifyKineticBudget } from './qualification/flight.mjs';
 
 const [mode, left, right] = process.argv.slice(2);
-assert(left && (mode === '--inspect' ? !right : right && ['--parity', '--budget', '--regression'].includes(mode)),
-  'Use --inspect FLIGHT, --parity WEB WINDOWS, --budget KINETIC_WEB KINETIC_WINDOWS, or --regression BASELINE CANDIDATE');
+const shortPair = mode === '--diagnostic';
+const compareVersions = mode === '--regression' || shortPair;
+assert(left && (mode === '--inspect' ? !right : right && ['--parity', '--budget', '--regression', '--diagnostic'].includes(mode)),
+  'Use --inspect FLIGHT, --parity WEB WINDOWS, --budget KINETIC_WEB KINETIC_WINDOWS, --regression BASELINE CANDIDATE, or --diagnostic CONTROL CANDIDATE');
 
 function telemetry(rows) {
   const phaseSamples = {}, seedSamples = {}, resources = {};
@@ -95,6 +97,9 @@ async function verified(directory) {
     assert(report.seconds >= 180 && report.kineticStart?.selectedTheme === 'kinetic-city', 'Expected a Kinetic City resource flight of at least 180 seconds');
     assert.equal(report.world, 'kinetic-city');
     verifyKineticBudget(samples);
+  } else if (shortPair) {
+    assert(report.controlledRoute && report.seconds === 120 && report.enduranceQualified === false,
+      'Short diagnostic pairs require two controlled 120-second flights');
   } else {
     assert(report.enduranceQualified && report.seconds >= 901);
   }
@@ -141,7 +146,7 @@ async function verified(directory) {
   }
   report.telemetry = telemetry(samples);
   if (report.controlledRoute) report.perSeed = seedTiming(samples, frameIntervalsMs, report.wallMs);
-  if (report.controlledRoute && mode === '--regression') report.drawGroups = drawGroups(samples);
+  if (report.controlledRoute && compareVersions) report.drawGroups = drawGroups(samples);
   // The reference flight stays on the initial seed until its first scheduled approach.
   const duration = 240000;
   if (samples.some(row => row.wallMs >= duration) &&
@@ -173,7 +178,7 @@ if (mode === '--inspect') {
   assert.equal(a.identity.renderer, b.identity.renderer, 'GPU or graphics backend differs');
   if (a.controlledRoute || b.controlledRoute) assert.deepEqual(a.runner, b.runner, 'The controlled flights used different runner bytes');
   for (const key of ['seconds', 'startSeed', 'quality', 'route']) assert.deepEqual(a[key], b[key], key);
-  if (mode !== '--regression') {
+  if (!compareVersions) {
     assert.equal(a.platform, 'web');
     assert.equal(b.platform, 'windows');
     assert.equal(a.sourceCommit, b.sourceCommit);
@@ -189,9 +194,9 @@ if (mode === '--inspect') {
   }
   const fpsChange = b.meanFps / a.meanFps - 1;
   const p95Change = b.frameMs.p95 / a.frameMs.p95 - 1;
-  const limits = mode === '--regression' ? { fpsPassed: fpsChange >= -0.05, p95Passed: p95Change <= 0.10 } : undefined;
+  const limits = compareVersions ? { fpsPassed: fpsChange >= -0.05, p95Passed: p95Change <= 0.10 } : undefined;
   const matchedDraws = a.drawGroups && b.drawGroups && matchedDrawTimers(a.drawGroups, b.drawGroups);
   const changes = mode === '--budget' ? {} : { fpsChange, p95Change, limits, matchedDraws };
-  console.log(JSON.stringify({ mode, left: summary(a), right: summary(b), ...changes }, null, 2));
+  console.log(JSON.stringify({ mode, formalQualification: shortPair ? false : undefined, left: summary(a), right: summary(b), ...changes }, null, 2));
   if (limits && (!limits.fpsPassed || !limits.p95Passed)) process.exitCode = 1;
 }
