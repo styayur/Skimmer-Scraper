@@ -19,7 +19,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 67a568705cd0cabe18d467f465ae745e784aa245
+          ref: 2636dcaa7a807c978d745938744dfcfa00758907
           path: player
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -37,7 +37,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu -o pipefail
-          receipt=acceptance/joint-delivery-011/merged-67a5687-identity.json
+          receipt=acceptance/joint-delivery-011/merged-2636dca-identity.json
           commit=$(jq -er '.sourceCommit' "$receipt")
           test "$(git -C player rev-parse HEAD)" = "$commit"
           run=$(jq -er '.webArtifact.run' "$receipt")
@@ -70,6 +70,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: kinetic-city-flight-67a5687
+          name: kinetic-city-flight-2636dca
           path: recordings/
           if-no-files-found: error
