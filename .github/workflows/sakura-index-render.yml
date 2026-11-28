@@ -1,0 +1,46 @@
+name: Static city same-frame rendering
+on:
+  push:
+    branches: [codex/sakura-index-evidence]
+    paths:
+      - '.github/workflows/sakura-index-render.yml'
+      - 'acceptance/sakura-index-011/tools/graphics.mjs'
+      - 'acceptance/sakura-index-011/tools/probe.txt'
+      - 'acceptance/sakura-index-011/tools/candidate.txt'
+permissions:
+  contents: read
+jobs:
+  drawn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix: {world: [0,1,2]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: evidence}
+      - name: Read candidate pin
+        id: pin
+        run: echo "sha=$(cat evidence/acceptance/sakura-index-011/tools/candidate.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with: {path: candidate, ref: '${{ steps.pin.outputs.sha }}', fetch-depth: 2}
+      - uses: actions/checkout@v4
+        with: {path: base, ref: 67a568705cd0cabe18d467f465ae745e784aa245, sparse-checkout: 'src/world'}
+      - uses: actions/setup-node@v4
+        with: {node-version: 24, cache: npm, cache-dependency-path: candidate/package-lock.json}
+      - name: Prepare the external same-scene observer
+        run: |
+          mkdir out
+          cp base/src/world/chunkGenerator.ts candidate/src/world/trialOriginalChunk.ts
+          cmp base/src/world/chunkGenerator.ts candidate/src/world/trialOriginalChunk.ts
+          cat evidence/acceptance/sakura-index-011/tools/probe.txt >> candidate/src/main.ts
+          cd candidate
+          npm ci
+          npx vite build
+          npx playwright install --with-deps chromium
+      - name: Render both representations on identical resident game objects
+        env: {WORLD: '${{ matrix.world }}'}
+        run: node evidence/acceptance/sakura-index-011/tools/graphics.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'city-index-world-${{ matrix.world }}-${{ github.run_id }}', path: out, if-no-files-found: error}

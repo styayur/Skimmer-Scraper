@@ -1,0 +1,116 @@
+// Appended only to an isolated hosted measurement build. Both representations share the
+// active world, object IDs, materials, lights, camera, composer and framebuffer.
+import { CityGeometryGenerator as TrialOriginalGenerator } from './world/trialOriginalChunk';
+import { unpackGeometry as trialUnpack } from './world/packedGeometry';
+
+window.__indexTrial = () => {
+  const game=renderer, world=activeWorld, three=game.renderer, gl=three.getContext();
+  const generator=new TrialOriginalGenerator(world.settings), packets=new Map(), rows=[];
+  const costs=new Map();
+  const lru=(geometry,size)=>{
+    const idx=geometry.index?.array;
+    if(!idx)return geometry.attributes.position.count;
+    const cache=[];let missed=0;
+    for(const id of idx){const at=cache.indexOf(id);if(at<0)missed++;else cache.splice(at,1);
+      cache.unshift(id);if(cache.length>size)cache.pop();}
+    return missed;
+  };
+  let checkedWords=0;
+  world.root.traverse(object=>{
+    const m=/^(chunk:(-?\d+):(-?\d+):r(\d+))-(.+)$/.exec(object.name);
+    if(!m || !object.isMesh)return;
+    if(!packets.has(m[1])){
+      const p=generator.prepare(Number(m[2]),Number(m[3]),Number(m[4]));
+      packets.set(m[1],new Map([...p.surfaces,['structural-shadows',p.shadow]]));
+    }
+    const packet=packets.get(m[1]).get(m[5]);if(!packet)throw Error('Unknown baseline surface '+object.name);
+    const baseline=trialUnpack(packet),indexed=object.geometry;
+    if(!indexed.boundingSphere.equals(baseline.boundingSphere))throw Error('Bounds '+object.name);
+    const list=Object.keys(baseline.attributes);
+    if(list.toSorted().join()!==Object.keys(indexed.attributes).toSorted().join())throw Error('Attribute names');
+    for(const name of list) {
+      const a=baseline.attributes[name], b=indexed.attributes[name];
+      const ib=indexed.index?.array;
+      if(a.itemSize!==b.itemSize || a.normalized!==b.normalized || a.count!==(ib?.length??b.count))throw Error('Attribute layout');
+      const before=new Uint32Array(a.array.buffer,a.array.byteOffset,a.array.length);
+      const after=new Uint32Array(b.array.buffer,b.array.byteOffset,b.array.length);
+      checkedWords+=before.length;
+      for(let j=0;j<a.count;j++)for(let k=0;k<a.itemSize;k++){
+        if(before[j*a.itemSize+k]!==after[(ib?ib[j]:j)*b.itemSize+k])throw Error('Vertex mismatch '+object.name+' '+name+' '+j);
+      }
+    }
+    rows.push({object,baseline,indexed});
+    for(const geometry of [baseline,indexed]) {
+      costs.set(geometry,{stream:geometry.index?.count??geometry.attributes.position.count,stored:geometry.attributes.position.count,
+        cache16:lru(geometry,16),cache32:lru(geometry,32)});
+    }
+  });
+  if(packets.size<9 || rows.length<20)throw Error('Incomplete active city');
+  const apply=mode=>{for(const pair of rows)pair.object.geometry=pair[mode];};
+  function draw() {
+    three.info.reset();
+    game.composer.render(0);
+    const {calls,triangles,points,lines}=three.info.render;
+    return {calls,triangles,points,lines};
+  }
+  function count(mode) {
+    apply(mode);const original=three.renderBufferDirect, totals={};
+    three.renderBufferDirect=function(camera,scene,geometry,material,object,group) {
+      if(costs.has(geometry)) {
+        if(group || geometry.drawRange.start!==0 || geometry.drawRange.count!==Infinity)throw Error('Partial draw needs attribution');
+        const pass=material.isMeshDepthMaterial?'shadow':'scene';
+        const t=totals[pass]??={draws:0,stream:0,stored:0,cache16:0,cache32:0};
+        t.draws++;for(const [k,v] of Object.entries(costs.get(geometry))) t[k]+=v;
+      }
+      return original.call(this,camera,scene,geometry,material,object,group);
+    };
+    try{return {totals,frame:draw()};}finally{three.renderBufferDirect=original;}
+  }
+  const read=()=>{
+    const a=new Uint8Array(gl.drawingBufferWidth*gl.drawingBufferHeight*4);
+    gl.readPixels(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight,gl.RGBA,gl.UNSIGNED_BYTE,a);
+    if(gl.getError()!==gl.NO_ERROR)throw Error('RGBA readback error');
+    return a;
+  };
+  const differences=(a,b)=>{
+    let pixels=0,max=0,abs=0;
+    for(let i=0;i<a.length;i+=4){let changed=false;for(let c=0;c<4;c++){const d=Math.abs(a[i+c]-b[i+c]);changed||=d!==0;max=Math.max(max,d);abs+=d;}if(changed)pixels++;}
+    return {pixels,maxChannel:max,sumAbsolute:abs};
+  };
+  const sha=async v=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',v))).map(b=>b.toString(16).padStart(2,'0')).join('');
+  const ext=gl.getExtension('EXT_disjoint_timer_query_webgl2');
+  return {
+    async run(wantImages) {
+      const stats={baseline:count('baseline'),indexed:count('indexed')};
+      for(const mode of ['baseline','indexed','indexed','baseline']){apply(mode);draw();gl.finish();}
+      const buffers={},images={};
+      for(const mode of ['baseline','indexed']){
+        apply(mode);draw();buffers[mode]=read();if(wantImages)images[mode]=three.domElement.toDataURL('image/png').split(',')[1];
+      }
+      const saved=world.root.visible;world.root.visible=false;draw();const empty=read();world.root.visible=saved;
+      apply('baseline');draw();const repeat=read();
+      const pixelDiff=differences(buffers.baseline,buffers.indexed),repeatDiff=differences(buffers.baseline,repeat),negative=differences(buffers.baseline,empty);
+      const order=['baseline','indexed','indexed','baseline','indexed','baseline','baseline','indexed'];
+      const blocks=[],queries=[];
+      for(const mode of order) {
+        apply(mode);gl.finish();const q=ext?gl.createQuery():null;if(q)gl.beginQuery(ext.TIME_ELAPSED_EXT,q);
+        const start=performance.now();
+        let last;
+        for(let n=0;n<3;n++)last=draw();
+        if(q)gl.endQuery(ext.TIME_ELAPSED_EXT);
+        gl.finish();
+        blocks.push({mode,frames:3,completionMs:performance.now()-start,stats:last});
+        queries.push(q);
+      }
+      if(ext){for(let retry=0;retry<80 && queries.some(q=>q&&!gl.getQueryParameter(q,gl.QUERY_RESULT_AVAILABLE));retry++)await new Promise(r=>setTimeout(r,10));}
+      const disjoint=ext?Boolean(gl.getParameter(ext.GPU_DISJOINT_EXT)):null;
+      for(const [i,q] of queries.entries())if(q){blocks[i].gpuMs=(!disjoint&&gl.getQueryParameter(q,gl.QUERY_RESULT_AVAILABLE))?gl.getQueryParameter(q,gl.QUERY_RESULT)/1e6:null;gl.deleteQuery(q);}
+      const dbg=gl.getExtension('WEBGL_debug_renderer_info');
+      const result={stats,blocks,extAvailable:!!ext,disjoint,device:dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),
+        buffer:[gl.drawingBufferWidth,gl.drawingBufferHeight],residentKeys:[...packets.keys()].sort(),meshes:rows.length,
+        checkedWords,pixelDiff,repeatDiff,negativeImageControl:negative,hashes:{baseline:await sha(buffers.baseline),indexed:await sha(buffers.indexed),repeat:await sha(repeat)},images};
+      return result;
+    },
+    dispose(){apply('indexed');for(const p of rows)p.baseline.dispose();generator.dispose();}
+  };
+};
