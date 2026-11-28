@@ -1,0 +1,202 @@
+{
+  "orders": [
+    {
+      "period": 1,
+      "block": 2,
+      "platform": "windows",
+      "order": [
+        "final",
+        "stock"
+      ],
+      "gapSeconds": 195.619,
+      "stock": {
+        "label": "p1-b2-r1-l2-a1-windows-stock",
+        "fps": 101.79263532576496,
+        "p95": 10.599999999976717
+      },
+      "main": {
+        "label": "p1-b2-r1-l1-a1-windows-final",
+        "fps": 103.27703477547772,
+        "p95": 10.5
+      },
+      "fpsPercent": 1.4582581981125164,
+      "p95Percent": -0.9433962261975126,
+      "fpsPass": true,
+      "p95Pass": true
+    },
+    {
+      "period": 2,
+      "block": 1,
+      "platform": "windows",
+      "order": [
+        "stock",
+        "final"
+      ],
+      "gapSeconds": 195.476,
+      "stock": {
+        "label": "p2-b1-r1-l1-a1-windows-stock",
+        "fps": 106.30223343056998,
+        "p95": 10.200000000011642
+      },
+      "main": {
+        "label": "p2-b1-r1-l2-a1-windows-final",
+        "fps": 99.40512420016721,
+        "p95": 10.900000000023283
+      },
+      "fpsPercent": -6.488207263215728,
+      "p95Percent": 6.862745098145506,
+      "fpsPass": false,
+      "p95Pass": true
+    }
+  ],
+  "meanFpsGate": "failed",
+  "p95FrameTimeGate": "passed",
+  "perOrder": {
+    "period1": {
+      "stock": {
+        "attempt": "p1-b2-r1-l2-a1-windows-stock",
+        "frames": 93260,
+        "sim": 901.8583333326753,
+        "wall": 916.2025,
+        "start": "2026-11-28T12:47:33.740Z",
+        "end": "2026-11-28T13:02:50.681Z",
+        "perFrameMs": {
+          "script": 4.2560363499892775,
+          "task": 6.024255157623847,
+          "layout": 0.23556356422903713,
+          "style": 0.09917987347201374
+        },
+        "hostCpu": {
+          "count": 912,
+          "medianPercent": 12.59765625,
+          "p95Percent": 18.493150684931503
+        },
+        "idleCpu": {
+          "count": 60,
+          "medianPercent": 4.015670910871694,
+          "p95Percent": 7.654075546719685
+        },
+        "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "routePlacements": 72,
+        "scripted": 2,
+        "natural": 0
+      },
+      "main": {
+        "attempt": "p1-b2-r1-l1-a1-windows-final",
+        "frames": 94607,
+        "sim": 902.3249999993416,
+        "wall": 916.077100000009,
+        "start": "2026-11-28T12:29:01.335Z",
+        "end": "2026-11-28T12:44:18.121Z",
+        "perFrameMs": {
+          "script": 4.031244812751699,
+          "task": 5.110855359539992,
+          "layout": 0.0021072859302165804,
+          "style": 0.01937232974304227
+        },
+        "hostCpu": {
+          "count": 912,
+          "medianPercent": 11.512195121951219,
+          "p95Percent": 22.16796875
+        },
+        "idleCpu": {
+          "count": 60,
+          "medianPercent": 3.956478733926805,
+          "p95Percent": 6.974459724950888
+        },
+        "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "routePlacements": 72,
+        "scripted": 2,
+        "natural": 0
+      }
+    },
+    "period2": {
+      "stock": {
+        "attempt": "p2-b1-r1-l1-a1-windows-stock",
+        "frames": 97506,
+        "sim": 902.7416666660077,
+        "wall": 917.281799999997,
+        "start": "2026-11-28T13:08:34.255Z",
+        "end": "2026-11-28T13:23:52.398Z",
+        "perFrameMs": {
+          "script": 4.314928455684778,
+          "task": 6.044717053309539,
+          "layout": 0.2290266240026255,
+          "style": 0.09572704243841405
+        },
+        "hostCpu": {
+          "count": 913,
+          "medianPercent": 13.294797687861271,
+          "p95Percent": 20.01953125
+        },
+        "idleCpu": {
+          "count": 60,
+          "medianPercent": 4.047384007897337,
+          "p95Percent": 8.108108108108103
+        },
+        "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "routePlacements": 72,
+        "scripted": 2,
+        "natural": 0
+      },
+      "main": {
+        "attempt": "p2-b1-r1-l2-a1-windows-final",
+        "frames": 91034,
+        "sim": 901.924999999342,
+        "wall": 915.8110000000149,
+        "start": "2026-11-28T13:27:07.874Z",
+        "end": "2026-11-28T13:42:25.000Z",
+        "perFrameMs": {
+          "script": 4.010028297119757,
+          "task": 5.11851848759804,
+          "layout": 0.002257661972449854,
+          "style": 0.020405496847331766
+        },
+        "hostCpu": {
+          "count": 912,
+          "medianPercent": 12.147716229348882,
+          "p95Percent": 20.99609375
+        },
+        "idleCpu": {
+          "count": 60,
+          "medianPercent": 2.4271844660194164,
+          "p95Percent": 7.586206896551728
+        },
+        "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "routePlacements": 72,
+        "scripted": 2,
+        "natural": 0
+      }
+    }
+  },
+  "rawSamples": [
+    {
+      "label": "p1-b2-r1-l1-a1-windows-final",
+      "repoPath": "acceptance/foreground-qualification/release-67a5687/attempts/p1-b2-r1-l1-a1-windows-final/samples.json.gz",
+      "bytes": 168909,
+      "sha256": "9f2c2d1837696b9c4cc8e84ba00d98304fd5b01f702e24948bd20d199235b3f5",
+      "gitBlob": "cd2d193634614f4c4a6f6944245ecb1aa7edc604"
+    },
+    {
+      "label": "p1-b2-r1-l2-a1-windows-stock",
+      "repoPath": "acceptance/foreground-qualification/release-67a5687/attempts/p1-b2-r1-l2-a1-windows-stock/samples.json.gz",
+      "bytes": 172625,
+      "sha256": "70f1286ec980b73be96e030bca7ce029b5c0e17c1e9880226f2a209a5d370998",
+      "gitBlob": "3f6adecf4b23b4b5c8fbf9cee54b5dbdc841e457"
+    },
+    {
+      "label": "p2-b1-r1-l1-a1-windows-stock",
+      "repoPath": "acceptance/foreground-qualification/release-67a5687/attempts/p2-b1-r1-l1-a1-windows-stock/samples.json.gz",
+      "bytes": 177662,
+      "sha256": "d6a5ef14b57bac0e410f80b9748737906be30061e9346dc5216fb52115bfcc61",
+      "gitBlob": "c53c58d0f7ece828f2d29df75844c735a5539737"
+    },
+    {
+      "label": "p2-b1-r1-l2-a1-windows-final",
+      "repoPath": "acceptance/foreground-qualification/release-67a5687/attempts/p2-b1-r1-l2-a1-windows-final/samples.json.gz",
+      "bytes": 167417,
+      "sha256": "15301d3ba657407251e2834bc2c07e343c19c66b361dc0fe1496070d0214fe98",
+      "gitBlob": "6e9f72901de6a54177f6d0ed0a9bb5e0c7a085c3"
+    }
+  ]
+}

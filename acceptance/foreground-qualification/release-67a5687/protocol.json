@@ -1,0 +1,64 @@
+{
+  "registeredUtc": "2026-11-28T11:45:38.908Z",
+  "source": "67a568705cd0cabe18d467f465ae745e784aa245",
+  "stock": "991138b8c67c188bd47731d6c193142750225818",
+  "reviewedProtocol": "https://github.com/styayur/Skimmer-Scraper/blob/52ffe404e3572d852a39ec9ae18d997f7f31c531/acceptance/foreground-qualification/final-repeat.md#cross-period-abba-follow-up",
+  "runnerSha256": "e58177268e754ce1648fa61342622fb3be82681128bd6c0204e91b660a652cee",
+  "seconds": 901,
+  "restSeconds": 120,
+  "idleSeconds": 60,
+  "idleMedianMax": 15,
+  "idleP95Max": 25,
+  "maxWithinPairMeasuredGapSeconds": 240,
+  "seeds": [
+    334458,
+    479568308,
+    501763084
+  ],
+  "inversions": [
+    300,
+    600
+  ],
+  "placements": 72,
+  "periods": [
+    [
+      {
+        "platform": "web",
+        "order": [
+          "stock",
+          "final"
+        ]
+      },
+      {
+        "platform": "windows",
+        "order": [
+          "final",
+          "stock"
+        ]
+      }
+    ],
+    [
+      {
+        "platform": "windows",
+        "order": [
+          "stock",
+          "final"
+        ]
+      },
+      {
+        "platform": "web",
+        "order": [
+          "final",
+          "stock"
+        ]
+      }
+    ]
+  ],
+  "periodBoundary": "Separate reserved windows. Record actual UTC start, end and separation, including any maintainer-controlled desktop handoff.",
+  "limits": {
+    "minimumMeanFpsRatio": 0.95,
+    "maximumP95Ratio": 1.1
+  },
+  "decision": "Both valid orders must meet both limits on each platform. Record individual failed dimensions, full raw data, idle admissions, environmental identity and all intervals. A collection-invalid started pair can be replaced once in its original order in a separate reservation. An unstarted admission may wait for the next quiet window.",
+  "artifactReadiness": "Both stock and final inputs for each platform pair must be verified before either member starts. Maintainer authorized starting the Web pair after the two short Windows stock orders."
+}

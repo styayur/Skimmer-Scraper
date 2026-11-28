@@ -1,0 +1,68 @@
+{
+  "source": "67a568705cd0cabe18d467f465ae745e784aa245",
+  "verifiedUtc": "2026-11-28T11:58:41.483Z",
+  "web": {
+    "archive": {
+      "id": 15261239900,
+      "run": 46141030022,
+      "name": "release-web-67a568705cd0cabe18d467f465ae745e784aa245",
+      "head": "67a568705cd0cabe18d467f465ae745e784aa245",
+      "workflow": "CI",
+      "event": "push",
+      "runUrl": "https://github.com/styayur/Skimmer-Scraper/actions/runs/46141030022",
+      "sha256": "7796bba40957d8de01655992a4bd03c814828206ca1c30fce428b0192597519a",
+      "bytes": 5578110,
+      "created": "2026-11-28T11:41:40Z"
+    },
+    "build": {
+      "version": "0.11.0",
+      "sourceCommit": "67a568705cd0cabe18d467f465ae745e784aa245",
+      "sourceCommitTime": "2026-11-28T11:40:59Z",
+      "dirty": false,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/67a568705cd0cabe18d467f465ae745e784aa245",
+      "toolchain": {
+        "node": "v24.22.3",
+        "platform": "linux",
+        "architecture": "x64"
+      }
+    },
+    "servedFiles": 105,
+    "treeSha256": "a97acaf4a40bed31ea0c1c123aa0328a0a7dcef17b4ce50a1be665fac397b80f"
+  },
+  "windows": {
+    "archive": {
+      "id": 15262276244,
+      "run": 46141199192,
+      "name": "windows-x64-67a568705cd0cabe18d467f465ae745e784aa245",
+      "head": "67a568705cd0cabe18d467f465ae745e784aa245",
+      "workflow": "Windows desktop",
+      "event": "workflow_dispatch",
+      "runUrl": "https://github.com/styayur/Skimmer-Scraper/actions/runs/46141199192",
+      "sha256": "a09d35d50fd12072afaae794abdc6174783fd252411c2ddb2da3360d86cc1ed9",
+      "bytes": 9374463,
+      "created": "2026-11-28T11:54:34Z"
+    },
+    "build": {
+      "version": "0.11.0",
+      "sourceCommit": "67a568705cd0cabe18d467f465ae745e784aa245",
+      "sourceCommitTime": "2026-11-28T11:40:59Z",
+      "dirty": false,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/67a568705cd0cabe18d467f465ae745e784aa245",
+      "toolchain": {
+        "node": "v24.22.3",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "installedAndPortableSha256": "986953923a2c8fdfd9bb5c9dc2890b9d63ecb2a0463b4e6e968450c73203ae22",
+    "installerSha256": "73216758e8b1489dd1e0afc5d860b49eb9f6c9e57f9a22c7cc1f54693be60fc1",
+    "installedSmokeErrors": [],
+    "installedNotices": 18
+  },
+  "stock": {
+    "source": "991138b8c67c188bd47731d6c193142750225818",
+    "files": 101,
+    "treeSha256": "919838c4a88b011ce47b22b81b9312eb89ca2f5451df953c46aa63ffd231c955",
+    "executableSha256": "63f9652666533a9ccb736fc1cf7c73e9be7fc8837fed9162d39d9e6f146adaec"
+  }
+}

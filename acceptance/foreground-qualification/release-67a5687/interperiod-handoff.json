@@ -1,0 +1,46 @@
+{
+  "releasedUtc": "2026-11-28T13:02:53.582Z",
+  "foregroundOwner": "maintainer for portable startup and default-music / three-companion audio",
+  "resume": "after explicit return",
+  "windows": {
+    "period": 1,
+    "block": 2,
+    "platform": "windows",
+    "order": [
+      "final",
+      "stock"
+    ],
+    "gapSeconds": 195.619,
+    "stock": {
+      "label": "p1-b2-r1-l2-a1-windows-stock",
+      "fps": 101.79263532576496,
+      "p95": 10.599999999976717
+    },
+    "main": {
+      "label": "p1-b2-r1-l1-a1-windows-final",
+      "fps": 103.27703477547772,
+      "p95": 10.5
+    },
+    "fpsPercent": 1.4582581981125164,
+    "p95Percent": -0.9433962261975126,
+    "fpsPass": true,
+    "p95Pass": true
+  },
+  "webAttempt": {
+    "state": "collection invalid",
+    "candidateMeasuredFrames": 0,
+    "medianCpuPercent": 6.025267249757049,
+    "p95CpuPercent": 31.409001956947158
+  },
+  "registeredReplacement": {
+    "period": 1,
+    "block": 1,
+    "platform": "web",
+    "order": [
+      "stock",
+      "final"
+    ],
+    "remainingAttempts": 1,
+    "window": "separate reservation after the fixed periods"
+  }
+}

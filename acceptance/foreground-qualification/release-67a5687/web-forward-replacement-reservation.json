@@ -1,0 +1,26 @@
+{
+  "registeredUtc": "2026-11-28T13:24:36.243Z",
+  "owner": "qualification operator",
+  "authorization": "Maintainer returned the desktop at 13:04:53.228 UTC and reserved it through both formal periods and permitted collection replacements.",
+  "priorPeriod": 1,
+  "priorBlock": 1,
+  "firstAttemptLabels": [
+    "p1-b1-r1-l1-a1-web-stock",
+    "p1-b1-r1-l2-a1-web-final"
+  ],
+  "reason": "The first candidate failed CPU admission before any measured frame.",
+  "windowOpensAfter": "period-2-released.json",
+  "session": "separate Web stock-to-main replacement",
+  "order": [
+    "stock",
+    "final"
+  ],
+  "seconds": 901,
+  "stock": "991138b8c67c188bd47731d6c193142750225818",
+  "main": "67a568705cd0cabe18d467f465ae745e784aa245",
+  "restSeconds": 120,
+  "idleSeconds": 60,
+  "maxWithinPairMeasuredGapSeconds": 240,
+  "maxReplacementStarts": 1,
+  "rule": "Both members are collected anew. Every prior sample is retained. A second started collection invalidation leaves this order incomplete."
+}
