@@ -1,0 +1,108 @@
+{
+  "platform": "desktop",
+  "rehearsal": false,
+  "build": {
+    "version": "0.11.0",
+    "sourceCommit": "67a568705cd0cabe18d467f465ae745e784aa245",
+    "sourceCommitTime": "2026-11-28T11:40:59Z",
+    "dirty": false,
+    "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/67a568705cd0cabe18d467f465ae745e784aa245",
+    "toolchain": {
+      "node": "v24.22.3",
+      "platform": "win32",
+      "architecture": "x64"
+    }
+  },
+  "endpointVerified": true,
+  "issues": [],
+  "clips": [
+    {
+      "agent": 1,
+      "voiceId": "1-preview",
+      "asset": "/radio/zh-CN/1-preview.opus",
+      "start": 1795871064685,
+      "end": 1795871066969,
+      "samples": 42,
+      "peak": 0.07010146230459213
+    },
+    {
+      "agent": 2,
+      "voiceId": "2-preview",
+      "asset": "/radio/zh-CN/2-preview.opus",
+      "start": 1795871067221,
+      "end": 1795871069689,
+      "samples": 45,
+      "peak": 0.0870828777551651
+    },
+    {
+      "agent": 3,
+      "voiceId": "3-preview",
+      "asset": "/radio/zh-CN/3-preview.opus",
+      "start": 1795871069949,
+      "end": 1795871073238,
+      "samples": 59,
+      "peak": 0.1519947201013565
+    }
+  ],
+  "runnerSha256": "be425143106f80e0812822d72350fb3104a335269b1c06fbbeae2d25f8e8dc18",
+  "webview2": "158.0.4370.45",
+  "executableSha256": "986953923a2c8fdfd9bb5c9dc2890b9d63ecb2a0463b4e6e968450c73203ae22",
+  "url": "http://tauri.localhost/?theme=worldforge&seed=amber",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "executedEntrySha256": "722ae5a1dd47688204352ca66dbf37f7bbcac4f4c4dff4012ba83680435f1a93",
+  "defaultMusic": {
+    "preference": null,
+    "checked": true,
+    "music": {
+      "enabled": true,
+      "active": false,
+      "world": "forge",
+      "ducked": false,
+      "selected": "",
+      "playing": false,
+      "mediaTime": 0,
+      "volume": 0,
+      "status": ""
+    }
+  },
+  "music": {
+    "start": 1795871061564,
+    "end": 1795871063017,
+    "first": {
+      "enabled": true,
+      "active": true,
+      "world": "forge",
+      "ducked": false,
+      "selected": "forge0",
+      "playing": true,
+      "mediaTime": 0.412508,
+      "volume": 0.3486574110245433,
+      "status": ""
+    },
+    "second": {
+      "enabled": true,
+      "active": true,
+      "world": "forge",
+      "ducked": false,
+      "selected": "forge0",
+      "playing": true,
+      "mediaTime": 1.865508,
+      "volume": 0.34999959042895545,
+      "status": ""
+    },
+    "track": "/music/forge-0.opus",
+    "pcmPeak": 0.27307552099227905,
+    "samples": 25,
+    "peak": 0.09798387438058853
+  },
+  "meter": {
+    "endpoint": "Windows default multimedia render device",
+    "processScope": "test process and descendants",
+    "rootPid": 5484,
+    "file": "windows-session-levels.jsonl",
+    "sha256": "333d394ac42ed3329ee5abec95b54b9ea1618de639ec3af8bd1a561b4df56c19",
+    "samplerSha256": "3945797a9e936a88a827694e0a800eadfad774db15fd0d754bff6e5a74c75a65",
+    "samples": 272
+  }
+}
