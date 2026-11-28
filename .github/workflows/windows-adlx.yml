@@ -1,0 +1,39 @@
+name: Windows ADLX diagnostic
+on:
+  push:
+    branches: ['codex/windows-adlx-metrics']
+    paths:
+      - '.github/workflows/windows-adlx.yml'
+      - 'scripts/qualification/adlx/metrics.cpp'
+      - 'scripts/qualification/adlx/sdk.lock.json'
+      - 'scripts/qualification/adlx/build.ps1'
+      - 'scripts/qualification/adlx/ci-recipient.pem'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: scripts/qualification/adlx
+          persist-credentials: false
+      - name: Compile x64 helper and exercise synthetic status handling
+        shell: pwsh
+        run: ./scripts/qualification/adlx/build.ps1 -OutputDirectory "$env:RUNNER_TEMP/adlx-build"
+      - name: Prepare internal QA handoff
+        shell: pwsh
+        run: |
+          $dir = "$env:RUNNER_TEMP/adlx-build"
+          $drop = New-Item -ItemType Directory -Path "$env:RUNNER_TEMP/adlx-drop"
+          & "$env:ProgramFiles/Git/usr/bin/openssl.exe" cms -encrypt -binary -aes-256-cbc -in "$dir/skimmer-adlx.exe" -outform DER -out "$drop/skimmer-adlx.exe.cms" scripts/qualification/adlx/ci-recipient.pem
+          if ($LASTEXITCODE -ne 0) { throw 'Diagnostic handoff encryption failed' }
+          Copy-Item -LiteralPath "$dir/build.json" -Destination $drop
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: adlx-x64-${{ github.sha }}
+          path: ${{ runner.temp }}/adlx-drop
+          retention-days: 7
+          if-no-files-found: error
