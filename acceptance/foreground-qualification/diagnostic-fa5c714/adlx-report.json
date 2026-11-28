@@ -1,0 +1,587 @@
+{
+  "policySha256": "9bd6487f745c00654944a43017e40508dd1db94b616f67863658b8df96975afa",
+  "policy": {
+    "frozenUtc": "2026-11-28T13:58:53.218Z",
+    "executableSha256": "71939c3577dc781724347d24273c9e75aa51df7c849fc27239cf5370708edabc",
+    "slots": 82,
+    "intervalMs": 2000,
+    "adapter": "780M"
+  },
+  "stockSource": "991138b8c67c188bd47731d6c193142750225818",
+  "candidateSource": "fa5c71467cb5ee9baae0389e1b0031374509cf80",
+  "ledgerEntries": 4,
+  "legs": [
+    {
+      "label": "windows-1-1-1-stock",
+      "block": 1,
+      "pass": 1,
+      "position": 1,
+      "side": "stock",
+      "source": "991138b8c67c188bd47731d6c193142750225818",
+      "flightExitCode": 0,
+      "flightBlockComplete": false,
+      "measuredStart": "2026-11-28T14:20:27.072Z",
+      "measuredEnd": "2026-11-28T14:22:36.465Z",
+      "raw": {
+        "path": "windows-1-1-1-stock.adlx.jsonl",
+        "sha256": "45794e3907f92c0a5ab0e6b8cd3cadce885f67ed8346bf2d9a2c36b5d8a038b2"
+      },
+      "statusFile": {
+        "path": "windows-1-1-1-stock.adlx-status.json",
+        "sha256": "d8614d78b6b95dc19abec86f3d2a261ce629e49910bc71cfcada4c85defc6831"
+      },
+      "status": {
+        "label": "windows-1-1-1-stock",
+        "state": "sampler exited",
+        "started": "2026-11-28T14:20:19.012Z",
+        "ended": "2026-11-28T14:23:02.211Z",
+        "sha256": "71939c3577dc781724347d24273c9e75aa51df7c849fc27239cf5370708edabc",
+        "slots": 82,
+        "intervalMs": 2000,
+        "adapter": "780M",
+        "code": 0,
+        "signal": null
+      },
+      "fields": {
+        "clockMHz": {
+          "count": 65,
+          "min": 2100,
+          "median": 2600,
+          "max": 2600,
+          "states": {
+            "ok": 65
+          }
+        },
+        "temperatureC": {
+          "count": 65,
+          "min": 53,
+          "median": 69,
+          "max": 71,
+          "states": {
+            "ok": 65
+          }
+        },
+        "powerW": {
+          "count": 65,
+          "min": 41,
+          "median": 44,
+          "max": 50,
+          "states": {
+            "ok": 65
+          }
+        },
+        "activityPct": {
+          "count": 65,
+          "min": 84,
+          "median": 91,
+          "max": 92,
+          "states": {
+            "ok": 65
+          }
+        }
+      },
+      "runtime": {
+        "record": "runtime",
+        "dll": "System32/amdadlx64.dll",
+        "versionCode": 0,
+        "version": "1.5"
+      },
+      "driverError": null,
+      "adapter": {
+        "record": "adapter",
+        "index": 0,
+        "name": "AMD Radeon 780M Graphics",
+        "vendorId": "1002",
+        "deviceId": "1900"
+      },
+      "support": {
+        "clockMHz": {
+          "supported": true,
+          "code": 0
+        },
+        "temperatureC": {
+          "supported": true,
+          "code": 0
+        },
+        "powerW": {
+          "supported": true,
+          "code": 0
+        },
+        "activityPct": {
+          "supported": true,
+          "code": 0
+        }
+      },
+      "summary": {
+        "record": "summary",
+        "emitted": 82,
+        "skippedSlots": 0,
+        "samplesWithValues": 82,
+        "endedUnixMs": 1795875782140
+      },
+      "terminateCode": 0,
+      "window": {
+        "included": 65,
+        "before": 4,
+        "after": 13,
+        "boundaryStraddles": 0,
+        "firstUnixMs": 1795875628140,
+        "lastUnixMs": 1795875756134,
+        "readUs": {
+          "count": 65,
+          "min": 130,
+          "median": 238,
+          "max": 455
+        }
+      },
+      "coverage": "observed"
+    },
+    {
+      "label": "windows-1-1-2-candidate",
+      "block": 1,
+      "pass": 1,
+      "position": 2,
+      "side": "candidate",
+      "source": "fa5c71467cb5ee9baae0389e1b0031374509cf80",
+      "flightExitCode": 0,
+      "flightBlockComplete": true,
+      "measuredStart": "2026-11-28T14:24:49.678Z",
+      "measuredEnd": "2026-11-28T14:26:58.998Z",
+      "raw": {
+        "path": "windows-1-1-2-candidate.adlx.jsonl",
+        "sha256": "60c8fa4cd92512894d13d5a371b80cdd3591b7181f3a842deeb295e516316864"
+      },
+      "statusFile": {
+        "path": "windows-1-1-2-candidate.adlx-status.json",
+        "sha256": "6574ae74fa52a3b1657c4a747aa94e12db838f3c1b823e9ee4792ab36ef306bc"
+      },
+      "status": {
+        "label": "windows-1-1-2-candidate",
+        "state": "sampler exited",
+        "started": "2026-11-28T14:24:42.084Z",
+        "ended": "2026-11-28T14:27:24.978Z",
+        "sha256": "71939c3577dc781724347d24273c9e75aa51df7c849fc27239cf5370708edabc",
+        "slots": 82,
+        "intervalMs": 2000,
+        "adapter": "780M",
+        "code": 0,
+        "signal": null
+      },
+      "fields": {
+        "clockMHz": {
+          "count": 65,
+          "min": 2575,
+          "median": 2600,
+          "max": 2600,
+          "states": {
+            "ok": 65
+          }
+        },
+        "temperatureC": {
+          "count": 65,
+          "min": 53,
+          "median": 69,
+          "max": 72,
+          "states": {
+            "ok": 65
+          }
+        },
+        "powerW": {
+          "count": 65,
+          "min": 38,
+          "median": 45,
+          "max": 48,
+          "states": {
+            "ok": 65
+          }
+        },
+        "activityPct": {
+          "count": 65,
+          "min": 81,
+          "median": 92,
+          "max": 93,
+          "states": {
+            "ok": 65
+          }
+        }
+      },
+      "runtime": {
+        "record": "runtime",
+        "dll": "System32/amdadlx64.dll",
+        "versionCode": 0,
+        "version": "1.5"
+      },
+      "driverError": null,
+      "adapter": {
+        "record": "adapter",
+        "index": 0,
+        "name": "AMD Radeon 780M Graphics",
+        "vendorId": "1002",
+        "deviceId": "1900"
+      },
+      "support": {
+        "clockMHz": {
+          "supported": true,
+          "code": 0
+        },
+        "temperatureC": {
+          "supported": true,
+          "code": 0
+        },
+        "powerW": {
+          "supported": true,
+          "code": 0
+        },
+        "activityPct": {
+          "supported": true,
+          "code": 0
+        }
+      },
+      "summary": {
+        "record": "summary",
+        "emitted": 82,
+        "skippedSlots": 0,
+        "samplesWithValues": 82,
+        "endedUnixMs": 1795876044907
+      },
+      "terminateCode": 0,
+      "window": {
+        "included": 65,
+        "before": 4,
+        "after": 13,
+        "boundaryStraddles": 0,
+        "firstUnixMs": 1795875890907,
+        "lastUnixMs": 1795876018908,
+        "readUs": {
+          "count": 65,
+          "min": 148,
+          "median": 231,
+          "max": 374
+        }
+      },
+      "coverage": "observed"
+    },
+    {
+      "label": "windows-2-1-1-candidate",
+      "block": 2,
+      "pass": 1,
+      "position": 1,
+      "side": "candidate",
+      "source": "fa5c71467cb5ee9baae0389e1b0031374509cf80",
+      "flightExitCode": 0,
+      "flightBlockComplete": false,
+      "measuredStart": "2026-11-28T14:29:13.085Z",
+      "measuredEnd": "2026-11-28T14:31:22.406Z",
+      "raw": {
+        "path": "windows-2-1-1-candidate.adlx.jsonl",
+        "sha256": "e679442f23910712e41738c1e8992471da850ffe9e2903872384e001a1dd81ed"
+      },
+      "statusFile": {
+        "path": "windows-2-1-1-candidate.adlx-status.json",
+        "sha256": "38988bbd1f4895e209d134e07e9c5af6288c19bbdeb1d068a113dc3c43ac6689"
+      },
+      "status": {
+        "label": "windows-2-1-1-candidate",
+        "state": "sampler exited",
+        "started": "2026-11-28T14:29:05.622Z",
+        "ended": "2026-11-28T14:31:48.557Z",
+        "sha256": "71939c3577dc781724347d24273c9e75aa51df7c849fc27239cf5370708edabc",
+        "slots": 82,
+        "intervalMs": 2000,
+        "adapter": "780M",
+        "code": 0,
+        "signal": null
+      },
+      "fields": {
+        "clockMHz": {
+          "count": 64,
+          "min": 2600,
+          "median": 2600,
+          "max": 2600,
+          "states": {
+            "ok": 64
+          }
+        },
+        "temperatureC": {
+          "count": 64,
+          "min": 54,
+          "median": 69,
+          "max": 72,
+          "states": {
+            "ok": 64
+          }
+        },
+        "powerW": {
+          "count": 64,
+          "min": 41,
+          "median": 45,
+          "max": 51,
+          "states": {
+            "ok": 64
+          }
+        },
+        "activityPct": {
+          "count": 64,
+          "min": 84,
+          "median": 92,
+          "max": 93,
+          "states": {
+            "ok": 64
+          }
+        }
+      },
+      "runtime": {
+        "record": "runtime",
+        "dll": "System32/amdadlx64.dll",
+        "versionCode": 0,
+        "version": "1.5"
+      },
+      "driverError": null,
+      "adapter": {
+        "record": "adapter",
+        "index": 0,
+        "name": "AMD Radeon 780M Graphics",
+        "vendorId": "1002",
+        "deviceId": "1900"
+      },
+      "support": {
+        "clockMHz": {
+          "supported": true,
+          "code": 0
+        },
+        "temperatureC": {
+          "supported": true,
+          "code": 0
+        },
+        "powerW": {
+          "supported": true,
+          "code": 0
+        },
+        "activityPct": {
+          "supported": true,
+          "code": 0
+        }
+      },
+      "summary": {
+        "record": "summary",
+        "emitted": 82,
+        "skippedSlots": 0,
+        "samplesWithValues": 82,
+        "endedUnixMs": 1795876308489
+      },
+      "terminateCode": 0,
+      "window": {
+        "included": 64,
+        "before": 4,
+        "after": 14,
+        "boundaryStraddles": 0,
+        "firstUnixMs": 1795876154483,
+        "lastUnixMs": 1795876280488,
+        "readUs": {
+          "count": 64,
+          "min": 123,
+          "median": 226,
+          "max": 398
+        }
+      },
+      "coverage": "observed"
+    },
+    {
+      "label": "windows-2-1-2-stock",
+      "block": 2,
+      "pass": 1,
+      "position": 2,
+      "side": "stock",
+      "source": "991138b8c67c188bd47731d6c193142750225818",
+      "flightExitCode": 0,
+      "flightBlockComplete": true,
+      "measuredStart": "2026-11-28T14:33:34.746Z",
+      "measuredEnd": "2026-11-28T14:35:44.036Z",
+      "raw": {
+        "path": "windows-2-1-2-stock.adlx.jsonl",
+        "sha256": "95f63cd55719a2063f099482dde4d158f5d09b5001919ed1a660e9dcdcea1524"
+      },
+      "statusFile": {
+        "path": "windows-2-1-2-stock.adlx-status.json",
+        "sha256": "fa3dd563e25fb931276b742a70cf228cef7895489b732f321e81ce8d37caf929"
+      },
+      "status": {
+        "label": "windows-2-1-2-stock",
+        "state": "sampler exited",
+        "started": "2026-11-28T14:33:27.215Z",
+        "ended": "2026-11-28T14:36:10.111Z",
+        "sha256": "71939c3577dc781724347d24273c9e75aa51df7c849fc27239cf5370708edabc",
+        "slots": 82,
+        "intervalMs": 2000,
+        "adapter": "780M",
+        "code": 0,
+        "signal": null
+      },
+      "fields": {
+        "clockMHz": {
+          "count": 64,
+          "min": 800,
+          "median": 2600,
+          "max": 2600,
+          "states": {
+            "ok": 64
+          }
+        },
+        "temperatureC": {
+          "count": 64,
+          "min": 54,
+          "median": 69,
+          "max": 73,
+          "states": {
+            "ok": 64
+          }
+        },
+        "powerW": {
+          "count": 64,
+          "min": 41,
+          "median": 45,
+          "max": 48,
+          "states": {
+            "ok": 64
+          }
+        },
+        "activityPct": {
+          "count": 64,
+          "min": 86,
+          "median": 90,
+          "max": 92,
+          "states": {
+            "ok": 64
+          }
+        }
+      },
+      "runtime": {
+        "record": "runtime",
+        "dll": "System32/amdadlx64.dll",
+        "versionCode": 0,
+        "version": "1.5"
+      },
+      "driverError": null,
+      "adapter": {
+        "record": "adapter",
+        "index": 0,
+        "name": "AMD Radeon 780M Graphics",
+        "vendorId": "1002",
+        "deviceId": "1900"
+      },
+      "support": {
+        "clockMHz": {
+          "supported": true,
+          "code": 0
+        },
+        "temperatureC": {
+          "supported": true,
+          "code": 0
+        },
+        "powerW": {
+          "supported": true,
+          "code": 0
+        },
+        "activityPct": {
+          "supported": true,
+          "code": 0
+        }
+      },
+      "summary": {
+        "record": "summary",
+        "emitted": 82,
+        "skippedSlots": 0,
+        "samplesWithValues": 82,
+        "endedUnixMs": 1795876570040
+      },
+      "terminateCode": 0,
+      "window": {
+        "included": 64,
+        "before": 4,
+        "after": 14,
+        "boundaryStraddles": 0,
+        "firstUnixMs": 1795876416038,
+        "lastUnixMs": 1795876542030,
+        "readUs": {
+          "count": 64,
+          "min": 139,
+          "median": 227.5,
+          "max": 294
+        }
+      },
+      "coverage": "observed"
+    }
+  ],
+  "pairs": [
+    {
+      "group": "1/1",
+      "order": [
+        "stock",
+        "candidate"
+      ],
+      "flightBlockComplete": true,
+      "configurationMatched": true,
+      "medians": {
+        "clockMHz": {
+          "stock": 2600,
+          "candidate": 2600,
+          "stockSamples": 65,
+          "candidateSamples": 65
+        },
+        "temperatureC": {
+          "stock": 69,
+          "candidate": 69,
+          "stockSamples": 65,
+          "candidateSamples": 65
+        },
+        "powerW": {
+          "stock": 44,
+          "candidate": 45,
+          "stockSamples": 65,
+          "candidateSamples": 65
+        },
+        "activityPct": {
+          "stock": 91,
+          "candidate": 92,
+          "stockSamples": 65,
+          "candidateSamples": 65
+        }
+      }
+    },
+    {
+      "group": "2/1",
+      "order": [
+        "candidate",
+        "stock"
+      ],
+      "flightBlockComplete": true,
+      "configurationMatched": true,
+      "medians": {
+        "clockMHz": {
+          "stock": 2600,
+          "candidate": 2600,
+          "stockSamples": 64,
+          "candidateSamples": 64
+        },
+        "temperatureC": {
+          "stock": 69,
+          "candidate": 69,
+          "stockSamples": 64,
+          "candidateSamples": 64
+        },
+        "powerW": {
+          "stock": 45,
+          "candidate": 45,
+          "stockSamples": 64,
+          "candidateSamples": 64
+        },
+        "activityPct": {
+          "stock": 90,
+          "candidate": 92,
+          "stockSamples": 64,
+          "candidateSamples": 64
+        }
+      }
+    }
+  ]
+}

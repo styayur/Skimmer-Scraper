@@ -1,0 +1,54 @@
+{
+  "registeredUtc": "2026-11-28T14:34:32.543Z",
+  "productSource": "fa5c71467cb5ee9baae0389e1b0031374509cf80",
+  "productTree": "bfaa43091b4ca4c26b6b50c9d1e490dd0e1cbd93",
+  "comparisonStock": "991138b8c67c188bd47731d6c193142750225818",
+  "priorFormalSource": "67a568705cd0cabe18d467f465ae745e784aa245",
+  "platform": "web",
+  "status": "conditional short physical Web diagnostic",
+  "runnerSha256": "e58177268e754ce1648fa61342622fb3be82681128bd6c0204e91b660a652cee",
+  "seconds": 120,
+  "minimumWallSeconds": 120,
+  "controlledSeeds": [
+    334458,
+    479568308,
+    501763084
+  ],
+  "inversions": [
+    40,
+    80
+  ],
+  "circuitPlacements": [
+    12,
+    24,
+    36,
+    48,
+    60,
+    72,
+    84,
+    96,
+    108
+  ],
+  "orders": [
+    [
+      "stock",
+      "candidate"
+    ]
+  ],
+  "rest": "Before every admission record at least 60 seconds with one passive whole-machine sampler. A trailing 60 seconds must have median at most 15% and p95 at most 25%. Then the unchanged foreground runner conducts its own independent 60-second admission.",
+  "idleSeconds": 60,
+  "idleMedianMax": 15,
+  "idleP95Max": 25,
+  "maxWithinPairMeasuredGapSeconds": 180,
+  "collection": "Run one adjacent stock-to-candidate pair on the same sealed sources, CPU conditions and Edge. Preserve every rejected admission or flight. Any additional reverse pair or replacement is optional and must yield to official merged-main staging and endurance flights.",
+  "decision": "For this one valid order require candidate to stock mean FPS ratio at least 0.95 and p95 frame-time ratio at most 1.10. Record both metrics separately. This 120-second observation does not supply an official endurance result.",
+  "physical": "AMD Radeon 780M, D3D11, desktop 2880x1800 at 120 Hz, High 1920x1080 DPR 1, Sakura controlled shielded chase, three wedge companions, default music, private native profiles, identical WebView2 runtime, genuine OS and DOM foreground throughout.",
+  "sensors": "Pinned ADLX 71939c3577dc781724347d24273c9e75aa51df7c849fc27239cf5370708edabc, 82 slots every 2000 ms on 780M PCI 1002:1900. Start independently after each accepted CPU admission and crop to measured UTC. Sensor completion or failure does not control the flight.",
+  "inputs": "Bind both stock and candidate executable hashes to the installed build receipts. Verify sealed staged assets and running source identity. A different product revision requires a separate experiment.",
+  "productParent": [
+    "be3440c6476d3184c51c5c7569993b811a5a0945"
+  ],
+  "supersededUnmeasuredSource": "be3440c6476d3184c51c5c7569993b811a5a0945",
+  "artifactReadiness": "Use one passive rest observer while staged bytes are verified. Admit only on a contemporaneous trailing 60-second eligible window once both sources are verified. The runner then conducts its independent 60-second CPU screen.",
+  "activation": "Only after both valid Windows diagnostic orders independently pass FPS and p95. Release the foreground without a Web flight if either Windows order has a valid performance failure."
+}

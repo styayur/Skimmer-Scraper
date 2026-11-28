@@ -1,0 +1,121 @@
+{
+  "source": "fa5c71467cb5ee9baae0389e1b0031374509cf80",
+  "stock": "991138b8c67c188bd47731d6c193142750225818",
+  "windowsShortGate": "passed",
+  "orders": [
+    {
+      "block": 1,
+      "order": [
+        "stock",
+        "candidate"
+      ],
+      "gapSeconds": 133.213,
+      "stock": {
+        "label": "windows-1-1-1-stock",
+        "fps": 95.68170505417334,
+        "p95Ms": 11.69999999999709,
+        "frames": 12360
+      },
+      "candidate": {
+        "label": "windows-1-1-2-candidate",
+        "fps": 104.35608231389853,
+        "p95Ms": 10.60000000000582,
+        "frames": 13475
+      },
+      "fpsChangePercent": 9.065868187459557,
+      "p95ChangePercent": -9.401709401637115,
+      "fpsPass": true,
+      "p95Pass": true
+    },
+    {
+      "block": 2,
+      "order": [
+        "candidate",
+        "stock"
+      ],
+      "gapSeconds": 132.34,
+      "stock": {
+        "label": "windows-2-1-2-stock",
+        "fps": 100.32677865046264,
+        "p95Ms": 11.099999999998545,
+        "frames": 12950
+      },
+      "candidate": {
+        "label": "windows-2-1-1-candidate",
+        "fps": 102.90808679723146,
+        "p95Ms": 10.89999999999418,
+        "frames": 13286
+      },
+      "fpsChangePercent": 2.572900457376459,
+      "p95ChangePercent": -1.8018018018413628,
+      "fpsPass": true,
+      "p95Pass": true
+    }
+  ],
+  "geometricMeanFpsChangePercent": 5.769572377360177,
+  "geometricMeanP95ChangePercent": -5.678269223935406,
+  "executedSensorPolicySha256": "b53cce3ceb22b10f57509fb2edc20a41c70eba0bf31470685d8403e96bddd411",
+  "publicSensorPolicySha256": "9bd6487f745c00654944a43017e40508dd1db94b616f67863658b8df96975afa",
+  "policyDifference": "The public copy omits only the machine-local helper executable path.",
+  "adlxMethod": "https://github.com/styayur/Skimmer-Scraper/blob/39774fc16189fe94451a9a1838db2cbdfc0899a4/scripts/qualification/adlx/pair.mjs",
+  "raw": [
+    {
+      "attempt": "windows-1-1-1-stock",
+      "flightSha256": "826634338972792583273bd56c93846e635ba1a67e099920a2d66e5ec56d5b00",
+      "adlxSha256": "45794e3907f92c0a5ab0e6b8cd3cadce885f67ed8346bf2d9a2c36b5d8a038b2",
+      "inside": 65,
+      "before": 4,
+      "after": 13,
+      "boundary": 0,
+      "missedSlots": 0,
+      "clockMHz": 2600,
+      "temperatureC": 69,
+      "powerW": 44,
+      "activityPct": 91
+    },
+    {
+      "attempt": "windows-1-1-2-candidate",
+      "flightSha256": "9f0850080c68ce0543583f79621845ff7d78587cfe59ed122699ef36ff35bfa0",
+      "adlxSha256": "60c8fa4cd92512894d13d5a371b80cdd3591b7181f3a842deeb295e516316864",
+      "inside": 65,
+      "before": 4,
+      "after": 13,
+      "boundary": 0,
+      "missedSlots": 0,
+      "clockMHz": 2600,
+      "temperatureC": 69,
+      "powerW": 45,
+      "activityPct": 92
+    },
+    {
+      "attempt": "windows-2-1-1-candidate",
+      "flightSha256": "c7d36e6f9e5895e592f20a906a61d6063e9c72d39b262713c9bfa4f05d55eab4",
+      "adlxSha256": "e679442f23910712e41738c1e8992471da850ffe9e2903872384e001a1dd81ed",
+      "inside": 64,
+      "before": 4,
+      "after": 14,
+      "boundary": 0,
+      "missedSlots": 0,
+      "clockMHz": 2600,
+      "temperatureC": 69,
+      "powerW": 45,
+      "activityPct": 92
+    },
+    {
+      "attempt": "windows-2-1-2-stock",
+      "flightSha256": "f816bb28259cf1e1b07bd897bb8cd94a0cf05627d00b46faae65261279794c52",
+      "adlxSha256": "95f63cd55719a2063f099482dde4d158f5d09b5001919ed1a660e9dcdcea1524",
+      "inside": 64,
+      "before": 4,
+      "after": 14,
+      "boundary": 0,
+      "missedSlots": 0,
+      "clockMHz": 2600,
+      "temperatureC": 69,
+      "powerW": 45,
+      "activityPct": 90
+    }
+  ],
+  "foregroundReleasedUtc": "2026-11-28T14:36:10.150Z",
+  "webConditionalRegistration": "web/protocol.json"
+}

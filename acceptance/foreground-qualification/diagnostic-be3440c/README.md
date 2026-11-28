@@ -9,3 +9,5 @@ Replay a recorded adjacent pair from the qualification checkout with stock first
 ```powershell
 node scripts/compare-foreground.mjs --diagnostic $StockAttempt $CandidateAttempt
 ```
+
+The maintainer ended this source before its first game launch. The single observer preserved 923 passive CPU samples. Across windows meeting the median limit, the lowest p95 was 26.84%, above the 25% limit. No flight or ADLX process launched. [Original rest and scheduling receipt](results.json)
