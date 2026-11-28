@@ -1,4 +1,19 @@
-# Physical Switchyard flight and hardware results
+# Topogenesis and Kinetic City release qualification
+
+The [joint qualification report (中文)](联合发行验收.md) covers both public releases, their production sites, the controlled flight comparisons and the disposition of all eight original issues. Launch [Motion Inspector](https://styayur.github.io/V2Wpro/?world=topogenesis) or [Kinetic City, seed 11](https://styayur.github.io/Skimmer-Scraper/?theme=kinetic-city&world=stable&gen=4&seed=11). Download [V2Wpro v0.4.0](https://github.com/styayur/V2Wpro/releases/tag/v0.4.0) and [Skimmer-Scraper v0.11.0](https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.11.0).
+
+The [public download inventory](skimmer-v0110-public-audit.json) covers all 13 game assets. The [qualification ZIP check](skimmer-v0110-public-payload-audit.json) compares every indexed experimental payload with its SHA-256. The [post-release public flight](public-switchyard-post-release/receipt.json) links the hosted run to its [original observations and screenshot](public-switchyard-post-release/raw.zip).
+
+On Windows with Python 3.11 or later and curl, run the following from this directory to repeat the anonymous release download and evidence checks.
+
+```powershell
+py -3 -B read-public-ranges.py public-v0.11.0
+py -3 -B verify-downloaded-experiments.py public-v0.11.0/assets public-v0.11.0/payload-check.json
+```
+
+The following measurements describe earlier candidates. The [final foreground comparisons](foreground-2636dca/README.md) cover both test orders on Web and Windows at the released game commit.
+
+## Physical Switchyard flight and earlier hardware results
 
 The pilot flew Switchyard from the official Web build of game source `ac943acd6a2c6d21431aa138327bc3e64ed8552f` after the four foreground runs. Using the default layout, the pilot reported a successful LB capture and active release with no other issue. They identified the controller as the same one used previously. The earlier device receipt names an Xbox 360 Controller with standard XInput mapping. The current report contains the player's observation. It has no per-button timestamps. [Physical trial](physical-switchyard-ac943ac.json) · [Earlier controller identification](https://github.com/styayur/Skimmer-Scraper/blob/ac943acd6a2c6d21431aa138327bc3e64ed8552f/acceptance/v092/physical-scope.json)
 

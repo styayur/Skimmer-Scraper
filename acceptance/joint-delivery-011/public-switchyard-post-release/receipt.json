@@ -1,0 +1,101 @@
+{
+  "checkedUtc": "2026-11-28T18:38:03.782374+00:00",
+  "run": "https://github.com/styayur/Skimmer-Scraper/actions/runs/46174251254/attempts/2",
+  "job": "https://github.com/styayur/Skimmer-Scraper/actions/runs/46174251254/job/141076645195",
+  "startedUtc": "2026-11-28T18:34:38Z",
+  "completedUtc": "2026-11-28T18:37:14Z",
+  "releasesPublishedUtc": {
+    "styayur/V2Wpro": "2026-11-28T06:43:26Z",
+    "styayur/Skimmer-Scraper": "2026-11-28T18:27:34Z"
+  },
+  "artifactId": 15275469560,
+  "archive": "raw.zip",
+  "archiveBytes": 711703,
+  "archiveSha256": "3086c52d77b84fdad8ed7448b09ec2fbd9d066d714099cd2e3e356c51fb7af10",
+  "provenance": {
+    "game": "2636dcaa7a807c978d745938744dfcfa00758907",
+    "producer": "241bd0eec72439d77a43e8d289cc29c714bf0e4e",
+    "pagesRun": "https://github.com/styayur/Skimmer-Scraper/actions/runs/46173467036",
+    "pagesAttempt": 1,
+    "publishedJob": "https://github.com/styayur/Skimmer-Scraper/actions/runs/46173467036/job/141067019897",
+    "publishedUtc": "2026-11-28T18:01:11Z",
+    "evidenceRun": "46174251254",
+    "evidenceAttempt": "2",
+    "procedureCommit": "34129d71cdc1c3878f8dc9a1e88d26db9c4c6777",
+    "verifierCommit": "ac943acd6a2c6d21431aa138327bc3e64ed8552f",
+    "scriptGitBlob": "cc0d2126ae4da6f566eedf68a95897494a198e8d",
+    "scriptSha256": "b93826dbaa01e948a32fa11e5be44734d06735863f0185464a201c5857a3abc9",
+    "runnerImage": "20261122.23.1"
+  },
+  "handoff": {
+    "publicSites": true,
+    "producer": "https://styayur.github.io/V2Wpro/",
+    "game": "https://styayur.github.io/Skimmer-Scraper/",
+    "producerCommit": "241bd0eec72439d77a43e8d289cc29c714bf0e4e",
+    "consumerCommit": "2636dcaa7a807c978d745938744dfcfa00758907",
+    "handoff": "https://styayur.github.io/Skimmer-Scraper/?catalog=switchyard",
+    "glbSha256": "7227e0cfe7d9c4051ea509e298028c7ae7eece2cde0e1d54b324f7f09197a348",
+    "bytes": 326792,
+    "browser": "153.0.8010.12",
+    "binary": {
+      "url": "assets/index-Bi3uLL--.js",
+      "bytes": 1309102,
+      "sha256": "d801b2b027fd9bbfbe954f163d138a402d75fcd05446a986430c200fb2c72c98"
+    },
+    "layoutRestored": true,
+    "reopenedImport": {
+      "id": "7227e0cfe7d9c4051ea509e298028c7ae7eece2cde0e1d54b324f7f09197a348",
+      "spawn": {
+        "x": -67.87848732208107,
+        "y": 28,
+        "z": -652.75
+      },
+      "variant": 0,
+      "bounds": {
+        "x": 228.75697464416214,
+        "y": 86.98212822828955,
+        "z": 1321.5
+      },
+      "collisionTriangles": 6100
+    },
+    "traceSamples": 37,
+    "result": "player-observation \u00b7 109.9 m continuous glide \u00b7 6.00 m minimum glide clearance \u00b7 0 impacts \u00b7 2636dcaa7a80",
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://raw.githubusercontent.com/styayur/V2Wpro/241bd0eec72439d77a43e8d289cc29c714bf0e4e/examples/switchyard.glb"
+      }
+    ],
+    "errors": []
+  },
+  "firstSampleCount": 37,
+  "firstMetrics": {
+    "sampledGlideM": 109.86584733153965,
+    "minimumSampledGlideClearanceM": 6.003660599981545,
+    "shieldImpacts": 0
+  },
+  "reopenedSampleCount": 7,
+  "reopenedMetrics": {
+    "sampledGlideM": 0,
+    "minimumSampledGlideClearanceM": null,
+    "shieldImpacts": 0
+  },
+  "files": {
+    "player-observation.json": {
+      "sha256": "728c5a5340fbfffa358a0a14f800c0843445db5ae6911c02eceff4896c8382fc",
+      "bytes": 14419
+    },
+    "reopened-observation.json": {
+      "sha256": "2b85be2672658694e4ae9bb4d52e31d047f106a1701a4f85c1a9ee0a3d3acfba",
+      "bytes": 3389
+    },
+    "switchyard-flight.png": {
+      "sha256": "641827c6d68d205cd8f89bef9e75527298d43f31a5cc2421301833cc96229233",
+      "bytes": 694308
+    },
+    "handoff.json": {
+      "sha256": "1129908cc80537f2b79aa3fa59fd9b599f341bbc393aa824523b1f97bf1639be",
+      "bytes": 1365
+    }
+  }
+}

@@ -1,0 +1,686 @@
+{
+  "source": "2636dcaa7a807c978d745938744dfcfa00758907",
+  "tag": "v0.11.0",
+  "release": "https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.11.0",
+  "finished": "2026-11-28T18:39:35.542136+00:00",
+  "indexedBytes": 1112545013,
+  "transport": "Anonymous GitHub public download URLs using HTTP/1.1 with verified Content-Range",
+  "assets": {
+    "release-manifest.json": {
+      "bytes": 3017,
+      "sha256": "34386b7794b0116cfe89c57e19ab83378b519d2a504ba0d80ea52b6a517bdd90"
+    },
+    "SHA256SUMS.txt": {
+      "bytes": 1218,
+      "sha256": "08527c1ec564ac633309e8adc4e00a657aaebdec595d626ea6dd7fcbb83a376e"
+    },
+    "skimmer-scraper-v0.11.0-character-radio.zip": {
+      "bytes": 262530,
+      "sha256": "c7396c2aa67e68eb17ffa63a1ceccd89c270b4f221ff96bfc2b256c6f2aa6aa4"
+    },
+    "skimmer-scraper-v0.11.0-dragonspine-high.zip": {
+      "bytes": 125451769,
+      "sha256": "d77264324b1adff899765cba4c5ded4cbfd7c6e8d6eb55edc5b1864b998588bf"
+    },
+    "skimmer-scraper-v0.11.0-itch-html5.zip": {
+      "bytes": 5493666,
+      "sha256": "483e7d5858fc5b264ef43b2734eb947b9b474f926ed7ce647dbbed4e946c850e"
+    },
+    "skimmer-scraper-v0.11.0-qualification.zip": {
+      "bytes": 708118707,
+      "sha256": "36f1d10ad3d6e4e6fa424baf578007444c3f5fc759ad19bed98256de4b50c328"
+    },
+    "skimmer-scraper-v0.11.0-source.zip": {
+      "bytes": 248828081,
+      "sha256": "0f51ebd0fc4fccd6a514b29aece35b67a70dc54c8d13774ba6215c8767c32dc4"
+    },
+    "skimmer-scraper-v0.11.0-static.zip": {
+      "bytes": 5493666,
+      "sha256": "483e7d5858fc5b264ef43b2734eb947b9b474f926ed7ce647dbbed4e946c850e"
+    },
+    "skimmer-scraper-v0.11.0-windows-x64-portable.zip": {
+      "bytes": 9784554,
+      "sha256": "be33a4cfc259e9d972a8979dfc6a30a99385a040d9fc4719c6f8de71fdf755b8"
+    },
+    "skimmer-scraper-v0.11.0-worldforge-kit.zip": {
+      "bytes": 33261,
+      "sha256": "30353ae0a35641b315da8ed4d0b27d6d48a33a83be7d328a2d481b42c606c8e6"
+    },
+    "Skimmer-Scraper_0.11.0_x64-setup.exe": {
+      "bytes": 8600999,
+      "sha256": "7552773bef44263f1f6ac85738a34a751ab0ac38133f60f01947291c297f6c7a"
+    },
+    "v0.11.0.json": {
+      "bytes": 40594,
+      "sha256": "f66d329fa97176a9193ff12a54126df212cdfbf7610aa2d50077fa50c5132eea"
+    },
+    "visual-comparison.jpg": {
+      "bytes": 432951,
+      "sha256": "c5249e268f88e3efe64556f795c1fa23c69938d0bb3d4133038cb7992ce2d352"
+    }
+  },
+  "ranges": [
+    {
+      "name": "SHA256SUMS.txt",
+      "start": 0,
+      "end": 1217,
+      "bytes": 1218,
+      "response": "206:bytes 0-1217/1218",
+      "previousAttempts": []
+    },
+    {
+      "name": "Skimmer-Scraper_0.11.0_x64-setup.exe",
+      "start": 0,
+      "end": 8600998,
+      "bytes": 8600999,
+      "response": "206:bytes 0-8600998/8600999",
+      "previousAttempts": []
+    },
+    {
+      "name": "release-manifest.json",
+      "start": 0,
+      "end": 3016,
+      "bytes": 3017,
+      "response": "206:bytes 0-3016/3017",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-character-radio.zip",
+      "start": 0,
+      "end": 262529,
+      "bytes": 262530,
+      "response": "206:bytes 0-262529/262530",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-dragonspine-high.zip",
+      "start": 0,
+      "end": 16777215,
+      "bytes": 16777216,
+      "response": "206:bytes 0-16777215/125451769",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-dragonspine-high.zip",
+      "start": 16777216,
+      "end": 33554431,
+      "bytes": 16777216,
+      "response": "206:bytes 16777216-33554431/125451769",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-dragonspine-high.zip",
+      "start": 33554432,
+      "end": 50331647,
+      "bytes": 16777216,
+      "response": "206:bytes 33554432-50331647/125451769",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-dragonspine-high.zip",
+      "start": 50331648,
+      "end": 67108863,
+      "bytes": 16777216,
+      "response": "206:bytes 50331648-67108863/125451769",
+      "previousAttempts": [
+        {
+          "exit": 56,
+          "response": "206:bytes 50331648-67108863/125451769",
+          "bytes": 655360,
+          "message": "curl: (56) schannel: server closed abruptly (missing close_notify)"
+        }
+      ]
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-dragonspine-high.zip",
+      "start": 67108864,
+      "end": 83886079,
+      "bytes": 16777216,
+      "response": "206:bytes 67108864-83886079/125451769",
+      "previousAttempts": [
+        {
+          "exit": 56,
+          "response": "206:bytes 67108864-83886079/125451769",
+          "bytes": 1585609,
+          "message": "curl: (56) schannel: server closed abruptly (missing close_notify)"
+        }
+      ]
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-dragonspine-high.zip",
+      "start": 83886080,
+      "end": 100663295,
+      "bytes": 16777216,
+      "response": "206:bytes 83886080-100663295/125451769",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-dragonspine-high.zip",
+      "start": 100663296,
+      "end": 117440511,
+      "bytes": 16777216,
+      "response": "206:bytes 100663296-117440511/125451769",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-dragonspine-high.zip",
+      "start": 117440512,
+      "end": 125451768,
+      "bytes": 8011257,
+      "response": "206:bytes 117440512-125451768/125451769",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-itch-html5.zip",
+      "start": 0,
+      "end": 5493665,
+      "bytes": 5493666,
+      "response": "206:bytes 0-5493665/5493666",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 0,
+      "end": 16777215,
+      "bytes": 16777216,
+      "response": "206:bytes 0-16777215/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 16777216,
+      "end": 33554431,
+      "bytes": 16777216,
+      "response": "206:bytes 16777216-33554431/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 33554432,
+      "end": 50331647,
+      "bytes": 16777216,
+      "response": "206:bytes 33554432-50331647/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 50331648,
+      "end": 67108863,
+      "bytes": 16777216,
+      "response": "206:bytes 50331648-67108863/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 67108864,
+      "end": 83886079,
+      "bytes": 16777216,
+      "response": "206:bytes 67108864-83886079/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 83886080,
+      "end": 100663295,
+      "bytes": 16777216,
+      "response": "206:bytes 83886080-100663295/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 100663296,
+      "end": 117440511,
+      "bytes": 16777216,
+      "response": "206:bytes 100663296-117440511/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 117440512,
+      "end": 134217727,
+      "bytes": 16777216,
+      "response": "206:bytes 117440512-134217727/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 134217728,
+      "end": 150994943,
+      "bytes": 16777216,
+      "response": "206:bytes 134217728-150994943/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 150994944,
+      "end": 167772159,
+      "bytes": 16777216,
+      "response": "206:bytes 150994944-167772159/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 167772160,
+      "end": 184549375,
+      "bytes": 16777216,
+      "response": "206:bytes 167772160-184549375/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 184549376,
+      "end": 201326591,
+      "bytes": 16777216,
+      "response": "206:bytes 184549376-201326591/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 201326592,
+      "end": 218103807,
+      "bytes": 16777216,
+      "response": "206:bytes 201326592-218103807/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 218103808,
+      "end": 234881023,
+      "bytes": 16777216,
+      "response": "206:bytes 218103808-234881023/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 234881024,
+      "end": 251658239,
+      "bytes": 16777216,
+      "response": "206:bytes 234881024-251658239/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 251658240,
+      "end": 268435455,
+      "bytes": 16777216,
+      "response": "206:bytes 251658240-268435455/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 268435456,
+      "end": 285212671,
+      "bytes": 16777216,
+      "response": "206:bytes 268435456-285212671/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 285212672,
+      "end": 301989887,
+      "bytes": 16777216,
+      "response": "206:bytes 285212672-301989887/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 301989888,
+      "end": 318767103,
+      "bytes": 16777216,
+      "response": "206:bytes 301989888-318767103/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 318767104,
+      "end": 335544319,
+      "bytes": 16777216,
+      "response": "206:bytes 318767104-335544319/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 335544320,
+      "end": 352321535,
+      "bytes": 16777216,
+      "response": "206:bytes 335544320-352321535/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 352321536,
+      "end": 369098751,
+      "bytes": 16777216,
+      "response": "206:bytes 352321536-369098751/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 369098752,
+      "end": 385875967,
+      "bytes": 16777216,
+      "response": "206:bytes 369098752-385875967/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 385875968,
+      "end": 402653183,
+      "bytes": 16777216,
+      "response": "206:bytes 385875968-402653183/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 402653184,
+      "end": 419430399,
+      "bytes": 16777216,
+      "response": "206:bytes 402653184-419430399/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 419430400,
+      "end": 436207615,
+      "bytes": 16777216,
+      "response": "206:bytes 419430400-436207615/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 436207616,
+      "end": 452984831,
+      "bytes": 16777216,
+      "response": "206:bytes 436207616-452984831/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 452984832,
+      "end": 469762047,
+      "bytes": 16777216,
+      "response": "206:bytes 452984832-469762047/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 469762048,
+      "end": 486539263,
+      "bytes": 16777216,
+      "response": "206:bytes 469762048-486539263/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 486539264,
+      "end": 503316479,
+      "bytes": 16777216,
+      "response": "206:bytes 486539264-503316479/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 503316480,
+      "end": 520093695,
+      "bytes": 16777216,
+      "response": "206:bytes 503316480-520093695/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 520093696,
+      "end": 536870911,
+      "bytes": 16777216,
+      "response": "206:bytes 520093696-536870911/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 536870912,
+      "end": 553648127,
+      "bytes": 16777216,
+      "response": "206:bytes 536870912-553648127/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 553648128,
+      "end": 570425343,
+      "bytes": 16777216,
+      "response": "206:bytes 553648128-570425343/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 570425344,
+      "end": 587202559,
+      "bytes": 16777216,
+      "response": "206:bytes 570425344-587202559/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 587202560,
+      "end": 603979775,
+      "bytes": 16777216,
+      "response": "206:bytes 587202560-603979775/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 603979776,
+      "end": 620756991,
+      "bytes": 16777216,
+      "response": "206:bytes 603979776-620756991/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 620756992,
+      "end": 637534207,
+      "bytes": 16777216,
+      "response": "206:bytes 620756992-637534207/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 637534208,
+      "end": 654311423,
+      "bytes": 16777216,
+      "response": "206:bytes 637534208-654311423/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 654311424,
+      "end": 671088639,
+      "bytes": 16777216,
+      "response": "206:bytes 654311424-671088639/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 671088640,
+      "end": 687865855,
+      "bytes": 16777216,
+      "response": "206:bytes 671088640-687865855/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 687865856,
+      "end": 704643071,
+      "bytes": 16777216,
+      "response": "206:bytes 687865856-704643071/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-qualification.zip",
+      "start": 704643072,
+      "end": 708118706,
+      "bytes": 3475635,
+      "response": "206:bytes 704643072-708118706/708118707",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-source.zip",
+      "start": 0,
+      "end": 16777215,
+      "bytes": 16777216,
+      "response": "206:bytes 0-16777215/248828081",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-source.zip",
+      "start": 16777216,
+      "end": 33554431,
+      "bytes": 16777216,
+      "response": "206:bytes 16777216-33554431/248828081",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-source.zip",
+      "start": 33554432,
+      "end": 50331647,
+      "bytes": 16777216,
+      "response": "206:bytes 33554432-50331647/248828081",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-source.zip",
+      "start": 50331648,
+      "end": 67108863,
+      "bytes": 16777216,
+      "response": "206:bytes 50331648-67108863/248828081",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-source.zip",
+      "start": 67108864,
+      "end": 83886079,
+      "bytes": 16777216,
+      "response": "206:bytes 67108864-83886079/248828081",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-source.zip",
+      "start": 83886080,
+      "end": 100663295,
+      "bytes": 16777216,
+      "response": "206:bytes 83886080-100663295/248828081",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-source.zip",
+      "start": 100663296,
+      "end": 117440511,
+      "bytes": 16777216,
+      "response": "206:bytes 100663296-117440511/248828081",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-source.zip",
+      "start": 117440512,
+      "end": 134217727,
+      "bytes": 16777216,
+      "response": "206:bytes 117440512-134217727/248828081",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-source.zip",
+      "start": 134217728,
+      "end": 150994943,
+      "bytes": 16777216,
+      "response": "206:bytes 134217728-150994943/248828081",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-source.zip",
+      "start": 150994944,
+      "end": 167772159,
+      "bytes": 16777216,
+      "response": "206:bytes 150994944-167772159/248828081",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-source.zip",
+      "start": 167772160,
+      "end": 184549375,
+      "bytes": 16777216,
+      "response": "206:bytes 167772160-184549375/248828081",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-source.zip",
+      "start": 184549376,
+      "end": 201326591,
+      "bytes": 16777216,
+      "response": "206:bytes 184549376-201326591/248828081",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-source.zip",
+      "start": 201326592,
+      "end": 218103807,
+      "bytes": 16777216,
+      "response": "206:bytes 201326592-218103807/248828081",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-source.zip",
+      "start": 218103808,
+      "end": 234881023,
+      "bytes": 16777216,
+      "response": "206:bytes 218103808-234881023/248828081",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-source.zip",
+      "start": 234881024,
+      "end": 248828080,
+      "bytes": 13947057,
+      "response": "206:bytes 234881024-248828080/248828081",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-static.zip",
+      "start": 0,
+      "end": 5493665,
+      "bytes": 5493666,
+      "response": "206:bytes 0-5493665/5493666",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-windows-x64-portable.zip",
+      "start": 0,
+      "end": 9784553,
+      "bytes": 9784554,
+      "response": "206:bytes 0-9784553/9784554",
+      "previousAttempts": []
+    },
+    {
+      "name": "skimmer-scraper-v0.11.0-worldforge-kit.zip",
+      "start": 0,
+      "end": 33260,
+      "bytes": 33261,
+      "response": "206:bytes 0-33260/33261",
+      "previousAttempts": []
+    },
+    {
+      "name": "v0.11.0.json",
+      "start": 0,
+      "end": 40593,
+      "bytes": 40594,
+      "response": "206:bytes 0-40593/40594",
+      "previousAttempts": []
+    },
+    {
+      "name": "visual-comparison.jpg",
+      "start": 0,
+      "end": 432950,
+      "bytes": 432951,
+      "response": "206:bytes 0-432950/432951",
+      "previousAttempts": []
+    }
+  ]
+}
