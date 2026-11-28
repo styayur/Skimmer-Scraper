@@ -1,0 +1,39 @@
+name: Same-frame comparison of the two independent changes
+on:
+  push:
+    branches: [codex/sakura-index-evidence]
+    paths:
+      - '.github/workflows/sakura-index-combination.yml'
+      - 'acceptance/sakura-index-011/tools/combination.mjs'
+permissions: {contents: read}
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix: {world: [0, 1, 2]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: evidence}
+      - uses: actions/checkout@v4
+        with: {path: candidate, ref: fa5c71467cb5ee9baae0389e1b0031374509cf80}
+      - uses: actions/checkout@v4
+        with: {path: base, ref: 67a568705cd0cabe18d467f465ae745e784aa245, sparse-checkout: 'src/world'}
+      - uses: actions/setup-node@v4
+        with: {node-version: 24.22.3, cache: npm, cache-dependency-path: candidate/package-lock.json}
+      - name: Add the observer to a separate measurement build
+        run: |
+          mkdir out
+          cp base/src/world/chunkGenerator.ts candidate/src/world/trialOriginalChunk.ts
+          node evidence/acceptance/sakura-index-011/tools/combination.mjs
+          cd candidate
+          npm ci
+          npx vite build
+          npx playwright install --with-deps chromium
+      - name: Render main, Kepler and combined packets on identical running objects
+        env: {WORLD: '${{ matrix.world }}'}
+        run: node evidence/acceptance/sakura-index-011/tools/graphics.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'combo-world-${{ matrix.world }}-${{ github.run_id }}', path: out, if-no-files-found: error}
