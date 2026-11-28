@@ -18,3 +18,5 @@ node scripts/compare-foreground.mjs --diagnostic $StockAttempt $CandidateAttempt
 ```
 
 The separately registered Web stock-first pair uses the same product source and independently verified official Linux build. [Web protocol](web/protocol.json)
+
+The Web stock-first pair measured 105.994 to 112.208 FPS (+5.86%) and 16.7 to 16.6 ms p95 (−0.60%) across a 130.682-second gap. Both limits passed. The completed pair released the desktop for merged-main preparation. [Web results](web/results.json) · [Web raw comparison](web/pair.json) · [Web sensor windows](web/adlx-report.json) · [Windows ordered replay details](pairs/)

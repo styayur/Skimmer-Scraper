@@ -1,0 +1,89 @@
+{
+  "registeredUtc": "2026-11-28T14:48:18.097Z",
+  "source": "2636dcaa7a807c978d745938744dfcfa00758907",
+  "stock": "991138b8c67c188bd47731d6c193142750225818",
+  "reviewedProtocol": "https://github.com/styayur/Skimmer-Scraper/blob/52ffe404e3572d852a39ec9ae18d997f7f31c531/acceptance/foreground-qualification/final-repeat.md#cross-period-abba-follow-up",
+  "runnerSha256": "e58177268e754ce1648fa61342622fb3be82681128bd6c0204e91b660a652cee",
+  "seconds": 901,
+  "restSeconds": 120,
+  "idleSeconds": 60,
+  "idleMedianMax": 15,
+  "idleP95Max": 25,
+  "maxWithinPairMeasuredGapSeconds": 240,
+  "seeds": [
+    334458,
+    479568308,
+    501763084
+  ],
+  "inversions": [
+    300,
+    600
+  ],
+  "placements": 72,
+  "periods": [
+    [
+      {
+        "platform": "web",
+        "order": [
+          "stock",
+          "final"
+        ]
+      },
+      {
+        "platform": "windows",
+        "order": [
+          "final",
+          "stock"
+        ]
+      }
+    ],
+    [
+      {
+        "platform": "windows",
+        "order": [
+          "stock",
+          "final"
+        ]
+      },
+      {
+        "platform": "web",
+        "order": [
+          "final",
+          "stock"
+        ]
+      }
+    ]
+  ],
+  "periodBoundary": "Period 1 closes before independent Web and Windows Kinetic budgets. Period 2 starts in its own reserved session after these activities have ended. Record each UTC boundary, pause and handoff. No work is inserted within any Sakura pair.",
+  "limits": {
+    "minimumMeanFpsRatio": 0.95,
+    "maximumP95Ratio": 1.1
+  },
+  "decision": "Both valid orders must meet both limits on each platform. Record individual failed dimensions, full raw data, idle admissions, environmental identity and all intervals. A collection-invalid started pair can be replaced once in its original order in a separate reservation. An unstarted admission may wait for the next quiet window.",
+  "artifactReadiness": "Seal the main-push Linux staged bytes, official Windows installed/extracted binary, stock inputs and runner before any formal measurement.",
+  "gitTree": "bfaa43091b4ca4c26b6b50c9d1e490dd0e1cbd93",
+  "shortProbeSource": "fa5c71467cb5ee9baae0389e1b0031374509cf80",
+  "shortProbeGitTree": "bfaa43091b4ca4c26b6b50c9d1e490dd0e1cbd93",
+  "web": {
+    "run": 46156195974,
+    "artifact": 15267273616,
+    "archiveSha256": "8b6904df9b4b5193d6b0f1409ce1f1011424243ffa49ec81d19bb9a465323b8e",
+    "servedSha256": "c65cf3973d807e43c526b1a1f5b4b0e8de23c6e7c69493483b09f0a439811bf7",
+    "files": 105
+  },
+  "windows": {
+    "run": 46156290478,
+    "source": "2636dcaa7a807c978d745938744dfcfa00758907",
+    "exactInstalledExeDigestRequired": true
+  },
+  "preflight": "Both official inputs are bound and verified before the first Sakura rest. The maintainer receives the completed short-pair boundary for portable startup and native audio, with explicit return before any formal game launch.",
+  "adlx": {
+    "sha256": "71939c3577dc781724347d24273c9e75aa51df7c849fc27239cf5370708edabc",
+    "adapter": "780M",
+    "pciVendorDevice": "1002:1900",
+    "intervalMs": 2000,
+    "slots": 500,
+    "trigger": "Independent fixed capture starts after the runner publishes a successful 60-second CPU admission. Keep full raw rows, crop whole reads to actual measurement UTC, preserve missing readings and both tails. Identical settings for all eight 901-second flights. The sampler does not control launch or performance decisions."
+  },
+  "budgetProtocol": "kinetic-protocol.json"
+}

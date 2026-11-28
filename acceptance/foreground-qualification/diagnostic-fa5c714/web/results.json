@@ -1,0 +1,53 @@
+{
+  "source": "fa5c71467cb5ee9baae0389e1b0031374509cf80",
+  "stock": "991138b8c67c188bd47731d6c193142750225818",
+  "shortSingleOrder": "passed",
+  "pair": {
+    "block": 1,
+    "order": [
+      "stock",
+      "candidate"
+    ],
+    "gapSeconds": 130.682,
+    "stock": {
+      "label": "web-1-1-1-stock",
+      "fps": 105.99359522139171,
+      "p95Ms": 16.69999999999709,
+      "frames": 13706
+    },
+    "candidate": {
+      "label": "web-1-1-2-candidate",
+      "fps": 112.20776271821921,
+      "p95Ms": 16.599999999999454,
+      "frames": 14627
+    },
+    "fpsChangePercent": 5.862776410072512,
+    "p95ChangePercent": -0.5988023951955301,
+    "fpsPass": true,
+    "p95Pass": true
+  },
+  "raw": [
+    {
+      "label": "web-1-1-1-stock",
+      "flightSha256": "bbc9847235a68a1c00212cfac45d794d4405f547fbb668cea12d4adb4b0d48d4",
+      "adlxSha256": "1bb50442fd05e201d94a8c12aaf38ff941bd78603184360a824989efbf4929ad",
+      "inside": 65,
+      "before": 3,
+      "after": 14,
+      "boundary": 0,
+      "missed": 0
+    },
+    {
+      "label": "web-1-1-2-candidate",
+      "flightSha256": "9973ab37101d0bdb07bd7b343171934cdefd81e5e7cdf987ec645a8773e15cc3",
+      "adlxSha256": "fb93a76b21c073ed890d4b26b690c472048a28906fe13002836baba80a43c4ad",
+      "inside": 66,
+      "before": 3,
+      "after": 13,
+      "boundary": 0,
+      "missed": 0
+    }
+  ],
+  "release": "2026-11-28T14:45:43.576Z",
+  "optionalReverse": "Deferred at the completed pair boundary because official main had merged and normal Windows packaging was active."
+}
