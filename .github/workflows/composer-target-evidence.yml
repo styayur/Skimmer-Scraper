@@ -21,16 +21,28 @@ jobs:
       - name: Read the two fixed source commits
         id: plan
         run: |
-          jq -r '"base="+.base,"candidate="+.candidate' acceptance/composer-screen/plan.json >> "$GITHUB_OUTPUT"
+          jq -r '"base="+.base,"candidate="+.candidate,"stock="+.["original-stock"],"depth="+.["standalone-depth"]' acceptance/composer-screen/plan.json >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ steps.plan.outputs.base }}
           path: base
+          fetch-depth: 2
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ steps.plan.outputs.candidate }}
           path: candidate
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.plan.outputs.stock }}
+          path: original-stock
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.plan.outputs.depth }}
+          path: standalone-depth
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -40,11 +52,17 @@ jobs:
         run: |
           test "$(git -C candidate rev-parse HEAD^)" = "$(git -C base rev-parse HEAD)"
           test "$(git -C candidate diff --name-only HEAD^ HEAD)" = src/render/GameRenderer.ts
+          test "$(git -C base rev-parse HEAD^)" = "$(git -C original-stock rev-parse HEAD)"
+          test "$(git -C standalone-depth rev-parse HEAD^)" = "$(git -C original-stock rev-parse HEAD)"
+          test "$(git -C standalone-depth diff HEAD^ HEAD | git patch-id --stable | cut -d' ' -f1)" = "$(git -C candidate diff HEAD^ HEAD | git patch-id --stable | cut -d' ' -f1)"
           cmp base/package-lock.json candidate/package-lock.json
           npm --prefix base ci --no-fund --no-audit
-          ln -s "$GITHUB_WORKSPACE/base/node_modules" candidate/node_modules
+          for tree in candidate original-stock standalone-depth; do
+            cmp base/package-lock.json "$tree/package-lock.json"
+            ln -s "$GITHUB_WORKSPACE/base/node_modules" "$tree/node_modules"
+          done
           mkdir output sites
-          for tree in base candidate; do
+          for tree in base candidate original-stock standalone-depth; do
             (cd "$tree" && npm run build)
             mkdir "$tree/.probe"
             cp acceptance/composer-screen/{fixture.mjs,targets.mjs,index.html,vite.config.mjs} "$tree/.probe/"

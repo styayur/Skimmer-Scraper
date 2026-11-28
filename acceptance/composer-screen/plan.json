@@ -1,6 +1,8 @@
 {
-  "base": "67a568705cd0cabe18d467f465ae745e784aa245",
-  "candidate": "2469566808a79f39aac621c5740241d1867e3029",
+  "base": "be3440c6476d3184c51c5c7569993b811a5a0945",
+  "candidate": "f477acd0a887a60455064fd9d7d2ea11de8f50ac",
+  "original-stock": "67a568705cd0cabe18d467f465ae745e784aa245",
+  "standalone-depth": "2469566808a79f39aac621c5740241d1867e3029",
   "three": "0.187.0",
   "threeGit": "7e89746a687bb88271253698fa108b1dd59825d0",
   "mathRandomSeed": 191147,
@@ -9,7 +11,7 @@
   "pixelGate": "Exact RGBA8 on every paired canvas. Report all mismatch counts, maxima, means and >1 LSB counts even on failure.",
   "storageGate": "The depth-only context retains the base presentation samples, color and stencil with zero default depth bits. All corresponding HDR targets retain identical complete color, depth and sample storage, draws and pass destinations.",
   "themes": {"sakura":"seed=334458&gen=4","kinetic":"seed=334458&gen=4&theme=kinetic-city"},
-  "roles": {"base":"base","base-repeat":"base","depth":"candidate","presentation-aa-off":"base"},
+  "roles": {"base":"base","base-repeat":"base","depth":"candidate","presentation-aa-off":"base","original-stock":"original-stock","standalone-depth":"standalone-depth"},
   "occlusionGate": "Bypassing only opaque-mesh depth tests on a frozen real scene must change pixels. Restoring depth must reproduce the original full canvas exactly. Each image must match its paired image.",
   "aaDiagnostic": "Fixture only. Request antialias false on the base canvas before its first WebGL2 context. Retain base default depth, all offscreen targets and every other setting. Any changed RGBA byte fails this diagnostic.",
   "steps": [

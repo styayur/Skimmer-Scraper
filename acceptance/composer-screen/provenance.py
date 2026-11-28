@@ -16,7 +16,7 @@ def entry(folder):
 out=Path("output")
 out.mkdir(exist_ok=True)
 result={}
-for label in ("base","candidate"):
+for label in dict.fromkeys(plan["roles"].values()):
     root=Path(label)
     rev=subprocess.check_output(["git","-C",label,"rev-parse","HEAD"],text=True).strip()
     assert rev==plan[label]
@@ -31,6 +31,7 @@ for label in ("base","candidate"):
                    "productBuild":json.loads((root/"dist/build-info.json").read_bytes()),
                    "productEntry":entry(root/"dist"),"measurementEntry":entry(Path("sites")/label)}
     assert result[label]["productBuild"]["sourceCommit"]==rev and not result[label]["productBuild"]["dirty"]
-assert result["base"]["lockSha256"]==result["candidate"]["lockSha256"]
-assert result["base"]["threeSourceSha256"]==result["candidate"]["threeSourceSha256"]
+for entry_data in result.values():
+    assert result["base"]["lockSha256"]==entry_data["lockSha256"]
+    assert result["base"]["threeSourceSha256"]==entry_data["threeSourceSha256"]
 (out/"builds.json").write_text(json.dumps(result,indent=2)+"\n")

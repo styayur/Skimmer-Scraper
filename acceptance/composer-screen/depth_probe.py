@@ -98,7 +98,7 @@ def live(browser, root, build, query):
     return result
 
 
-def assess(role, base, other):
+def assess(role, base, other, reference="base"):
     failures = []
     rows = []
     def require(condition, label):
@@ -110,7 +110,7 @@ def assess(role, base, other):
         return {"failures":failures,"frames":rows,"passed":False}
     first, current = base["initial"], other["initial"]
     aa_off = role == "presentation-aa-off"
-    depth = role == "depth"
+    depth = role in ("depth", "standalone-depth")
     for key in ("threeRevision","renderer","vendor","settings","geometry","spawn","worldStats","dpr","passFlags","initialTargets","supportedSamples"):
         require(first[key] == current[key], "initial "+key)
     require(first["threeRevision"] == "187" and len(current["geometry"]) == 9, "locked Three and nine streamed chunks")
@@ -140,7 +140,7 @@ def assess(role, base, other):
             t["depthBits"] == 24 and t["rbFormat"] == 0x81A6 and t["samples"] == 0 for t in attached), name+" queried HDR storage")
         require(b["outputToScreen"] is (b["control"] == "screen"), name+" pass destination")
         require(all(hi > lo for lo,hi in b["channelExtrema"][:3]), name+" visible image")
-        diff = pixels("base",role,name)
+        diff = pixels(reference,role,name)
         require(diff.get("different") == 0 and a["rgbaSha256"] == b["rgbaSha256"], name+" exact canvas RGBA")
         rows.append({"name":name,"width":b["width"],"height":b["height"],"rgbaSha256":b["rgbaSha256"],"pixels":diff,
                      "defaultFbo":fb,"scene":scene,"screenDraws":b["screenDraws"],"screenClears":b["screenClears"]})
@@ -148,7 +148,7 @@ def assess(role, base, other):
     if set(other.get("occlusion",{})) == set(base.get("occlusion",{})) == {"normal","bypass","restored"}:
         for mode in ("normal","bypass","restored"):
             a,b = base["occlusion"][mode],other["occlusion"][mode]
-            same = pixels("base",role,"occlusion-"+mode)
+            same = pixels(reference,role,"occlusion-"+mode)
             require(b["materials"] == a["materials"] > 0 and b["error"] == 0, "occlusion materials "+mode)
             require(same.get("different") == 0 and a["rgbaSha256"] == b["rgbaSha256"], "exact occlusion "+mode)
             sensitivity[mode] = same
@@ -159,6 +159,37 @@ def assess(role, base, other):
     else:
         failures.append("incomplete occlusion controls")
     return {"passed":not failures,"failures":failures,"frames":rows,"occlusion":sensitivity}
+
+
+def compare_swap(runs, reference, optimized):
+    failures, rows = [], []
+    a,b = runs[reference],runs[optimized]
+    if a["errors"] or b["errors"] or len(a["frames"]) != len(b["frames"]) or len(a["frames"]) != len(PLAN["steps"]):
+        return {"passed":False,"failures":["incomplete paired scenes"],"frames":[]}
+    for left,right in zip(a["frames"],b["frames"]):
+        name = left["name"]
+        fields = ("name","quality","time","state","camera","projection","draw","width","height","pixelRatio","geometries",
+                  "bloom","shadow","antialias","screenDraws","screenClears")
+        if any(left[k] != right[k] for k in fields):
+            failures.append(name+" scene, input or draw")
+        direct = right["control"] == "screen"
+        if not left["outputNeedsSwap"] or right["outputNeedsSwap"] == direct:
+            failures.append(name+" terminal and offscreen swap")
+        before = sum(t["allocated"] for t in left["targets"])
+        after = sum(t["allocated"] for t in right["targets"])
+        if name in ("second","third","flight","resize-second","resize-third","high-second","high-third","balanced-second"):
+            if not (before == 2 and after == 1):
+                failures.append(name+" native composer target count")
+        elif name in ("offscreen","appended-copy","screen-return") and not before == after == 2:
+            failures.append(name+" offscreen and subsequent-pass targets")
+        diff = pixels(reference,optimized,name)
+        if diff["different"] or left["rgbaSha256"] != right["rgbaSha256"]:
+            failures.append(name+" RGBA")
+        rows.append({"name":name,"stockTargets":before,"swapTargets":after,"pixels":diff})
+    for mode in ("normal","bypass","restored"):
+        if pixels(reference,optimized,"occlusion-"+mode)["different"]:
+            failures.append("occlusion "+mode+" RGBA")
+    return {"passed":not failures,"failures":failures,"frames":rows}
 
 
 def run():
@@ -175,14 +206,22 @@ def run():
                 extra = "&presentationAA=off" if role=="presentation-aa-off" else ""
                 runs[role] = capture(browser,role,root+"/"+build+"/?"+query+extra)
                 print(role,len(runs[role]["frames"]),runs[role]["errors"],flush=True)
-            results = {role:assess(role,runs["base"],runs[role]) for role in runs if role != "base"}
-            controls = {build:live(browser,root,build,query) for build in ("base","candidate")}
-            passed = results["base-repeat"]["passed"] and results["depth"]["passed"] and all(not c["errors"] for c in controls.values())
+            results = {role:assess(role,runs["base"],runs[role]) for role in ("base-repeat","depth","presentation-aa-off")}
+            factorial = {
+                "stock-to-depth":assess("standalone-depth",runs["original-stock"],runs["standalone-depth"],reference="original-stock"),
+                "stock-to-swap":compare_swap(runs,"original-stock","base"),
+                "depth-to-combined":compare_swap(runs,"standalone-depth","depth"),
+                "stock-to-combined":compare_swap(runs,"original-stock","depth"),
+            }
+            controls = {build:live(browser,root,build,query) for build in dict.fromkeys(PLAN["roles"].values())}
+            passed = (results["base-repeat"]["passed"] and results["depth"]["passed"] and all(v["passed"] for v in factorial.values())
+                      and all(not c["errors"] for c in controls.values()))
             report = {"workflow":os.environ["GITHUB_RUN_ID"],"attempt":os.environ["GITHUB_RUN_ATTEMPT"],"harness":os.environ["GITHUB_SHA"],
                       "scene":theme,"query":query,"plan":PLAN,"browser":browser.version,"comparisons":results,
-                      "liveControls":controls,"depthPassed":passed,"presentationAaPassed":results["presentation-aa-off"]["passed"]}
+                      "factorial":factorial,"liveControls":controls,"depthPassed":passed,"presentationAaPassed":results["presentation-aa-off"]["passed"]}
             save(OUT/"comparison.json",report)
             print({k:v["failures"] for k,v in results.items()},flush=True)
+            print("source pairs",{k:v["failures"] for k,v in factorial.items()},flush=True)
             print("live", {k:v["errors"] for k,v in controls.items()},flush=True)
             return passed
         finally:
