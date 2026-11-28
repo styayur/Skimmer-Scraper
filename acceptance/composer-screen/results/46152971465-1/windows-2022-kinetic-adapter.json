@@ -1,0 +1,25 @@
+{
+  "platform": "win32",
+  "browser": "153.0.8010.12",
+  "attempts": [
+    {
+      "backend": "d3d11",
+      "flags": [
+        "--use-angle=d3d11",
+        "--enable-webgl",
+        "--ignore-gpu-blocklist",
+        "--enable-unsafe-swiftshader"
+      ],
+      "actual": {
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "samples": 4,
+        "depthBits": 24
+      }
+    }
+  ],
+  "selected": {
+    "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "samples": 4,
+    "depthBits": 24
+  }
+}

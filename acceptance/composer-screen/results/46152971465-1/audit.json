@@ -1,0 +1,2382 @@
+{
+  "workflow": "46152971465",
+  "harness": "8ce14378dde11edce7df188da1d0e114fea49cc9",
+  "lanes": {
+    "ubuntu-24.04-kinetic": {
+      "adapter": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "samples": 4,
+        "depthBits": 24
+      },
+      "browser": "153.0.8010.12",
+      "depthPassed": true,
+      "presentationAaPassed": true,
+      "pairs": {
+        "repeat": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "requested-depth": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "AA-diagnostic": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "stock-to-depth": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "stock-to-swap": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "depth-to-combined": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "stock-to-combined": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        }
+      },
+      "occlusion": {
+        "base": {
+          "bypassedChangedPixels": 145356,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 7
+        },
+        "base-repeat": {
+          "bypassedChangedPixels": 145356,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 7
+        },
+        "depth": {
+          "bypassedChangedPixels": 145356,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 7
+        },
+        "presentation-aa-off": {
+          "bypassedChangedPixels": 145356,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 7
+        },
+        "original-stock": {
+          "bypassedChangedPixels": 145356,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 7
+        },
+        "standalone-depth": {
+          "bypassedChangedPixels": 145356,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 7
+        }
+      },
+      "attachments": {
+        "base": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        "base-repeat": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        "depth": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": false
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": false
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": true,
+            "depth": false,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        "presentation-aa-off": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": false,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": false,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        "original-stock": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            2,
+            2,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "standalone-depth": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": false
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": false
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": true,
+            "depth": false,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            2,
+            2,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      },
+      "liveErrors": {
+        "base": [],
+        "candidate": [],
+        "original-stock": [],
+        "standalone-depth": []
+      },
+      "rgbaImagesRead": 108
+    },
+    "ubuntu-24.04-sakura": {
+      "adapter": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "samples": 4,
+        "depthBits": 24
+      },
+      "browser": "153.0.8010.12",
+      "depthPassed": true,
+      "presentationAaPassed": true,
+      "pairs": {
+        "repeat": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "requested-depth": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "AA-diagnostic": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "stock-to-depth": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "stock-to-swap": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "depth-to-combined": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "stock-to-combined": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        }
+      },
+      "occlusion": {
+        "base": {
+          "bypassedChangedPixels": 185769,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 23
+        },
+        "base-repeat": {
+          "bypassedChangedPixels": 185769,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 23
+        },
+        "depth": {
+          "bypassedChangedPixels": 185769,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 23
+        },
+        "presentation-aa-off": {
+          "bypassedChangedPixels": 185769,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 23
+        },
+        "original-stock": {
+          "bypassedChangedPixels": 185769,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 23
+        },
+        "standalone-depth": {
+          "bypassedChangedPixels": 185769,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 23
+        }
+      },
+      "attachments": {
+        "base": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        "base-repeat": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        "depth": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": false
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": false
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": true,
+            "depth": false,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        "presentation-aa-off": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": false,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": false,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        "original-stock": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            2,
+            2,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "standalone-depth": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": false
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": false
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": true,
+            "depth": false,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            2,
+            2,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      },
+      "liveErrors": {
+        "base": [],
+        "candidate": [],
+        "original-stock": [],
+        "standalone-depth": []
+      },
+      "rgbaImagesRead": 108
+    },
+    "windows-2022-kinetic": {
+      "adapter": {
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "samples": 4,
+        "depthBits": 24
+      },
+      "browser": "153.0.8010.12",
+      "depthPassed": true,
+      "presentationAaPassed": true,
+      "pairs": {
+        "repeat": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "requested-depth": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "AA-diagnostic": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "stock-to-depth": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "stock-to-swap": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "depth-to-combined": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "stock-to-combined": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        }
+      },
+      "occlusion": {
+        "base": {
+          "bypassedChangedPixels": 145632,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 7
+        },
+        "base-repeat": {
+          "bypassedChangedPixels": 145632,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 7
+        },
+        "depth": {
+          "bypassedChangedPixels": 145632,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 7
+        },
+        "presentation-aa-off": {
+          "bypassedChangedPixels": 145632,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 7
+        },
+        "original-stock": {
+          "bypassedChangedPixels": 145632,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 7
+        },
+        "standalone-depth": {
+          "bypassedChangedPixels": 145632,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 7
+        }
+      },
+      "attachments": {
+        "base": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        "base-repeat": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        "depth": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": false
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": false
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": true,
+            "depth": false,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        "presentation-aa-off": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": false,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": false,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        "original-stock": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            2,
+            2,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "standalone-depth": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": false
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": false
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": true,
+            "depth": false,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            2,
+            2,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      },
+      "liveErrors": {
+        "base": [],
+        "candidate": [],
+        "original-stock": [],
+        "standalone-depth": []
+      },
+      "rgbaImagesRead": 108
+    },
+    "windows-2022-sakura": {
+      "adapter": {
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "samples": 4,
+        "depthBits": 24
+      },
+      "browser": "153.0.8010.12",
+      "depthPassed": true,
+      "presentationAaPassed": true,
+      "pairs": {
+        "repeat": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "requested-depth": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "AA-diagnostic": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "stock-to-depth": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "stock-to-swap": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "depth-to-combined": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        },
+        "stock-to-combined": {
+          "exact": 18,
+          "compared": 18,
+          "rgbaBytes": 14266368,
+          "changedPixels": 0,
+          "changedBytes": 0
+        }
+      },
+      "occlusion": {
+        "base": {
+          "bypassedChangedPixels": 185737,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 23
+        },
+        "base-repeat": {
+          "bypassedChangedPixels": 185737,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 23
+        },
+        "depth": {
+          "bypassedChangedPixels": 185737,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 23
+        },
+        "presentation-aa-off": {
+          "bypassedChangedPixels": 185737,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 23
+        },
+        "original-stock": {
+          "bypassedChangedPixels": 185737,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 23
+        },
+        "standalone-depth": {
+          "bypassedChangedPixels": 185737,
+          "restoredChangedPixels": 0,
+          "opaqueMaterials": 23
+        }
+      },
+      "attachments": {
+        "base": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        "base-repeat": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        "depth": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": false
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": false
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": true,
+            "depth": false,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        "presentation-aa-off": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": false,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": false,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        "original-stock": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": true
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            2,
+            2,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "standalone-depth": {
+          "requested": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": false
+          },
+          "effective": {
+            "alpha": false,
+            "antialias": true,
+            "powerPreference": "high-performance",
+            "stencil": false,
+            "depth": false
+          },
+          "granted": {
+            "alpha": false,
+            "antialias": true,
+            "depth": false,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "sceneDepthBits": [
+            24
+          ],
+          "sceneSamples": [
+            0
+          ],
+          "sceneColorBits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "screenDrawsPerFrame": [
+            1
+          ],
+          "screenVerticesPerDraw": [
+            3
+          ],
+          "screenDepthTest": [
+            true
+          ],
+          "screenDepthMask": [
+            true
+          ],
+          "framesWithDefaultDepthClear": 15,
+          "targetCounts": [
+            1,
+            2,
+            2,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            2,
+            1,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      },
+      "liveErrors": {
+        "base": [],
+        "candidate": [],
+        "original-stock": [],
+        "standalone-depth": []
+      },
+      "rgbaImagesRead": 108
+    }
+  }
+}

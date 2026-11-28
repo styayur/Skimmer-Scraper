@@ -1,0 +1,4220 @@
+{
+  "workflow": "46152971465",
+  "attempt": "1",
+  "harness": "8ce14378dde11edce7df188da1d0e114fea49cc9",
+  "scene": "sakura",
+  "query": "seed=334458&gen=4",
+  "plan": {
+    "base": "be3440c6476d3184c51c5c7569993b811a5a0945",
+    "candidate": "f477acd0a887a60455064fd9d7d2ea11de8f50ac",
+    "original-stock": "67a568705cd0cabe18d467f465ae745e784aa245",
+    "standalone-depth": "2469566808a79f39aac621c5740241d1867e3029",
+    "three": "0.187.0",
+    "threeGit": "7e89746a687bb88271253698fa108b1dd59825d0",
+    "mathRandomSeed": 191147,
+    "sceneSeed": 334458,
+    "devicePixelRatio": 2,
+    "pixelGate": "Exact RGBA8 on every paired canvas. Report all mismatch counts, maxima, means and >1 LSB counts even on failure.",
+    "storageGate": "The depth-only context retains the base presentation samples, color and stencil with zero default depth bits. All corresponding HDR targets retain identical complete color, depth and sample storage, draws and pass destinations.",
+    "themes": {
+      "sakura": "seed=334458&gen=4",
+      "kinetic": "seed=334458&gen=4&theme=kinetic-city"
+    },
+    "roles": {
+      "base": "base",
+      "base-repeat": "base",
+      "depth": "candidate",
+      "presentation-aa-off": "base",
+      "original-stock": "original-stock",
+      "standalone-depth": "standalone-depth"
+    },
+    "occlusionGate": "Bypassing only opaque-mesh depth tests on a frozen real scene must change pixels. Restoring depth must reproduce the original full canvas exactly. Each image must match its paired image.",
+    "aaDiagnostic": "Fixture only. Request antialias false on the base canvas before its first WebGL2 context. Retain base default depth, all offscreen targets and every other setting. Any changed RGBA byte fails this diagnostic.",
+    "steps": [
+      {
+        "name": "first",
+        "mode": "title"
+      },
+      {
+        "name": "second",
+        "mode": "title"
+      },
+      {
+        "name": "third",
+        "mode": "title"
+      },
+      {
+        "name": "flight",
+        "mode": "flight",
+        "snap": true
+      },
+      {
+        "name": "resize-first",
+        "mode": "flight",
+        "resize": [
+          384,
+          216
+        ]
+      },
+      {
+        "name": "resize-second",
+        "mode": "flight"
+      },
+      {
+        "name": "resize-third",
+        "mode": "flight"
+      },
+      {
+        "name": "high-first",
+        "mode": "flight",
+        "quality": "high"
+      },
+      {
+        "name": "high-second",
+        "mode": "flight"
+      },
+      {
+        "name": "high-third",
+        "mode": "flight"
+      },
+      {
+        "name": "balanced-first",
+        "mode": "flight",
+        "quality": "balanced"
+      },
+      {
+        "name": "balanced-second",
+        "mode": "flight"
+      },
+      {
+        "name": "offscreen",
+        "mode": "flight",
+        "control": "offscreen"
+      },
+      {
+        "name": "appended-copy",
+        "mode": "flight",
+        "control": "appended"
+      },
+      {
+        "name": "screen-return",
+        "mode": "flight"
+      }
+    ]
+  },
+  "browser": "153.0.8010.12",
+  "comparisons": {
+    "base-repeat": {
+      "passed": true,
+      "failures": [],
+      "frames": [
+        {
+          "name": "first",
+          "width": 480,
+          "height": 270,
+          "rgbaSha256": "c45a0dbc414e026130370ec26d50fce9280c45da8d84ef556eaa3cddb04b6a62",
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "second",
+          "width": 480,
+          "height": 270,
+          "rgbaSha256": "af42040e07fb757f2cd34329908ed716e35edd87964714c8d6aa6f59048f47b4",
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "third",
+          "width": 480,
+          "height": 270,
+          "rgbaSha256": "7da63197239cc6c452a442f350d82f592dd43297bf945deb74c03c3937df6f89",
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "flight",
+          "width": 480,
+          "height": 270,
+          "rgbaSha256": "bac3083bbd5afb438ad86ad154d1a511471090472657680c48f5c6b2864021c1",
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "resize-first",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "30e7689aef81e4ece2e19988d81dbe138e6c13450ae4ff39a6a3f024a1005531",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "resize-second",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "022d407899f154ac07229302ba68c24e51256e633a2681e1ae5af588c5aaee15",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "resize-third",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "a88caa4f6bccece15a90c0e519c49ff2ad83f44c61a624bbb15d784c2bce6fe0",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "high-first",
+          "width": 768,
+          "height": 432,
+          "rgbaSha256": "ef8e899313ed22faea0cf8031d400aae5ef3078b0cf5fd13db6efccf77902c79",
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "high-second",
+          "width": 768,
+          "height": 432,
+          "rgbaSha256": "1eeb7f02d11211a52e0d8f9f37615b3f964a67aeb99fa38185e3132bf72cc0d8",
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "high-third",
+          "width": 768,
+          "height": 432,
+          "rgbaSha256": "f289d116b537ab4edcd19a70d74b1538dcddfbf28132a9a3883bcdbfbb41f1ad",
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "balanced-first",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "8226202d68cb30df3df854fa854629a74b1b98be98e2a7e92a7f65cc1ce4f853",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "balanced-second",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "129a65d71cb30339b21c12fbe62ddc47bd123d6674753284a4a601ada75056cd",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "offscreen",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "d1ad534cb7d74ec7eaf2907c64c25fba7d07ebf7ff5a8abdce2bfa7263fec3ea",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "appended-copy",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "13e45cb9aa046eb1eb62e0a1e761c51b65fa3db39ae1d26178571072e2de8844",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt1",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "screen-return",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "60c3b7001655385ca9a59dae3f13315bc0f8649b4dfad6501c42119a1cd98e5b",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        }
+      ],
+      "occlusion": {
+        "normal": {
+          "pixelCount": 186624,
+          "different": 0,
+          "overOneLsb": 0,
+          "maxChannelDelta": 0,
+          "meanAbsChannelDelta": 0.0
+        },
+        "bypass": {
+          "pixelCount": 186624,
+          "different": 0,
+          "overOneLsb": 0,
+          "maxChannelDelta": 0,
+          "meanAbsChannelDelta": 0.0
+        },
+        "restored": {
+          "pixelCount": 186624,
+          "different": 0,
+          "overOneLsb": 0,
+          "maxChannelDelta": 0,
+          "meanAbsChannelDelta": 0.0
+        },
+        "bypassDifference": {
+          "pixelCount": 186624,
+          "different": 185769,
+          "overOneLsb": 182468,
+          "maxChannelDelta": 231,
+          "meanAbsChannelDelta": 79.66236255787037
+        },
+        "restoredDifference": {
+          "pixelCount": 186624,
+          "different": 0,
+          "overOneLsb": 0,
+          "maxChannelDelta": 0,
+          "meanAbsChannelDelta": 0.0
+        }
+      }
+    },
+    "depth": {
+      "passed": true,
+      "failures": [],
+      "frames": [
+        {
+          "name": "first",
+          "width": 480,
+          "height": 270,
+          "rgbaSha256": "c45a0dbc414e026130370ec26d50fce9280c45da8d84ef556eaa3cddb04b6a62",
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "second",
+          "width": 480,
+          "height": 270,
+          "rgbaSha256": "af42040e07fb757f2cd34329908ed716e35edd87964714c8d6aa6f59048f47b4",
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "third",
+          "width": 480,
+          "height": 270,
+          "rgbaSha256": "7da63197239cc6c452a442f350d82f592dd43297bf945deb74c03c3937df6f89",
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "flight",
+          "width": 480,
+          "height": 270,
+          "rgbaSha256": "bac3083bbd5afb438ad86ad154d1a511471090472657680c48f5c6b2864021c1",
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "resize-first",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "30e7689aef81e4ece2e19988d81dbe138e6c13450ae4ff39a6a3f024a1005531",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "resize-second",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "022d407899f154ac07229302ba68c24e51256e633a2681e1ae5af588c5aaee15",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "resize-third",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "a88caa4f6bccece15a90c0e519c49ff2ad83f44c61a624bbb15d784c2bce6fe0",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "high-first",
+          "width": 768,
+          "height": 432,
+          "rgbaSha256": "ef8e899313ed22faea0cf8031d400aae5ef3078b0cf5fd13db6efccf77902c79",
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "high-second",
+          "width": 768,
+          "height": 432,
+          "rgbaSha256": "1eeb7f02d11211a52e0d8f9f37615b3f964a67aeb99fa38185e3132bf72cc0d8",
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "high-third",
+          "width": 768,
+          "height": 432,
+          "rgbaSha256": "f289d116b537ab4edcd19a70d74b1538dcddfbf28132a9a3883bcdbfbb41f1ad",
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "balanced-first",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "8226202d68cb30df3df854fa854629a74b1b98be98e2a7e92a7f65cc1ce4f853",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "balanced-second",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "129a65d71cb30339b21c12fbe62ddc47bd123d6674753284a4a601ada75056cd",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "offscreen",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "d1ad534cb7d74ec7eaf2907c64c25fba7d07ebf7ff5a8abdce2bfa7263fec3ea",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "appended-copy",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "13e45cb9aa046eb1eb62e0a1e761c51b65fa3db39ae1d26178571072e2de8844",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt1",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "screen-return",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "60c3b7001655385ca9a59dae3f13315bc0f8649b4dfad6501c42119a1cd98e5b",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        }
+      ],
+      "occlusion": {
+        "normal": {
+          "pixelCount": 186624,
+          "different": 0,
+          "overOneLsb": 0,
+          "maxChannelDelta": 0,
+          "meanAbsChannelDelta": 0.0
+        },
+        "bypass": {
+          "pixelCount": 186624,
+          "different": 0,
+          "overOneLsb": 0,
+          "maxChannelDelta": 0,
+          "meanAbsChannelDelta": 0.0
+        },
+        "restored": {
+          "pixelCount": 186624,
+          "different": 0,
+          "overOneLsb": 0,
+          "maxChannelDelta": 0,
+          "meanAbsChannelDelta": 0.0
+        },
+        "bypassDifference": {
+          "pixelCount": 186624,
+          "different": 185769,
+          "overOneLsb": 182468,
+          "maxChannelDelta": 231,
+          "meanAbsChannelDelta": 79.66236255787037
+        },
+        "restoredDifference": {
+          "pixelCount": 186624,
+          "different": 0,
+          "overOneLsb": 0,
+          "maxChannelDelta": 0,
+          "meanAbsChannelDelta": 0.0
+        }
+      }
+    },
+    "presentation-aa-off": {
+      "passed": true,
+      "failures": [],
+      "frames": [
+        {
+          "name": "first",
+          "width": 480,
+          "height": 270,
+          "rgbaSha256": "c45a0dbc414e026130370ec26d50fce9280c45da8d84ef556eaa3cddb04b6a62",
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "second",
+          "width": 480,
+          "height": 270,
+          "rgbaSha256": "af42040e07fb757f2cd34329908ed716e35edd87964714c8d6aa6f59048f47b4",
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "third",
+          "width": 480,
+          "height": 270,
+          "rgbaSha256": "7da63197239cc6c452a442f350d82f592dd43297bf945deb74c03c3937df6f89",
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "flight",
+          "width": 480,
+          "height": 270,
+          "rgbaSha256": "bac3083bbd5afb438ad86ad154d1a511471090472657680c48f5c6b2864021c1",
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "resize-first",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "30e7689aef81e4ece2e19988d81dbe138e6c13450ae4ff39a6a3f024a1005531",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "resize-second",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "022d407899f154ac07229302ba68c24e51256e633a2681e1ae5af588c5aaee15",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "resize-third",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "a88caa4f6bccece15a90c0e519c49ff2ad83f44c61a624bbb15d784c2bce6fe0",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "high-first",
+          "width": 768,
+          "height": 432,
+          "rgbaSha256": "ef8e899313ed22faea0cf8031d400aae5ef3078b0cf5fd13db6efccf77902c79",
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "high-second",
+          "width": 768,
+          "height": 432,
+          "rgbaSha256": "1eeb7f02d11211a52e0d8f9f37615b3f964a67aeb99fa38185e3132bf72cc0d8",
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "high-third",
+          "width": 768,
+          "height": 432,
+          "rgbaSha256": "f289d116b537ab4edcd19a70d74b1538dcddfbf28132a9a3883bcdbfbb41f1ad",
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "balanced-first",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "8226202d68cb30df3df854fa854629a74b1b98be98e2a7e92a7f65cc1ce4f853",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "balanced-second",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "129a65d71cb30339b21c12fbe62ddc47bd123d6674753284a4a601ada75056cd",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "offscreen",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "d1ad534cb7d74ec7eaf2907c64c25fba7d07ebf7ff5a8abdce2bfa7263fec3ea",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "appended-copy",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "13e45cb9aa046eb1eb62e0a1e761c51b65fa3db39ae1d26178571072e2de8844",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt1",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "screen-return",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "60c3b7001655385ca9a59dae3f13315bc0f8649b4dfad6501c42119a1cd98e5b",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        }
+      ],
+      "occlusion": {
+        "normal": {
+          "pixelCount": 186624,
+          "different": 0,
+          "overOneLsb": 0,
+          "maxChannelDelta": 0,
+          "meanAbsChannelDelta": 0.0
+        },
+        "bypass": {
+          "pixelCount": 186624,
+          "different": 0,
+          "overOneLsb": 0,
+          "maxChannelDelta": 0,
+          "meanAbsChannelDelta": 0.0
+        },
+        "restored": {
+          "pixelCount": 186624,
+          "different": 0,
+          "overOneLsb": 0,
+          "maxChannelDelta": 0,
+          "meanAbsChannelDelta": 0.0
+        },
+        "bypassDifference": {
+          "pixelCount": 186624,
+          "different": 185769,
+          "overOneLsb": 182468,
+          "maxChannelDelta": 231,
+          "meanAbsChannelDelta": 79.66236255787037
+        },
+        "restoredDifference": {
+          "pixelCount": 186624,
+          "different": 0,
+          "overOneLsb": 0,
+          "maxChannelDelta": 0,
+          "meanAbsChannelDelta": 0.0
+        }
+      }
+    }
+  },
+  "factorial": {
+    "stock-to-depth": {
+      "passed": true,
+      "failures": [],
+      "frames": [
+        {
+          "name": "first",
+          "width": 480,
+          "height": 270,
+          "rgbaSha256": "c45a0dbc414e026130370ec26d50fce9280c45da8d84ef556eaa3cddb04b6a62",
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "second",
+          "width": 480,
+          "height": 270,
+          "rgbaSha256": "af42040e07fb757f2cd34329908ed716e35edd87964714c8d6aa6f59048f47b4",
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt1",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "third",
+          "width": 480,
+          "height": 270,
+          "rgbaSha256": "7da63197239cc6c452a442f350d82f592dd43297bf945deb74c03c3937df6f89",
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "flight",
+          "width": 480,
+          "height": 270,
+          "rgbaSha256": "bac3083bbd5afb438ad86ad154d1a511471090472657680c48f5c6b2864021c1",
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt1",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "resize-first",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "30e7689aef81e4ece2e19988d81dbe138e6c13450ae4ff39a6a3f024a1005531",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "resize-second",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "022d407899f154ac07229302ba68c24e51256e633a2681e1ae5af588c5aaee15",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt1",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "resize-third",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "a88caa4f6bccece15a90c0e519c49ff2ad83f44c61a624bbb15d784c2bce6fe0",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "high-first",
+          "width": 768,
+          "height": 432,
+          "rgbaSha256": "ef8e899313ed22faea0cf8031d400aae5ef3078b0cf5fd13db6efccf77902c79",
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt1",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "high-second",
+          "width": 768,
+          "height": 432,
+          "rgbaSha256": "1eeb7f02d11211a52e0d8f9f37615b3f964a67aeb99fa38185e3132bf72cc0d8",
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "high-third",
+          "width": 768,
+          "height": 432,
+          "rgbaSha256": "f289d116b537ab4edcd19a70d74b1538dcddfbf28132a9a3883bcdbfbb41f1ad",
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt1",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "balanced-first",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "8226202d68cb30df3df854fa854629a74b1b98be98e2a7e92a7f65cc1ce4f853",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "balanced-second",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "129a65d71cb30339b21c12fbe62ddc47bd123d6674753284a4a601ada75056cd",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt1",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "offscreen",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "d1ad534cb7d74ec7eaf2907c64c25fba7d07ebf7ff5a8abdce2bfa7263fec3ea",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "appended-copy",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "13e45cb9aa046eb1eb62e0a1e761c51b65fa3db39ae1d26178571072e2de8844",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt1",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        },
+        {
+          "name": "screen-return",
+          "width": 576,
+          "height": 324,
+          "rgbaSha256": "60c3b7001655385ca9a59dae3f13315bc0f8649b4dfad6501c42119a1cd98e5b",
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          },
+          "defaultFbo": {
+            "depthBits": 0,
+            "stencilBits": 0,
+            "samples": 4,
+            "sampleBuffers": 1,
+            "colorBits": [
+              8,
+              8,
+              8,
+              0
+            ]
+          },
+          "scene": {
+            "depthBits": 24,
+            "stencilBits": 0,
+            "samples": 0,
+            "sampleBuffers": 0,
+            "colorBits": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "name": "EffectComposer.rt2",
+            "offscreen": true,
+            "complete": true
+          },
+          "screenDraws": [
+            {
+              "method": "drawArrays",
+              "mode": 4,
+              "count": 3,
+              "depthTest": true,
+              "depthMask": true
+            }
+          ],
+          "screenClears": [
+            17664
+          ]
+        }
+      ],
+      "occlusion": {
+        "normal": {
+          "pixelCount": 186624,
+          "different": 0,
+          "overOneLsb": 0,
+          "maxChannelDelta": 0,
+          "meanAbsChannelDelta": 0.0
+        },
+        "bypass": {
+          "pixelCount": 186624,
+          "different": 0,
+          "overOneLsb": 0,
+          "maxChannelDelta": 0,
+          "meanAbsChannelDelta": 0.0
+        },
+        "restored": {
+          "pixelCount": 186624,
+          "different": 0,
+          "overOneLsb": 0,
+          "maxChannelDelta": 0,
+          "meanAbsChannelDelta": 0.0
+        },
+        "bypassDifference": {
+          "pixelCount": 186624,
+          "different": 185769,
+          "overOneLsb": 182468,
+          "maxChannelDelta": 231,
+          "meanAbsChannelDelta": 79.66236255787037
+        },
+        "restoredDifference": {
+          "pixelCount": 186624,
+          "different": 0,
+          "overOneLsb": 0,
+          "maxChannelDelta": 0,
+          "meanAbsChannelDelta": 0.0
+        }
+      }
+    },
+    "stock-to-swap": {
+      "passed": true,
+      "failures": [],
+      "frames": [
+        {
+          "name": "first",
+          "stockTargets": 1,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "second",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "third",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "flight",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "resize-first",
+          "stockTargets": 1,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "resize-second",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "resize-third",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "high-first",
+          "stockTargets": 1,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "high-second",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "high-third",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "balanced-first",
+          "stockTargets": 1,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "balanced-second",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "offscreen",
+          "stockTargets": 2,
+          "swapTargets": 2,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "appended-copy",
+          "stockTargets": 2,
+          "swapTargets": 2,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "screen-return",
+          "stockTargets": 2,
+          "swapTargets": 2,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        }
+      ]
+    },
+    "depth-to-combined": {
+      "passed": true,
+      "failures": [],
+      "frames": [
+        {
+          "name": "first",
+          "stockTargets": 1,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "second",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "third",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "flight",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "resize-first",
+          "stockTargets": 1,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "resize-second",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "resize-third",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "high-first",
+          "stockTargets": 1,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "high-second",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "high-third",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "balanced-first",
+          "stockTargets": 1,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "balanced-second",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "offscreen",
+          "stockTargets": 2,
+          "swapTargets": 2,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "appended-copy",
+          "stockTargets": 2,
+          "swapTargets": 2,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "screen-return",
+          "stockTargets": 2,
+          "swapTargets": 2,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        }
+      ]
+    },
+    "stock-to-combined": {
+      "passed": true,
+      "failures": [],
+      "frames": [
+        {
+          "name": "first",
+          "stockTargets": 1,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "second",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "third",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "flight",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 129600,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "resize-first",
+          "stockTargets": 1,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "resize-second",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "resize-third",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "high-first",
+          "stockTargets": 1,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "high-second",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "high-third",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 331776,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "balanced-first",
+          "stockTargets": 1,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "balanced-second",
+          "stockTargets": 2,
+          "swapTargets": 1,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "offscreen",
+          "stockTargets": 2,
+          "swapTargets": 2,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "appended-copy",
+          "stockTargets": 2,
+          "swapTargets": 2,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        },
+        {
+          "name": "screen-return",
+          "stockTargets": 2,
+          "swapTargets": 2,
+          "pixels": {
+            "pixelCount": 186624,
+            "different": 0,
+            "overOneLsb": 0,
+            "maxChannelDelta": 0,
+            "meanAbsChannelDelta": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "liveControls": {
+    "base": {
+      "build": "base",
+      "errors": [],
+      "source": {
+        "version": "0.11.0",
+        "sourceCommit": "be3440c6476d3184c51c5c7569993b811a5a0945",
+        "sourceCommitTime": "2026-11-28T21:46:19+08:00",
+        "dirty": false,
+        "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/be3440c6476d3184c51c5c7569993b811a5a0945",
+        "toolchain": {
+          "node": "v24.22.3",
+          "platform": "linux",
+          "architecture": "x64"
+        }
+      },
+      "entrySha256": "2b53ee22f454bd49cd17f9156668f48e39dc3605b913a2d1cc8b32164c3f4e64",
+      "qualityLabels": [
+        "Quality \u00b7 Balanced",
+        "Quality \u00b7 High",
+        "Quality \u00b7 Balanced"
+      ],
+      "launch": {
+        "mode": "running",
+        "camera": "chase",
+        "boost": false,
+        "position": {
+          "x": 0,
+          "y": 23.801968092145607,
+          "z": 106.79886298409882
+        },
+        "time": 0.19999999999999998,
+        "companions": 3,
+        "seed": 334458,
+        "theme": "city"
+      },
+      "boost": {
+        "mode": "running",
+        "camera": "cockpit",
+        "boost": true,
+        "position": {
+          "x": 0,
+          "y": 23.69915762114861,
+          "z": 99.94534564436542
+        },
+        "time": 0.3000000000000001,
+        "companions": 3,
+        "seed": 334458,
+        "theme": "city"
+      },
+      "release": {
+        "mode": "running",
+        "camera": "chase",
+        "boost": false,
+        "position": {
+          "x": 0,
+          "y": 23.593760245510744,
+          "z": 92.91938092995751
+        },
+        "time": 0.4000000000000004,
+        "companions": 3,
+        "seed": 334458,
+        "theme": "city"
+      }
+    },
+    "candidate": {
+      "build": "candidate",
+      "errors": [],
+      "source": {
+        "version": "0.11.0",
+        "sourceCommit": "f477acd0a887a60455064fd9d7d2ea11de8f50ac",
+        "sourceCommitTime": "2026-11-28T22:03:48+08:00",
+        "dirty": false,
+        "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f477acd0a887a60455064fd9d7d2ea11de8f50ac",
+        "toolchain": {
+          "node": "v24.22.3",
+          "platform": "linux",
+          "architecture": "x64"
+        }
+      },
+      "entrySha256": "49317f27fd9cb4ef4572a447cea617cf2a3bce4c1afa1e9378dd4362940cc653",
+      "qualityLabels": [
+        "Quality \u00b7 Balanced",
+        "Quality \u00b7 High",
+        "Quality \u00b7 Balanced"
+      ],
+      "launch": {
+        "mode": "running",
+        "camera": "chase",
+        "boost": false,
+        "position": {
+          "x": 0,
+          "y": 23.801968092145607,
+          "z": 106.79886298409882
+        },
+        "time": 0.19999999999999998,
+        "companions": 3,
+        "seed": 334458,
+        "theme": "city"
+      },
+      "boost": {
+        "mode": "running",
+        "camera": "cockpit",
+        "boost": true,
+        "position": {
+          "x": 0,
+          "y": 23.716757431892088,
+          "z": 101.11857836022348
+        },
+        "time": 0.2833333333333334,
+        "companions": 3,
+        "seed": 334458,
+        "theme": "city"
+      },
+      "release": {
+        "mode": "running",
+        "camera": "chase",
+        "boost": false,
+        "position": {
+          "x": 0,
+          "y": 23.612360823696918,
+          "z": 94.15932647141605
+        },
+        "time": 0.3833333333333337,
+        "companions": 3,
+        "seed": 334458,
+        "theme": "city"
+      }
+    },
+    "original-stock": {
+      "build": "original-stock",
+      "errors": [],
+      "source": {
+        "version": "0.11.0",
+        "sourceCommit": "67a568705cd0cabe18d467f465ae745e784aa245",
+        "sourceCommitTime": "2026-11-28T11:40:59Z",
+        "dirty": false,
+        "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/67a568705cd0cabe18d467f465ae745e784aa245",
+        "toolchain": {
+          "node": "v24.22.3",
+          "platform": "linux",
+          "architecture": "x64"
+        }
+      },
+      "entrySha256": "db070a006eb1e672ea92a994987cc563458aa5e2e621b4bafcda737564e8bd98",
+      "qualityLabels": [
+        "Quality \u00b7 Balanced",
+        "Quality \u00b7 High",
+        "Quality \u00b7 Balanced"
+      ],
+      "launch": {
+        "mode": "running",
+        "camera": "chase",
+        "boost": false,
+        "position": {
+          "x": 0,
+          "y": 23.768956186248204,
+          "z": 104.59823431961061
+        },
+        "time": 0.2333333333333333,
+        "companions": 3,
+        "seed": 334458,
+        "theme": "city"
+      },
+      "boost": {
+        "mode": "running",
+        "camera": "cockpit",
+        "boost": true,
+        "position": {
+          "x": 0,
+          "y": 23.66614093504593,
+          "z": 97.7443983234265
+        },
+        "time": 0.33333333333333354,
+        "companions": 3,
+        "seed": 334458,
+        "theme": "city"
+      },
+      "release": {
+        "mode": "running",
+        "camera": "chase",
+        "boost": false,
+        "position": {
+          "x": 0,
+          "y": 23.5957801841148,
+          "z": 93.05403340371656
+        },
+        "time": 0.4000000000000004,
+        "companions": 3,
+        "seed": 334458,
+        "theme": "city"
+      }
+    },
+    "standalone-depth": {
+      "build": "standalone-depth",
+      "errors": [],
+      "source": {
+        "version": "0.11.0",
+        "sourceCommit": "2469566808a79f39aac621c5740241d1867e3029",
+        "sourceCommitTime": "2026-11-28T21:49:44+08:00",
+        "dirty": false,
+        "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/2469566808a79f39aac621c5740241d1867e3029",
+        "toolchain": {
+          "node": "v24.22.3",
+          "platform": "linux",
+          "architecture": "x64"
+        }
+      },
+      "entrySha256": "eb0dc546402dea6a69d35815d3faed2c339ef384771bd258d2b506b2b4e496fe",
+      "qualityLabels": [
+        "Quality \u00b7 Balanced",
+        "Quality \u00b7 High",
+        "Quality \u00b7 Balanced"
+      ],
+      "launch": {
+        "mode": "running",
+        "camera": "chase",
+        "boost": false,
+        "position": {
+          "x": 0,
+          "y": 23.801968092145607,
+          "z": 106.79886298409882
+        },
+        "time": 0.19999999999999998,
+        "companions": 3,
+        "seed": 334458,
+        "theme": "city"
+      },
+      "boost": {
+        "mode": "running",
+        "camera": "cockpit",
+        "boost": true,
+        "position": {
+          "x": 0,
+          "y": 23.608358271234447,
+          "z": 93.89250965364717
+        },
+        "time": 0.39166666666666705,
+        "companions": 3,
+        "seed": 334458,
+        "theme": "city"
+      },
+      "release": {
+        "mode": "running",
+        "camera": "chase",
+        "boost": false,
+        "position": {
+          "x": 0,
+          "y": 23.50294984744613,
+          "z": 86.8658084511173
+        },
+        "time": 0.49166666666666736,
+        "companions": 3,
+        "seed": 334458,
+        "theme": "city"
+      }
+    }
+  },
+  "depthPassed": true,
+  "presentationAaPassed": true
+}
