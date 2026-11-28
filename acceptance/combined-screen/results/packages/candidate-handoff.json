@@ -1,0 +1,103 @@
+{
+  "product": {
+    "branch": "codex/combined-screen-output-67a5687",
+    "sha": "be3440c6476d3184c51c5c7569993b811a5a0945",
+    "tree": "545c7fcf0fb50053b980116b46d02d1d5d9dd7c9",
+    "parent": "67a568705cd0cabe18d467f465ae745e784aa245",
+    "cherryPicked": "b84ab55ef543e40f9c345445cb3b8d85089d2b40",
+    "rendererGitBlob": "979ee8dda65f2421f2ed90620b745d4e357b4743"
+  },
+  "armSources": {
+    "stock": "991138b8c67c188bd47731d6c193142750225818",
+    "main": "67a568705cd0cabe18d467f465ae745e784aa245",
+    "candidate": "be3440c6476d3184c51c5c7569993b811a5a0945"
+  },
+  "inputsFile": "inputs.json",
+  "inputsSha256": "041e214ffda0e45dc9c53deb8047960a98feb5393f207a58c11adcb03181ac12",
+  "software": {
+    "run": 46151620589,
+    "armCount": 3,
+    "framesPerArm": 15,
+    "perComparison": {
+      "candidate": {
+        "comparedFrames": 15,
+        "comparedPixels": 3006720,
+        "differentPixels": 0,
+        "overOneLsb": 0,
+        "maxChannelDelta": 0,
+        "maxFrameMeanAbsChannelDelta": 0.0
+      },
+      "base-repeat": {
+        "comparedFrames": 15,
+        "comparedPixels": 3006720,
+        "differentPixels": 0,
+        "overOneLsb": 0,
+        "maxChannelDelta": 0,
+        "maxFrameMeanAbsChannelDelta": 0.0
+      }
+    },
+    "all45PngsAndReadPixelsEqualHistorical": true
+  },
+  "web": {
+    "source": "be3440c6476d3184c51c5c7569993b811a5a0945",
+    "run": 46151620622,
+    "archive": 15265843410,
+    "zipSha256": "25e8729920f32c93749508d2e7ad638e7b249b03eed677abaf02da324c61aa3c",
+    "zipBytes": 5578147,
+    "site": "artifact-web/site",
+    "manifest": "artifact-web/served-files.json",
+    "manifestSha256": "3c89093980beba093df5331e75bdb39f60a4464eb1c112565d0e0e8cc63a8d7b",
+    "servedTreeSha256": "daeb059b8ab655f071276661111e19f6a3d2908b7c9e8f5f8ff95cde0b39a7b4",
+    "files": 105,
+    "entry": {
+      "file": "assets/index-BFjkxuSi.js",
+      "bytes": 1307792,
+      "sha256": "2b53ee22f454bd49cd17f9156668f48e39dc3605b913a2d1cc8b32164c3f4e64"
+    }
+  },
+  "windows": {
+    "source": "be3440c6476d3184c51c5c7569993b811a5a0945",
+    "run": 46151280723,
+    "archive": 15265654820,
+    "zipSha256": "008a164ecd94893fce14945ef09107d3e527d70360dc6a3f3f468b9053c94575",
+    "zipBytes": 9375035,
+    "installer": "artifact-windows/bundle/src-tauri/target/release/bundle/nsis/Skimmer-Scraper_0.11.0_x64-setup.exe",
+    "installerSha256": "8ad5d430d95883278bf289e02444a4dbc0972ee5202590741d906cb691a143a6",
+    "installerBytes": 8599221,
+    "exe": "artifact-windows/portable/skimmer-scraper.exe",
+    "exeSha256": "07d2afc1ce3efeb4b5b55b63fc4dea5a2f8644456f2120036cb46ad66cb1df1c",
+    "exeBytes": 18225664,
+    "metadata": "artifact-windows/bundle/dist/build-info.json",
+    "metadataSha256": "bd1432e950fa868f1717bc174b32701776199773271e5f76c0583b4097819d6e",
+    "portableEqualsHostedInstalledExecutable": true,
+    "portableLicenses": {
+      "licenses/AGPL-3.0.txt": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e",
+      "licenses/desktop-notices.txt": "60ccbc6e3246a360d66f1f16905e1a20624be1ad738a3cfdc97e0410c7be06de",
+      "licenses/web/APACHE-2.0.txt": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+      "licenses/web/BASIS-UNIVERSAL-NOTICE.txt": "3a1472f3a9edae76258cd73411c373a4ae1263fdd5bd28de1157bc2abaeb8301",
+      "licenses/web/CMU-ARCTIC-SLT.txt": "203f2aa19a444e1beb614569670c33d7433102d2fb3a596484fbff230f90a571",
+      "licenses/web/DEPENDENCIES.json": "64e251751064fea1af4ccc40f4d2edfc20ec7960afe870fb47a37a60c877d710",
+      "licenses/web/HUGGINGFACE-JINJA-MIT.txt": "d1cbd90225ebab59fc04b1739164a8635c124a780cf20770b20db6f62474469a",
+      "licenses/web/KTX-PARSE-LICENSE.txt": "f9570e6578f16e1cd3babeffc3627fb43ab566e33e6a654001bca40e2e9fd80f",
+      "licenses/web/MESHOPTIMIZER-MIT.txt": "2c420c79ff65dea863ce1990a173ebd1e6e5778116d498e54738ae5002799509",
+      "licenses/web/MZK-MIT.txt": "c5743682264336e52b2b8cf88445925e88005a95b63110eaed92e2028fd1df3d",
+      "licenses/web/ONNX-RUNTIME-MIT.txt": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674",
+      "licenses/web/ONNX-RUNTIME-THIRD-PARTY.txt": "c53a76501ef60db6f865f20599f220761201ac4057683acefdab37d861b86622",
+      "licenses/web/PINYIN-PRO-MIT.txt": "78a96a7af30756a001be5d809a1de014f7618184a388feeb13f2730a8e2e198e",
+      "licenses/web/PROJECT-MIT-v0.2.0.txt": "c5743682264336e52b2b8cf88445925e88005a95b63110eaed92e2028fd1df3d",
+      "licenses/web/THIRD-PARTY-NOTICES.txt": "93347078996f26e20c49d9042d9b0ca6ea6b83eef05e6bbc7e26c59a27432fd7",
+      "licenses/web/V2Wpro-kinetic-MIT.txt": "beba3ccffc82afbde505060bce18f5da372416c1444d671405b286173673f4a8",
+      "licenses/web/V2Wpro-MIT.txt": "beba3ccffc82afbde505060bce18f5da372416c1444d671405b286173673f4a8",
+      "licenses/web/ZSTDDEC-LICENSE.txt": "944062611de2e797a6b5dd9834fe586b8292bd9a38b865e877fe7df7b785ee4f"
+    },
+    "smokeFiles": {
+      "city-webview2.png": "f8f4d64f983e59543812ef99287fbb66e8f011192b86dca18f011cf8dcfc8b19",
+      "desktop-partner-catalog.json": "0c780a86ad70c605a75a665b795b40a3260b9d221f186495e315be8368577393",
+      "desktop-smoke.json": "78106102f093296ad22b31e4b003f602a1986bb50254c8c9488ec0fbbe24572b",
+      "hashes.json": "0453e938c70a057a032f8ef80193e7e7ffde454f78f363504343351fc1f856f7"
+    },
+    "smokeErrors": [],
+    "catalogErrors": []
+  },
+  "hardwareEvidence": "These packages are inputs to the hardware owner’s separately scheduled short diagnostics."
+}

@@ -26,3 +26,20 @@
 专用托管 runner 按前一候选 `33c3162` 的流程检出完整产品 SHA、安装锁定依赖，并以 Linux x64 Node 24.22.3 生成干净的 `dist/`。GitHub 工件 `15265843410` 为 5,578,147 字节，ZIP SHA-256 为 `25e8729920f32c93749508d2e7ad638e7b249b03eed677abaf02da324c61aa3c`。[Web 构建](https://github.com/styayur/Skimmer-Scraper/actions/runs/46151620622) · [ZIP 收据](results/packages/web-archive-receipt.json) · [独立封存清单收据](results/packages/web-seal-receipt.json)
 
 解包的全部 105 个文件与构建时的清单和另一个 runner 的干净候选构建逐文件一致。树 SHA-256 为 `daeb059b8ab655f071276661111e19f6a3d2908b7c9e8f5f8ff95cde0b39a7b4`。实际入口 `assets/index-BFjkxuSi.js` 为 1,307,792 字节，SHA-256 为 `2b53ee22f454bd49cd17f9156668f48e39dc3605b913a2d1cc8b32164c3f4e64`。同一软件任务重建的基线也与正式主线工件 `15261239900` 的全部 105 个文件匹配。[候选清单](results/46151620589/raw/candidate-served-files.json) · [基线清单](results/46151620589/raw/base-served-files.json) · [正式基线收据](results/packages/official-base-web-archive-receipt.json)
+
+## Windows 短诊断输入
+
+仓库的 Windows 构建工作流直接在候选产品分支上运行，`expected_sha` 与检出的完整 SHA 相等。Windows x64 Node 24.22.3 完成锁定依赖的 Cargo 测试、隔离库官方包测试、Tauri/NSIS 构建和当前用户安装后的 WebView2 检查。GitHub 工件 `15265654820` 为 9,375,035 字节，ZIP SHA-256 为 `008a164ecd94893fce14945ef09107d3e527d70360dc6a3f3f468b9053c94575`。[官方 Windows 工作流运行](https://github.com/styayur/Skimmer-Scraper/actions/runs/46151280723) · [工作流步骤与 expected_sha](results/packages/windows-run.json) · [ZIP 收据](results/packages/windows-archive-receipt.json)
+
+| 文件 | 字节 | SHA-256 |
+| --- | ---: | --- |
+| x64 NSIS 安装器 | 8,599,221 | `8ad5d430d95883278bf289e02444a4dbc0972ee5202590741d906cb691a143a6` |
+| 安装后实际启动的 EXE，以及从安装器提取的便携 EXE | 18,225,664 | `07d2afc1ce3efeb4b5b55b63fc4dea5a2f8644456f2120036cb46ad66cb1df1c` |
+
+托管安装后的应用进入飞行并通过暂停与全屏往返验证，飞行与目录回执均记录零错误。用于硬件诊断的便携目录保留 18 个许可文件，逐文件指纹随交接单提供。[安装后飞行记录](results/packages/installed-smoke/desktop-smoke.json) · [安装后目录记录](results/packages/installed-smoke/desktop-partner-catalog.json) · [包内二进制指纹](results/packages/installed-smoke/hashes.json) · [便携目录收据](results/packages/windows-portable-receipt.json)
+
+## 硬件交接
+
+同一工作区的 `Skimmer-Scraper-artifacts/kinetic-qualification-011/paired-probe-be3440c-01/inputs.json` 遵循 `33c3162` 短诊断的输入结构。三组源码为历史 stock `991138b8`、正式基线 `67a56870` 和新候选 `be3440c6`。两份原始 ZIP、Web 目录、清单、便携客户端和精确路径已交给 Sartre。输入文件的 SHA-256 为 `041e214ffda0e45dc9c53deb8047960a98feb5393f207a58c11adcb03181ac12`。[机器可读交接单](results/packages/candidate-handoff.json) · [三组输入路径原件](results/packages/inputs.json)
+
+正式 `67a56870` 与 stock 的两次 Windows 配对结果保留原有判定，平均 FPS 按执行顺序分别为 +1.458% 和 −6.488%，反序一组未通过。此处测得的像素一致性、软件附件字节数和托管安装结果，供新候选的真实硬件短测使用。候选的硬件帧率与合并决定由这次短测另行记录。[原版 Radeon 780M 双顺序实测](https://github.com/styayur/Skimmer-Scraper/blob/b105773d653031a32c69fd81ae1e4e01ba8a6255/acceptance/foreground-qualification/release-67a5687/windows-adjacent-results.json)
