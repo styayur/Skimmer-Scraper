@@ -1,0 +1,832 @@
+{
+  "sourceCommit": "2636dcaa7a807c978d745938744dfcfa00758907",
+  "world": "city",
+  "platform": "windows",
+  "started": "2026-11-28T17:05:42.237Z",
+  "finished": "2026-11-28T17:22:10.005Z",
+  "status": "passed",
+  "enduranceQualified": true,
+  "identity": {
+    "build": {
+      "version": "0.11.0",
+      "sourceCommit": "2636dcaa7a807c978d745938744dfcfa00758907",
+      "sourceCommitTime": "2026-11-28T14:44:19Z",
+      "dirty": false,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/2636dcaa7a807c978d745938744dfcfa00758907",
+      "toolchain": {
+        "node": "v24.22.3",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "dpr": 1,
+    "buffer": [
+      1920,
+      1080
+    ],
+    "language": "en-US",
+    "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/2636dcaa7a807c978d745938744dfcfa00758907",
+    "entry": "assets/index-QwjNymNw.js",
+    "entrySha256": "d92a2564de90b1cb94ef41512d340f111675718b11d82d3e9ee03b63ea66b299",
+    "binarySha256": "977fad501c068f463ea6aa262a76398578797e3ff9014a58fa83c741009c01cb",
+    "browserVersion": "158.0.4370.45",
+    "profileVerified": true,
+    "webview2": "158.0.4370.45"
+  },
+  "runner": {
+    "files": {
+      "qualify-foreground.mjs": "358a61ce257563e2b59ad24ff428cf68a1a1ab52bf5ad1052a4df6b65f5de3fc",
+      "qualification/flight.mjs": "2a5873db4d3f9539050734d76e6db381bcc45d0d653c8238299f5a414c6380a1",
+      "qualification/native-boot.mjs": "b119950cd4e8e62b9cef1c397c3fb0b80ed992960b0f9e444e7658aa2085978f",
+      "qualification/verify-native-profile.ps1": "f0dd82c174a35149613b45900b4e3e5de173569f15fd7eee6919b9c2ec24d353",
+      "qualification/watch-window.py": "778a8ca02b264d2f1722c75ed7baa2a7898dfee00ed70d440ae128af15deb914",
+      "qualification/host_cpu.py": "5155688883f8e0f2b7d91fb3d551f3d86ebb535831131411ab8312c8d49591a9"
+    },
+    "sha256": "e58177268e754ce1648fa61342622fb3be82681128bd6c0204e91b660a652cee"
+  },
+  "focus": {
+    "samples": 9143,
+    "lost": false,
+    "acquisition": {
+      "attempts": 0,
+      "restored": false,
+      "targetInputAttached": false,
+      "accessibilityFocus": false,
+      "captionAction": "unneeded"
+    }
+  },
+  "route": "Sakura 12-second circuits with two scheduled Sky Inversions",
+  "quality": "high",
+  "seconds": 901,
+  "method": "Wall-clock foreground animation frames and shipping fixed steps. Scripted keyboard and repeatable approach poses.",
+  "settings": {
+    "mode": "free",
+    "shield": true,
+    "companions": 3,
+    "camera": "chase",
+    "aircraft": "procedural",
+    "worldMode": "stable",
+    "preset": "city",
+    "generator": 4,
+    "language": "en-US",
+    "musicEnabled": true,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "buffer": [
+      1920,
+      1080
+    ],
+    "dpr": 1,
+    "theme": "city",
+    "formation": "wedge",
+    "behavior": "formation",
+    "worldFingerprint": 53102820
+  },
+  "startSeed": 334458,
+  "startCrossings": 0,
+  "flightSeconds": 902.0499999993418,
+  "wallMs": 917774.5,
+  "frames": 97536,
+  "meanFps": 106.2778413272381,
+  "frameMs": {
+    "p50": 9.300000000046566,
+    "p95": 10.200000000000728,
+    "p99": 11.400000000023283,
+    "worst": 81.5
+  },
+  "bufferEntries": 74,
+  "bufferMs": 6101.299999952316,
+  "finalAgents": [
+    {
+      "id": 1,
+      "deployed": true,
+      "uncovered": false
+    },
+    {
+      "id": 2,
+      "deployed": true,
+      "uncovered": false
+    },
+    {
+      "id": 3,
+      "deployed": true,
+      "uncovered": false
+    }
+  ],
+  "finalWorldIndex": 2,
+  "finalPhase": "ASCENT",
+  "crossings": 2,
+  "error": null,
+  "scriptedCrossings": 2,
+  "naturalCrossings": 0,
+  "transitions": [
+    {
+      "before": {
+        "seed": 334458,
+        "index": 0,
+        "crossings": 0,
+        "epoch": 2,
+        "charges": 2,
+        "runTime": 303.9833333332212,
+        "phase": "ASCENT"
+      },
+      "after": {
+        "seed": 479568308,
+        "index": 1,
+        "crossings": 1,
+        "epoch": 3,
+        "charges": 2,
+        "phase": "ASCENT",
+        "release": {
+          "seed": 334458,
+          "bvhBefore": 33,
+          "bvhAfter": 0,
+          "dynamicBvhBefore": 8,
+          "dynamicBvhAfter": 0,
+          "rootChildrenAfter": 0,
+          "disposedGeometryCount": 19456
+        },
+        "deployed": 3,
+        "covered": 3,
+        "phases": [
+          "THRESHOLD",
+          "INVERSION",
+          "WORLD_SWAP",
+          "DIVE",
+          "RECOVERY",
+          "ASCENT"
+        ]
+      }
+    },
+    {
+      "before": {
+        "seed": 479568308,
+        "index": 1,
+        "crossings": 1,
+        "epoch": 3,
+        "charges": 2,
+        "runTime": 603.6999999996153,
+        "phase": "ASCENT"
+      },
+      "after": {
+        "seed": 501763084,
+        "index": 2,
+        "crossings": 2,
+        "epoch": 4,
+        "charges": 2,
+        "phase": "ASCENT",
+        "release": {
+          "seed": 479568308,
+          "bvhBefore": 33,
+          "bvhAfter": 0,
+          "dynamicBvhBefore": 8,
+          "dynamicBvhAfter": 0,
+          "rootChildrenAfter": 0,
+          "disposedGeometryCount": 18625
+        },
+        "deployed": 3,
+        "covered": 3,
+        "phases": [
+          "THRESHOLD",
+          "INVERSION",
+          "WORLD_SWAP",
+          "DIVE",
+          "RECOVERY",
+          "ASCENT"
+        ]
+      }
+    }
+  ],
+  "controlledRoute": {
+    "schedule": {
+      "inversions": [
+        300,
+        600
+      ],
+      "circuits": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        84,
+        96,
+        108,
+        120,
+        132,
+        144,
+        156,
+        168,
+        180,
+        192,
+        204,
+        216,
+        228,
+        240,
+        252,
+        264,
+        276,
+        288,
+        312,
+        324,
+        336,
+        348,
+        360,
+        372,
+        384,
+        396,
+        408,
+        420,
+        432,
+        444,
+        456,
+        468,
+        480,
+        492,
+        504,
+        516,
+        528,
+        540,
+        552,
+        564,
+        576,
+        588,
+        612,
+        624,
+        636,
+        648,
+        660,
+        672,
+        684,
+        696,
+        708,
+        720,
+        732,
+        744,
+        756,
+        768,
+        780,
+        792,
+        804,
+        816,
+        828,
+        840,
+        852,
+        864,
+        876,
+        888
+      ],
+      "seeds": [
+        334458,
+        479568308,
+        501763084
+      ]
+    },
+    "circuits": [
+      {
+        "scheduled": 12,
+        "observed": 12.074999999999823,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 24,
+        "observed": 24.116666666665807,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 36,
+        "observed": 36.04999999999847,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 48,
+        "observed": 48.02499999999779,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 60,
+        "observed": 60.983333333330386,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 72,
+        "observed": 72.91666666667268,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 84,
+        "observed": 84.85000000001551,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 96,
+        "observed": 96.82500000002504,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 108,
+        "observed": 108.76666666670121,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 120,
+        "observed": 120.70833333337738,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 132,
+        "observed": 132.64166666670818,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 144,
+        "observed": 144.57500000003066,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 156,
+        "observed": 156.55000000001976,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 168,
+        "observed": 168.50833333334222,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 180,
+        "observed": 180.4416666666647,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 192,
+        "observed": 192.39166666665383,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 204,
+        "observed": 204.33333333330964,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 216,
+        "observed": 216.29999999996542,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 228,
+        "observed": 228.24166666662123,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 240,
+        "observed": 240.208333333277,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 252,
+        "observed": 252.14999999993282,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 264,
+        "observed": 264.0833333332553,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 276,
+        "observed": 276.99999999991024,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 288,
+        "observed": 288.94166666656605,
+        "worldIndex": 0,
+        "seed": 334458
+      },
+      {
+        "scheduled": 312,
+        "observed": 312.0583333332117,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 324,
+        "observed": 324.07499999986743,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 336,
+        "observed": 336.0083333331899,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 348,
+        "observed": 348.9833333331781,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 360,
+        "observed": 360.89999999983394,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 372,
+        "observed": 372.84166666648974,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 384,
+        "observed": 384.7666666664789,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 396,
+        "observed": 396.71666666646803,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 408,
+        "observed": 408.6833333331238,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 420,
+        "observed": 420.63333333311294,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 432,
+        "observed": 432.5583333331021,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 444,
+        "observed": 444.4999999997579,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 456,
+        "observed": 456.4416666664137,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 468,
+        "observed": 468.4166666664028,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 480,
+        "observed": 480.33333333305865,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 492,
+        "observed": 492.2583333330478,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 504,
+        "observed": 504.1666666663703,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 516,
+        "observed": 516.0999999996928,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 528,
+        "observed": 528.0666666663486,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 540,
+        "observed": 540.9916666663369,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 552,
+        "observed": 552.941666666326,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 564,
+        "observed": 564.8833333329818,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 576,
+        "observed": 576.808333332971,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 588,
+        "observed": 588.7666666662934,
+        "worldIndex": 1,
+        "seed": 479568308
+      },
+      {
+        "scheduled": 612,
+        "observed": 612.8583333329382,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 624,
+        "observed": 624.8749999995939,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 636,
+        "observed": 637.8083333329155,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 648,
+        "observed": 648.7249999995722,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 660,
+        "observed": 660.666666666228,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 672,
+        "observed": 672.5999999995505,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 684,
+        "observed": 684.5249999995397,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 696,
+        "observed": 696.4583333328621,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 708,
+        "observed": 708.4166666661846,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 720,
+        "observed": 720.3416666661738,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 732,
+        "observed": 732.2999999994962,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 744,
+        "observed": 744.241666666152,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 756,
+        "observed": 756.1583333328078,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 768,
+        "observed": 768.1416666661303,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 780,
+        "observed": 780.0999999994527,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 792,
+        "observed": 792.0249999994419,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 804,
+        "observed": 804.9583333327635,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 816,
+        "observed": 816.8916666660859,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 828,
+        "observed": 828.8749999994084,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 840,
+        "observed": 840.8083333327309,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 852,
+        "observed": 852.7416666660533,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 864,
+        "observed": 864.6499999993758,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 876,
+        "observed": 876.5916666660316,
+        "worldIndex": 2,
+        "seed": 501763084
+      },
+      {
+        "scheduled": 888,
+        "observed": 888.5833333326874,
+        "worldIndex": 2,
+        "seed": 501763084
+      }
+    ]
+  },
+  "measuredStartedUtc": "2026-11-28T17:06:51.314Z",
+  "measuredFinishedUtc": "2026-11-28T17:22:09.947Z",
+  "rendererThreadCpu": {
+    "timeDomain": "threadTicks",
+    "available": true,
+    "seconds": {
+      "ThreadTime": 509.42996100000005,
+      "TaskDuration": 505.38415399999997,
+      "ScriptDuration": 402.64377,
+      "LayoutDuration": 0.196991,
+      "RecalcStyleDuration": 1.868572
+    }
+  },
+  "resources": {
+    "loadedChunks": {
+      "min": 13,
+      "max": 36,
+      "last": 36
+    },
+    "activeChunks": {
+      "min": 13,
+      "max": 36,
+      "last": 36
+    },
+    "maxLoadedChunks": {
+      "min": 41,
+      "max": 41,
+      "last": 41
+    },
+    "bvh": {
+      "min": 13,
+      "max": 36,
+      "last": 36
+    },
+    "dynamic": {
+      "min": 8,
+      "max": 8,
+      "last": 8
+    },
+    "collisionTriangles": {
+      "min": 71112,
+      "max": 210552,
+      "last": 167968
+    },
+    "geometries": {
+      "min": 181,
+      "max": 481,
+      "last": 453
+    },
+    "textures": {
+      "min": 22,
+      "max": 24,
+      "last": 24
+    },
+    "renderObjects": {
+      "min": 168,
+      "max": 476,
+      "last": 461
+    },
+    "residentGeometry": {
+      "min": 10949976,
+      "max": 35916828,
+      "last": 32560368
+    },
+    "triangles": {
+      "min": 66852,
+      "max": 547008,
+      "last": 394948
+    },
+    "calls": {
+      "min": 85,
+      "max": 593,
+      "last": 478
+    },
+    "gpuMs": {
+      "min": 4.14836,
+      "max": 10.63274,
+      "last": 6.14912
+    },
+    "heap": {
+      "min": 32845574,
+      "max": 144234559,
+      "last": 59060669
+    },
+    "disposedGeometry": {
+      "min": 0,
+      "max": 19014,
+      "last": 17819
+    }
+  },
+  "idleCpu": {
+    "count": 60,
+    "medianPercent": 4.187437686939177,
+    "p95Percent": 9.523809523809524
+  },
+  "measuredCpu": {
+    "count": 914,
+    "medianPercent": 12.074001947419665,
+    "p95Percent": 18.76208897485493
+  },
+  "sampleCount": 914,
+  "musicPlayingSamples": 906,
+  "rawSha256": "ce936e438ef3b704345b40c04cc7225a9bec0b20ada836e8e7ea3665b8c46e60"
+}

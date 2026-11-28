@@ -1,0 +1,318 @@
+{
+  "sourceCommit": "2636dcaa7a807c978d745938744dfcfa00758907",
+  "world": "kinetic-city",
+  "platform": "web",
+  "started": "2026-11-28T16:36:06.162Z",
+  "finished": "2026-11-28T16:39:42.870Z",
+  "status": "passed",
+  "enduranceQualified": false,
+  "identity": {
+    "build": {
+      "version": "0.11.0",
+      "sourceCommit": "2636dcaa7a807c978d745938744dfcfa00758907",
+      "sourceCommitTime": "2026-11-28T14:44:19Z",
+      "dirty": false,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/2636dcaa7a807c978d745938744dfcfa00758907",
+      "toolchain": {
+        "node": "v24.22.3",
+        "platform": "linux",
+        "architecture": "x64"
+      }
+    },
+    "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "dpr": 1,
+    "buffer": [
+      1920,
+      1080
+    ],
+    "language": "en-US",
+    "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/2636dcaa7a807c978d745938744dfcfa00758907",
+    "entry": "assets/index-Bi3uLL--.js",
+    "entrySha256": "d801b2b027fd9bbfbe954f163d138a402d75fcd05446a986430c200fb2c72c98",
+    "edgeSha256": "7b8f341751a1b3ccf73858cf5a5813616976b849748ea3ac6fc796cd93516c0f",
+    "browserVersion": "158.0.4370.45",
+    "profileVerified": true
+  },
+  "focus": {
+    "samples": 2096,
+    "lost": false,
+    "acquisition": {
+      "attempts": 3,
+      "restored": true,
+      "targetInputAttached": true,
+      "accessibilityFocus": false,
+      "captionAction": "clicked verified QA caption"
+    }
+  },
+  "route": "Kinetic City boosted traversal with two scripted Sky Inversions",
+  "quality": "high",
+  "seconds": 180,
+  "method": "Wall-clock foreground animation frames and shipping fixed steps. Scripted keyboard and repeatable approach poses.",
+  "settings": {
+    "mode": "free",
+    "shield": true,
+    "companions": 3,
+    "camera": "chase",
+    "aircraft": "procedural",
+    "worldMode": "stable",
+    "preset": "city",
+    "generator": 4,
+    "language": "en-US",
+    "musicEnabled": true,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "buffer": [
+      1920,
+      1080
+    ],
+    "dpr": 1
+  },
+  "kineticStart": {
+    "selectedTheme": "kinetic-city",
+    "fingerprint": 603677033
+  },
+  "startSeed": 334458,
+  "startCrossings": 0,
+  "flightSeconds": 180.36666666666412,
+  "wallMs": 210120.90000000596,
+  "frames": 22671,
+  "meanFps": 107.90303719134025,
+  "frameMs": {
+    "p50": 8.300000000017462,
+    "p95": 16.69999999999709,
+    "p99": 16.80000000000291,
+    "worst": 116.79999999998836
+  },
+  "bufferEntries": 14,
+  "bufferMs": 762.7999999523163,
+  "finalAgents": [
+    {
+      "id": 1,
+      "deployed": true,
+      "uncovered": false
+    },
+    {
+      "id": 2,
+      "deployed": true,
+      "uncovered": false
+    },
+    {
+      "id": 3,
+      "deployed": true,
+      "uncovered": false
+    }
+  ],
+  "finalWorldIndex": 8,
+  "finalPhase": "ASCENT",
+  "crossings": 8,
+  "error": null,
+  "scriptedCrossings": 2,
+  "naturalCrossings": 6,
+  "transitions": [
+    {
+      "before": {
+        "seed": 501763084,
+        "index": 2,
+        "crossings": 2,
+        "epoch": 4,
+        "charges": 2,
+        "runTime": 64.56666666666412,
+        "phase": "ASCENT"
+      },
+      "after": {
+        "seed": 3038270385,
+        "index": 3,
+        "crossings": 3,
+        "epoch": 5,
+        "charges": 2,
+        "phase": "ASCENT",
+        "release": {
+          "seed": 501763084,
+          "bvhBefore": 33,
+          "bvhAfter": 0,
+          "dynamicBvhBefore": 0,
+          "dynamicBvhAfter": 0,
+          "rootChildrenAfter": 0,
+          "disposedGeometryCount": 748
+        },
+        "deployed": 3,
+        "covered": 3,
+        "phases": [
+          "THRESHOLD",
+          "INVERSION",
+          "WORLD_SWAP",
+          "DIVE",
+          "RECOVERY",
+          "ASCENT"
+        ]
+      }
+    },
+    {
+      "before": {
+        "seed": 4293657168,
+        "index": 4,
+        "crossings": 4,
+        "epoch": 6,
+        "charges": 2,
+        "runTime": 124.75833333337869,
+        "phase": "ASCENT"
+      },
+      "after": {
+        "seed": 3090090432,
+        "index": 5,
+        "crossings": 5,
+        "epoch": 7,
+        "charges": 2,
+        "phase": "ASCENT",
+        "release": {
+          "seed": 4293657168,
+          "bvhBefore": 32,
+          "bvhAfter": 0,
+          "dynamicBvhBefore": 0,
+          "dynamicBvhAfter": 0,
+          "rootChildrenAfter": 0,
+          "disposedGeometryCount": 257
+        },
+        "deployed": 3,
+        "covered": 3,
+        "phases": [
+          "THRESHOLD",
+          "INVERSION",
+          "WORLD_SWAP",
+          "DIVE",
+          "RECOVERY",
+          "ASCENT"
+        ]
+      }
+    }
+  ],
+  "measuredStartedUtc": "2026-11-28T16:36:12.396Z",
+  "measuredFinishedUtc": "2026-11-28T16:39:42.851Z",
+  "resources": {
+    "loadedChunks": {
+      "min": 19,
+      "max": 36,
+      "last": 33
+    },
+    "activeChunks": {
+      "min": 19,
+      "max": 36,
+      "last": 33
+    },
+    "maxLoadedChunks": {
+      "min": 41,
+      "max": 41,
+      "last": 41
+    },
+    "bvh": {
+      "min": 19,
+      "max": 36,
+      "last": 33
+    },
+    "dynamic": {
+      "min": 0,
+      "max": 0,
+      "last": 0
+    },
+    "collisionTriangles": {
+      "min": 44186,
+      "max": 102244,
+      "last": 89346
+    },
+    "geometries": {
+      "min": 40,
+      "max": 107,
+      "last": 100
+    },
+    "textures": {
+      "min": 18,
+      "max": 18,
+      "last": 18
+    },
+    "renderObjects": {
+      "min": 49,
+      "max": 103,
+      "last": 94
+    },
+    "residentGeometry": {
+      "min": 7801824,
+      "max": 18004848,
+      "last": 15455400
+    },
+    "triangles": {
+      "min": 11792,
+      "max": 206648,
+      "last": 149720
+    },
+    "calls": {
+      "min": 52,
+      "max": 158,
+      "last": 128
+    },
+    "gpuMs": {
+      "min": 3.8714,
+      "max": 13.62172,
+      "last": 5.76776
+    },
+    "heap": {
+      "min": 29403198,
+      "max": 102518379,
+      "last": 50499112
+    },
+    "disposedGeometry": {
+      "min": 0,
+      "max": 946,
+      "last": 351
+    },
+    "generatedTotal": {
+      "min": 19,
+      "max": 288,
+      "last": 127
+    },
+    "retiredTotal": {
+      "min": 0,
+      "max": 255,
+      "last": 94
+    },
+    "rebaseCount": {
+      "min": 0,
+      "max": 0,
+      "last": 0
+    },
+    "missionRecords": {
+      "min": 0,
+      "max": 0,
+      "last": 0
+    },
+    "runningMissionTargets": {
+      "min": 0,
+      "max": 0,
+      "last": 0
+    },
+    "staleMissionTargets": {
+      "min": 0,
+      "max": 0,
+      "last": 0
+    },
+    "queuedSpeech": {
+      "min": 0,
+      "max": 0,
+      "last": 0
+    },
+    "playbackEvents": {
+      "min": 2,
+      "max": 32,
+      "last": 32
+    }
+  },
+  "sampleCount": 210,
+  "musicPlayingSamples": 210,
+  "rawSha256": "a1261a03d0dc50b061e057b76ab2c770482fc4a0e941f6d630627d91e1ca38ed"
+}

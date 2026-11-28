@@ -1,0 +1,97 @@
+{
+  "source": "2636dcaa7a807c978d745938744dfcfa00758907",
+  "gitTree": "bfaa43091b4ca4c26b6b50c9d1e490dd0e1cbd93",
+  "verifiedUtc": "2026-11-28T14:59:53.245Z",
+  "stock": {
+    "source": "991138b8c67c188bd47731d6c193142750225818",
+    "version": "0.10.0",
+    "web": {
+      "count": 101,
+      "tree": "919838c4a88b011ce47b22b81b9312eb89ca2f5451df953c46aa63ffd231c955"
+    },
+    "exeSha256": "63f9652666533a9ccb736fc1cf7c73e9be7fc8837fed9162d39d9e6f146adaec",
+    "exeBytes": 18189824
+  },
+  "web": {
+    "id": 15267273616,
+    "run": 46156195974,
+    "name": "release-web-2636dcaa7a807c978d745938744dfcfa00758907",
+    "head": "2636dcaa7a807c978d745938744dfcfa00758907",
+    "workflow": "CI",
+    "event": "push",
+    "runUrl": "https://github.com/styayur/Skimmer-Scraper/actions/runs/46156195974",
+    "sha256": "8b6904df9b4b5193d6b0f1409ce1f1011424243ffa49ec81d19bb9a465323b8e",
+    "bytes": 5579090,
+    "created": "2026-11-28T14:44:54Z",
+    "served": {
+      "count": 105,
+      "tree": "c65cf3973d807e43c526b1a1f5b4b0e8de23c6e7c69493483b09f0a439811bf7"
+    },
+    "metadata": {
+      "version": "0.11.0",
+      "sourceCommit": "2636dcaa7a807c978d745938744dfcfa00758907",
+      "sourceCommitTime": "2026-11-28T14:44:19Z",
+      "dirty": false,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/2636dcaa7a807c978d745938744dfcfa00758907",
+      "toolchain": {
+        "node": "v24.22.3",
+        "platform": "linux",
+        "architecture": "x64"
+      }
+    }
+  },
+  "windows": {
+    "id": 15268396199,
+    "run": 46156290478,
+    "name": "windows-x64-2636dcaa7a807c978d745938744dfcfa00758907",
+    "head": "2636dcaa7a807c978d745938744dfcfa00758907",
+    "workflow": "Windows desktop",
+    "event": "workflow_dispatch",
+    "runUrl": "https://github.com/styayur/Skimmer-Scraper/actions/runs/46156290478",
+    "sha256": "b71b4b6b5c9db09bce268a48c80e87a88bc454bda049fb19899243040581d66e",
+    "bytes": 9392587,
+    "created": "2026-11-28T14:55:45Z",
+    "metadata": {
+      "version": "0.11.0",
+      "sourceCommit": "2636dcaa7a807c978d745938744dfcfa00758907",
+      "sourceCommitTime": "2026-11-28T14:44:19Z",
+      "dirty": false,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/2636dcaa7a807c978d745938744dfcfa00758907",
+      "toolchain": {
+        "node": "v24.22.3",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "exeSha256": "977fad501c068f463ea6aa262a76398578797e3ff9014a58fa83c741009c01cb",
+    "exeBytes": 18226688,
+    "installerSha256": "7552773bef44263f1f6ac85738a34a751ab0ac38133f60f01947291c297f6c7a",
+    "installerBytes": 8600999,
+    "hostedInstalledExeSha256": "977fad501c068f463ea6aa262a76398578797e3ff9014a58fa83c741009c01cb",
+    "smokeErrors": [],
+    "smokeSha256": "48cbd66c9c1e92dc828956a5cc4ac5b93d1c68dc0a822cc1a7ffda07f46fddf1",
+    "licenceFileCount": 18
+  },
+  "renderer": {
+    "edgeVersion": "158.0.4370.45",
+    "edgeSha256": "7b8f341751a1b3ccf73858cf5a5813616976b849748ea3ac6fc796cd93516c0f"
+  },
+  "runner": {
+    "files": {
+      "qualify-foreground.mjs": "358a61ce257563e2b59ad24ff428cf68a1a1ab52bf5ad1052a4df6b65f5de3fc",
+      "qualification/flight.mjs": "2a5873db4d3f9539050734d76e6db381bcc45d0d653c8238299f5a414c6380a1",
+      "qualification/native-boot.mjs": "b119950cd4e8e62b9cef1c397c3fb0b80ed992960b0f9e444e7658aa2085978f",
+      "qualification/verify-native-profile.ps1": "f0dd82c174a35149613b45900b4e3e5de173569f15fd7eee6919b9c2ec24d353",
+      "qualification/watch-window.py": "778a8ca02b264d2f1722c75ed7baa2a7898dfee00ed70d440ae128af15deb914",
+      "qualification/host_cpu.py": "5155688883f8e0f2b7d91fb3d551f3d86ebb535831131411ab8312c8d49591a9"
+    },
+    "sha256": "e58177268e754ce1648fa61342622fb3be82681128bd6c0204e91b660a652cee"
+  },
+  "sensor": {
+    "sha256": "71939c3577dc781724347d24273c9e75aa51df7c849fc27239cf5370708edabc",
+    "adapter": "780M",
+    "intervalMs": 2000,
+    "sakuraSlots": 500,
+    "kineticSlots": 120
+  }
+}

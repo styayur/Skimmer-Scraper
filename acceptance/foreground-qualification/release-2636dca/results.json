@@ -1,0 +1,287 @@
+{
+  "source": "2636dcaa7a807c978d745938744dfcfa00758907",
+  "sourceTree": "bfaa43091b4ca4c26b6b50c9d1e490dd0e1cbd93",
+  "baseline": "991138b8c67c188bd47731d6c193142750225818",
+  "evidenceBranch": "codex/kinetic-qualification",
+  "registrationCommit": "2282f4cc817867e551050da3d03220ea5d7ed433",
+  "registeredUtc": "2026-11-28T14:48:18.097Z",
+  "firstMeasuredUtc": "2026-11-28T15:22:49.774Z",
+  "lastMeasuredUtc": "2026-11-28T17:59:13.584Z",
+  "allGameClientsExitedUtc": "2026-11-28T17:59:15.642Z",
+  "foregroundReleasedUtc": "2026-11-28T18:00:27.960Z",
+  "inputs": "inputs.json",
+  "protocol": "protocol.json",
+  "limits": {
+    "minimumMeanFpsRatio": 0.95,
+    "maximumP95Ratio": 1.1
+  },
+  "rawLedger": "original-ledger.json",
+  "attempts": "attempts.json",
+  "completedEnduranceFlights": 8,
+  "completedBudgetFlights": 2,
+  "wholeMachineCpuAdmissionsRejectedBeforeMeasurement": 5,
+  "replacements": 0,
+  "platforms": [
+    {
+      "platform": "web",
+      "requiredOrders": 2,
+      "validOrders": 2,
+      "meanFpsGate": "passed",
+      "p95FrameTimeGate": "passed",
+      "overall": "passed",
+      "geometricMeanFpsChangePercent": 0.4158605685456118,
+      "geometricMeanP95ChangePercent": 0.30075255846968574,
+      "blocks": [
+        {
+          "period": 1,
+          "block": 1,
+          "order": [
+            "stock",
+            "final"
+          ],
+          "measuredGapSeconds": 193.938,
+          "stockFps": 103.2128906409859,
+          "mainFps": 108.07016947678324,
+          "stockP95Ms": 16.700000000004366,
+          "mainP95Ms": 16.699999999953434,
+          "fpsChangePercent": 4.7060777056354475,
+          "p95ChangePercent": -3.049782648645305e-10,
+          "limits": {
+            "fpsPassed": true,
+            "p95Passed": true
+          },
+          "stockScriptMsPerFrame": 4.1006732977980835,
+          "mainScriptMsPerFrame": 4.18259765979319,
+          "stockMedianGpuMs": 6.25628,
+          "mainMedianGpuMs": 6.18112,
+          "matchedDrawGroups": 293,
+          "medianMatchedGpuTimeRatio": 0.9889252738826281,
+          "stockTotalCpu": {
+            "count": 912,
+            "medianPercent": 13.26829268292683,
+            "p95Percent": 20.853540252182345
+          },
+          "mainTotalCpu": {
+            "count": 915,
+            "medianPercent": 13.463414634146343,
+            "p95Percent": 21.844660194174757
+          },
+          "rawComparison": "pairs/period-1-web.json"
+        },
+        {
+          "period": 2,
+          "block": 2,
+          "order": [
+            "final",
+            "stock"
+          ],
+          "measuredGapSeconds": 193.414,
+          "stockFps": 112.214506088708,
+          "mainFps": 108.06417447002568,
+          "stockP95Ms": 16.600000000002183,
+          "mainP95Ms": 16.699999999953434,
+          "fpsChangePercent": -3.698569608639901,
+          "p95ChangePercent": 0.6024096382604593,
+          "limits": {
+            "fpsPassed": true,
+            "p95Passed": true
+          },
+          "stockScriptMsPerFrame": 4.51888319359571,
+          "mainScriptMsPerFrame": 4.086593669647989,
+          "stockMedianGpuMs": 5.6206,
+          "mainMedianGpuMs": 6.08992,
+          "matchedDrawGroups": 295,
+          "medianMatchedGpuTimeRatio": 1.0801648909000656,
+          "stockTotalCpu": {
+            "count": 913,
+            "medianPercent": 14.50827653359299,
+            "p95Percent": 21.073170731707314
+          },
+          "mainTotalCpu": {
+            "count": 914,
+            "medianPercent": 12.696850393700787,
+            "p95Percent": 19.144800777453842
+          },
+          "rawComparison": "pairs/period-2-web.json"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "requiredOrders": 2,
+      "validOrders": 2,
+      "meanFpsGate": "passed",
+      "p95FrameTimeGate": "passed",
+      "overall": "passed",
+      "geometricMeanFpsChangePercent": 3.0910093504324276,
+      "geometricMeanP95ChangePercent": -2.8395157731771814,
+      "blocks": [
+        {
+          "period": 1,
+          "block": 2,
+          "order": [
+            "final",
+            "stock"
+          ],
+          "measuredGapSeconds": 195.708,
+          "stockFps": 100.59352372910305,
+          "mainFps": 106.3155511795236,
+          "stockP95Ms": 10.699999999953434,
+          "mainP95Ms": 10.200000000011642,
+          "fpsChangePercent": 5.688266240508555,
+          "p95ChangePercent": -4.672897195738024,
+          "limits": {
+            "fpsPassed": true,
+            "p95Passed": true
+          },
+          "stockScriptMsPerFrame": 4.1576205553325165,
+          "mainScriptMsPerFrame": 4.089130966287529,
+          "stockMedianGpuMs": 6.39004,
+          "mainMedianGpuMs": 5.94492,
+          "matchedDrawGroups": 269,
+          "medianMatchedGpuTimeRatio": 0.9339262359403611,
+          "stockTotalCpu": {
+            "count": 912,
+            "medianPercent": 12.524271844660195,
+            "p95Percent": 18.611378977820635
+          },
+          "mainTotalCpu": {
+            "count": 914,
+            "medianPercent": 12.159533073929962,
+            "p95Percent": 18.365384615384617
+          },
+          "rawComparison": "pairs/period-1-windows.json"
+        },
+        {
+          "period": 2,
+          "block": 1,
+          "order": [
+            "stock",
+            "final"
+          ],
+          "measuredGapSeconds": 194.398,
+          "stockFps": 105.68854393049543,
+          "mainFps": 106.2778413272381,
+          "stockP95Ms": 10.299999999988358,
+          "mainP95Ms": 10.200000000000728,
+          "fpsChangePercent": 0.5575792558275783,
+          "p95ChangePercent": -0.9708737862887729,
+          "limits": {
+            "fpsPassed": true,
+            "p95Passed": true
+          },
+          "stockScriptMsPerFrame": 4.411534345707561,
+          "mainScriptMsPerFrame": 4.128155450295276,
+          "stockMedianGpuMs": 5.94004,
+          "mainMedianGpuMs": 6.12404,
+          "matchedDrawGroups": 259,
+          "medianMatchedGpuTimeRatio": 1.0316286142673403,
+          "stockTotalCpu": {
+            "count": 913,
+            "medianPercent": 13.326848249027234,
+            "p95Percent": 20.077220077220083
+          },
+          "mainTotalCpu": {
+            "count": 914,
+            "medianPercent": 12.074001947419665,
+            "p95Percent": 18.76208897485493
+          },
+          "rawComparison": "pairs/period-2-windows.json"
+        }
+      ]
+    }
+  ],
+  "allSakuraOrdersPassed": true,
+  "kinetic": {
+    "passed": true,
+    "bothStartFingerprintsEqual": true,
+    "protocol": "kinetic-protocol.json",
+    "replay": "kinetic/comparison.json",
+    "flights": [
+      {
+        "platform": "web",
+        "attempt": "kinetic-web-a1",
+        "source": "2636dcaa7a807c978d745938744dfcfa00758907",
+        "frames": 22671,
+        "wallSeconds": 210.12090000000597,
+        "simulationSeconds": 180.36666666666412,
+        "meanFps": 107.90303719134025,
+        "p95Ms": 16.69999999999709,
+        "initialFingerprint": 603677033,
+        "quality": "high",
+        "companions": 3,
+        "foregroundChecks": 2096,
+        "scriptedInversions": 2,
+        "naturalInversions": 6,
+        "peakResidentChunks": 36,
+        "limit": 41,
+        "peakRetiredTotal": 255,
+        "peakMissionRecords": 0,
+        "peakRunningMissionTargets": 0,
+        "peakStaleMissionTargets": 0,
+        "peakQueuedSpeech": 0,
+        "peakPlaybackEvents": 32,
+        "rawFileSha256": "a1261a03d0dc50b061e057b76ab2c770482fc4a0e941f6d630627d91e1ca38ed"
+      },
+      {
+        "platform": "windows",
+        "attempt": "kinetic-windows-a1",
+        "source": "2636dcaa7a807c978d745938744dfcfa00758907",
+        "frames": 24256,
+        "wallSeconds": 225.1945,
+        "simulationSeconds": 180.67499999999777,
+        "meanFps": 107.71817415563453,
+        "p95Ms": 11,
+        "initialFingerprint": 603677033,
+        "quality": "high",
+        "companions": 3,
+        "foregroundChecks": 2245,
+        "scriptedInversions": 2,
+        "naturalInversions": 10,
+        "peakResidentChunks": 36,
+        "limit": 41,
+        "peakRetiredTotal": 118,
+        "peakMissionRecords": 0,
+        "peakRunningMissionTargets": 0,
+        "peakStaleMissionTargets": 0,
+        "peakQueuedSpeech": 0,
+        "peakPlaybackEvents": 32,
+        "rawFileSha256": "a8d8945f8d1bcdc385c9906d9de8cc384b320777eff912d7df199faaf18d43d4"
+      }
+    ]
+  },
+  "adlx": {
+    "sha256": "71939c3577dc781724347d24273c9e75aa51df7c849fc27239cf5370708edabc",
+    "intervalMs": 2000,
+    "sakura": {
+      "raw": 4000,
+      "inside": 3673,
+      "before": 28,
+      "after": 299,
+      "straddles": 0,
+      "skipped": 0,
+      "nullOrErrorReadings": 0,
+      "report": "adlx/report.json"
+    },
+    "kinetic": {
+      "raw": 240,
+      "inside": 217,
+      "before": 4,
+      "after": 19,
+      "straddles": 0,
+      "skipped": 0,
+      "nullOrErrorReadings": 0,
+      "report": "kinetic/adlx/report.json"
+    }
+  },
+  "frames": {
+    "sakura": 780035,
+    "kinetic": 46927
+  },
+  "publicPagesEquality": {
+    "owner": "Integration maintainer",
+    "expectedFileCount": 105,
+    "expectedTreeSha256": "c65cf3973d807e43c526b1a1f5b4b0e8de23c6e7c69493483b09f0a439811bf7"
+  },
+  "foregroundChecks": 73113
+}
