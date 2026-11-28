@@ -85,9 +85,17 @@ jobs:
           "$RUNNER_TEMP/handoff-browser/bin/python" -m pip install --disable-pip-version-check playwright==1.63.0
           "$RUNNER_TEMP/handoff-browser/bin/python" -m playwright install --with-deps chromium
       - name: Fly from the public Inspector into the public game and reopen the exact layout
+        env:
+          DEBUG: pw:protocol
+          DEBUG_COLORS: '0'
         run: |
           "$RUNNER_TEMP/handoff-browser/bin/python" official/scripts/verify-partner-handoff.py \
-            "$PRODUCER_SHA" "$GAME_SHA" handoff-evidence/public
+            "$PRODUCER_SHA" "$GAME_SHA" handoff-evidence/public 2> "$RUNNER_TEMP/handoff-protocol.log"
+      - name: Preserve public response headers
+        if: ${{ !cancelled() && hashFiles('handoff-evidence/provenance.json') != '' }}
+        run: |
+          python3 acceptance/joint-flight/topogenesis/public-handoff/capture-headers.py \
+            "$RUNNER_TEMP/handoff-protocol.log" handoff-evidence
       - name: Verify the four public-site outputs
         run: |
           "$RUNNER_TEMP/handoff-browser/bin/python" - <<'PY'
