@@ -1,0 +1,40 @@
+name: Stage the unpublished indexed combination
+on:
+  push:
+    branches: [codex/sakura-index-evidence]
+    paths: ['.github/workflows/sakura-index-stage.yml']
+permissions: {contents: read}
+env:
+  EXPECTED_SHA: fa5c71467cb5ee9baae0389e1b0031374509cf80
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: fa5c71467cb5ee9baae0389e1b0031374509cf80
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: 24.22.3, cache: npm}
+      - name: Verify the unpublished source tree and both components
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$(git rev-parse HEAD^)" = be3440c6476d3184c51c5c7569993b811a5a0945
+          test "$(git rev-parse 'HEAD^{tree}')" = bfaa43091b4ca4c26b6b50c9d1e490dd0e1cbd93
+          test "$(git rev-parse HEAD:src/render/GameRenderer.ts)" = 979ee8dda65f2421f2ed90620b745d4e357b4743
+          test "$(git rev-parse HEAD:src/world/indexCityDraw.ts)" = 62dfa334fc7d8a56106a1b243d5806ed163cbc4c
+          test -z "$(git status --porcelain)"
+      - run: npm ci
+      - run: npm run build
+      - name: Seal independent copies of the static site
+        run: |
+          jq -e --arg sha "$EXPECTED_SHA" '.sourceCommit == $sha and .dirty == false and .toolchain.platform == "linux" and .toolchain.node == "v24.22.3"' dist/build-info.json
+          node scripts/qualification/dist-manifest.mjs --record dist "$EXPECTED_SHA" "$RUNNER_TEMP/served-files.json"
+          node scripts/qualification/dist-manifest.mjs --verify dist "$EXPECTED_SHA" "$RUNNER_TEMP/served-files.json"
+          jq -e '(.files|length)==105' "$RUNNER_TEMP/served-files.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: {name: paired-probe-web-fa5c71467cb5ee9baae0389e1b0031374509cf80, path: dist/, include-hidden-files: true, if-no-files-found: error}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: {name: indexed-combined-web-seal-fa5c71467cb5ee9baae0389e1b0031374509cf80, path: '${{ runner.temp }}/served-files.json', if-no-files-found: error}
