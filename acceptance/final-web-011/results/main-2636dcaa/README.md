@@ -80,7 +80,7 @@ must-succeed 为 10/10，must-reject 为 5/5，may-reject 为 18/19。矩阵共 
 
 归档下载后，又由 V2Wpro v0.4 的原版读取器核对全部五份报告的入口、世界指纹、结果、护盾和距离。[生产方完整读回](shipped/producer-readback.json)
 
-同一产物的三个预登记手动入口另有独立结果，单独计数。[定向重播收据](https://github.com/styayur/Skimmer-Scraper/blob/84025e5915b0912d30a1d0b6e65f7c32dfbcdbd9/acceptance/shipped-approaches-011/results/46156541663/README.md)
+同一产物的三个预登记手动入口另有独立结果，单独计数。[定向重播收据](https://github.com/styayur/Skimmer-Scraper/blob/83543afbb4eb917dfd08984b434411cace7aa8a8/acceptance/shipped-approaches-011/results/46156541663/README.md)
 
 ## 测量范围
 
