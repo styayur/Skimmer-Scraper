@@ -1,0 +1,2041 @@
+{
+  "source": "fa5c71467cb5ee9baae0389e1b0031374509cf80",
+  "browser": "159.0.8154.6",
+  "data": [
+    {
+      "world": {
+        "index": 0,
+        "mode": "stable",
+        "seed": 334458
+      },
+      "save": {
+        "pilot": "{\n  \"format\": \"skimmer-pilot\",\n  \"schema\": 1,\n  \"records\": {\n    \"skimmer-scraper.best.v2:stable:city:gen4:334458\": \"123.25\"\n  }\n}",
+        "journal": "{\"version\":1,\"enabled\":true,\"shareWithModel\":false,\"retentionDays\":30,\"capacity\":64,\"entries\":[{\"id\":\"62b505da-3151-4398-9845-32ce29af0f24\",\"at\":1700000000000,\"world\":{\"realm\":\"city\",\"seed\":334458,\"fingerprint\":53102820},\"event\":\"visit\",\"agent\":0,\"detail\":\"visit\"}]}",
+        "pilotSha256": "1807c308655f0197951e6b737d03dff7a7c07bf21b67ef28bde617c8a80c3866",
+        "journalSha256": "2aab775137374a3a9081af0b5d61214daa43737fce1535f65ed7425d1ea652e8",
+        "fingerprint": 53102820,
+        "scoreKey": "skimmer-scraper.best.v2:stable:city:gen4:334458",
+        "freeScoreKey": "skimmer-scraper.best.v2:stable:city:gen4:334458:free:grace5:solo",
+        "share": "https://example.invalid/?seed=334458&world=stable&gen=4",
+        "visit": {
+          "realm": "city",
+          "seed": 334458,
+          "fingerprint": 53102820
+        }
+      },
+      "cases": [
+        {
+          "request": {
+            "chunkX": 0,
+            "chunkZ": 0,
+            "revision": 0
+          },
+          "identity": {
+            "key": "chunk:0:0:r0",
+            "origin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "fingerprint": 1535092313,
+            "stats": {
+              "buildings": 4,
+              "bridges": 8,
+              "islands": 0,
+              "collisionTriangles": 6260,
+              "renderTriangles": 7180
+            },
+            "bounds": [
+              [
+                -3.8125,
+                -0.000001383945345878601,
+                -3.8125
+              ],
+              [
+                222.75,
+                165.43609619140625,
+                222.75
+              ]
+            ],
+            "collision": {
+              "raw": "0db19c4b0e68654e15bdb09cf7ed352c980ad93b8412b9053c72f9c48584ce1c",
+              "roots": [
+                "1cc752afdb08c20c8c483d349f04f2121689ed4b8a5d90d33b0684a87a557231"
+              ],
+              "index": "b8255eec4797e5d20af80ae3d755fc65e3e09678081f305cfa762cb004675aa1",
+              "probes": [
+                [
+                  0,
+                  0,
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  926,
+                  25.05923047436141,
+                  [
+                    9.25,
+                    109,
+                    56.04999923706055
+                  ]
+                ],
+                [
+                  5456,
+                  14.997269887530981,
+                  [
+                    202.00291298960562,
+                    25.925937309638144,
+                    145
+                  ]
+                ],
+                [
+                  1637,
+                  221.44271566218836,
+                  [
+                    106.1875,
+                    164.47146606445312,
+                    76.08333587646484
+                  ]
+                ]
+              ]
+            },
+            "orderedMeshes": "0a4ab36ec434b4f40abc38bcd576e4f664b5ed9f0608195e35bfb6972a3564cc"
+          },
+          "indexed": [
+            [
+              "chunk:0:0:r0-ground",
+              "Uint16Array",
+              432
+            ],
+            [
+              "chunk:0:0:r0-teal",
+              "Uint16Array",
+              240
+            ],
+            [
+              "chunk:0:0:r0-rose",
+              "Uint16Array",
+              2376
+            ],
+            [
+              "chunk:0:0:r0-shellIvory",
+              "Uint16Array",
+              18528
+            ],
+            [
+              "chunk:0:0:r0-windowWarm",
+              "Uint16Array",
+              888
+            ],
+            [
+              "chunk:0:0:r0-glass",
+              "Uint16Array",
+              3456
+            ],
+            [
+              "chunk:0:0:r0-wood",
+              "Uint16Array",
+              288
+            ],
+            [
+              "chunk:0:0:r0-blossom",
+              "Uint16Array",
+              1728
+            ],
+            [
+              "chunk:0:0:r0-bridge",
+              "Uint16Array",
+              15144
+            ],
+            [
+              "chunk:0:0:r0-structural-shadows",
+              "Uint16Array",
+              33672
+            ]
+          ],
+          "transfer": {
+            "key": "chunk:0:0:r0",
+            "expected": 41,
+            "listed": 41,
+            "renderIndices": 10,
+            "renderIndexBytes": 76752,
+            "bvhRoots": 1,
+            "bvhIndexBytes": 37560,
+            "listedEveryBuffer": true,
+            "nonempty": true,
+            "detached": 41
+          },
+          "sourceChecks": [
+            "worker",
+            "unavailable",
+            "inline",
+            "startup"
+          ]
+        },
+        {
+          "request": {
+            "chunkX": 2,
+            "chunkZ": -1,
+            "revision": 0
+          },
+          "identity": {
+            "key": "chunk:2:-1:r0",
+            "origin": {
+              "x": 440,
+              "y": 0,
+              "z": -220
+            },
+            "fingerprint": 225049297,
+            "stats": {
+              "buildings": 9,
+              "bridges": 0,
+              "islands": 0,
+              "collisionTriangles": 3304,
+              "renderTriangles": 4368
+            },
+            "bounds": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                220,
+                175.39892578125,
+                220
+              ]
+            ],
+            "collision": {
+              "raw": "5e22b8ca3b04951e5d92f7c09b305891536789b0d65454fc56430d7b4de36266",
+              "roots": [
+                "e339842b29c924088b4b1c5192ff487ddad38d0ad273a105dc0e0e3d3ef02e1e"
+              ],
+              "index": "db620e52419346fea9d4444fe3a99e69811d6077af85350cf76a59e21d00264b",
+              "probes": [
+                [
+                  0,
+                  0,
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  2599,
+                  54.6555041780043,
+                  [
+                    25.163406372070312,
+                    91.52085876464844,
+                    128.73995971679688
+                  ]
+                ],
+                [
+                  3292,
+                  26,
+                  [
+                    217,
+                    0,
+                    145
+                  ]
+                ],
+                [
+                  1498,
+                  220.1335456665239,
+                  [
+                    135.68023681640625,
+                    175.39892578125,
+                    38.60887145996094
+                  ]
+                ]
+              ]
+            },
+            "orderedMeshes": "a0071f8eb2b7292300d63ebe3eccdd687acc42f4aaaad52cccc9d1610dbcdfff"
+          },
+          "indexed": [
+            [
+              "chunk:2:-1:r0-ground",
+              "Uint16Array",
+              432
+            ],
+            [
+              "chunk:2:-1:r0-teal",
+              "Uint16Array",
+              312
+            ],
+            [
+              "chunk:2:-1:r0-rose",
+              "Uint16Array",
+              72
+            ],
+            [
+              "chunk:2:-1:r0-shellIvory",
+              "Uint16Array",
+              7440
+            ],
+            [
+              "chunk:2:-1:r0-windowWarm",
+              "Uint16Array",
+              1968
+            ],
+            [
+              "chunk:2:-1:r0-glass",
+              "Uint16Array",
+              7896
+            ],
+            [
+              "chunk:2:-1:r0-wood",
+              "Uint16Array",
+              576
+            ],
+            [
+              "chunk:2:-1:r0-blossom",
+              "Uint16Array",
+              3456
+            ],
+            [
+              "chunk:2:-1:r0-shellCeladon",
+              "Uint16Array",
+              1248
+            ],
+            [
+              "chunk:2:-1:r0-bridge",
+              "Uint16Array",
+              504
+            ],
+            [
+              "chunk:2:-1:r0-shellPlum",
+              "Uint16Array",
+              2304
+            ],
+            [
+              "chunk:2:-1:r0-structural-shadows",
+              "Uint16Array",
+              11496
+            ]
+          ],
+          "transfer": {
+            "key": "chunk:2:-1:r0",
+            "expected": 49,
+            "listed": 49,
+            "renderIndices": 12,
+            "renderIndexBytes": 37704,
+            "bvhRoots": 1,
+            "bvhIndexBytes": 19824,
+            "listedEveryBuffer": true,
+            "nonempty": true,
+            "detached": 49
+          },
+          "sourceChecks": [
+            "worker",
+            "unavailable",
+            "inline"
+          ]
+        },
+        {
+          "request": {
+            "chunkX": -1,
+            "chunkZ": 2,
+            "revision": 1
+          },
+          "identity": {
+            "key": "chunk:-1:2:r1",
+            "origin": {
+              "x": -220,
+              "y": 0,
+              "z": 440
+            },
+            "fingerprint": 2195727278,
+            "stats": {
+              "buildings": 13,
+              "bridges": 4,
+              "islands": 1,
+              "collisionTriangles": 7160,
+              "renderTriangles": 10144
+            },
+            "bounds": [
+              [
+                -2.75,
+                -6.98375515639782e-7,
+                -3.8125
+              ],
+              [
+                222.75,
+                342.4333190917969,
+                222.75
+              ]
+            ],
+            "collision": {
+              "raw": "3749d2987d82ae7a93912d40e9e35fe44150892193c51efd38cc29e39d2d600a",
+              "roots": [
+                "59f2554eaf552e119d623635528ffa189f31cc4ee046c6e02a4245115c96ba4f"
+              ],
+              "index": "76669a6158618fc0c5660f00d5032ace8c8e5c13f2e26e6ae0c7674350908798",
+              "probes": [
+                [
+                  0,
+                  0,
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  1726,
+                  10.798270483177635,
+                  [
+                    27.818635940551758,
+                    99.63514709472656,
+                    79.3838882446289
+                  ]
+                ],
+                [
+                  5803,
+                  26,
+                  [
+                    217,
+                    0,
+                    145
+                  ]
+                ],
+                [
+                  7026,
+                  48.11748278308085,
+                  [
+                    110.56515502929688,
+                    342.4333190917969,
+                    79.03092956542969
+                  ]
+                ]
+              ]
+            },
+            "orderedMeshes": "71ec17a9291c97d0fbe4fd82e71e4ce8b4634b5e4498c963547e17f344cb4a5b"
+          },
+          "indexed": [
+            [
+              "chunk:-1:2:r1-ground",
+              "Uint16Array",
+              432
+            ],
+            [
+              "chunk:-1:2:r1-teal",
+              "Uint16Array",
+              816
+            ],
+            [
+              "chunk:-1:2:r1-rose",
+              "Uint16Array",
+              1968
+            ],
+            [
+              "chunk:-1:2:r1-shellIvory",
+              "Uint16Array",
+              21864
+            ],
+            [
+              "chunk:-1:2:r1-windowWarm",
+              "Uint16Array",
+              3528
+            ],
+            [
+              "chunk:-1:2:r1-glass",
+              "Uint16Array",
+              10272
+            ],
+            [
+              "chunk:-1:2:r1-wood",
+              "Uint16Array",
+              2376
+            ],
+            [
+              "chunk:-1:2:r1-blossom",
+              "Uint16Array",
+              9216
+            ],
+            [
+              "chunk:-1:2:r1-bridge",
+              "Uint16Array",
+              8160
+            ],
+            [
+              "chunk:-1:2:r1-shellCeladon",
+              "Uint16Array",
+              1488
+            ],
+            [
+              "chunk:-1:2:r1-rock",
+              "Uint16Array",
+              504
+            ],
+            [
+              "chunk:-1:2:r1-soil",
+              "Uint16Array",
+              240
+            ],
+            [
+              "chunk:-1:2:r1-structural-shadows",
+              "Uint16Array",
+              32016
+            ]
+          ],
+          "transfer": {
+            "key": "chunk:-1:2:r1",
+            "expected": 53,
+            "listed": 53,
+            "renderIndices": 13,
+            "renderIndexBytes": 92880,
+            "bvhRoots": 1,
+            "bvhIndexBytes": 42960,
+            "listedEveryBuffer": true,
+            "nonempty": true,
+            "detached": 53
+          },
+          "sourceChecks": [
+            "worker",
+            "unavailable",
+            "inline"
+          ]
+        }
+      ]
+    },
+    {
+      "world": {
+        "index": 1,
+        "mode": "stable",
+        "seed": 479568308
+      },
+      "save": {
+        "pilot": "{\n  \"format\": \"skimmer-pilot\",\n  \"schema\": 1,\n  \"records\": {\n    \"skimmer-scraper.best.v2:stable:city:gen4:479568308\": \"124.25\"\n  }\n}",
+        "journal": "{\"version\":1,\"enabled\":true,\"shareWithModel\":false,\"retentionDays\":30,\"capacity\":64,\"entries\":[{\"id\":\"180d9422-6478-46ed-a985-9c0759dc1d16\",\"at\":1700000000000,\"world\":{\"realm\":\"city\",\"seed\":479568308,\"fingerprint\":1403408694},\"event\":\"visit\",\"agent\":0,\"detail\":\"visit\"}]}",
+        "pilotSha256": "fef89d8d8ba648c1a605e458efcd9490792a60d3b77710eaa6ddce6f0ded2786",
+        "journalSha256": "a91293f220d2b5e0152af3e7467ad6eb8e8e3f34d508c6e5ffecde0430c95193",
+        "fingerprint": 1403408694,
+        "scoreKey": "skimmer-scraper.best.v2:stable:city:gen4:479568308",
+        "freeScoreKey": "skimmer-scraper.best.v2:stable:city:gen4:479568308:free:grace5:solo",
+        "share": "https://example.invalid/?seed=479568308&world=stable&gen=4",
+        "visit": {
+          "realm": "city",
+          "seed": 479568308,
+          "fingerprint": 1403408694
+        }
+      },
+      "cases": [
+        {
+          "request": {
+            "chunkX": 0,
+            "chunkZ": 0,
+            "revision": 0
+          },
+          "identity": {
+            "key": "chunk:0:0:r0",
+            "origin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "fingerprint": 1743112386,
+            "stats": {
+              "buildings": 6,
+              "bridges": 3,
+              "islands": 1,
+              "collisionTriangles": 4388,
+              "renderTriangles": 5740
+            },
+            "bounds": [
+              [
+                -2.75,
+                0,
+                -2.75
+              ],
+              [
+                222.75,
+                254.4394989013672,
+                222.75
+              ]
+            ],
+            "collision": {
+              "raw": "4ba07f4fac781697cfd6d72e2b4fa7df79aec06b7a78f35e8ceefd80d55282c2",
+              "roots": [
+                "e8d81c3d3499b637d19877f116ab660bbc9d4dcce9c9201a0c4e56e4ab76e564"
+              ],
+              "index": "b801df1199ffe71e5c980082bad9c61b81dda66a6bee8769f94581edfe8821dd",
+              "probes": [
+                [
+                  0,
+                  0,
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  219,
+                  33.507402273923695,
+                  [
+                    23,
+                    125.34574890136719,
+                    106.25
+                  ]
+                ],
+                [
+                  2529,
+                  19.226123147569503,
+                  [
+                    197.77728387507275,
+                    25.63806621327944,
+                    145
+                  ]
+                ],
+                [
+                  3979,
+                  142.85746541066172,
+                  [
+                    89.98489379882812,
+                    254.4394989013672,
+                    145.9845733642578
+                  ]
+                ]
+              ]
+            },
+            "orderedMeshes": "a184cf910eaa02e30fb06e087502704c796cbce8a7039846f06871ceb71cbeac"
+          },
+          "indexed": [
+            [
+              "chunk:0:0:r0-ground",
+              "Uint16Array",
+              432
+            ],
+            [
+              "chunk:0:0:r0-teal",
+              "Uint16Array",
+              744
+            ],
+            [
+              "chunk:0:0:r0-rose",
+              "Uint16Array",
+              936
+            ],
+            [
+              "chunk:0:0:r0-shellIvory",
+              "Uint16Array",
+              7344
+            ],
+            [
+              "chunk:0:0:r0-windowWarm",
+              "Uint16Array",
+              2232
+            ],
+            [
+              "chunk:0:0:r0-glass",
+              "Uint16Array",
+              4944
+            ],
+            [
+              "chunk:0:0:r0-wood",
+              "Uint16Array",
+              1320
+            ],
+            [
+              "chunk:0:0:r0-blossom",
+              "Uint16Array",
+              2880
+            ],
+            [
+              "chunk:0:0:r0-shellCeladon",
+              "Uint16Array",
+              5256
+            ],
+            [
+              "chunk:0:0:r0-bridge",
+              "Uint16Array",
+              6456
+            ],
+            [
+              "chunk:0:0:r0-shellPlum",
+              "Uint16Array",
+              1152
+            ],
+            [
+              "chunk:0:0:r0-rock",
+              "Uint16Array",
+              504
+            ],
+            [
+              "chunk:0:0:r0-soil",
+              "Uint16Array",
+              240
+            ],
+            [
+              "chunk:0:0:r0-structural-shadows",
+              "Uint16Array",
+              20712
+            ]
+          ],
+          "transfer": {
+            "key": "chunk:0:0:r0",
+            "expected": 57,
+            "listed": 57,
+            "renderIndices": 14,
+            "renderIndexBytes": 55152,
+            "bvhRoots": 1,
+            "bvhIndexBytes": 26328,
+            "listedEveryBuffer": true,
+            "nonempty": true,
+            "detached": 57
+          },
+          "sourceChecks": [
+            "worker",
+            "unavailable",
+            "inline",
+            "startup"
+          ]
+        },
+        {
+          "request": {
+            "chunkX": 2,
+            "chunkZ": -1,
+            "revision": 0
+          },
+          "identity": {
+            "key": "chunk:2:-1:r0",
+            "origin": {
+              "x": 440,
+              "y": 0,
+              "z": -220
+            },
+            "fingerprint": 4005599193,
+            "stats": {
+              "buildings": 13,
+              "bridges": 5,
+              "islands": 1,
+              "collisionTriangles": 7728,
+              "renderTriangles": 11560
+            },
+            "bounds": [
+              [
+                -3.8125,
+                -0.004999993834644556,
+                -3.8125
+              ],
+              [
+                222.75,
+                362.798583984375,
+                222.75
+              ]
+            ],
+            "collision": {
+              "raw": "362a8c6c232075159fab947448c7771f2d0599d4dab3bc9a23c8166839fa0a4c",
+              "roots": [
+                "f33f2066fb04ecb3a910c48b72f36a1ca922ede8fac9a29c06c0748c3cc48005"
+              ],
+              "index": "25144ee93c09de61cbf9e2422f3030246b9b8dcbaa3b3f0718ba12a6c88847f3",
+              "probes": [
+                [
+                  0,
+                  0,
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  1484,
+                  4.515897695519996,
+                  [
+                    27.514663500640893,
+                    109.1055721193485,
+                    77
+                  ]
+                ],
+                [
+                  6515,
+                  13.94327103185554,
+                  [
+                    203.0637024980909,
+                    25.559070293511834,
+                    145
+                  ]
+                ],
+                [
+                  7572,
+                  41.00469850256625,
+                  [
+                    98.70428831844609,
+                    357.2714697248673,
+                    59.073381239129056
+                  ]
+                ]
+              ]
+            },
+            "orderedMeshes": "cd5c4485a229cb469d89289f9aeb5a80357a85372bb4c509f32d45079261a8e1"
+          },
+          "indexed": [
+            [
+              "chunk:2:-1:r0-ground",
+              "Uint16Array",
+              432
+            ],
+            [
+              "chunk:2:-1:r0-teal",
+              "Uint16Array",
+              1752
+            ],
+            [
+              "chunk:2:-1:r0-rose",
+              "Uint16Array",
+              3528
+            ],
+            [
+              "chunk:2:-1:r0-shellCeladon",
+              "Uint16Array",
+              12672
+            ],
+            [
+              "chunk:2:-1:r0-wood",
+              "Uint16Array",
+              2592
+            ],
+            [
+              "chunk:2:-1:r0-blossom",
+              "Uint16Array",
+              12096
+            ],
+            [
+              "chunk:2:-1:r0-glass",
+              "Uint16Array",
+              7920
+            ],
+            [
+              "chunk:2:-1:r0-windowWarm",
+              "Uint16Array",
+              3240
+            ],
+            [
+              "chunk:2:-1:r0-bridge",
+              "Uint16Array",
+              11040
+            ],
+            [
+              "chunk:2:-1:r0-soil",
+              "Uint16Array",
+              456
+            ],
+            [
+              "chunk:2:-1:r0-shellIvory",
+              "Uint16Array",
+              13128
+            ],
+            [
+              "chunk:2:-1:r0-rock",
+              "Uint16Array",
+              504
+            ],
+            [
+              "chunk:2:-1:r0-structural-shadows",
+              "Uint16Array",
+              37344
+            ]
+          ],
+          "transfer": {
+            "key": "chunk:2:-1:r0",
+            "expected": 53,
+            "listed": 53,
+            "renderIndices": 13,
+            "renderIndexBytes": 106704,
+            "bvhRoots": 1,
+            "bvhIndexBytes": 46368,
+            "listedEveryBuffer": true,
+            "nonempty": true,
+            "detached": 53
+          },
+          "sourceChecks": [
+            "worker",
+            "unavailable",
+            "inline"
+          ]
+        },
+        {
+          "request": {
+            "chunkX": -1,
+            "chunkZ": 2,
+            "revision": 1
+          },
+          "identity": {
+            "key": "chunk:-1:2:r1",
+            "origin": {
+              "x": -220,
+              "y": 0,
+              "z": 440
+            },
+            "fingerprint": 2097282959,
+            "stats": {
+              "buildings": 7,
+              "bridges": 2,
+              "islands": 0,
+              "collisionTriangles": 3944,
+              "renderTriangles": 6464
+            },
+            "bounds": [
+              [
+                -3.8125,
+                -0.004999993834644556,
+                -2.75
+              ],
+              [
+                220,
+                165.0086669921875,
+                222.75
+              ]
+            ],
+            "collision": {
+              "raw": "c97e4f3863e3658578de6b3811dc76ebf6e6398d2345a0c29833d6d659f81152",
+              "roots": [
+                "5c987bdf81f55bd1f69be770658d3681f1c847f3cffc12e56f82884cff445722"
+              ],
+              "index": "704194872dd785fd765241925065f97ede83f8502400a6e91e9820e7c2caada4",
+              "probes": [
+                [
+                  0,
+                  0,
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  646,
+                  25.05923047436141,
+                  [
+                    9.25,
+                    109,
+                    56.04999923706055
+                  ]
+                ],
+                [
+                  3425,
+                  26,
+                  [
+                    217,
+                    0,
+                    145
+                  ]
+                ],
+                [
+                  1664,
+                  237.6482883964943,
+                  [
+                    179.7745361328125,
+                    165.0086669921875,
+                    83.41142272949219
+                  ]
+                ]
+              ]
+            },
+            "orderedMeshes": "b38707c3f739ab460ea4bd740b00d2bdca935a0795e8385aabbcbc9c294ec654"
+          },
+          "indexed": [
+            [
+              "chunk:-1:2:r1-ground",
+              "Uint16Array",
+              432
+            ],
+            [
+              "chunk:-1:2:r1-teal",
+              "Uint16Array",
+              984
+            ],
+            [
+              "chunk:-1:2:r1-rose",
+              "Uint16Array",
+              1392
+            ],
+            [
+              "chunk:-1:2:r1-soil",
+              "Uint16Array",
+              648
+            ],
+            [
+              "chunk:-1:2:r1-wood",
+              "Uint16Array",
+              1032
+            ],
+            [
+              "chunk:-1:2:r1-blossom",
+              "Uint16Array",
+              10944
+            ],
+            [
+              "chunk:-1:2:r1-shellCeladon",
+              "Uint16Array",
+              7464
+            ],
+            [
+              "chunk:-1:2:r1-glass",
+              "Uint16Array",
+              4848
+            ],
+            [
+              "chunk:-1:2:r1-windowWarm",
+              "Uint16Array",
+              1416
+            ],
+            [
+              "chunk:-1:2:r1-bridge",
+              "Uint16Array",
+              4752
+            ],
+            [
+              "chunk:-1:2:r1-shellPlum",
+              "Uint16Array",
+              1152
+            ],
+            [
+              "chunk:-1:2:r1-shellIvory",
+              "Uint16Array",
+              3720
+            ],
+            [
+              "chunk:-1:2:r1-structural-shadows",
+              "Uint16Array",
+              17088
+            ]
+          ],
+          "transfer": {
+            "key": "chunk:-1:2:r1",
+            "expected": 53,
+            "listed": 53,
+            "renderIndices": 13,
+            "renderIndexBytes": 55872,
+            "bvhRoots": 1,
+            "bvhIndexBytes": 23664,
+            "listedEveryBuffer": true,
+            "nonempty": true,
+            "detached": 53
+          },
+          "sourceChecks": [
+            "worker",
+            "unavailable",
+            "inline"
+          ]
+        }
+      ]
+    },
+    {
+      "world": {
+        "index": 2,
+        "mode": "stable",
+        "seed": 501763084
+      },
+      "save": {
+        "pilot": "{\n  \"format\": \"skimmer-pilot\",\n  \"schema\": 1,\n  \"records\": {\n    \"skimmer-scraper.best.v2:stable:city:gen4:501763084\": \"125.25\"\n  }\n}",
+        "journal": "{\"version\":1,\"enabled\":true,\"shareWithModel\":false,\"retentionDays\":30,\"capacity\":64,\"entries\":[{\"id\":\"82cfdd10-ac4b-4cfe-be60-d39990bea08f\",\"at\":1700000000000,\"world\":{\"realm\":\"city\",\"seed\":501763084,\"fingerprint\":2672520040},\"event\":\"visit\",\"agent\":0,\"detail\":\"visit\"}]}",
+        "pilotSha256": "b6920dfcb01e5e785d3c76f32716726d5fdfe1d16b650a347b30c5ebece4f7ff",
+        "journalSha256": "f734ed37f24cc132f943146cb263dada9ebfacaf3f55865f3095f99333bf7be0",
+        "fingerprint": 2672520040,
+        "scoreKey": "skimmer-scraper.best.v2:stable:city:gen4:501763084",
+        "freeScoreKey": "skimmer-scraper.best.v2:stable:city:gen4:501763084:free:grace5:solo",
+        "share": "https://example.invalid/?seed=501763084&world=stable&gen=4",
+        "visit": {
+          "realm": "city",
+          "seed": 501763084,
+          "fingerprint": 2672520040
+        }
+      },
+      "cases": [
+        {
+          "request": {
+            "chunkX": 0,
+            "chunkZ": 0,
+            "revision": 0
+          },
+          "identity": {
+            "key": "chunk:0:0:r0",
+            "origin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "fingerprint": 1331803503,
+            "stats": {
+              "buildings": 3,
+              "bridges": 7,
+              "islands": 0,
+              "collisionTriangles": 5140,
+              "renderTriangles": 7580
+            },
+            "bounds": [
+              [
+                -3.8125,
+                -0.004999993834644556,
+                -3.8125
+              ],
+              [
+                222.75,
+                170.86900329589844,
+                222.75
+              ]
+            ],
+            "collision": {
+              "raw": "89599e80bc9d93410819d9d17c48c07433c69126688ef9fcd70b928ad6cab3dc",
+              "roots": [
+                "f117206a0f06e36a405fabd96b5d28733fa935b9d0998b848404186beee56546"
+              ],
+              "index": "d765e7c5ab43c59e03566202976c6ede23828dda4c520852575d4a39baf5b2f6",
+              "probes": [
+                [
+                  0,
+                  0,
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  926,
+                  25.05923047436141,
+                  [
+                    9.25,
+                    109,
+                    56.04999923706055
+                  ]
+                ],
+                [
+                  4162,
+                  18.306510376618558,
+                  [
+                    198.69418334960938,
+                    26.15937042236328,
+                    145
+                  ]
+                ],
+                [
+                  1539,
+                  216.03278491407298,
+                  [
+                    106.1875,
+                    169.90438842773438,
+                    76.08333587646484
+                  ]
+                ]
+              ]
+            },
+            "orderedMeshes": "f1d7975366e7b4eec3ab10e226ab0e0a29613a7febf845147469dec5190df2c9"
+          },
+          "indexed": [
+            [
+              "chunk:0:0:r0-ground",
+              "Uint16Array",
+              432
+            ],
+            [
+              "chunk:0:0:r0-teal",
+              "Uint16Array",
+              144
+            ],
+            [
+              "chunk:0:0:r0-rose",
+              "Uint16Array",
+              3432
+            ],
+            [
+              "chunk:0:0:r0-soil",
+              "Uint16Array",
+              360
+            ],
+            [
+              "chunk:0:0:r0-wood",
+              "Uint16Array",
+              1224
+            ],
+            [
+              "chunk:0:0:r0-blossom",
+              "Uint16Array",
+              9984
+            ],
+            [
+              "chunk:0:0:r0-shellCeladon",
+              "Uint16Array",
+              2448
+            ],
+            [
+              "chunk:0:0:r0-shellIvory",
+              "Uint16Array",
+              13248
+            ],
+            [
+              "chunk:0:0:r0-windowWarm",
+              "Uint16Array",
+              216
+            ],
+            [
+              "chunk:0:0:r0-glass",
+              "Uint16Array",
+              888
+            ],
+            [
+              "chunk:0:0:r0-bridge",
+              "Uint16Array",
+              13104
+            ],
+            [
+              "chunk:0:0:r0-structural-shadows",
+              "Uint16Array",
+              28800
+            ]
+          ],
+          "transfer": {
+            "key": "chunk:0:0:r0",
+            "expected": 49,
+            "listed": 49,
+            "renderIndices": 12,
+            "renderIndexBytes": 74280,
+            "bvhRoots": 1,
+            "bvhIndexBytes": 30840,
+            "listedEveryBuffer": true,
+            "nonempty": true,
+            "detached": 49
+          },
+          "sourceChecks": [
+            "worker",
+            "unavailable",
+            "inline",
+            "startup"
+          ]
+        },
+        {
+          "request": {
+            "chunkX": 2,
+            "chunkZ": -1,
+            "revision": 0
+          },
+          "identity": {
+            "key": "chunk:2:-1:r0",
+            "origin": {
+              "x": 440,
+              "y": 0,
+              "z": -220
+            },
+            "fingerprint": 3149685818,
+            "stats": {
+              "buildings": 7,
+              "bridges": 4,
+              "islands": 0,
+              "collisionTriangles": 4436,
+              "renderTriangles": 7064
+            },
+            "bounds": [
+              [
+                -2.75,
+                -3.139721229672432e-7,
+                -3.8125
+              ],
+              [
+                222.75,
+                138.89248657226562,
+                222.75
+              ]
+            ],
+            "collision": {
+              "raw": "0e6aeb3c0c104b70ba0b3b03332c84f3a989938802f31a6d418cad3857cdee16",
+              "roots": [
+                "af7f79a37c08c52503e2d8e3ce615136ece681ae3122821b7fd213f637401c26"
+              ],
+              "index": "d514ebdb614393e0780addaa1fd2cf7159b3e40ffccdb70f51212ce1b8588ff7",
+              "probes": [
+                [
+                  0,
+                  0,
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  1104,
+                  30.98514498711145,
+                  [
+                    28.372066497802734,
+                    114.28628540039062,
+                    46.94546127319336
+                  ]
+                ],
+                [
+                  3746,
+                  26,
+                  [
+                    217,
+                    0,
+                    145
+                  ]
+                ],
+                [
+                  1631,
+                  248.13120577074176,
+                  [
+                    76.08333587646484,
+                    137.92787170410156,
+                    106.1875
+                  ]
+                ]
+              ]
+            },
+            "orderedMeshes": "f28a8064f8fd39fda483e4ec9bbd527fcd8f37c68435791f7c1ba09c9473a717"
+          },
+          "indexed": [
+            [
+              "chunk:2:-1:r0-ground",
+              "Uint16Array",
+              432
+            ],
+            [
+              "chunk:2:-1:r0-teal",
+              "Uint16Array",
+              408
+            ],
+            [
+              "chunk:2:-1:r0-rose",
+              "Uint16Array",
+              3912
+            ],
+            [
+              "chunk:2:-1:r0-shellCeladon",
+              "Uint16Array",
+              4896
+            ],
+            [
+              "chunk:2:-1:r0-wood",
+              "Uint16Array",
+              1536
+            ],
+            [
+              "chunk:2:-1:r0-blossom",
+              "Uint16Array",
+              9216
+            ],
+            [
+              "chunk:2:-1:r0-shellPlum",
+              "Uint16Array",
+              1152
+            ],
+            [
+              "chunk:2:-1:r0-windowWarm",
+              "Uint16Array",
+              696
+            ],
+            [
+              "chunk:2:-1:r0-glass",
+              "Uint16Array",
+              2472
+            ],
+            [
+              "chunk:2:-1:r0-shellIvory",
+              "Uint16Array",
+              9672
+            ],
+            [
+              "chunk:2:-1:r0-bridge",
+              "Uint16Array",
+              7992
+            ],
+            [
+              "chunk:2:-1:r0-structural-shadows",
+              "Uint16Array",
+              23712
+            ]
+          ],
+          "transfer": {
+            "key": "chunk:2:-1:r0",
+            "expected": 49,
+            "listed": 49,
+            "renderIndices": 12,
+            "renderIndexBytes": 66096,
+            "bvhRoots": 1,
+            "bvhIndexBytes": 26616,
+            "listedEveryBuffer": true,
+            "nonempty": true,
+            "detached": 49
+          },
+          "sourceChecks": [
+            "worker",
+            "unavailable",
+            "inline"
+          ]
+        },
+        {
+          "request": {
+            "chunkX": -1,
+            "chunkZ": 2,
+            "revision": 1
+          },
+          "identity": {
+            "key": "chunk:-1:2:r1",
+            "origin": {
+              "x": -220,
+              "y": 0,
+              "z": 440
+            },
+            "fingerprint": 2148209706,
+            "stats": {
+              "buildings": 7,
+              "bridges": 1,
+              "islands": 0,
+              "collisionTriangles": 2524,
+              "renderTriangles": 7444
+            },
+            "bounds": [
+              [
+                -2.75,
+                -0.004999993834644556,
+                0
+              ],
+              [
+                222.75,
+                186.0541534423828,
+                220
+              ]
+            ],
+            "collision": {
+              "raw": "8db7b5f81ab9d4cfb9b1f2bac3a16f75e48523e9e1836c7dbfc8f33fd5c5b2a2",
+              "roots": [
+                "ef595f943df79f1f01366ffd5606a6bd233cb7da1976735376410a23d175b662"
+              ],
+              "index": "b7ee4a9cd24be3f4a476e6067a4d85a3706db060da909c492a0e757634a9ef8d",
+              "probes": [
+                [
+                  0,
+                  0,
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  219,
+                  41.31090048448753,
+                  [
+                    24.21479606628418,
+                    91.96824645996094,
+                    39.383060455322266
+                  ]
+                ],
+                [
+                  2274,
+                  17.998802352641516,
+                  [
+                    199.00125122070312,
+                    25.956085205078125,
+                    145
+                  ]
+                ],
+                [
+                  1437,
+                  227.27787445715114,
+                  [
+                    30.6783504486084,
+                    186.0541534423828,
+                    180.5025634765625
+                  ]
+                ]
+              ]
+            },
+            "orderedMeshes": "f8e71f7c1fbbad3b8575373260526f790f9996bd7d06a66adaf1635bee266434"
+          },
+          "indexed": [
+            [
+              "chunk:-1:2:r1-ground",
+              "Uint16Array",
+              432
+            ],
+            [
+              "chunk:-1:2:r1-teal",
+              "Uint16Array",
+              72
+            ],
+            [
+              "chunk:-1:2:r1-rose",
+              "Uint16Array",
+              4464
+            ],
+            [
+              "chunk:-1:2:r1-shellCeladon",
+              "Uint16Array",
+              7344
+            ],
+            [
+              "chunk:-1:2:r1-wood",
+              "Uint16Array",
+              2952
+            ],
+            [
+              "chunk:-1:2:r1-blossom",
+              "Uint16Array",
+              22464
+            ],
+            [
+              "chunk:-1:2:r1-soil",
+              "Uint16Array",
+              648
+            ],
+            [
+              "chunk:-1:2:r1-shellPlum",
+              "Uint16Array",
+              1152
+            ],
+            [
+              "chunk:-1:2:r1-windowWarm",
+              "Uint16Array",
+              216
+            ],
+            [
+              "chunk:-1:2:r1-glass",
+              "Uint16Array",
+              888
+            ],
+            [
+              "chunk:-1:2:r1-shellIvory",
+              "Uint16Array",
+              1992
+            ],
+            [
+              "chunk:-1:2:r1-bridge",
+              "Uint16Array",
+              2040
+            ],
+            [
+              "chunk:-1:2:r1-structural-shadows",
+              "Uint16Array",
+              12528
+            ]
+          ],
+          "transfer": {
+            "key": "chunk:-1:2:r1",
+            "expected": 53,
+            "listed": 53,
+            "renderIndices": 13,
+            "renderIndexBytes": 57192,
+            "bvhRoots": 1,
+            "bvhIndexBytes": 15144,
+            "listedEveryBuffer": true,
+            "nonempty": true,
+            "detached": 53
+          },
+          "sourceChecks": [
+            "worker",
+            "unavailable",
+            "inline"
+          ]
+        }
+      ]
+    },
+    {
+      "world": {
+        "index": 0,
+        "mode": "ephemeral",
+        "seed": 334458
+      },
+      "save": {
+        "pilot": "{\n  \"format\": \"skimmer-pilot\",\n  \"schema\": 1,\n  \"records\": {\n    \"skimmer-scraper.best.v2:ephemeral:city:gen4:334458\": \"126.25\"\n  }\n}",
+        "journal": "{\"version\":1,\"enabled\":true,\"shareWithModel\":false,\"retentionDays\":30,\"capacity\":64,\"entries\":[{\"id\":\"6b47926c-4ddc-4071-9875-d6e292bc64e2\",\"at\":1700000000000,\"world\":{\"realm\":\"city\",\"seed\":334458,\"fingerprint\":53102820},\"event\":\"visit\",\"agent\":0,\"detail\":\"visit\"}]}",
+        "pilotSha256": "2565f5529e4d1192c655d2b3b23b5339b37276ca011e1951f7858159bca2d066",
+        "journalSha256": "fae1e41c7ad4f99e9dc813c7420e3baf88400a90bab3ffba50ce4e1527525f47",
+        "fingerprint": 53102820,
+        "scoreKey": "skimmer-scraper.best.v2:ephemeral:city:gen4:334458",
+        "freeScoreKey": "skimmer-scraper.best.v2:ephemeral:city:gen4:334458:free:grace5:solo",
+        "share": "https://example.invalid/?seed=334458&world=ephemeral&gen=4",
+        "visit": {
+          "realm": "city",
+          "seed": 334458,
+          "fingerprint": 53102820
+        }
+      },
+      "cases": [
+        {
+          "request": {
+            "chunkX": 0,
+            "chunkZ": 0,
+            "revision": 0
+          },
+          "identity": {
+            "key": "chunk:0:0:r0",
+            "origin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "fingerprint": 1535092313,
+            "stats": {
+              "buildings": 4,
+              "bridges": 8,
+              "islands": 0,
+              "collisionTriangles": 6260,
+              "renderTriangles": 7180
+            },
+            "bounds": [
+              [
+                -3.8125,
+                -0.000001383945345878601,
+                -3.8125
+              ],
+              [
+                222.75,
+                165.43609619140625,
+                222.75
+              ]
+            ],
+            "collision": {
+              "raw": "0db19c4b0e68654e15bdb09cf7ed352c980ad93b8412b9053c72f9c48584ce1c",
+              "roots": [
+                "1cc752afdb08c20c8c483d349f04f2121689ed4b8a5d90d33b0684a87a557231"
+              ],
+              "index": "b8255eec4797e5d20af80ae3d755fc65e3e09678081f305cfa762cb004675aa1",
+              "probes": [
+                [
+                  0,
+                  0,
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  926,
+                  25.05923047436141,
+                  [
+                    9.25,
+                    109,
+                    56.04999923706055
+                  ]
+                ],
+                [
+                  5456,
+                  14.997269887530981,
+                  [
+                    202.00291298960562,
+                    25.925937309638144,
+                    145
+                  ]
+                ],
+                [
+                  1637,
+                  221.44271566218836,
+                  [
+                    106.1875,
+                    164.47146606445312,
+                    76.08333587646484
+                  ]
+                ]
+              ]
+            },
+            "orderedMeshes": "0a4ab36ec434b4f40abc38bcd576e4f664b5ed9f0608195e35bfb6972a3564cc"
+          },
+          "indexed": [
+            [
+              "chunk:0:0:r0-ground",
+              "Uint16Array",
+              432
+            ],
+            [
+              "chunk:0:0:r0-teal",
+              "Uint16Array",
+              240
+            ],
+            [
+              "chunk:0:0:r0-rose",
+              "Uint16Array",
+              2376
+            ],
+            [
+              "chunk:0:0:r0-shellIvory",
+              "Uint16Array",
+              18528
+            ],
+            [
+              "chunk:0:0:r0-windowWarm",
+              "Uint16Array",
+              888
+            ],
+            [
+              "chunk:0:0:r0-glass",
+              "Uint16Array",
+              3456
+            ],
+            [
+              "chunk:0:0:r0-wood",
+              "Uint16Array",
+              288
+            ],
+            [
+              "chunk:0:0:r0-blossom",
+              "Uint16Array",
+              1728
+            ],
+            [
+              "chunk:0:0:r0-bridge",
+              "Uint16Array",
+              15144
+            ],
+            [
+              "chunk:0:0:r0-structural-shadows",
+              "Uint16Array",
+              33672
+            ]
+          ],
+          "transfer": {
+            "key": "chunk:0:0:r0",
+            "expected": 41,
+            "listed": 41,
+            "renderIndices": 10,
+            "renderIndexBytes": 76752,
+            "bvhRoots": 1,
+            "bvhIndexBytes": 37560,
+            "listedEveryBuffer": true,
+            "nonempty": true,
+            "detached": 41
+          },
+          "sourceChecks": [
+            "worker",
+            "unavailable",
+            "inline",
+            "startup"
+          ]
+        },
+        {
+          "request": {
+            "chunkX": 2,
+            "chunkZ": -1,
+            "revision": 0
+          },
+          "identity": {
+            "key": "chunk:2:-1:r0",
+            "origin": {
+              "x": 440,
+              "y": 0,
+              "z": -220
+            },
+            "fingerprint": 225049297,
+            "stats": {
+              "buildings": 9,
+              "bridges": 0,
+              "islands": 0,
+              "collisionTriangles": 3304,
+              "renderTriangles": 4368
+            },
+            "bounds": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                220,
+                175.39892578125,
+                220
+              ]
+            ],
+            "collision": {
+              "raw": "5e22b8ca3b04951e5d92f7c09b305891536789b0d65454fc56430d7b4de36266",
+              "roots": [
+                "e339842b29c924088b4b1c5192ff487ddad38d0ad273a105dc0e0e3d3ef02e1e"
+              ],
+              "index": "db620e52419346fea9d4444fe3a99e69811d6077af85350cf76a59e21d00264b",
+              "probes": [
+                [
+                  0,
+                  0,
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  2599,
+                  54.6555041780043,
+                  [
+                    25.163406372070312,
+                    91.52085876464844,
+                    128.73995971679688
+                  ]
+                ],
+                [
+                  3292,
+                  26,
+                  [
+                    217,
+                    0,
+                    145
+                  ]
+                ],
+                [
+                  1498,
+                  220.1335456665239,
+                  [
+                    135.68023681640625,
+                    175.39892578125,
+                    38.60887145996094
+                  ]
+                ]
+              ]
+            },
+            "orderedMeshes": "a0071f8eb2b7292300d63ebe3eccdd687acc42f4aaaad52cccc9d1610dbcdfff"
+          },
+          "indexed": [
+            [
+              "chunk:2:-1:r0-ground",
+              "Uint16Array",
+              432
+            ],
+            [
+              "chunk:2:-1:r0-teal",
+              "Uint16Array",
+              312
+            ],
+            [
+              "chunk:2:-1:r0-rose",
+              "Uint16Array",
+              72
+            ],
+            [
+              "chunk:2:-1:r0-shellIvory",
+              "Uint16Array",
+              7440
+            ],
+            [
+              "chunk:2:-1:r0-windowWarm",
+              "Uint16Array",
+              1968
+            ],
+            [
+              "chunk:2:-1:r0-glass",
+              "Uint16Array",
+              7896
+            ],
+            [
+              "chunk:2:-1:r0-wood",
+              "Uint16Array",
+              576
+            ],
+            [
+              "chunk:2:-1:r0-blossom",
+              "Uint16Array",
+              3456
+            ],
+            [
+              "chunk:2:-1:r0-shellCeladon",
+              "Uint16Array",
+              1248
+            ],
+            [
+              "chunk:2:-1:r0-bridge",
+              "Uint16Array",
+              504
+            ],
+            [
+              "chunk:2:-1:r0-shellPlum",
+              "Uint16Array",
+              2304
+            ],
+            [
+              "chunk:2:-1:r0-structural-shadows",
+              "Uint16Array",
+              11496
+            ]
+          ],
+          "transfer": {
+            "key": "chunk:2:-1:r0",
+            "expected": 49,
+            "listed": 49,
+            "renderIndices": 12,
+            "renderIndexBytes": 37704,
+            "bvhRoots": 1,
+            "bvhIndexBytes": 19824,
+            "listedEveryBuffer": true,
+            "nonempty": true,
+            "detached": 49
+          },
+          "sourceChecks": [
+            "worker",
+            "unavailable",
+            "inline"
+          ]
+        },
+        {
+          "request": {
+            "chunkX": -1,
+            "chunkZ": 2,
+            "revision": 1
+          },
+          "identity": {
+            "key": "chunk:-1:2:r1",
+            "origin": {
+              "x": -220,
+              "y": 0,
+              "z": 440
+            },
+            "fingerprint": 2195727278,
+            "stats": {
+              "buildings": 13,
+              "bridges": 4,
+              "islands": 1,
+              "collisionTriangles": 7160,
+              "renderTriangles": 10144
+            },
+            "bounds": [
+              [
+                -2.75,
+                -6.98375515639782e-7,
+                -3.8125
+              ],
+              [
+                222.75,
+                342.4333190917969,
+                222.75
+              ]
+            ],
+            "collision": {
+              "raw": "3749d2987d82ae7a93912d40e9e35fe44150892193c51efd38cc29e39d2d600a",
+              "roots": [
+                "59f2554eaf552e119d623635528ffa189f31cc4ee046c6e02a4245115c96ba4f"
+              ],
+              "index": "76669a6158618fc0c5660f00d5032ace8c8e5c13f2e26e6ae0c7674350908798",
+              "probes": [
+                [
+                  0,
+                  0,
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  1726,
+                  10.798270483177635,
+                  [
+                    27.818635940551758,
+                    99.63514709472656,
+                    79.3838882446289
+                  ]
+                ],
+                [
+                  5803,
+                  26,
+                  [
+                    217,
+                    0,
+                    145
+                  ]
+                ],
+                [
+                  7026,
+                  48.11748278308085,
+                  [
+                    110.56515502929688,
+                    342.4333190917969,
+                    79.03092956542969
+                  ]
+                ]
+              ]
+            },
+            "orderedMeshes": "71ec17a9291c97d0fbe4fd82e71e4ce8b4634b5e4498c963547e17f344cb4a5b"
+          },
+          "indexed": [
+            [
+              "chunk:-1:2:r1-ground",
+              "Uint16Array",
+              432
+            ],
+            [
+              "chunk:-1:2:r1-teal",
+              "Uint16Array",
+              816
+            ],
+            [
+              "chunk:-1:2:r1-rose",
+              "Uint16Array",
+              1968
+            ],
+            [
+              "chunk:-1:2:r1-shellIvory",
+              "Uint16Array",
+              21864
+            ],
+            [
+              "chunk:-1:2:r1-windowWarm",
+              "Uint16Array",
+              3528
+            ],
+            [
+              "chunk:-1:2:r1-glass",
+              "Uint16Array",
+              10272
+            ],
+            [
+              "chunk:-1:2:r1-wood",
+              "Uint16Array",
+              2376
+            ],
+            [
+              "chunk:-1:2:r1-blossom",
+              "Uint16Array",
+              9216
+            ],
+            [
+              "chunk:-1:2:r1-bridge",
+              "Uint16Array",
+              8160
+            ],
+            [
+              "chunk:-1:2:r1-shellCeladon",
+              "Uint16Array",
+              1488
+            ],
+            [
+              "chunk:-1:2:r1-rock",
+              "Uint16Array",
+              504
+            ],
+            [
+              "chunk:-1:2:r1-soil",
+              "Uint16Array",
+              240
+            ],
+            [
+              "chunk:-1:2:r1-structural-shadows",
+              "Uint16Array",
+              32016
+            ]
+          ],
+          "transfer": {
+            "key": "chunk:-1:2:r1",
+            "expected": 53,
+            "listed": 53,
+            "renderIndices": 13,
+            "renderIndexBytes": 92880,
+            "bvhRoots": 1,
+            "bvhIndexBytes": 42960,
+            "listedEveryBuffer": true,
+            "nonempty": true,
+            "detached": 53
+          },
+          "sourceChecks": [
+            "worker",
+            "unavailable",
+            "inline"
+          ]
+        }
+      ]
+    }
+  ]
+}

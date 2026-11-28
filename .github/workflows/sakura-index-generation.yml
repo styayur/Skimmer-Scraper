@@ -1,0 +1,29 @@
+name: Isolate the generation cost of city indices on production packets
+on:
+  push:
+    branches: [codex/sakura-index-evidence]
+    paths:
+      - '.github/workflows/sakura-index-generation.yml'
+      - 'acceptance/sakura-index-011/tools/index-time.mjs'
+permissions: {contents: read}
+jobs:
+  cost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: evidence}
+      - uses: actions/checkout@v4
+        with: {path: base, ref: 67a568705cd0cabe18d467f465ae745e784aa245, sparse-checkout: 'src/world'}
+      - uses: actions/checkout@v4
+        with: {path: candidate, ref: fa5c71467cb5ee9baae0389e1b0031374509cf80}
+      - uses: actions/setup-node@v4
+        with: {node-version: 24.22.3, cache: npm, cache-dependency-path: candidate/package-lock.json}
+      - name: Compare the shipped indexer and pass-through on the same real triangle buffers
+        run: |
+          mkdir out
+          cp base/src/world/chunkGenerator.ts candidate/src/world/trialOriginalChunk.ts
+          (cd candidate && npm ci)
+          node evidence/acceptance/sakura-index-011/tools/index-time.mjs
+      - uses: actions/upload-artifact@v4
+        with: {name: 'combo-index-time-${{ github.run_id }}', path: out, if-no-files-found: error}

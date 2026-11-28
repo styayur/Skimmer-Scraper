@@ -1,0 +1,370 @@
+{
+  "stats": {
+    "baseline": {
+      "totals": {
+        "shadow": {
+          "draws": 47,
+          "stream": 247008,
+          "stored": 247008,
+          "cache16": 247008,
+          "cache32": 247008
+        },
+        "scene": {
+          "draws": 300,
+          "stream": 842160,
+          "stored": 842160,
+          "cache16": 842160,
+          "cache32": 842160
+        }
+      },
+      "frame": {
+        "calls": 403,
+        "triangles": 375460,
+        "points": 560,
+        "lines": 0
+      }
+    },
+    "indexed": {
+      "totals": {
+        "shadow": {
+          "draws": 47,
+          "stream": 247008,
+          "stored": 53761,
+          "cache16": 65423,
+          "cache32": 54850
+        },
+        "scene": {
+          "draws": 300,
+          "stream": 842160,
+          "stored": 591522,
+          "cache16": 612542,
+          "cache32": 596262
+        }
+      },
+      "frame": {
+        "calls": 403,
+        "triangles": 375460,
+        "points": 560,
+        "lines": 0
+      }
+    }
+  },
+  "blocks": [
+    {
+      "mode": "baseline",
+      "frames": 3,
+      "completionMs": 7.900000000023283,
+      "stats": {
+        "calls": 403,
+        "triangles": 375460,
+        "points": 560,
+        "lines": 0
+      },
+      "gpuMs": null
+    },
+    {
+      "mode": "indexed",
+      "frames": 3,
+      "completionMs": 8.399999999965075,
+      "stats": {
+        "calls": 403,
+        "triangles": 375460,
+        "points": 560,
+        "lines": 0
+      },
+      "gpuMs": null
+    },
+    {
+      "mode": "indexed",
+      "frames": 3,
+      "completionMs": 8.200000000011642,
+      "stats": {
+        "calls": 403,
+        "triangles": 375460,
+        "points": 560,
+        "lines": 0
+      },
+      "gpuMs": null
+    },
+    {
+      "mode": "baseline",
+      "frames": 3,
+      "completionMs": 15.100000000034925,
+      "stats": {
+        "calls": 403,
+        "triangles": 375460,
+        "points": 560,
+        "lines": 0
+      },
+      "gpuMs": null
+    },
+    {
+      "mode": "indexed",
+      "frames": 3,
+      "completionMs": 16.20000000001164,
+      "stats": {
+        "calls": 403,
+        "triangles": 375460,
+        "points": 560,
+        "lines": 0
+      },
+      "gpuMs": null
+    },
+    {
+      "mode": "baseline",
+      "frames": 3,
+      "completionMs": 12.899999999965075,
+      "stats": {
+        "calls": 403,
+        "triangles": 375460,
+        "points": 560,
+        "lines": 0
+      },
+      "gpuMs": null
+    },
+    {
+      "mode": "baseline",
+      "frames": 3,
+      "completionMs": 4.5,
+      "stats": {
+        "calls": 403,
+        "triangles": 375460,
+        "points": 560,
+        "lines": 0
+      },
+      "gpuMs": null
+    },
+    {
+      "mode": "indexed",
+      "frames": 3,
+      "completionMs": 4.600000000034925,
+      "stats": {
+        "calls": 403,
+        "triangles": 375460,
+        "points": 560,
+        "lines": 0
+      },
+      "gpuMs": null
+    }
+  ],
+  "extAvailable": true,
+  "disjoint": false,
+  "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "buffer": [
+    960,
+    540
+  ],
+  "residentKeys": [
+    "chunk:-1:-1:r0",
+    "chunk:-1:-2:r0",
+    "chunk:-1:-3:r0",
+    "chunk:-1:0:r0",
+    "chunk:-1:1:r0",
+    "chunk:-1:2:r0",
+    "chunk:-2:-1:r0",
+    "chunk:-2:-2:r0",
+    "chunk:-2:-3:r0",
+    "chunk:-2:0:r0",
+    "chunk:-2:1:r0",
+    "chunk:-2:2:r0",
+    "chunk:-3:-1:r0",
+    "chunk:-3:-2:r0",
+    "chunk:-3:-3:r0",
+    "chunk:-3:0:r0",
+    "chunk:-3:1:r0",
+    "chunk:-3:2:r0",
+    "chunk:-4:-1:r0",
+    "chunk:-4:-2:r0",
+    "chunk:-4:-3:r0",
+    "chunk:-4:0:r0",
+    "chunk:-4:1:r0",
+    "chunk:-4:2:r0",
+    "chunk:-5:-1:r0",
+    "chunk:-5:-2:r0",
+    "chunk:-5:0:r0",
+    "chunk:-5:1:r0",
+    "chunk:-5:2:r0",
+    "chunk:0:-1:r0",
+    "chunk:0:-2:r0",
+    "chunk:0:-3:r0",
+    "chunk:0:0:r0",
+    "chunk:0:1:r0"
+  ],
+  "meshes": 436,
+  "checkedWords": 9622284,
+  "pixelDiff": {
+    "pixels": 0,
+    "maxChannel": 0,
+    "sumAbsolute": 0
+  },
+  "repeatDiff": {
+    "pixels": 0,
+    "maxChannel": 0,
+    "sumAbsolute": 0
+  },
+  "keplerDiff": {
+    "pixels": 0,
+    "maxChannel": 0,
+    "sumAbsolute": 0
+  },
+  "negativeImageControl": {
+    "pixels": 138005,
+    "maxChannel": 209,
+    "sumAbsolute": 39401350
+  },
+  "hashes": {
+    "kepler": "27f834134521cf7d25437b7005c1fd008597b789fd48fa74d7c4ec79fde127b7",
+    "baseline": "27f834134521cf7d25437b7005c1fd008597b789fd48fa74d7c4ec79fde127b7",
+    "indexed": "27f834134521cf7d25437b7005c1fd008597b789fd48fa74d7c4ec79fde127b7",
+    "repeat": "27f834134521cf7d25437b7005c1fd008597b789fd48fa74d7c4ec79fde127b7"
+  },
+  "snap": {
+    "seed": 501763084,
+    "index": 2,
+    "phase": "ASCENT",
+    "position": {
+      "x": -437.2239815767387,
+      "y": 390,
+      "z": -14.82373155314565
+    },
+    "attitude": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": 2.436221588668073
+    },
+    "velocity": {
+      "x": -66.12118504018503,
+      "y": 0,
+      "z": 77.65152293662439
+    },
+    "camera": {
+      "x": -427.2357543792549,
+      "y": 393.7093407844805,
+      "z": -26.558479268729116
+    },
+    "mode": "running",
+    "rules": {
+      "mode": "free",
+      "graceSeconds": 5,
+      "shield": true,
+      "assisted": true
+    },
+    "companions": [
+      [
+        1,
+        true,
+        true,
+        {
+          "x": -433.350408124765,
+          "y": 395.1944682304657,
+          "z": -3.493315521895597
+        }
+      ],
+      [
+        2,
+        true,
+        true,
+        {
+          "x": -442.10394408915187,
+          "y": 396.03900458611974,
+          "z": -35.02362718726878
+        }
+      ],
+      [
+        3,
+        true,
+        true,
+        {
+          "x": -426.27393367214046,
+          "y": 396.995350168537,
+          "z": -30.218444872271178
+        }
+      ]
+    ],
+    "settings": {
+      "count": 3,
+      "formation": "wedge",
+      "behavior": "formation"
+    },
+    "glide": "FLIGHT",
+    "music": {
+      "enabled": true,
+      "active": true,
+      "world": "city",
+      "ducked": false,
+      "selected": "city1",
+      "playing": true,
+      "mediaTime": 1.510416,
+      "volume": 0,
+      "status": ""
+    },
+    "debugInput": false,
+    "fingerprint": 2672520040,
+    "impacts": 0,
+    "streaming": {
+      "stateCounts": {
+        "UNLOADED": 0,
+        "QUEUED": 0,
+        "GENERATING": 0,
+        "READY": 0,
+        "ACTIVE": 34,
+        "RETIRING": 0,
+        "DISPOSED": 0
+      },
+      "loadedChunks": 34,
+      "activeChunks": 34,
+      "queuedChunks": 0,
+      "generatingChunks": 0,
+      "generatedTotal": 48,
+      "retiredTotal": 16,
+      "disposedGeometryCount": 225,
+      "bvhCount": 34,
+      "dynamicBvhCount": 8,
+      "renderObjectCount": 442,
+      "estimatedCpuGeometryBytes": 34196272,
+      "generationAvgMs": 151.480000000001,
+      "generationP95Ms": 85.29999999998836,
+      "generationMinMs": 9.10000000000582,
+      "generationMaxMs": 6066.500000000007,
+      "generationSampleCount": 50,
+      "synchronousBuildP95Ms": 8.19999999999709,
+      "workerBuildP95Ms": 78.89999999999418,
+      "activationP95Ms": 81.5,
+      "maxLoadedChunks": 41,
+      "coverageComplete": true,
+      "rebaseCount": 0
+    }
+  },
+  "arrivals": [
+    {
+      "index": 1,
+      "seed": 479568308,
+      "release": {
+        "seed": 334458,
+        "bvhBefore": 30,
+        "bvhAfter": 0,
+        "dynamicBvhBefore": 8,
+        "dynamicBvhAfter": 0,
+        "rootChildrenAfter": 0,
+        "disposedGeometryCount": 457
+      }
+    },
+    {
+      "index": 2,
+      "seed": 501763084,
+      "release": {
+        "seed": 479568308,
+        "bvhBefore": 19,
+        "bvhAfter": 0,
+        "dynamicBvhBefore": 8,
+        "dynamicBvhAfter": 0,
+        "rootChildrenAfter": 0,
+        "disposedGeometryCount": 261
+      }
+    }
+  ],
+  "source": "fa5c71467cb5ee9baae0389e1b0031374509cf80",
+  "base": "67a568705cd0cabe18d467f465ae745e784aa245",
+  "browser": "159.0.8154.6",
+  "errors": []
+}

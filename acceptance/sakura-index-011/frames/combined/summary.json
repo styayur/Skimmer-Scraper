@@ -1,0 +1,515 @@
+{
+  "pairs": 12,
+  "medianPairedRatios": {
+    "completionMs": 0.9882470531452672,
+    "gpuMs": null,
+    "stored": 0.5458186127537319,
+    "cache16": 0.5867988605095227,
+    "cache32": 0.5543038758017338
+  },
+  "pngs": {
+    "0-1-960-baseline.png": "454697c686cc96c398b882b70ab933e05843ca996387a03b6a0da7377cfd3ec3",
+    "0-1-960-indexed.png": "454697c686cc96c398b882b70ab933e05843ca996387a03b6a0da7377cfd3ec3",
+    "0-1-960-kepler.png": "454697c686cc96c398b882b70ab933e05843ca996387a03b6a0da7377cfd3ec3",
+    "1-1-960-baseline.png": "95bbb3925ff7390297fce04f66cf2eab7302dcda26eb1bd0cfeea27a20d89a6f",
+    "1-1-960-indexed.png": "95bbb3925ff7390297fce04f66cf2eab7302dcda26eb1bd0cfeea27a20d89a6f",
+    "1-1-960-kepler.png": "95bbb3925ff7390297fce04f66cf2eab7302dcda26eb1bd0cfeea27a20d89a6f",
+    "2-1-960-baseline.png": "0a6c30817877c60185a6621bf7c160ea096b9de781d7f0289b997ae08b30f771",
+    "2-1-960-indexed.png": "0a6c30817877c60185a6621bf7c160ea096b9de781d7f0289b997ae08b30f771",
+    "2-1-960-kepler.png": "0a6c30817877c60185a6621bf7c160ea096b9de781d7f0289b997ae08b30f771"
+  },
+  "frames": [
+    {
+      "frame": "0-1-1920",
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "seed": 334458,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "sha256": {
+        "kepler": "48c7225dcdc2d6b6e173227d1dd2efd80073df334b92306d59c76124ffe7047f",
+        "baseline": "48c7225dcdc2d6b6e173227d1dd2efd80073df334b92306d59c76124ffe7047f",
+        "indexed": "48c7225dcdc2d6b6e173227d1dd2efd80073df334b92306d59c76124ffe7047f",
+        "repeat": "48c7225dcdc2d6b6e173227d1dd2efd80073df334b92306d59c76124ffe7047f"
+      },
+      "negativeChangedPixels": 495331,
+      "checkedAttributeWords": 7014684,
+      "draws": {
+        "calls": 471,
+        "triangles": 409168,
+        "points": 560,
+        "lines": 0
+      },
+      "measurements": {
+        "baseline": {
+          "completionMs": 2.966666666669577,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 1185996,
+          "cache16": 1185996,
+          "cache32": 1185996
+        },
+        "indexed": {
+          "completionMs": 2.9333333333294527,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 655583,
+          "cache16": 700096,
+          "cache32": 664846
+        }
+      }
+    },
+    {
+      "frame": "0-1-960",
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "seed": 334458,
+      "resolution": [
+        960,
+        540
+      ],
+      "sha256": {
+        "kepler": "76820b55fce367c5452305460c1d94e3ada1ef6504b1cbfd33d9b80ce53692ce",
+        "baseline": "76820b55fce367c5452305460c1d94e3ada1ef6504b1cbfd33d9b80ce53692ce",
+        "indexed": "76820b55fce367c5452305460c1d94e3ada1ef6504b1cbfd33d9b80ce53692ce",
+        "repeat": "76820b55fce367c5452305460c1d94e3ada1ef6504b1cbfd33d9b80ce53692ce"
+      },
+      "negativeChangedPixels": 126538,
+      "checkedAttributeWords": 7014684,
+      "draws": {
+        "calls": 471,
+        "triangles": 409168,
+        "points": 560,
+        "lines": 0
+      },
+      "measurements": {
+        "baseline": {
+          "completionMs": 3.2333333333323635,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 1185996,
+          "cache16": 1185996,
+          "cache32": 1185996
+        },
+        "indexed": {
+          "completionMs": 4.183333333329453,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 655583,
+          "cache16": 700096,
+          "cache32": 664846
+        }
+      }
+    },
+    {
+      "frame": "0-6-1920",
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "seed": 334458,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "sha256": {
+        "kepler": "f50ce3fa9a726aace65800a448c8149cb5e86cd66b68b48f8442263bfe285542",
+        "baseline": "f50ce3fa9a726aace65800a448c8149cb5e86cd66b68b48f8442263bfe285542",
+        "indexed": "f50ce3fa9a726aace65800a448c8149cb5e86cd66b68b48f8442263bfe285542",
+        "repeat": "f50ce3fa9a726aace65800a448c8149cb5e86cd66b68b48f8442263bfe285542"
+      },
+      "negativeChangedPixels": 352461,
+      "checkedAttributeWords": 7023072,
+      "draws": {
+        "calls": 361,
+        "triangles": 289524,
+        "points": 560,
+        "lines": 0
+      },
+      "measurements": {
+        "baseline": {
+          "completionMs": 2.366666666668607,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 831372,
+          "cache16": 831372,
+          "cache32": 831372
+        },
+        "indexed": {
+          "completionMs": 2.366666666668607,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 443533,
+          "cache16": 479591,
+          "cache32": 451956
+        }
+      }
+    },
+    {
+      "frame": "0-6-960",
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "seed": 334458,
+      "resolution": [
+        960,
+        540
+      ],
+      "sha256": {
+        "kepler": "c5a6154e56de71118ac907ab365a4b0daa65c5e321d9a20853eb44f4baf7ea0c",
+        "baseline": "c5a6154e56de71118ac907ab365a4b0daa65c5e321d9a20853eb44f4baf7ea0c",
+        "indexed": "c5a6154e56de71118ac907ab365a4b0daa65c5e321d9a20853eb44f4baf7ea0c",
+        "repeat": "c5a6154e56de71118ac907ab365a4b0daa65c5e321d9a20853eb44f4baf7ea0c"
+      },
+      "negativeChangedPixels": 88150,
+      "checkedAttributeWords": 7023072,
+      "draws": {
+        "calls": 361,
+        "triangles": 289524,
+        "points": 560,
+        "lines": 0
+      },
+      "measurements": {
+        "baseline": {
+          "completionMs": 3.3500000000058208,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 831372,
+          "cache16": 831372,
+          "cache32": 831372
+        },
+        "indexed": {
+          "completionMs": 2.3833333333410947,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 443533,
+          "cache16": 479591,
+          "cache32": 451956
+        }
+      }
+    },
+    {
+      "frame": "1-1-1920",
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "seed": 479568308,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "sha256": {
+        "kepler": "ae0c272d73cc3f0b391c55181c9c3ff429056bc7828faf02b9287e1537c0cf65",
+        "baseline": "ae0c272d73cc3f0b391c55181c9c3ff429056bc7828faf02b9287e1537c0cf65",
+        "indexed": "ae0c272d73cc3f0b391c55181c9c3ff429056bc7828faf02b9287e1537c0cf65",
+        "repeat": "ae0c272d73cc3f0b391c55181c9c3ff429056bc7828faf02b9287e1537c0cf65"
+      },
+      "negativeChangedPixels": 831930,
+      "checkedAttributeWords": 7006260,
+      "draws": {
+        "calls": 517,
+        "triangles": 387308,
+        "points": 560,
+        "lines": 0
+      },
+      "measurements": {
+        "baseline": {
+          "completionMs": 2.45000000000194,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 1120380,
+          "cache16": 1120380,
+          "cache32": 1120380
+        },
+        "indexed": {
+          "completionMs": 2.5666666666656965,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 601025,
+          "cache16": 645842,
+          "cache32": 609657
+        }
+      }
+    },
+    {
+      "frame": "1-1-960",
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "seed": 479568308,
+      "resolution": [
+        960,
+        540
+      ],
+      "sha256": {
+        "kepler": "6a5c879eb9668370c90897aaaecd9bb299e83268a9867a78fccb68119d03ee1e",
+        "baseline": "6a5c879eb9668370c90897aaaecd9bb299e83268a9867a78fccb68119d03ee1e",
+        "indexed": "6a5c879eb9668370c90897aaaecd9bb299e83268a9867a78fccb68119d03ee1e",
+        "repeat": "6a5c879eb9668370c90897aaaecd9bb299e83268a9867a78fccb68119d03ee1e"
+      },
+      "negativeChangedPixels": 244114,
+      "checkedAttributeWords": 7006260,
+      "draws": {
+        "calls": 517,
+        "triangles": 387308,
+        "points": 560,
+        "lines": 0
+      },
+      "measurements": {
+        "baseline": {
+          "completionMs": 2.833333333333333,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 1120380,
+          "cache16": 1120380,
+          "cache32": 1120380
+        },
+        "indexed": {
+          "completionMs": 2.983333333332363,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 601025,
+          "cache16": 645842,
+          "cache32": 609657
+        }
+      }
+    },
+    {
+      "frame": "1-6-1920",
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "seed": 479568308,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "sha256": {
+        "kepler": "93270a30d0f8b775e4b1631c860f583755dd7081a30831183d7fb43157e6851e",
+        "baseline": "93270a30d0f8b775e4b1631c860f583755dd7081a30831183d7fb43157e6851e",
+        "indexed": "93270a30d0f8b775e4b1631c860f583755dd7081a30831183d7fb43157e6851e",
+        "repeat": "93270a30d0f8b775e4b1631c860f583755dd7081a30831183d7fb43157e6851e"
+      },
+      "negativeChangedPixels": 795878,
+      "checkedAttributeWords": 7039620,
+      "draws": {
+        "calls": 401,
+        "triangles": 321288,
+        "points": 560,
+        "lines": 0
+      },
+      "measurements": {
+        "baseline": {
+          "completionMs": 2.1500000000038804,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 926616,
+          "cache16": 926616,
+          "cache32": 926616
+        },
+        "indexed": {
+          "completionMs": 2.233333333337214,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 499323,
+          "cache16": 540491,
+          "cache32": 507811
+        }
+      }
+    },
+    {
+      "frame": "1-6-960",
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "seed": 479568308,
+      "resolution": [
+        960,
+        540
+      ],
+      "sha256": {
+        "kepler": "5b41cd04bd20bc1586c50bb992aab4f1a13bb4eed7b176e947e193c4a44eb0f1",
+        "baseline": "5b41cd04bd20bc1586c50bb992aab4f1a13bb4eed7b176e947e193c4a44eb0f1",
+        "indexed": "5b41cd04bd20bc1586c50bb992aab4f1a13bb4eed7b176e947e193c4a44eb0f1",
+        "repeat": "5b41cd04bd20bc1586c50bb992aab4f1a13bb4eed7b176e947e193c4a44eb0f1"
+      },
+      "negativeChangedPixels": 225238,
+      "checkedAttributeWords": 7360872,
+      "draws": {
+        "calls": 401,
+        "triangles": 321288,
+        "points": 560,
+        "lines": 0
+      },
+      "measurements": {
+        "baseline": {
+          "completionMs": 2.716666666669577,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 926616,
+          "cache16": 926616,
+          "cache32": 926616
+        },
+        "indexed": {
+          "completionMs": 2.6833333333343035,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 499323,
+          "cache16": 540491,
+          "cache32": 507811
+        }
+      }
+    },
+    {
+      "frame": "2-1-1920",
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "seed": 501763084,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "sha256": {
+        "kepler": "2143f8125d0908ca7c41bdea9e1f62f41efbe625071903014d953fc84f43e853",
+        "baseline": "2143f8125d0908ca7c41bdea9e1f62f41efbe625071903014d953fc84f43e853",
+        "indexed": "2143f8125d0908ca7c41bdea9e1f62f41efbe625071903014d953fc84f43e853",
+        "repeat": "2143f8125d0908ca7c41bdea9e1f62f41efbe625071903014d953fc84f43e853"
+      },
+      "negativeChangedPixels": 809681,
+      "checkedAttributeWords": 9292260,
+      "draws": {
+        "calls": 478,
+        "triangles": 488800,
+        "points": 560,
+        "lines": 0
+      },
+      "measurements": {
+        "baseline": {
+          "completionMs": 4.033333333335274,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 1424904,
+          "cache16": 1424904,
+          "cache32": 1424904
+        },
+        "indexed": {
+          "completionMs": 3.516666666667637,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 835207,
+          "cache16": 882971,
+          "cache32": 843849
+        }
+      }
+    },
+    {
+      "frame": "2-1-960",
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "seed": 501763084,
+      "resolution": [
+        960,
+        540
+      ],
+      "sha256": {
+        "kepler": "647241dfcaf638f565bf859dbeb3ad5a9c73daa31c30f982ca1e7a3dc2eed706",
+        "baseline": "647241dfcaf638f565bf859dbeb3ad5a9c73daa31c30f982ca1e7a3dc2eed706",
+        "indexed": "647241dfcaf638f565bf859dbeb3ad5a9c73daa31c30f982ca1e7a3dc2eed706",
+        "repeat": "647241dfcaf638f565bf859dbeb3ad5a9c73daa31c30f982ca1e7a3dc2eed706"
+      },
+      "negativeChangedPixels": 250240,
+      "checkedAttributeWords": 9292260,
+      "draws": {
+        "calls": 478,
+        "triangles": 488800,
+        "points": 560,
+        "lines": 0
+      },
+      "measurements": {
+        "baseline": {
+          "completionMs": 3.70000000000194,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 1424904,
+          "cache16": 1424904,
+          "cache32": 1424904
+        },
+        "indexed": {
+          "completionMs": 3.416666666666667,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 835207,
+          "cache16": 882971,
+          "cache32": 843849
+        }
+      }
+    },
+    {
+      "frame": "2-6-1920",
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "seed": 501763084,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "sha256": {
+        "kepler": "3f4a9b9b9b15ca618f63aa768914d2d234dac0dabb74d5dd0099398e151d9aa1",
+        "baseline": "3f4a9b9b9b15ca618f63aa768914d2d234dac0dabb74d5dd0099398e151d9aa1",
+        "indexed": "3f4a9b9b9b15ca618f63aa768914d2d234dac0dabb74d5dd0099398e151d9aa1",
+        "repeat": "3f4a9b9b9b15ca618f63aa768914d2d234dac0dabb74d5dd0099398e151d9aa1"
+      },
+      "negativeChangedPixels": 479324,
+      "checkedAttributeWords": 9304632,
+      "draws": {
+        "calls": 403,
+        "triangles": 375460,
+        "points": 560,
+        "lines": 0
+      },
+      "measurements": {
+        "baseline": {
+          "completionMs": 2.20000000000194,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 1089168,
+          "cache16": 1089168,
+          "cache32": 1089168
+        },
+        "indexed": {
+          "completionMs": 2.1666666666666665,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 645283,
+          "cache16": 677965,
+          "cache32": 651112
+        }
+      }
+    },
+    {
+      "frame": "2-6-960",
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "seed": 501763084,
+      "resolution": [
+        960,
+        540
+      ],
+      "sha256": {
+        "kepler": "27f834134521cf7d25437b7005c1fd008597b789fd48fa74d7c4ec79fde127b7",
+        "baseline": "27f834134521cf7d25437b7005c1fd008597b789fd48fa74d7c4ec79fde127b7",
+        "indexed": "27f834134521cf7d25437b7005c1fd008597b789fd48fa74d7c4ec79fde127b7",
+        "repeat": "27f834134521cf7d25437b7005c1fd008597b789fd48fa74d7c4ec79fde127b7"
+      },
+      "negativeChangedPixels": 138005,
+      "checkedAttributeWords": 9622284,
+      "draws": {
+        "calls": 403,
+        "triangles": 375460,
+        "points": 560,
+        "lines": 0
+      },
+      "measurements": {
+        "baseline": {
+          "completionMs": 3.466666666664726,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 1089168,
+          "cache16": 1089168,
+          "cache32": 1089168
+        },
+        "indexed": {
+          "completionMs": 2.766666666662786,
+          "validGpuBlocks": 0,
+          "gpuMs": null,
+          "stored": 645283,
+          "cache16": 677965,
+          "cache32": 651112
+        }
+      }
+    }
+  ]
+}
