@@ -1,0 +1,393 @@
+{
+  "registeredDesign": "1ccf35240747aeb7405679d1b517823a7b3f072b",
+  "previousSource": "67a568705cd0cabe18d467f465ae745e784aa245",
+  "previousEntry": {
+    "url": "/assets/index-Bsbba57z.js",
+    "bytes": 1307692,
+    "sha256": "db070a006eb1e672ea92a994987cc563458aa5e2e621b4bafcda737564e8bd98"
+  },
+  "source": "2636dcaa7a807c978d745938744dfcfa00758907",
+  "entry": {
+    "url": "/assets/index-Bi3uLL--.js",
+    "bytes": 1309102,
+    "sha256": "d801b2b027fd9bbfbe954f163d138a402d75fcd05446a986430c200fb2c72c98"
+  },
+  "workflowRun": "46156541663",
+  "cases": [
+    {
+      "world": "canopy",
+      "unchangedGLB": "d6c1ef9f3235a21c5a777c54acac1a8ed6c34caf5e33a291911509542afc72d9",
+      "previousReportSha256": "fadbf30a66959e13f081cab9b12906c813c7178f3f2348299c78bcfd447c4191",
+      "currentReportSha256": "24ebe70b662adcfc93593ab951fda1d8d256c2e1e8275ebef8c9fe99f9bf6c0d",
+      "samples16ms": 97,
+      "samples64ms": 25,
+      "edges": 4,
+      "same64msTrace": true,
+      "same64msMetrics": true,
+      "rawDetailIdentical": false,
+      "rawFrameDifferences": 97,
+      "sameDetailWithGeometryIdMapped": true,
+      "previousGeometryIds": {
+        "30c4a4d0-e251-42da-a156-ce2682d987a9": 1
+      },
+      "currentGeometryIds": {
+        "3f30dbaf-ab6b-4d09-b38c-3c39e0fbbd4e": 1
+      },
+      "rawProbeIdentity": false,
+      "sameProbesWithGeometryIdMapped": true,
+      "metricsByField": {
+        "activeRelease": {
+          "previous": true,
+          "current": true,
+          "equal": true
+        },
+        "approachesPerKm": {
+          "previous": 9.832415656822768,
+          "current": 9.832415656822768,
+          "equal": true
+        },
+        "captured": {
+          "previous": true,
+          "current": true,
+          "equal": true
+        },
+        "completed": {
+          "previous": true,
+          "current": true,
+          "equal": true
+        },
+        "contactLossesBeforeRelease": {
+          "previous": 0,
+          "current": 0,
+          "equal": true
+        },
+        "continuousPass": {
+          "previous": true,
+          "current": true,
+          "equal": true
+        },
+        "flightDistanceM": {
+          "previous": 101.70440661813299,
+          "current": 101.70440661813299,
+          "equal": true
+        },
+        "longestSampledGlideM": {
+          "previous": 12.762252049025907,
+          "current": 12.762252049025907,
+          "equal": true
+        },
+        "meetsDisposition": {
+          "previous": true,
+          "current": true,
+          "equal": true
+        },
+        "minimumSampledGlideClearanceM": {
+          "previous": 6.322605546051999,
+          "current": 6.322605546051999,
+          "equal": true
+        },
+        "minimumSampledSolidDistanceM": {
+          "previous": 6.320552405669185,
+          "current": 6.320552405669185,
+          "equal": true
+        },
+        "peakSampledAccelerationMps2": {
+          "previous": 34.77517447216861,
+          "current": 34.77517447216861,
+          "equal": true
+        },
+        "releaseSpeedRetention": {
+          "previous": 0.9922878953483105,
+          "current": 0.9922878953483105,
+          "equal": true
+        },
+        "safeExit": {
+          "previous": false,
+          "current": false,
+          "equal": true
+        },
+        "safeRejection": {
+          "previous": false,
+          "current": false,
+          "equal": true
+        },
+        "sampledGlideM": {
+          "previous": 12.762252049025907,
+          "current": 12.762252049025907,
+          "equal": true
+        },
+        "sampledHullIntrusion": {
+          "previous": false,
+          "current": false,
+          "equal": true
+        },
+        "shieldImpacts": {
+          "previous": 0,
+          "current": 0,
+          "equal": true
+        }
+      },
+      "differing64msIndices": [],
+      "differing16msIndicesAfterIdMapping": [],
+      "sameEdgesAfterIdMapping": true,
+      "outcome": "glide-and-release",
+      "sustainedOnTarget": true,
+      "activeRelease": true,
+      "targetSamples": 16,
+      "longestTargetChordM": 16.07470203345273,
+      "minimumSampledSolidDistanceM": 6.320552405669185,
+      "shieldImpacts": 0,
+      "sampledHullIntrusion": false
+    },
+    {
+      "world": "caldera",
+      "unchangedGLB": "1c0ebf2bb7725f1e43152dab448ce9e9e2c5a43ee649df75d3fd83cfee9ec813",
+      "previousReportSha256": "6c29eb18e7fef5e34a542bd0a345cb6aff3df30e5842d2b9265d2b6d79d4332f",
+      "currentReportSha256": "d8b3c64ea323ffaea363487a63446a01c8b5ea694c36bd40f8e1a6a999b22a8a",
+      "samples16ms": 97,
+      "samples64ms": 25,
+      "edges": 4,
+      "same64msTrace": true,
+      "same64msMetrics": true,
+      "rawDetailIdentical": false,
+      "rawFrameDifferences": 97,
+      "sameDetailWithGeometryIdMapped": true,
+      "previousGeometryIds": {
+        "7dbfeffb-6035-4fde-b1b4-9a25ab18f215": 1
+      },
+      "currentGeometryIds": {
+        "04c1e97d-4f13-44df-af6a-66e21bd0241c": 1
+      },
+      "rawProbeIdentity": false,
+      "sameProbesWithGeometryIdMapped": true,
+      "metricsByField": {
+        "activeRelease": {
+          "previous": true,
+          "current": true,
+          "equal": true
+        },
+        "approachesPerKm": {
+          "previous": 9.848692566047445,
+          "current": 9.848692566047445,
+          "equal": true
+        },
+        "captured": {
+          "previous": true,
+          "current": true,
+          "equal": true
+        },
+        "completed": {
+          "previous": true,
+          "current": true,
+          "equal": true
+        },
+        "contactLossesBeforeRelease": {
+          "previous": 0,
+          "current": 0,
+          "equal": true
+        },
+        "continuousPass": {
+          "previous": true,
+          "current": true,
+          "equal": true
+        },
+        "flightDistanceM": {
+          "previous": 101.536320003268,
+          "current": 101.536320003268,
+          "equal": true
+        },
+        "longestSampledGlideM": {
+          "previous": 4.430022271266531,
+          "current": 4.430022271266531,
+          "equal": true
+        },
+        "meetsDisposition": {
+          "previous": true,
+          "current": true,
+          "equal": true
+        },
+        "minimumSampledGlideClearanceM": {
+          "previous": 6.518032192049564,
+          "current": 6.518032192049564,
+          "equal": true
+        },
+        "minimumSampledSolidDistanceM": {
+          "previous": 6.518032192049564,
+          "current": 6.518032192049564,
+          "equal": true
+        },
+        "peakSampledAccelerationMps2": {
+          "previous": 40.835163442252835,
+          "current": 40.835163442252835,
+          "equal": true
+        },
+        "releaseSpeedRetention": {
+          "previous": 0.9939614000878578,
+          "current": 0.9939614000878578,
+          "equal": true
+        },
+        "safeExit": {
+          "previous": false,
+          "current": false,
+          "equal": true
+        },
+        "safeRejection": {
+          "previous": false,
+          "current": false,
+          "equal": true
+        },
+        "sampledGlideM": {
+          "previous": 4.430022271266531,
+          "current": 4.430022271266531,
+          "equal": true
+        },
+        "sampledHullIntrusion": {
+          "previous": false,
+          "current": false,
+          "equal": true
+        },
+        "shieldImpacts": {
+          "previous": 0,
+          "current": 0,
+          "equal": true
+        }
+      },
+      "differing64msIndices": [],
+      "differing16msIndicesAfterIdMapping": [],
+      "sameEdgesAfterIdMapping": true,
+      "outcome": "glide-and-release",
+      "sustainedOnTarget": true,
+      "activeRelease": true,
+      "targetSamples": 8,
+      "longestTargetChordM": 7.1895529339111794,
+      "minimumSampledSolidDistanceM": 6.509821485369372,
+      "shieldImpacts": 0,
+      "sampledHullIntrusion": false
+    },
+    {
+      "world": "lattice",
+      "unchangedGLB": "ccd5cfe69e084c7921f52399bb738539a455ed2e38959d66cf471e108252941f",
+      "previousReportSha256": "79ee44614965f4a351275687cbc0863dbecf523587ab26ee4f77563e8384b02c",
+      "currentReportSha256": "787aeeb43c9b0c41c6b8b0aa7d272154b3811440e3c31e3f7be26f01c64c3a2f",
+      "samples16ms": 97,
+      "samples64ms": 25,
+      "edges": 4,
+      "same64msTrace": true,
+      "same64msMetrics": true,
+      "rawDetailIdentical": false,
+      "rawFrameDifferences": 97,
+      "sameDetailWithGeometryIdMapped": true,
+      "previousGeometryIds": {
+        "d4ecf6eb-9ce2-45f9-b520-70b2cce4b208": 1
+      },
+      "currentGeometryIds": {
+        "2f782b2c-b943-4eaa-ae0c-2996ce4ec148": 1
+      },
+      "rawProbeIdentity": false,
+      "sameProbesWithGeometryIdMapped": true,
+      "metricsByField": {
+        "activeRelease": {
+          "previous": true,
+          "current": true,
+          "equal": true
+        },
+        "approachesPerKm": {
+          "previous": 9.848692532968723,
+          "current": 9.848692532968723,
+          "equal": true
+        },
+        "captured": {
+          "previous": true,
+          "current": true,
+          "equal": true
+        },
+        "completed": {
+          "previous": true,
+          "current": true,
+          "equal": true
+        },
+        "contactLossesBeforeRelease": {
+          "previous": 0,
+          "current": 0,
+          "equal": true
+        },
+        "continuousPass": {
+          "previous": true,
+          "current": true,
+          "equal": true
+        },
+        "flightDistanceM": {
+          "previous": 101.5363203442972,
+          "current": 101.5363203442972,
+          "equal": true
+        },
+        "longestSampledGlideM": {
+          "previous": 4.4300223015339215,
+          "current": 4.4300223015339215,
+          "equal": true
+        },
+        "meetsDisposition": {
+          "previous": true,
+          "current": true,
+          "equal": true
+        },
+        "minimumSampledGlideClearanceM": {
+          "previous": 6.518032469303849,
+          "current": 6.518032469303849,
+          "equal": true
+        },
+        "minimumSampledSolidDistanceM": {
+          "previous": 5.961934112370515,
+          "current": 5.961934112370515,
+          "equal": true
+        },
+        "peakSampledAccelerationMps2": {
+          "previous": 40.83518552506987,
+          "current": 40.83518552506987,
+          "equal": true
+        },
+        "releaseSpeedRetention": {
+          "previous": 0.9939613939853617,
+          "current": 0.9939613939853617,
+          "equal": true
+        },
+        "safeExit": {
+          "previous": false,
+          "current": false,
+          "equal": true
+        },
+        "safeRejection": {
+          "previous": false,
+          "current": false,
+          "equal": true
+        },
+        "sampledGlideM": {
+          "previous": 4.4300223015339215,
+          "current": 4.4300223015339215,
+          "equal": true
+        },
+        "sampledHullIntrusion": {
+          "previous": false,
+          "current": false,
+          "equal": true
+        },
+        "shieldImpacts": {
+          "previous": 0,
+          "current": 0,
+          "equal": true
+        }
+      },
+      "differing64msIndices": [],
+      "differing16msIndicesAfterIdMapping": [],
+      "sameEdgesAfterIdMapping": true,
+      "outcome": "glide-and-release",
+      "sustainedOnTarget": true,
+      "activeRelease": true,
+      "targetSamples": 8,
+      "longestTargetChordM": 7.189552973178746,
+      "minimumSampledSolidDistanceM": 5.884912417407971,
+      "shieldImpacts": 0,
+      "sampledHullIntrusion": false
+    }
+  ]
+}

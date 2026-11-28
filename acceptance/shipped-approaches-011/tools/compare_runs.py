@@ -42,8 +42,8 @@ args=parser.parse_args()
 old_dir,new_dir=args.previous/"raw",args.current/"raw"
 old,new=read(old_dir/"directed-summary.json"),read(new_dir/"directed-summary.json")
 assert old["complete"] and new["complete"] and old["designCommit"]==new["designCommit"]
-assert new["registeredOn"]==old["source"]
 plan=read(HERE/"plan.json")
+assert old.get("registeredOn",old["source"])==new["registeredOn"]==plan["source"]
 geometry={x["world"]:x for x in read(HERE/"geometry.json")}
 surveys=[read(p/"geometry-survey.json") for p in (old_dir,new_dir)]
 result={"registeredDesign":new["designCommit"],"previousSource":old["source"],"previousEntry":old["entry"],
@@ -74,6 +74,11 @@ for case,old_v,new_v in zip(plan["cases"],old["worlds"],new["worlds"],strict=Tru
     stable_ap,_=normalize_ids(ap); stable_bp,_=normalize_ids(bp)
     times=[s["time"] for s in af["frames"]]
     assert times==[s["time"] for s in bf["frames"]]
+    assert set(a["metrics"])==set(b["metrics"])
+    metrics={k:{"previous":a["metrics"][k],"current":b["metrics"][k],"equal":a["metrics"][k]==b["metrics"][k]}
+             for k in sorted(a["metrics"])}
+    differing_detail=[i for i,(x,y) in enumerate(zip(stable_a["frames"],stable_b["frames"],strict=True)) if x!=y]
+    differing_coarse=[i for i,(x,y) in enumerate(zip(a["trace"],b["trace"],strict=True)) if x!=y]
     result["cases"].append({
         "world":name,"unchangedGLB":case["sha256"],"previousReportSha256":old_v["reportSha256"],
         "currentReportSha256":new_v["reportSha256"],"samples16ms":len(times),"samples64ms":len(b["trace"]),
@@ -81,6 +86,8 @@ for case,old_v,new_v in zip(plan["cases"],old["worlds"],new["worlds"],strict=Tru
         "rawDetailIdentical":af==bf,"rawFrameDifferences":sum(x!=y for x,y in zip(af["frames"],bf["frames"],strict=True)),
         "sameDetailWithGeometryIdMapped":stable_a==stable_b,"previousGeometryIds":ids_a,"currentGeometryIds":ids_b,
         "rawProbeIdentity":ap==bp,"sameProbesWithGeometryIdMapped":stable_ap==stable_bp,
+        "metricsByField":metrics,"differing64msIndices":differing_coarse,"differing16msIndicesAfterIdMapping":differing_detail,
+        "sameEdgesAfterIdMapping":stable_a["edges"]==stable_b["edges"],
         "outcome":b["outcome"],"sustainedOnTarget":new_v["sustainedOnTarget"],"activeRelease":new_v["activeRelease"],
         "targetSamples":new_v["glidingSamplesBeforeRelease"],"longestTargetChordM":new_v["longestTargetChordM"],
         "minimumSampledSolidDistanceM":new_v["minimumSampledSolidDistanceM"],
