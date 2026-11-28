@@ -54,11 +54,18 @@ for key, old_hash in old_reports.items():
                          for i, (a, b) in enumerate(paired) if a != b), None)
     max_position_delta = max(math.dist([a["position"][k] for k in "xyz"], [b["position"][k] for k in "xyz"])
                              for a, b in paired)
+    metric_names = sorted(old["metrics"])
+    assert set(metric_names) == set(new["metrics"]), key
+    metric_pairs = {name: {"previous": old["metrics"][name], "candidate": new["metrics"][name],
+                           "equal": old["metrics"][name] == new["metrics"][name]} for name in metric_names}
+    differing_samples = [{"index": i, "time": a["time"], "previous": a, "candidate": b}
+                         for i, (a, b) in enumerate(paired) if a != b]
     cases.append({"case": key, "status": "measured", "samples": len(paired), "worldSha256": new["sha256"],
                   "previousReportSha256": old_hash, "candidateReportSha256": new_reports[key],
                   "previousOutcome": old["outcome"], "candidateOutcome": new["outcome"],
                   "identicalTrace": first_change is None, "identicalMetrics": old["metrics"] == new["metrics"],
-                  "maxPositionDeltaM": max_position_delta, "firstDifferentSample": first_change})
+                  "maxPositionDeltaM": max_position_delta, "firstDifferentSample": first_change,
+                  "differingSamples": differing_samples, "metricsByField": metric_pairs})
 
 summary = {"previous": {key: before[key] for key in ("source", "entry", "run")},
            "candidate": {key: after[key] for key in ("source", "entry", "run")},

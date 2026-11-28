@@ -50,11 +50,16 @@ parser.add_argument("run", type=int)
 parser.add_argument("harness", type=Path)
 parser.add_argument("reader", type=Path)
 parser.add_argument("output", type=Path, help="New directory for this run")
+parser.add_argument("--archives", type=Path, help="Retain the verified original Actions ZIPs here")
+parser.add_argument("--shipped-reader", type=Path, help="Replay the five archived diagnostics through the original producer reader")
 args = parser.parse_args()
 harness = args.harness.resolve()
 bench = harness / "acceptance/joint-flight/topogenesis"
 manifest = read(HERE / "inputs.json")
 reader = args.reader.resolve()
+assert subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=harness, text=True).strip() == manifest["harness"]
+subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "scripts", "acceptance/joint-flight/topogenesis"],
+               cwd=harness, check=True)
 assert subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=reader, text=True).strip() == manifest["reader"]
 subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "src", "schema", "tools", "package-lock.json"],
                cwd=reader, check=True)
@@ -69,13 +74,24 @@ jobs = api(f'actions/runs/{args.run}/attempts/{run["run_attempt"]}/jobs?per_page
 dest = args.output.resolve()
 dest.mkdir(parents=True, exist_ok=False)
 download_receipts = []
+member_receipts = []
+if args.archives:
+    args.archives.mkdir(parents=True, exist_ok=True)
 prefix = f'final-web-flight-{args.run}-{run["run_attempt"]}-'
 for artifact in sorted(artifacts, key=lambda a: a["name"]):
     if not artifact["name"].startswith(prefix):
         continue
-    data = subprocess.check_output(["gh", "api", f'{REPO}/actions/artifacts/{artifact["id"]}/zip'])
-    assert "sha256:" + sha(data) == artifact["digest"]
+    assert artifact["workflow_run"]["id"] == run["id"] and artifact["workflow_run"]["head_sha"] == run["head_sha"]
+    archive = args.archives / f'{artifact["id"]}.zip' if args.archives else None
+    if archive is not None and archive.exists():
+        data = archive.read_bytes()
+    else:
+        data = subprocess.check_output(["gh", "api", f'{REPO}/actions/artifacts/{artifact["id"]}/zip'])
+    assert len(data) == artifact["size_in_bytes"] and "sha256:" + sha(data) == artifact["digest"]
+    if archive is not None and not archive.exists():
+        preserve(archive, data)
     download_receipts.append({k: artifact[k] for k in ["id", "name", "digest", "size_in_bytes"]})
+    members = {}
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         for entry in z.infolist():
             member = PurePosixPath(entry.filename)
@@ -85,16 +101,19 @@ for artifact in sorted(artifacts, key=lambda a: a["name"]):
                 raise ValueError(f"Unexpected artifact member {member}")
             key, *tail = member.parts
             raw = z.read(entry)
+            stored = dest / member
             if key == "reports":
-                preserve(dest.joinpath(*tail), raw)
+                stored = dest.joinpath(*tail)
             elif key == "attempts":
-                # Retain the process log and every partial/different report. The canonical report is stored once.
                 group, stem, attempt, filename = tail
                 same = f"reports/{group}/{filename}"
-                if same not in z.namelist() or raw != z.read(same):
-                    preserve(dest / member, raw)
-            else:
-                preserve(dest / member, raw)
+                if same in z.namelist() and raw == z.read(same):
+                    stored = dest / group / filename
+            preserve(stored, raw)
+            assert entry.filename not in members
+            members[entry.filename] = {"archivedAt": stored.relative_to(dest).as_posix(), "sha256": sha(raw)}
+    member_receipts.append({"id": artifact["id"], "name": artifact["name"], "archiveSha256": sha(data),
+                            "bytes": len(data), "members": members})
 
 receipt = {k: run[k] for k in ["id", "run_attempt", "name", "event", "head_branch", "head_sha", "path",
                                 "html_url", "conclusion", "created_at", "updated_at"]}
@@ -104,6 +123,8 @@ receipt["jobs"] = [{"name": job["name"], "url": job["html_url"], "conclusion": j
                     "failedSteps": [s["name"] for s in job["steps"] if s["conclusion"] == "failure"]} for job in jobs]
 save(dest / "hosted-run.json", receipt)
 target, runtime = read(dest / "target.json"), read(dest / "runtime.json")
+save(dest / "artifact-members.json", {"source": target["source"], "run": run["id"], "artifacts": member_receipts,
+     "totalMembers": sum(len(a["members"]) for a in member_receipts)})
 assert runtime["controller"] == target["source"] and runtime["entry"]["sha256"] == target["entrySha256"]
 assert sha((dest / "SHA256SUMS").read_bytes()) == runtime["sha256sums"]
 assert sha((HERE / "inputs.zip").read_bytes()) == manifest["inputZipSha256"]
@@ -186,12 +207,18 @@ if not calibration:
         (dest / ("compare-" + "-".join(groups) + ".json")).write_bytes(comparison)
 
 shipped = []
+shipped_readback = {}
 if target.get("shippedWorlds") and (dest / "shipped/readback.json").is_file():
     current = read(dest / "shipped/readback.json")
     baseline = read(HERE / "results/shipped-stock/readback.json")
     assert current["sourceCommit"] == target["source"] and current["entrySha256"] == target["entrySha256"]
     assert current["names"] == baseline["names"] and len(current["worlds"]) <= len(baseline["worlds"])
     assert current["complete"] == (len(current["worlds"]) == 5)
+    if args.shipped_reader:
+        shipped_reader = args.shipped_reader.resolve()
+        assert subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=shipped_reader, text=True).strip() == manifest["v2wRelease"]
+        subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "src", "schema", "tools", "package-lock.json"],
+                       cwd=shipped_reader, check=True)
     for old, new in zip(baseline["worlds"], current["worlds"]):
         name = old["name"]
         assert name == new["name"] and new["worldSha256"] == old["worldSha256"] and new["bytes"] == old["bytes"]
@@ -203,8 +230,19 @@ if target.get("shippedWorlds") and (dest / "shipped/readback.json").is_file():
         assert report["binary"] == runtime["entry"] and report["returnedToBuiltin"] and not report["errors"]
         outcome, metrics = summarize(report)
         assert metrics == report["metrics"] and outcome == new["outcome"]
+        if args.shipped_reader:
+            result = json.loads(subprocess.check_output(["node", str(shipped_reader / "tools/read-flight-diagnostic.js"),
+                                str(dest / "shipped" / (name + ".glb")), str(new_file)]))
+            assert result["level"] == "engine-replayed" and result["consumer"] == target["source"] and not result["dirty"]
+            assert result["binarySha256"] == target["entrySha256"] and result["sha256"] == new["worldSha256"]
+            assert result["outcome"] == outcome and result["impacts"] == metrics["shieldImpacts"]
+            assert abs(result["longestContinuousMeters"] - metrics["longestSampledGlideM"]) < 1e-6
+            shipped_readback[name] = result
         shipped.append({"name": name, "stock": old, "final": new, "samples": len(clocks(report)),
                         "identicalTraceToStock": stock["trace"] == report["trace"]})
+if shipped_readback:
+    save(dest / "shipped/producer-readback.json", {"readerCommit": manifest["v2wRelease"],
+         "source": target["source"], "worlds": shipped_readback})
 counts = Counter(r["status"] for r in observations)
 assert {r["case"] for r in observations} == expected
 summary = {"source": target["source"], "entry": runtime["entry"], "run": receipt["html_url"], "reference": reference,

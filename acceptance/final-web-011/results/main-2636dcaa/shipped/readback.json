@@ -1,0 +1,81 @@
+{
+  "producerCommit": "241bd0eec72439d77a43e8d289cc29c714bf0e4e",
+  "sourceCommit": "2636dcaa7a807c978d745938744dfcfa00758907",
+  "entrySha256": "d801b2b027fd9bbfbe954f163d138a402d75fcd05446a986430c200fb2c72c98",
+  "names": [
+    "canopy",
+    "caldera",
+    "lattice",
+    "contact",
+    "district"
+  ],
+  "method": "All original unmodified entry poses. Standard gamepad capture pulse on interval 4, release request on 48 where held, no yaw, three companions. The disposition is descriptive for stock geometry. Each trace retains actual outcome and game states.",
+  "worlds": [
+    {
+      "name": "canopy",
+      "worldSha256": "d6c1ef9f3235a21c5a777c54acac1a8ed6c34caf5e33a291911509542afc72d9",
+      "traceSha256": "97f836e575f40bd82d66efc9f8cb391879a1858f13bbdcb67e17483069fc0a05",
+      "bytes": 22148,
+      "seed": 1049,
+      "outcome": "capture-missed",
+      "capture": false,
+      "activeRelease": false,
+      "shieldImpacts": 0,
+      "glideMetres": 0.0,
+      "geometryRestored": true
+    },
+    {
+      "name": "caldera",
+      "worldSha256": "1c0ebf2bb7725f1e43152dab448ce9e9e2c5a43ee649df75d3fd83cfee9ec813",
+      "traceSha256": "201f0d99e7c686b06f9beb57490be5f30cfba6a9f55ac2b84afd55a60693edf8",
+      "bytes": 13068,
+      "seed": 2503,
+      "outcome": "capture-missed",
+      "capture": false,
+      "activeRelease": false,
+      "shieldImpacts": 0,
+      "glideMetres": 0.0,
+      "geometryRestored": true
+    },
+    {
+      "name": "lattice",
+      "worldSha256": "ccd5cfe69e084c7921f52399bb738539a455ed2e38959d66cf471e108252941f",
+      "traceSha256": "4b8103b0bde23411662a87445d4139539c2ab057f6ae2351947b635bf839d13b",
+      "bytes": 32796,
+      "seed": 8131,
+      "outcome": "capture-missed",
+      "capture": false,
+      "activeRelease": false,
+      "shieldImpacts": 0,
+      "glideMetres": 0.0,
+      "geometryRestored": true
+    },
+    {
+      "name": "contact",
+      "worldSha256": "243949bbceae959ee58da971859bd5f614bf4b2f30ae7e5cf711fb3f597d89f3",
+      "traceSha256": "497da85e738e237988b87ff3acbda8cea59b98d5d9acccde8a24be720f05b0c0",
+      "bytes": 72744,
+      "seed": 8131,
+      "outcome": "glide-and-release",
+      "capture": true,
+      "activeRelease": true,
+      "shieldImpacts": 0,
+      "glideMetres": 148.0071553127284,
+      "geometryRestored": true
+    },
+    {
+      "name": "district",
+      "worldSha256": "a707d463ce3279c9517d51b3dccde296c461eea2131b214315923b58b4f383d0",
+      "traceSha256": "5dfef915d3c2dec3e98b5f8fd2efdcff04cabebd50f8edade2898094d1585699",
+      "bytes": 18928,
+      "seed": 8131,
+      "outcome": "contact-lost",
+      "capture": true,
+      "activeRelease": false,
+      "shieldImpacts": 0,
+      "glideMetres": 0.0,
+      "geometryRestored": true
+    }
+  ],
+  "complete": true
+}
