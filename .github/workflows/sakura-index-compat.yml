@@ -1,0 +1,36 @@
+name: Actual city worker, fallback, BVH and saved worlds
+on:
+  push:
+    branches: [codex/sakura-index-evidence]
+    paths:
+      - '.github/workflows/sakura-index-compat.yml'
+      - 'acceptance/sakura-index-011/tools/compat/**'
+permissions: {contents: read}
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: evidence}
+      - uses: actions/checkout@v4
+        with: {path: base, ref: 67a568705cd0cabe18d467f465ae745e784aa245}
+      - uses: actions/checkout@v4
+        with: {path: candidate, ref: fa5c71467cb5ee9baae0389e1b0031374509cf80}
+      - uses: actions/setup-node@v4
+        with: {node-version: 24.22.3, cache: npm, cache-dependency-path: candidate/package-lock.json}
+      - name: Bundle the same external test entry against each independent checkout
+        run: |
+          mkdir out
+          for side in base candidate; do
+            cp evidence/acceptance/sakura-index-011/tools/compat/{contract,observeWorker}.ts "$side/src/"
+            echo '<!doctype html><script type="module" src="/src/contract.ts"></script>' > "$side/contract.html"
+            echo "export default { worker: {format:'es'},build:{target:'es2022',outDir:'dist-contract',rollupOptions:{input:'contract.html'}} };" > "$side/contract.vite.mjs"
+            (cd "$side" && npm ci && npx vite build --config contract.vite.mjs)
+          done
+          (cd candidate && npx playwright install --with-deps chromium)
+      - name: Compare production transfers, three fallback paths, full collision trees and old pilot saves
+        run: node evidence/acceptance/sakura-index-011/tools/compat/compare.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'combo-compat-${{ github.run_id }}', path: out, if-no-files-found: error}
