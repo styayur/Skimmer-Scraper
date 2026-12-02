@@ -1,0 +1,2103 @@
+{
+  "seed": 334458,
+  "fixedHz": 120,
+  "sampleMs": 32,
+  "geometry": {
+    "world": {
+      "manifest": {
+        "id": "5d162f5c3674cf3fe847dcc11e9164757057b95f94c6a3296b9c4a1333d05f63",
+        "name": "glide-tower",
+        "bytes": 2560,
+        "nodes": 5,
+        "triangles": 48,
+        "collisionTriangles": 36,
+        "materials": 4,
+        "textures": 0,
+        "texturePixels": 0,
+        "bounds": {
+          "x": 280,
+          "y": 240,
+          "z": 340
+        },
+        "animations": [],
+        "meshRoles": [
+          {
+            "id": "1",
+            "name": "Promenade",
+            "inferred": "SURFACE",
+            "role": "SURFACE"
+          },
+          {
+            "id": "2",
+            "name": "East Lantern Tower",
+            "inferred": "SURFACE",
+            "role": "SURFACE"
+          },
+          {
+            "id": "3",
+            "name": "West Atrium",
+            "inferred": "SURFACE",
+            "role": "SURFACE"
+          },
+          {
+            "id": "4",
+            "name": "Skybox far",
+            "inferred": "DECORATION",
+            "role": "DECORATION"
+          }
+        ],
+        "options": {
+          "scale": 1,
+          "yaw": 0,
+          "up": "y",
+          "spawnYaw": 0,
+          "spawn": {
+            "x": 55,
+            "y": 32,
+            "z": 70
+          }
+        }
+      },
+      "spawn": {
+        "x": 55,
+        "y": 32,
+        "z": 70
+      },
+      "collisionVisible": false
+    },
+    "face": {
+      "contact": {
+        "normal": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "localPoint": {
+          "x": 55,
+          "y": 32,
+          "z": -14
+        },
+        "triangle": 21,
+        "geometryId": "ccab8acb-f915-421c-8650-8f379663491e",
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "distance": 6,
+      "point": {
+        "x": 55,
+        "y": 32,
+        "z": -14
+      },
+      "chunkId": "local-5d162f5c3674cf3fe847dcc11e9164757057b95f94c6a3296b9c4a1333d05f63-surface",
+      "surfaceId": "local-5d162f5c3674cf3fe847dcc11e9164757057b95f94c6a3296b9c4a1333d05f63-surface"
+    }
+  },
+  "pageErrors": [],
+  "trace": [
+    {
+      "time": 0,
+      "phase": "FLIGHT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32,
+        "z": 70
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 66,
+      "clearance": 31,
+      "assisted": false,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0,
+      "phase": "ARMED",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32,
+        "z": 70
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 66,
+      "clearance": 31,
+      "assisted": false,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.016666666666666666,
+      "phase": "ARMED",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32,
+        "z": 68.9
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 66,
+      "clearance": 31,
+      "assisted": false,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.049999999999999996,
+      "phase": "ARMED",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32,
+        "z": 66.70000000000002
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 66,
+      "clearance": 31,
+      "assisted": false,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.08333333333333333,
+      "phase": "ARMED",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32,
+        "z": 64.50000000000003
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 66,
+      "clearance": 31,
+      "assisted": false,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.11666666666666665,
+      "phase": "ARMED",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32,
+        "z": 62.30000000000004
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 66,
+      "clearance": 31,
+      "assisted": false,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.15,
+      "phase": "ARMED",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32,
+        "z": 60.10000000000005
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 66,
+      "clearance": 31,
+      "assisted": false,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.175,
+      "phase": "ARMED",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32,
+        "z": 58.45000000000006
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 66,
+      "clearance": 31,
+      "assisted": false,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.20833333333333331,
+      "phase": "ARMED",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32,
+        "z": 56.25000000000007
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 66,
+      "clearance": 31,
+      "assisted": false,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.24166666666666664,
+      "phase": "ARMED",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32,
+        "z": 54.05000000000008
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 66,
+      "clearance": 31,
+      "assisted": false,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.275,
+      "phase": "ARMED",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32,
+        "z": 51.850000000000094
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 66,
+      "clearance": 31,
+      "assisted": false,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.30833333333333346,
+      "phase": "ARMED",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32,
+        "z": 49.650000000000105
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 66,
+      "clearance": 31,
+      "assisted": false,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.3416666666666669,
+      "phase": "ARMED",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32,
+        "z": 47.45000000000012
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 66,
+      "clearance": 31,
+      "assisted": false,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.37500000000000033,
+      "phase": "ARMED",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32,
+        "z": 45.25000000000013
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 66,
+      "clearance": 31,
+      "assisted": false,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.4000000000000004,
+      "phase": "ARMED",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32,
+        "z": 43.600000000000136
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 66,
+      "clearance": 31,
+      "assisted": false,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.43333333333333385,
+      "phase": "ARMED",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32,
+        "z": 41.40000000000015
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 66,
+      "clearance": 31,
+      "assisted": false,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.4666666666666673,
+      "phase": "ARMED",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32,
+        "z": 39.20000000000016
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 66,
+      "clearance": 31,
+      "assisted": false,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.5000000000000007,
+      "phase": "ARMED",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32,
+        "z": 37.00000000000017
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 66,
+      "clearance": 31,
+      "assisted": false,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.5333333333333339,
+      "phase": "ARMED",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32,
+        "z": 34.80000000000018
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": -66
+      },
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 66,
+      "clearance": 31,
+      "assisted": false,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.5666666666666671,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32.001434509594766,
+        "z": 32.601434509594945
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0.12854564084689166,
+        "z": -65.8714543591531
+      },
+      "attitude": {
+        "pitch": 0.001951459534662647,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 65.87157978500115,
+      "clearance": 31.001434509594766,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.591666666666667,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32.007613013773536,
+        "z": 30.95761301377372
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0.3885239792029206,
+        "z": -65.61147602079708
+      },
+      "attitude": {
+        "pitch": 0.005921516503522265,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 65.6126263497358,
+      "clearance": 31.007613013773536,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.6250000000000002,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32.02915368199842,
+        "z": 28.779153681998604
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0.9424696206773376,
+        "z": -65.05753037932266
+      },
+      "attitude": {
+        "pitch": 0.014485697398716432,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 65.06435666355574,
+      "clearance": 31.029153681998423,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.6583333333333334,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32.07293985922024,
+        "z": 26.62293985922042
+      },
+      "velocity": {
+        "x": 0,
+        "y": 1.7210136282907376,
+        "z": -64.27898637170927
+      },
+      "attitude": {
+        "pitch": 0.02676773023075228,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 64.3020215614031,
+      "clearance": 31.07293985922024,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.6916666666666667,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32.14623406857083,
+        "z": 24.496234068571006
+      },
+      "velocity": {
+        "x": 0,
+        "y": 2.7107106576756164,
+        "z": -63.28928934232438
+      },
+      "attitude": {
+        "pitch": 0.04280431892088426,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 63.34731326367434,
+      "clearance": 31.146234068570827,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.7249999999999999,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32.25585065503643,
+        "z": 22.40585065503662
+      },
+      "velocity": {
+        "x": 0,
+        "y": 3.8981153644644704,
+        "z": -62.10188463553553
+      },
+      "attitude": {
+        "pitch": 0.06268743515439607,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 62.224106089843005,
+      "clearance": 31.255850655036433,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.7583333333333331,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32.40815578545775,
+        "z": 20.35815578545793
+      },
+      "velocity": {
+        "x": 0,
+        "y": 5.2697824042897965,
+        "z": -60.7302175957102
+      },
+      "attitude": {
+        "pitch": 0.08655683251854084,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 60.95842793093397,
+      "clearance": 31.40815578545775,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.783333333333333,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32.55397588076691,
+        "z": 18.853975880767095
+      },
+      "velocity": {
+        "x": 0,
+        "y": 6.4113666252429,
+        "z": -59.5886333747571
+      },
+      "attitude": {
+        "pitch": 0.10718146175496156,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 59.93255250257988,
+      "clearance": 31.553975880766913,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.8166666666666662,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 32.794956516242564,
+        "z": 16.89495651624274
+      },
+      "velocity": {
+        "x": 0,
+        "y": 8.07313988799775,
+        "z": -57.92686011200225
+      },
+      "attitude": {
+        "pitch": 0.13847585476638002,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 58.48672251106791,
+      "clearance": 30.89495651624274,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.8499999999999994,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 33.0938217359226,
+        "z": 14.993821735922777
+      },
+      "velocity": {
+        "x": 0,
+        "y": 9.882200786778439,
+        "z": -56.11779921322156
+      },
+      "attitude": {
+        "pitch": 0.1743102973741247,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 56.981271317211366,
+      "clearance": 28.99382173592278,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.8833333333333326,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 33.45525703860177,
+        "z": 13.155257038601942
+      },
+      "velocity": {
+        "x": 0,
+        "y": 11.825103977217463,
+        "z": -54.174896022782534
+      },
+      "attitude": {
+        "pitch": 0.21490573024898318,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 55.450450342186606,
+      "clearance": 27.155257038601942,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.9166666666666659,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 33.883499744929225,
+        "z": 11.383499744929384
+      },
+      "velocity": {
+        "x": 0,
+        "y": 13.888404114947315,
+        "z": -52.11159588505269
+      },
+      "attitude": {
+        "pitch": 0.2604586771568548,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 53.930568275766625,
+      "clearance": 25.383499744929384,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.9499999999999991,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 34.382338997408525,
+        "z": 9.682338997408674
+      },
+      "velocity": {
+        "x": 0,
+        "y": 16.058655855600495,
+        "z": -49.94134414439951
+      },
+      "attitude": {
+        "pitch": 0.31110863659258725,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 52.459682450792236,
+      "clearance": 23.682338997408674,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 0.974999999999999,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 34.80482406949961,
+        "z": 8.454824069499752
+      },
+      "velocity": {
+        "x": 0,
+        "y": 17.748443435537734,
+        "z": -48.25155656446226
+      },
+      "attitude": {
+        "pitch": 0.3524712130623467,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 51.41225491337629,
+      "clearance": 22.45482406949975,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.0083333333333322,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 35.43497686606534,
+        "z": 6.884976866065479
+      },
+      "velocity": {
+        "x": 0,
+        "y": 20.07350762142243,
+        "z": -45.92649237857757
+      },
+      "attitude": {
+        "pitch": 0.41205706433973494,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 50.121735907955625,
+      "clearance": 20.88497686606548,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.0416666666666654,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 36.14383543210458,
+        "z": 5.393835432104721
+      },
+      "velocity": {
+        "x": 0,
+        "y": 22.468548713219803,
+        "z": -43.5314512867802
+      },
+      "attitude": {
+        "pitch": 0.47648016955051936,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 48.98798763382354,
+      "clearance": 19.393835432104723,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.0749999999999986,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 36.93350824207494,
+        "z": 3.9835082420750876
+      },
+      "velocity": {
+        "x": 0,
+        "y": 24.92012136656236,
+        "z": -41.079878633437644
+      },
+      "attitude": {
+        "pitch": 0.5452773008350156,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 48.0475689027256,
+      "clearance": 17.98350824207509,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.1083333333333318,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 37.80565559228848,
+        "z": 2.65565559228864
+      },
+      "velocity": {
+        "x": 0,
+        "y": 27.414780237082603,
+        "z": -38.5852197629174
+      },
+      "attitude": {
+        "pitch": 0.6177379210324097,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 47.3327514475988,
+      "clearance": 16.65565559228864,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.141666666666665,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 38.761489600911666,
+        "z": 1.4114896009118256
+      },
+      "velocity": {
+        "x": 0,
+        "y": 29.939079980413013,
+        "z": -36.06092001958699
+      },
+      "attitude": {
+        "pitch": 0.6929076533952951,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 46.86937659850637,
+      "clearance": 15.411489600911825,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.1749999999999983,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 39.80177420796537,
+        "z": 0.2517742079655454
+      },
+      "velocity": {
+        "x": 0,
+        "y": 32.47957525218611,
+        "z": -33.52042474781389
+      },
+      "attitude": {
+        "pitch": 0.7696290237057575,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 46.674850656818116,
+      "clearance": 14.251774207965546,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.1999999999999982,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 40.637615169426645,
+        "z": -0.5623848305731709
+      },
+      "velocity": {
+        "x": 0,
+        "y": 34.38748680658535,
+        "z": -31.61251319341465
+      },
+      "attitude": {
+        "pitch": 0.8274184688262086,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 46.710279803025124,
+      "clearance": 13.437615169426829,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.2333333333333314,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 41.826178518580505,
+        "z": -1.5738214814193086
+      },
+      "velocity": {
+        "x": 0,
+        "y": 36.92397139324883,
+        "z": -29.076028606751173
+      },
+      "attitude": {
+        "pitch": 0.9037506732435441,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 46.997820194026765,
+      "clearance": 12.426178518580691,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.2666666666666646,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 43.09898238265914,
+        "z": -2.5010176173406737
+      },
+      "velocity": {
+        "x": 0,
+        "y": 39.439676811344334,
+        "z": -26.560323188655666
+      },
+      "attitude": {
+        "pitch": 0.9781179672242716,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 47.54933096131986,
+      "clearance": 11.498982382659326,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.2999999999999978,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 44.4551100336375,
+        "z": -3.3448899663622953
+      },
+      "velocity": {
+        "x": 0,
+        "y": 41.92115771650439,
+        "z": -24.07884228349561
+      },
+      "attitude": {
+        "pitch": 1.0494251100262133,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 48.34432862296767,
+      "clearance": 10.655110033637705,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.333333333333331,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 45.893196565344944,
+        "z": -4.106803434654852
+      },
+      "velocity": {
+        "x": 0,
+        "y": 44.354968764361466,
+        "z": -21.645031235638534
+      },
+      "attitude": {
+        "pitch": 1.1167982447022562,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 49.35454012833317,
+      "clearance": 9.893196565345148,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.3666666666666643,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 47.41142889346525,
+        "z": -4.7885711065345316
+      },
+      "velocity": {
+        "x": 0,
+        "y": 46.72766461054808,
+        "z": -19.272335389451918
+      },
+      "attitude": {
+        "pitch": 1.179612437343434,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 50.54599441419061,
+      "clearance": 9.211428893465468,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.3916666666666642,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 48.601355378199585,
+        "z": -5.248644621800185
+      },
+      "velocity": {
+        "x": 0,
+        "y": 48.458991429120715,
+        "z": -17.541008570879285
+      },
+      "attitude": {
+        "pitch": 1.2234922526208465,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 51.53601490231133,
+      "clearance": 8.751355378199815,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.4249999999999974,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 50.25413208007798,
+        "z": -5.795867919921793
+      },
+      "velocity": {
+        "x": 0,
+        "y": 50.69238281249971,
+        "z": -15.307617187500291
+      },
+      "attitude": {
+        "pitch": 1.2775324809467419,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 52.95319460776725,
+      "clearance": 8.204132080078207,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.4583333333333306,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 51.97975767793643,
+        "z": -6.270242322063332
+      },
+      "velocity": {
+        "x": 0,
+        "y": 52.827684297197585,
+        "z": -13.172315702802415
+      },
+      "attitude": {
+        "pitch": 1.326434286912688,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 54.44514789380842,
+      "clearance": 7.729757677936668,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.4916666666666638,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 53.77473841941281,
+        "z": -6.6752615805869375
+      },
+      "velocity": {
+        "x": 0,
+        "y": 54.85145053884687,
+        "z": -11.14854946115313
+      },
+      "attitude": {
+        "pitch": 1.3702778666300022,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 55.97295580281018,
+      "clearance": 7.3247384194130625,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.524999999999997,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 55.63513237399937,
+        "z": -7.0148676260003775
+      },
+      "velocity": {
+        "x": 0,
+        "y": 56.75023619308002,
+        "z": -9.24976380691998
+      },
+      "attitude": {
+        "pitch": 1.4092263306725226,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 57.499108153554666,
+      "clearance": 6.9851323739996225,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.5583333333333302,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 57.55654943304277,
+        "z": -7.29345056695697
+      },
+      "velocity": {
+        "x": 0,
+        "y": 58.51059591552957,
+        "z": -7.489404084470429
+      },
+      "attitude": {
+        "pitch": 1.4434877810246998,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 58.987973417730394,
+      "clearance": 6.70654943304303,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.5833333333333302,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 59.03476495817049,
+        "z": -7.465235041829239
+      },
+      "velocity": {
+        "x": 0,
+        "y": 59.731935474662656,
+        "z": -6.268064525337344
+      },
+      "attitude": {
+        "pitch": 1.4662424062767527,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 60.059909660630154,
+      "clearance": 6.534764958170761,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.6166666666666634,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 61.05106071523779,
+        "z": -7.64893928476193
+      },
+      "velocity": {
+        "x": 0,
+        "y": 61.217696956606574,
+        "z": -4.782303043393426
+      },
+      "attitude": {
+        "pitch": 1.4928350432525104,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 61.404208675544126,
+      "clearance": 6.35106071523807,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.6499999999999966,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 63.1139958594021,
+        "z": -7.786004140597619
+      },
+      "velocity": {
+        "x": 0,
+        "y": 62.52805780975624,
+        "z": -3.471942190243759
+      },
+      "attitude": {
+        "pitch": 1.5153271386972391,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 62.62437541431142,
+      "clearance": 6.213995859402381,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.6833333333333298,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 65.21749961396418,
+        "z": -7.882500386035538
+      },
+      "velocity": {
+        "x": 0,
+        "y": 63.64957268974416,
+        "z": -2.3504273102558386
+      },
+      "attitude": {
+        "pitch": 1.5338854773083483,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 63.69295574965745,
+      "clearance": 6.117499613964462,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.716666666666663,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 67.35505302407915,
+        "z": -7.944946975920544
+      },
+      "velocity": {
+        "x": 0,
+        "y": 64.56879625220282,
+        "z": -1.4312037477971842
+      },
+      "attitude": {
+        "pitch": 1.5486343923832553,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 64.5846560231313,
+      "clearance": 6.055053024079456,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.7499999999999962,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 69.51968895675661,
+        "z": -7.980311043243077
+      },
+      "velocity": {
+        "x": 0,
+        "y": 65.27228315276471,
+        "z": -0.7277168472352855
+      },
+      "attitude": {
+        "pitch": 1.5596478474883704,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 65.27633966288585,
+      "clearance": 6.019688956756923,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.7749999999999961,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 71.15649488903891,
+        "z": -7.993505110960783
+      },
+      "velocity": {
+        "x": 0,
+        "y": 65.65023292884531,
+        "z": -0.3497670711546874
+      },
+      "attitude": {
+        "pitch": 1.5654686417851857,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 65.65116465544011,
+      "clearance": 6.006494889039217,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.8083333333333294,
+      "phase": "REDIRECT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 73.35041253661394,
+        "z": -7.999587463385737
+      },
+      "velocity": {
+        "x": 0,
+        "y": 65.94382781120358,
+        "z": -0.05617218879642394
+      },
+      "attitude": {
+        "pitch": 1.5699445082536505,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 65.94385173546098,
+      "clearance": 6.000412536614263,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.8416666666666626,
+      "phase": "GLIDING",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 75.54936607252765,
+        "z": -8
+      },
+      "velocity": {
+        "x": 0,
+        "y": 65.92392870335638,
+        "z": 0
+      },
+      "attitude": {
+        "pitch": 1.5707963267948966,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 65.92392870335638,
+      "clearance": 6,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.8416666666666626,
+      "phase": "DETACHING",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 75.54936607252765,
+        "z": -8
+      },
+      "velocity": {
+        "x": 0,
+        "y": 65.92392870335638,
+        "z": 0
+      },
+      "attitude": {
+        "pitch": 1.5707963267948966,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 65.92392870335638,
+      "clearance": 6,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.8749999999999958,
+      "phase": "DETACHING",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 77.74063173758032,
+        "z": -8
+      },
+      "velocity": {
+        "x": 0,
+        "y": 65.62805890843401,
+        "z": -1.4210854715202004e-14
+      },
+      "attitude": {
+        "pitch": 1.5707963267948966,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 65.62805890843401,
+      "clearance": 6,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.908333333333329,
+      "phase": "DETACHING",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 79.92230783124735,
+        "z": -8
+      },
+      "velocity": {
+        "x": 0,
+        "y": 65.34520812953775,
+        "z": -1.4210854715202004e-14
+      },
+      "attitude": {
+        "pitch": 1.5707963267948966,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 65.34520812953775,
+      "clearance": 6,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.9416666666666622,
+      "phase": "DETACHING",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 82.09481631881786,
+        "z": -8
+      },
+      "velocity": {
+        "x": 0,
+        "y": 65.07480349717838,
+        "z": -1.4210854715202004e-14
+      },
+      "attitude": {
+        "pitch": 1.5707963267948966,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 65.07480349717838,
+      "clearance": 6,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.9749999999999954,
+      "phase": "DETACHING",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 84.25856059804566,
+        "z": -8
+      },
+      "velocity": {
+        "x": 0,
+        "y": 64.81629734956682,
+        "z": -1.4210854715202004e-14
+      },
+      "attitude": {
+        "pitch": 1.5707963267948966,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 64.81629734956682,
+      "clearance": 6,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 1.9999999999999953,
+      "phase": "DETACHING",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 85.87584993180579,
+        "z": -8
+      },
+      "velocity": {
+        "x": 0,
+        "y": 64.62991028756377,
+        "z": -1.4210854715202004e-14
+      },
+      "attitude": {
+        "pitch": 1.5707963267948966,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 64.62991028756377,
+      "clearance": 6,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 2.0333333333333288,
+      "phase": "DETACHING",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 88.02517457352478,
+        "z": -8
+      },
+      "velocity": {
+        "x": 0,
+        "y": 64.39098056149062,
+        "z": -1.4210854715202004e-14
+      },
+      "attitude": {
+        "pitch": 1.5707963267948966,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 64.39098056149062,
+      "clearance": 6,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 2.066666666666662,
+      "phase": "DETACHING",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 90.16675515449931,
+        "z": -8
+      },
+      "velocity": {
+        "x": 0,
+        "y": 64.16256434502961,
+        "z": -1.4210854715202004e-14
+      },
+      "attitude": {
+        "pitch": 1.5707963267948966,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 64.16256434502961,
+      "clearance": 6,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 2.099999999999995,
+      "phase": "FLIGHT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 92.30093243290298,
+        "z": -8
+      },
+      "velocity": {
+        "x": 0,
+        "y": 63.94419901728304,
+        "z": -7.105427357601002e-15
+      },
+      "attitude": {
+        "pitch": 1.5707963267948966,
+        "yaw": 0,
+        "roll": 0
+      },
+      "speed": 63.94419901728304,
+      "clearance": 6,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 2.1333333333333284,
+      "phase": "FLIGHT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 94.42803217269167,
+        "z": -8
+      },
+      "velocity": {
+        "x": 0,
+        "y": 63.73544231383766,
+        "z": -3.9026702710941035e-15
+      },
+      "attitude": {
+        "pitch": 1.5707963267948966,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 63.73544231383766,
+      "clearance": 6,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 2.1666666666666616,
+      "phase": "FLIGHT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 96.54836580338684,
+        "z": -8
+      },
+      "velocity": {
+        "x": 0,
+        "y": 63.53587143102809,
+        "z": -3.890450078952316e-15
+      },
+      "attitude": {
+        "pitch": 1.5707963267948966,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 63.53587143102809,
+      "clearance": 6,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 2.1916666666666615,
+      "phase": "FLIGHT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 98.13435536608003,
+        "z": -8
+      },
+      "velocity": {
+        "x": 0,
+        "y": 63.39197763642432,
+        "z": -3.8816391252033824e-15
+      },
+      "attitude": {
+        "pitch": 1.5707963267948966,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 63.39197763642432,
+      "clearance": 6,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 2.2249999999999948,
+      "phase": "FLIGHT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 100.24355680586208,
+        "z": -8
+      },
+      "velocity": {
+        "x": 0,
+        "y": 63.20752006432232,
+        "z": -3.870344356440722e-15
+      },
+      "attitude": {
+        "pitch": 1.5707963267948966,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 63.20752006432232,
+      "clearance": 6,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 2.258333333333328,
+      "phase": "FLIGHT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 102.34677970682182,
+        "z": -8
+      },
+      "velocity": {
+        "x": 0,
+        "y": 63.031179089887765,
+        "z": -3.8595465859457314e-15
+      },
+      "attitude": {
+        "pitch": 1.5707963267948966,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 63.031179089887765,
+      "clearance": 6,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 2.291666666666661,
+      "phase": "FLIGHT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 104.4442871397224,
+        "z": -8
+      },
+      "velocity": {
+        "x": 0,
+        "y": 62.86259756238433,
+        "z": -3.849223944543109e-15
+      },
+      "attitude": {
+        "pitch": 1.5707963267948966,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 62.86259756238433,
+      "clearance": 6,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 2.3249999999999944,
+      "phase": "FLIGHT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 106.53633059955091,
+        "z": -8
+      },
+      "velocity": {
+        "x": 0,
+        "y": 62.701434046607474,
+        "z": -3.839355525356336e-15
+      },
+      "attitude": {
+        "pitch": 1.5707963267948966,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 62.701434046607474,
+      "clearance": 6,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    },
+    {
+      "time": 2.3583333333333276,
+      "phase": "FLIGHT",
+      "mode": "running",
+      "position": {
+        "x": 55,
+        "y": 108.62315051488171,
+        "z": -8
+      },
+      "velocity": {
+        "x": 0,
+        "y": 62.54736213136143,
+        "z": -3.829921341464107e-15
+      },
+      "attitude": {
+        "pitch": 1.5707963267948966,
+        "roll": 0,
+        "yaw": 0
+      },
+      "speed": 62.54736213136143,
+      "clearance": 6,
+      "assisted": true,
+      "impacts": 0,
+      "shield": true,
+      "camera": "chase"
+    }
+  ]
+}

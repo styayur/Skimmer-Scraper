@@ -232,6 +232,18 @@ export class WorldImportPanel {
     this.rememberVisit();
   }
 
+  public async inspectSaved(id: string): Promise<void> {
+    this.pendingSeed = null;
+    this.library.open = true;
+    await this.run(t('worldImportPanel.openingLocalWorld'), async current => {
+      const record = await this.store.get(id);
+      if (!record) throw new Error(t('worldImportPanel.thisWorldWasRemovedFromThisDevice'));
+      if (current()) await this.prepare(record.data, record.manifest.name, record.manifest.options, current,
+        { keptVariant: record.keptVariant });
+    });
+    this.form.scrollIntoView({ block: 'nearest' });
+  }
+
   public get activeSeed(): string | undefined {
     const manifest = this.active?.world.manifest;
     return manifest && encodeImportedWorldSeed({
@@ -329,6 +341,7 @@ export class WorldImportPanel {
       this.select.replaceChildren(...saved.map(item => new Option(`${item.name} · ${fileSize(item.bytes)}`, item.id)));
       if (saved.some(item => item.id === selected)) this.select.value = selected;
       get('saved').hidden = saved.length === 0;
+      this.panel.dispatchEvent(new Event('skimmer:library-changed'));
     } catch {
       this.status.textContent = t('worldImportPanel.sessionOnly');
     }

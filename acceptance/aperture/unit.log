@@ -1,0 +1,110 @@
+
+> skimmer-scraper@0.11.0 test
+> vitest run
+
+
+ RUN  v5.1.2 E:/GitHub/architecture-in-motion/Skimmer-Scraper
+
+ ✓ tests/unit/dragonspineTerrain.test.ts (3 tests) 116ms
+ ✓ tests/unit/radioDialogue.test.ts (13 tests) 106ms
+ ✓ tests/unit/radioLifecycle.test.ts (10 tests) 151ms
+ ✓ tests/unit/companionMissions.test.ts (36 tests | 1 skipped) 374ms
+stderr | tests/unit/crownback.test.ts > Crownback flight > keeps colliders through an origin shift and retirement (far asset available: false)
+Crownback far unavailable Error: 404
+    at CrownbackFlight.load (E:/GitHub/architecture-in-motion/Skimmer-Scraper/src/world/crownbackFlight.ts:148:33)
+
+ ✓ tests/unit/crownback.test.ts (5 tests) 327ms
+ ✓ tests/unit/forgeAirspace.test.ts (4 tests) 435ms
+ ✓ tests/unit/surfacePatchGraph.test.ts (31 tests) 522ms
+ ✓ tests/unit/companions.test.ts (9 tests) 844ms
+   ✓ local autonomous companion team (9)
+     ✓ bounds memory and resets exactly once across a 15-minute flight and rapid retries 746ms
+ ✓ tests/unit/passageStreaming.test.ts (2 tests) 202ms
+stdout | tests/unit/surfaceTrajectory.test.ts > finite-mesh surface manoeuvres > sweeps speed, approach angle, trigger distance and acceleration at fixed 120 Hz
+┌─────────┬──────────────┬──────────┬─────────┬──────────┬───────────────────┬────────────────────┬────────────────────┬────────────────────┬────────────────────┬────────────────────────┬────────┐
+│ (index) │ acceleration │ captured │ escaped │ rejected │ clearance         │ maxAcceleration    │ peakTurn           │ longest            │ retention          │ error                  │ chords │
+├─────────┼──────────────┼──────────┼─────────┼──────────┼───────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────────┼────────┤
+│ 0       │ 180          │ 10       │ 0       │ 8        │ 5.999999999999998 │ 169.2524658254749  │ 4.200053461645673  │ 1.4916666666666638 │ 0.5843152132415035 │ 1.2434497875801753e-14 │ 5499   │
+│ 1       │ 260          │ 14       │ 0       │ 4        │ 5.999999999999991 │ 254.5161608351373  │ 4.200053593868022  │ 1.3666666666666643 │ 0.4327366125322145 │ 5.329070518200751e-15  │ 7719   │
+│ 2       │ 320          │ 14       │ 0       │ 4        │ 5.999999999999991 │ 305.21557098284126 │ 4.2000535966407675 │ 1.2999999999999978 │ 0.584374235190795  │ 8.881784197001252e-15  │ 7874   │
+│ 3       │ 440          │ 14       │ 1       │ 3        │ 4.439569150170243 │ 436.89457036480724 │ 4.200053596794556  │ 1.2999999999999978 │ 0.5701497551416256 │ 8.881784197001252e-15  │ 8314   │
+│ 4       │ 560          │ 15       │ 1       │ 2        │ 4.741010967906478 │ 556.0857619398452  │ 4.200053596794556  │ 1.2999999999999978 │ 0.4645801121128446 │ 8.881784197001252e-15  │ 8850   │
+│ 5       │ 680          │ 16       │ 0       │ 2        │ 5.999999999999991 │ 666.8336767598064  │ 4.200053596794556  │ 1.2999999999999978 │ 0.5847206703134349 │ 8.881784197001252e-15  │ 9256   │
+└─────────┴──────────────┴──────────┴─────────┴──────────┴───────────────────┴────────────────────┴────────────────────┴────────────────────┴────────────────────┴────────────────────────┴────────┘
+┌─────────┬──────────────┬───────┬──────────┬──────────┬─────────┬────────┬───────┬────────┐
+│ (index) │ acceleration │ calls │ accepted │ declined │ totalMs │ meanUs │ p95Us │ maxUs  │
+├─────────┼──────────────┼───────┼──────────┼──────────┼─────────┼────────┼───────┼────────┤
+│ 0       │ 180          │ 75    │ 10       │ 65       │ 3.452   │ 46.03  │ 75.7  │ 1991.4 │
+│ 1       │ 260          │ 63    │ 14       │ 49       │ 1.653   │ 26.24  │ 61.9  │ 554.4  │
+│ 2       │ 320          │ 66    │ 14       │ 52       │ 3.961   │ 60.02  │ 41.2  │ 3271.2 │
+│ 3       │ 440          │ 80    │ 14       │ 66       │ 0.896   │ 11.2   │ 52.3  │ 63     │
+│ 4       │ 560          │ 74    │ 15       │ 59       │ 1.447   │ 19.56  │ 49.6  │ 710.1  │
+│ 5       │ 680          │ 61    │ 16       │ 45       │ 0.699   │ 11.46  │ 40.7  │ 53.3   │
+└─────────┴──────────────┴───────┴──────────┴──────────┴─────────┴────────┴───────┴────────┘
+108 fixture replays including collision oracle and assertions (ms) 570
+
+ ✓ tests/unit/ai.test.ts (38 tests) 120ms
+stdout | tests/unit/dragonPackCollision.test.ts > matches shipped terrain vertices to the shared collision mesh in public/realms/dragonspine/web
+ascendant-web-2-334458 tiles 12 rays 252 maximum vertical separation (m) 0.03731994628907387
+
+ ✓ tests/unit/dragonPackCollision.test.ts (1 test) 92ms
+ ✓ tests/unit/semanticMissions.test.ts (6 tests) 353ms
+ ✓ tests/unit/surfaceTrajectory.test.ts (20 tests) 850ms
+   ✓ finite-mesh surface manoeuvres (20)
+     ✓ sweeps speed, approach angle, trigger distance and acceleration at fixed 120 Hz 572ms
+ ✓ tests/unit/voiceRadio.test.ts (5 tests) 83ms
+ ✓ tests/unit/worldStreamer.test.ts (9 tests) 874ms
+   ✓ world streamer lifecycle (9)
+     ✓ stays bounded during a deterministic 15-minute curved flight 500ms
+ ✓ tests/unit/forgeChunk.test.ts (1 test) 154ms
+ ✓ tests/unit/surfaceGlide.test.ts (7 tests) 77ms
+ ✓ tests/unit/journeyMemory.test.ts (3 tests) 64ms
+ ✓ tests/unit/partnerWorlds.test.ts (5 tests) 47ms
+ ✓ tests/unit/mirrorSky.test.ts (1 test) 45ms
+ ✓ tests/unit/ribbonBridgeGlide.test.ts (7 tests) 971ms
+ ✓ tests/unit/localization.test.ts (4 tests) 35ms
+ ✓ tests/unit/worldVariant.test.ts (3 tests) 113ms
+ ✓ tests/unit/skyJourney.test.ts (12 tests) 26ms
+ ✓ tests/unit/ruleConfig.test.ts (9 tests) 25ms
+ ✓ tests/unit/dynamicWorld.test.ts (6 tests) 65ms
+ ✓ tests/unit/flightModel.test.ts (5 tests) 18ms
+ ✓ tests/unit/controls-shield.test.ts (13 tests) 17ms
+ ✓ tests/unit/frameRateConsistency.test.ts (2 tests) 15ms
+ ✓ tests/unit/passageGrammar.test.ts (2 tests) 33ms
+ ✓ tests/unit/architectureLibrary.test.ts (2 tests) 15ms
+ ✓ tests/unit/glb.test.ts (3 tests) 9ms
+ ✓ tests/unit/worldConfig.test.ts (4 tests) 9ms
+ ✓ tests/unit/speechQueue.test.ts (3 tests) 8ms
+ ✓ tests/unit/storage.test.ts (7 tests) 9ms
+ ✓ tests/unit/kineticCity.test.ts (9 tests) 1817ms
+   ✓ seed 334458 (1)
+     ✓ keeps independent render, distant and collision surfaces within the authored error across the region 351ms
+   ✓ expires live leases across eviction and rebases in stable mode 386ms
+   ✓ expires live leases across eviction and rebases in ephemeral mode 330ms
+ ✓ tests/unit/chunkGenerator.test.ts (13 tests) 1973ms
+   ✓ deterministic chunk generation (13)
+     ✓ keeps the launch corridor clear across 16 fixed dense-city seeds 1265ms
+ ✓ tests/unit/chunkedWorldAdapter.test.ts (4 tests) 19ms
+ ✓ tests/unit/preferences.test.ts (9 tests) 8ms
+ ✓ tests/unit/stableBoundary.test.ts (3 tests) 9ms
+ ✓ tests/unit/runRules.test.ts (5 tests) 7ms
+ ✓ tests/unit/terrain.test.ts (3 tests) 6ms
+ ✓ tests/unit/proximityFeedback.test.ts (3 tests) 6ms
+ ✓ tests/unit/importedWorld.test.ts (5 tests) 31ms
+ ✓ tests/unit/modelStore.test.ts (1 test) 9ms
+ ✓ tests/unit/indexCityDraw.test.ts (1 test) 4ms
+ ✓ tests/unit/motionCompatibility.test.ts (2 tests) 4ms
+ ✓ tests/unit/streamingForecast.test.ts (1 test) 4ms
+ ✓ tests/unit/fixedStep.test.ts (3 tests) 4ms
+ ✓ tests/unit/dragonspinePack.test.ts (1 test) 5ms
+ ✓ tests/unit/cameraRig.test.ts (3 tests) 3ms
+ ✓ tests/unit/chunkRevisionHistory.test.ts (4 tests) 5ms
+
+ Test Files  52 passed (52)
+      Tests  360 passed | 1 skipped (361)
+   Start at  22:14:29
+   Duration  3.13s (tests 46%, import 44%, transform 7%, worker 3%)
+
+    Isolate  52 workers spawned · ~366ms startup each (spawn + environment, per file)
+             at least ~903ms faster with isolate: false — reuses workers across files instead of one per file
+

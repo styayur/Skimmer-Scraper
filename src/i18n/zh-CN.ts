@@ -1,6 +1,15 @@
 import type { en } from './en-US';
 
 export const zh = {
+  "aperture.hud": "飞行界面",
+  "aperture.immersive": "沉浸",
+  "aperture.minimal": "极简",
+  "aperture.full": "完整",
+  "aperture.feedback": "危险提示与通讯回复始终可见。随时打开菜单或飞行指南。",
+  "aperture.details": "界面显示偏好",
+  "aperture.subtitles": "普通字幕",
+  "aperture.companions": "伴机状态",
+  "aperture.telemetry": "数值遥测",
   "partner.catalog": "V2Wpro 合作世界",
   "partner.relay": "中继城区",
   "partner.contact": "贴面飞行甲板",
@@ -447,4 +456,14 @@ export const zh = {
   "worldPackPanel.sha256Verified": "SHA-256 校验通过 · ",
   "worldPackPanel.verified": "已校验 ",
   "worldPackPanel.verifying": "正在校验…",
+  "aperture.allWorlds": "全部世界",
+  "aperture.favorites": "收藏",
+  "aperture.recent": "最近访问",
+  "aperture.favorite": "收藏",
+  "aperture.inspect": "查看并选择",
+  "aperture.builtin": "内置",
+  "aperture.onDevice": "本机保存",
+  "aperture.pack": "已安装世界包",
+  "aperture.generatedWorld": "在本机生成。可在下方选择世界与种子，再进入飞行。",
+  "aperture.emptyLibrary": "此视图中还没有世界。",
 } as const satisfies Record<keyof typeof en, string>;

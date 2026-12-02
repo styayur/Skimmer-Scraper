@@ -1,5 +1,5 @@
 param(
-    [Parameter(Mandatory)][ValidateSet('0.8.2','0.9.1','0.9.2','0.10.0')][string]$From,
+    [Parameter(Mandatory)][ValidateSet('0.8.2','0.9.1','0.9.2','0.10.0','0.11.0')][string]$From,
     [AllowEmptyString()][string]$CandidateSha = ''
 )
 $ErrorActionPreference = 'Stop'
@@ -32,11 +32,14 @@ $target = '0.10.0'
 $rollback = '0.9.2'
 $scope = 'historical rehearsal'
 if ($CandidateSha) {
-    $target = '0.11.0'
-    $rollback = '0.10.0'
     $scope = 'candidate'
     $candidate = Get-Content candidate-package/identity.json -Raw | ConvertFrom-Json -AsHashtable
-    if ($candidate.source -cne $CandidateSha) { throw 'Candidate build artifact identity mismatch' }
+    $target = (Get-Content package.json -Raw | ConvertFrom-Json).version
+    if ($candidate.source -cne $CandidateSha -or $candidate.version -cne $target -or
+        $target -cnotmatch '^\d+\.\d+\.\d+$' -or $releases.ContainsKey($target)) {
+        throw 'Candidate build artifact identity mismatch'
+    }
+    $rollback = @($releases.Keys | Sort-Object { [version]$_ })[-1]
     $releases[$target] = $candidate
 }
 $receipt = [ordered]@{

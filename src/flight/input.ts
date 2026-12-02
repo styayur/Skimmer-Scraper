@@ -8,6 +8,9 @@ export type GameAction =
   | 'close'
   | 'glide'
   | 'camera'
+  | 'toggle-subtitles'
+  | 'toggle-companions'
+  | 'toggle-telemetry'
   | 'pause'
   | 'menu'
   | 'title'
@@ -32,6 +35,9 @@ const shortcuts = new Map<string, GameAction>([
 const flightCodes = new Set([
   'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE',
   'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight',
+]);
+const hudShortcuts = new Map<string, GameAction>([
+  ['KeyC', 'toggle-subtitles'], ['KeyB', 'toggle-companions'], ['KeyH', 'toggle-telemetry'],
 ]);
 
 export interface InputSource {
@@ -99,7 +105,7 @@ export class KeyboardInputSource implements InputSource {
       if (!event.repeat && this.actionListener?.('glide')) event.preventDefault();
       return;
     }
-    const action = shortcuts.get(event.code);
+    const action = (event.shiftKey ? hudShortcuts.get(event.code) : undefined) ?? shortcuts.get(event.code);
     if (action && !event.repeat && this.actionListener?.(action)) {
       event.preventDefault();
     } else if (this.enabled && flightCodes.has(event.code)) {

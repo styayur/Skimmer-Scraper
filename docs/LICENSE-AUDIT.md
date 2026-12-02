@@ -27,6 +27,20 @@ licenses/ notices/inventory, and pins its source link to the exact build commit.
 Both project license texts and runtime/font notices are verified through HTTP
 by the distribution browser test. No reference-game code or assets were copied.
 
+## Aperture dependency inventory
+
+The Aperture development branch adds the unmodified Jielliuq 0.3.0 package
+under AGPL-3.0-only. Its source archive, license and package digest are recorded
+in `CREDITS.md` and `vendor/jielliuq-0.3.0.tgz`.
+
+After changing dependencies, run `npm run licenses:update` and review
+`licenses/DEPENDENCIES.json`. The inventory includes every lockfile package,
+including optional and development packages. Its lockfile SHA-256 uses UTF-8
+with LF line endings so Windows checkouts and CI agree. `npm run build`
+runs `npm run licenses:check` and rejects missing or stale license metadata.
+This metadata check supplements review of the bundled notices and source;
+it does not certify a release.
+
 ## v0.9 character radio, music and geometry
 
 The English radio clips are offline renders of the original script in

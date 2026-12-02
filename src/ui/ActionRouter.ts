@@ -1,6 +1,7 @@
 import { t } from '../i18n';
 import type { GameAction } from '../flight/input';
 import { OverlayManager, type Overlay } from './OverlayManager';
+import type { HudToggle } from './HudSettings';
 
 type Mode = 'title' | 'running' | 'paused' | 'failed';
 
@@ -12,6 +13,7 @@ interface Actions {
   start(): void;
   title(): void;
   camera(): void;
+  hud(key: HudToggle): void;
   glide(): boolean;
   radioAvailable(): boolean;
   voice(action: 'start' | 'stop' | 'cancel' | 'cancel-all', source: 'keyboard' | 'gamepad' | 'touch'): boolean;
@@ -47,6 +49,10 @@ export class ActionRouter {
     if (!this.actions.available()) return false;
     const mode = this.actions.mode();
     const current = this.overlays.current;
+    if (action === 'toggle-subtitles' || action === 'toggle-companions' || action === 'toggle-telemetry') {
+      this.actions.hud(action.slice(7) as HudToggle);
+      return true;
+    }
     if (action === 'glide') return !current && mode === 'running' && this.actions.glide();
     if (action === 'voice-start') return !current && mode === 'running' && this.actions.voice('start', source);
     if (action === 'close' && !current && mode === 'running' && this.actions.voice('cancel-all', source)) return true;

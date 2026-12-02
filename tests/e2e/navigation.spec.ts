@@ -86,6 +86,7 @@ test('minimal live title, guide and keyboard navigation', async ({ page }, testI
   await expect(anchorHelp).toBeFocused();
   expect(await rules.evaluate(panel => panel.scrollTop)).toBe(beforeHelpScroll);
   expect(await rules.evaluate(panel => panel.scrollWidth <= panel.clientWidth)).toBe(true);
+  await expect(rules).toHaveCSS('opacity', '1');
   await page.screenshot({ path: testInfo.outputPath('settings-mobile.png'), animations: 'disabled' });
   await page.locator('.model-settings summary').click();
   const key = page.locator('#ai-key');

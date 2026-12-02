@@ -1,4 +1,4 @@
-"""Verify the original Windows desktop run and stage that same NSIS for all four lanes."""
+"""Verify the original Windows desktop run and stage that same NSIS for every lane."""
 import hashlib
 import io
 import json
@@ -45,7 +45,7 @@ def main(run, source, version, output):
     exe = smoke['executableSha256'].lower()
     if hashes[name] != digest(installer) or hashes['skimmer-scraper.exe'] != exe or not re.fullmatch('[0-9a-f]{64}', exe):
         raise ValueError('Installer or installed executable differs from the original smoke receipt')
-    identity = dict(source=source, installer=name, installerSha256=digest(installer), exeSha256=exe,
+    identity = dict(source=source, version=version, installer=name, installerSha256=digest(installer), exeSha256=exe,
                     buildRun=run, buildArtifactId=asset['id'], buildArtifactSha256=digest(archive))
     output.mkdir()
     (output / name).write_bytes(installer)

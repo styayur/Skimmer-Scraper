@@ -1,0 +1,988 @@
+{
+  "original": {
+    "manifest": {
+      "id": "68c8b5aaa5f34420bb651275e69bc9b81ca774538e65033ad2e0f3247df7e8c9",
+      "name": "variants",
+      "bytes": 3508,
+      "nodes": 16,
+      "triangles": 180,
+      "collisionTriangles": 168,
+      "materials": 5,
+      "textures": 0,
+      "texturePixels": 0,
+      "bounds": {
+        "x": 280,
+        "y": 90,
+        "z": 340
+      },
+      "animations": [],
+      "meshRoles": [
+        {
+          "id": "1",
+          "name": "Promenade",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "2",
+          "name": "East Lantern Tower",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "3",
+          "name": "West Atrium",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "4",
+          "name": "Skybox far",
+          "inferred": "DECORATION",
+          "role": "DECORATION"
+        },
+        {
+          "id": "5",
+          "name": "Rose bridge pier east",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "6",
+          "name": "Rose bridge pier west",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "7",
+          "name": "Rose bridge deck",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "8",
+          "name": "East overhang",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "9",
+          "name": "Safety Block",
+          "inferred": "OBSTACLE",
+          "role": "OBSTACLE"
+        },
+        {
+          "id": "10",
+          "name": "North lantern",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "11",
+          "name": "West terrace",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "12",
+          "name": "East harbor",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "13",
+          "name": "Emerald floating garden",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "14",
+          "name": "Rose floating garden",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "15",
+          "name": "West apartment",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        }
+      ],
+      "options": {
+        "scale": 1,
+        "yaw": 0,
+        "up": "y",
+        "spawnYaw": 0,
+        "spawn": null
+      }
+    },
+    "spawn": {
+      "x": 0,
+      "y": 104,
+      "z": 180
+    },
+    "collisionVisible": false,
+    "clear": true,
+    "geometrySHA256": "b1a686e25ba55348f001b4d56945ef125c3669ad2c2fb3b1496f52604cf7ef1b"
+  },
+  "first": {
+    "manifest": {
+      "id": "68c8b5aaa5f34420bb651275e69bc9b81ca774538e65033ad2e0f3247df7e8c9",
+      "name": "variants",
+      "bytes": 3508,
+      "nodes": 16,
+      "triangles": 180,
+      "collisionTriangles": 168,
+      "materials": 5,
+      "textures": 0,
+      "texturePixels": 0,
+      "bounds": {
+        "x": 276.4290944388182,
+        "y": 104.27974315315963,
+        "z": 330.48538290021304
+      },
+      "animations": [],
+      "meshRoles": [
+        {
+          "id": "1",
+          "name": "Promenade",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "2",
+          "name": "East Lantern Tower",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "3",
+          "name": "West Atrium",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "4",
+          "name": "Skybox far",
+          "inferred": "DECORATION",
+          "role": "DECORATION"
+        },
+        {
+          "id": "5",
+          "name": "Rose bridge pier east",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "6",
+          "name": "Rose bridge pier west",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "7",
+          "name": "Rose bridge deck",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "8",
+          "name": "East overhang",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "9",
+          "name": "Safety Block",
+          "inferred": "OBSTACLE",
+          "role": "OBSTACLE"
+        },
+        {
+          "id": "10",
+          "name": "North lantern",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "11",
+          "name": "West terrace",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "12",
+          "name": "East harbor",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "13",
+          "name": "Emerald floating garden",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "14",
+          "name": "Rose floating garden",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "15",
+          "name": "West apartment",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        }
+      ],
+      "options": {
+        "scale": 1,
+        "yaw": 0,
+        "up": "y",
+        "spawnYaw": 0,
+        "spawn": null
+      },
+      "variant": {
+        "seed": 3224971470,
+        "layout": "grouped",
+        "movedGroups": 9
+      }
+    },
+    "spawn": {
+      "x": -48.9822799533383,
+      "y": 87.53589736861453,
+      "z": 175.24269145010652
+    },
+    "collisionVisible": false,
+    "clear": true,
+    "geometrySHA256": "56999ca8b8a5eacf680cd3f11a0257bcfa20cbfa8aa6435dc480c9ab3a1bf737"
+  },
+  "second": {
+    "manifest": {
+      "id": "68c8b5aaa5f34420bb651275e69bc9b81ca774538e65033ad2e0f3247df7e8c9",
+      "name": "variants",
+      "bytes": 3508,
+      "nodes": 16,
+      "triangles": 180,
+      "collisionTriangles": 168,
+      "materials": 5,
+      "textures": 0,
+      "texturePixels": 0,
+      "bounds": {
+        "x": 258.6979814446041,
+        "y": 95.51430097363419,
+        "z": 313.0398687213768
+      },
+      "animations": [],
+      "meshRoles": [
+        {
+          "id": "1",
+          "name": "Promenade",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "2",
+          "name": "East Lantern Tower",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "3",
+          "name": "West Atrium",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "4",
+          "name": "Skybox far",
+          "inferred": "DECORATION",
+          "role": "DECORATION"
+        },
+        {
+          "id": "5",
+          "name": "Rose bridge pier east",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "6",
+          "name": "Rose bridge pier west",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "7",
+          "name": "Rose bridge deck",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "8",
+          "name": "East overhang",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "9",
+          "name": "Safety Block",
+          "inferred": "OBSTACLE",
+          "role": "OBSTACLE"
+        },
+        {
+          "id": "10",
+          "name": "North lantern",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "11",
+          "name": "West terrace",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "12",
+          "name": "East harbor",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "13",
+          "name": "Emerald floating garden",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "14",
+          "name": "Rose floating garden",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "15",
+          "name": "West apartment",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        }
+      ],
+      "options": {
+        "scale": 1,
+        "yaw": 0,
+        "up": "y",
+        "spawnYaw": 0,
+        "spawn": null
+      },
+      "variant": {
+        "seed": 111708706,
+        "layout": "grouped",
+        "movedGroups": 9
+      }
+    },
+    "spawn": {
+      "x": -24.901606263256443,
+      "y": 60.17341914860264,
+      "z": 166.5199343606884
+    },
+    "collisionVisible": false,
+    "clear": true,
+    "geometrySHA256": "445ee0a8171b0e46fb3c0d29dceb6a1e7977608d5b0e2afdf00a652b5f9c7e0a"
+  },
+  "completeSeed": "glb-world:WzEsIjY4YzhiNWFhYTVmMzQ0MjBiYjY1MTI3NWU2OWJjOWI4MWNhNzc0NTM4ZTY1MDMzYWQyZTBmMzI0N2RmN2U4YzkiLDMyMjQ5NzE0NzAseyJzY2FsZSI6MSwieWF3IjowLCJ1cCI6InkiLCJzcGF3bllhdyI6MCwic3Bhd24iOm51bGx9XQ",
+  "replay": {
+    "manifest": {
+      "id": "68c8b5aaa5f34420bb651275e69bc9b81ca774538e65033ad2e0f3247df7e8c9",
+      "name": "variants",
+      "bytes": 3508,
+      "nodes": 16,
+      "triangles": 180,
+      "collisionTriangles": 168,
+      "materials": 5,
+      "textures": 0,
+      "texturePixels": 0,
+      "bounds": {
+        "x": 276.4290944388182,
+        "y": 104.27974315315963,
+        "z": 330.48538290021304
+      },
+      "animations": [],
+      "meshRoles": [
+        {
+          "id": "1",
+          "name": "Promenade",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "2",
+          "name": "East Lantern Tower",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "3",
+          "name": "West Atrium",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "4",
+          "name": "Skybox far",
+          "inferred": "DECORATION",
+          "role": "DECORATION"
+        },
+        {
+          "id": "5",
+          "name": "Rose bridge pier east",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "6",
+          "name": "Rose bridge pier west",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "7",
+          "name": "Rose bridge deck",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "8",
+          "name": "East overhang",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "9",
+          "name": "Safety Block",
+          "inferred": "OBSTACLE",
+          "role": "OBSTACLE"
+        },
+        {
+          "id": "10",
+          "name": "North lantern",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "11",
+          "name": "West terrace",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "12",
+          "name": "East harbor",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "13",
+          "name": "Emerald floating garden",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "14",
+          "name": "Rose floating garden",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "15",
+          "name": "West apartment",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        }
+      ],
+      "options": {
+        "scale": 1,
+        "yaw": 0,
+        "up": "y",
+        "spawnYaw": 0,
+        "spawn": null
+      },
+      "variant": {
+        "seed": 3224971470,
+        "layout": "grouped",
+        "movedGroups": 9
+      }
+    },
+    "spawn": {
+      "x": -48.9822799533383,
+      "y": 87.53589736861453,
+      "z": 175.24269145010652
+    },
+    "collisionVisible": false,
+    "clear": true,
+    "geometrySHA256": "56999ca8b8a5eacf680cd3f11a0257bcfa20cbfa8aa6435dc480c9ab3a1bf737"
+  },
+  "kept": {
+    "manifest": {
+      "id": "68c8b5aaa5f34420bb651275e69bc9b81ca774538e65033ad2e0f3247df7e8c9",
+      "name": "variants",
+      "bytes": 3508,
+      "nodes": 16,
+      "triangles": 180,
+      "collisionTriangles": 168,
+      "materials": 5,
+      "textures": 0,
+      "texturePixels": 0,
+      "bounds": {
+        "x": 276.4290944388182,
+        "y": 104.27974315315963,
+        "z": 330.48538290021304
+      },
+      "animations": [],
+      "meshRoles": [
+        {
+          "id": "1",
+          "name": "Promenade",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "2",
+          "name": "East Lantern Tower",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "3",
+          "name": "West Atrium",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "4",
+          "name": "Skybox far",
+          "inferred": "DECORATION",
+          "role": "DECORATION"
+        },
+        {
+          "id": "5",
+          "name": "Rose bridge pier east",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "6",
+          "name": "Rose bridge pier west",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "7",
+          "name": "Rose bridge deck",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "8",
+          "name": "East overhang",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "9",
+          "name": "Safety Block",
+          "inferred": "OBSTACLE",
+          "role": "OBSTACLE"
+        },
+        {
+          "id": "10",
+          "name": "North lantern",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "11",
+          "name": "West terrace",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "12",
+          "name": "East harbor",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "13",
+          "name": "Emerald floating garden",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "14",
+          "name": "Rose floating garden",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "15",
+          "name": "West apartment",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        }
+      ],
+      "options": {
+        "scale": 1,
+        "yaw": 0,
+        "up": "y",
+        "spawnYaw": 0,
+        "spawn": null
+      },
+      "variant": {
+        "seed": 3224971470,
+        "layout": "grouped",
+        "movedGroups": 9
+      }
+    },
+    "spawn": {
+      "x": -48.9822799533383,
+      "y": 87.53589736861453,
+      "z": 175.24269145010652
+    },
+    "collisionVisible": false,
+    "clear": true,
+    "geometrySHA256": "56999ca8b8a5eacf680cd3f11a0257bcfa20cbfa8aa6435dc480c9ab3a1bf737"
+  },
+  "reopened": {
+    "manifest": {
+      "id": "68c8b5aaa5f34420bb651275e69bc9b81ca774538e65033ad2e0f3247df7e8c9",
+      "name": "variants",
+      "bytes": 3508,
+      "nodes": 16,
+      "triangles": 180,
+      "collisionTriangles": 168,
+      "materials": 5,
+      "textures": 0,
+      "texturePixels": 0,
+      "bounds": {
+        "x": 276.4290944388182,
+        "y": 104.27974315315963,
+        "z": 330.48538290021304
+      },
+      "animations": [],
+      "meshRoles": [
+        {
+          "id": "1",
+          "name": "Promenade",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "2",
+          "name": "East Lantern Tower",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "3",
+          "name": "West Atrium",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "4",
+          "name": "Skybox far",
+          "inferred": "DECORATION",
+          "role": "DECORATION"
+        },
+        {
+          "id": "5",
+          "name": "Rose bridge pier east",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "6",
+          "name": "Rose bridge pier west",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "7",
+          "name": "Rose bridge deck",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "8",
+          "name": "East overhang",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "9",
+          "name": "Safety Block",
+          "inferred": "OBSTACLE",
+          "role": "OBSTACLE"
+        },
+        {
+          "id": "10",
+          "name": "North lantern",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "11",
+          "name": "West terrace",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "12",
+          "name": "East harbor",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "13",
+          "name": "Emerald floating garden",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "14",
+          "name": "Rose floating garden",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "15",
+          "name": "West apartment",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        }
+      ],
+      "options": {
+        "scale": 1,
+        "yaw": 0,
+        "up": "y",
+        "spawnYaw": 0,
+        "spawn": null
+      },
+      "variant": {
+        "seed": 3224971470,
+        "layout": "grouped",
+        "movedGroups": 9
+      }
+    },
+    "spawn": {
+      "x": -48.9822799533383,
+      "y": 87.53589736861453,
+      "z": 175.24269145010652
+    },
+    "collisionVisible": false,
+    "clear": true,
+    "geometrySHA256": "56999ca8b8a5eacf680cd3f11a0257bcfa20cbfa8aa6435dc480c9ab3a1bf737"
+  },
+  "onAnotherProfile": {
+    "manifest": {
+      "id": "68c8b5aaa5f34420bb651275e69bc9b81ca774538e65033ad2e0f3247df7e8c9",
+      "name": "variants",
+      "bytes": 3508,
+      "nodes": 16,
+      "triangles": 180,
+      "collisionTriangles": 168,
+      "materials": 5,
+      "textures": 0,
+      "texturePixels": 0,
+      "bounds": {
+        "x": 276.4290944388182,
+        "y": 104.27974315315963,
+        "z": 330.48538290021304
+      },
+      "animations": [],
+      "meshRoles": [
+        {
+          "id": "1",
+          "name": "Promenade",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "2",
+          "name": "East Lantern Tower",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "3",
+          "name": "West Atrium",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "4",
+          "name": "Skybox far",
+          "inferred": "DECORATION",
+          "role": "DECORATION"
+        },
+        {
+          "id": "5",
+          "name": "Rose bridge pier east",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "6",
+          "name": "Rose bridge pier west",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "7",
+          "name": "Rose bridge deck",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "8",
+          "name": "East overhang",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "9",
+          "name": "Safety Block",
+          "inferred": "OBSTACLE",
+          "role": "OBSTACLE"
+        },
+        {
+          "id": "10",
+          "name": "North lantern",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "11",
+          "name": "West terrace",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "12",
+          "name": "East harbor",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "13",
+          "name": "Emerald floating garden",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "14",
+          "name": "Rose floating garden",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        },
+        {
+          "id": "15",
+          "name": "West apartment",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        }
+      ],
+      "options": {
+        "scale": 1,
+        "yaw": 0,
+        "up": "y",
+        "spawnYaw": 0,
+        "spawn": null
+      },
+      "variant": {
+        "seed": 3224971470,
+        "layout": "grouped",
+        "movedGroups": 9
+      }
+    },
+    "spawn": {
+      "x": -48.9822799533383,
+      "y": 87.53589736861453,
+      "z": 175.24269145010652
+    },
+    "collisionVisible": false,
+    "clear": true,
+    "geometrySHA256": "56999ca8b8a5eacf680cd3f11a0257bcfa20cbfa8aa6435dc480c9ab3a1bf737"
+  },
+  "originalRender": {
+    "gpuMs": 274.4563,
+    "calls": 109,
+    "triangles": 7816,
+    "points": 560,
+    "lines": 0,
+    "fps": 24.84478322987491,
+    "geometries": 22,
+    "textures": 18,
+    "inversionAngle": 0,
+    "mirrorSky": {
+      "seed": null,
+      "triangles": 0,
+      "cameraOffset": 0,
+      "ground": null
+    }
+  },
+  "firstRender": {
+    "gpuMs": 166.6373,
+    "calls": 109,
+    "triangles": 7816,
+    "points": 560,
+    "lines": 0,
+    "fps": 14.681899342626842,
+    "geometries": 22,
+    "textures": 18,
+    "inversionAngle": 0,
+    "mirrorSky": {
+      "seed": null,
+      "triangles": 0,
+      "cameraOffset": 0,
+      "ground": null
+    }
+  },
+  "secondRender": {
+    "gpuMs": 170.9606,
+    "calls": 109,
+    "triangles": 7816,
+    "points": 560,
+    "lines": 0,
+    "fps": 81.44624117768676,
+    "geometries": 22,
+    "textures": 18,
+    "inversionAngle": 0,
+    "mirrorSky": {
+      "seed": null,
+      "triangles": 0,
+      "cameraOffset": 0,
+      "ground": null
+    }
+  },
+  "released": [
+    {
+      "seed": 1757984170,
+      "bvhBefore": 2,
+      "bvhAfter": 0,
+      "dynamicBvhBefore": 0,
+      "dynamicBvhAfter": 0,
+      "rootChildrenAfter": 0,
+      "disposedGeometryCount": 3
+    },
+    {
+      "seed": 1757984170,
+      "bvhBefore": 2,
+      "bvhAfter": 0,
+      "dynamicBvhBefore": 0,
+      "dynamicBvhAfter": 0,
+      "rootChildrenAfter": 0,
+      "disposedGeometryCount": 3
+    }
+  ],
+  "errors": [],
+  "remote": []
+}

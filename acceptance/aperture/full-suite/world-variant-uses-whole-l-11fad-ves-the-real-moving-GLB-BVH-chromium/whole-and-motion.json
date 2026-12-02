@@ -1,0 +1,159 @@
+{
+  "mergedOriginal": {
+    "manifest": {
+      "id": "f51364e64562e7b5ddbd61d0073f800b531c85c3334a0efc89c25e75c0391b5c",
+      "name": "merged",
+      "bytes": 3304,
+      "nodes": 2,
+      "triangles": 48,
+      "collisionTriangles": 48,
+      "materials": 1,
+      "textures": 0,
+      "texturePixels": 0,
+      "bounds": {
+        "x": 200,
+        "y": 66,
+        "z": 240
+      },
+      "animations": [],
+      "meshRoles": [
+        {
+          "id": "1",
+          "name": "Single joined mesh",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        }
+      ],
+      "options": {
+        "scale": 1,
+        "yaw": 0,
+        "up": "y",
+        "spawnYaw": 0,
+        "spawn": null
+      }
+    },
+    "spawn": {
+      "x": 0,
+      "y": 80,
+      "z": 130
+    },
+    "collisionVisible": false,
+    "clear": true,
+    "geometrySHA256": "436db0d2b1d60fe1775f81661a8d17a1de0e9692f43ffdb0b76c8b0d27bd11c4"
+  },
+  "merged": {
+    "manifest": {
+      "id": "f51364e64562e7b5ddbd61d0073f800b531c85c3334a0efc89c25e75c0391b5c",
+      "name": "merged",
+      "bytes": 3304,
+      "nodes": 2,
+      "triangles": 48,
+      "collisionTriangles": 48,
+      "materials": 1,
+      "textures": 0,
+      "texturePixels": 0,
+      "bounds": {
+        "x": 262.15521383829974,
+        "y": 73.80018526744098,
+        "z": 299.49244593551833
+      },
+      "animations": [],
+      "meshRoles": [
+        {
+          "id": "1",
+          "name": "Single joined mesh",
+          "inferred": "SURFACE",
+          "role": "SURFACE"
+        }
+      ],
+      "options": {
+        "scale": 1,
+        "yaw": 0,
+        "up": "y",
+        "spawnYaw": 0,
+        "spawn": null
+      },
+      "variant": {
+        "seed": 1270907366,
+        "layout": "whole",
+        "movedGroups": 0
+      }
+    },
+    "spawn": {
+      "x": -6.2224755253966455,
+      "y": 39.00851734923144,
+      "z": 159.74622296775917
+    },
+    "collisionVisible": false,
+    "clear": true,
+    "geometrySHA256": "e6213abc7593cd7a8fa8e94385ece684b06c76bee2e23b8aaae560ca4136cc23"
+  },
+  "start": [
+    {
+      "id": "glb:10",
+      "type": "glb",
+      "position": {
+        "x": 83.80180710422975,
+        "y": 9.848645757031628,
+        "z": 36.612191312984095
+      },
+      "yaw": 0
+    }
+  ],
+  "actual": {
+    "lift": {
+      "id": "glb:10",
+      "type": "glb",
+      "position": {
+        "x": 91.86123301302636,
+        "y": 28.041283058215075,
+        "z": 36.97288718292925
+      },
+      "yaw": 0
+    },
+    "nearest": {
+      "distance": 2.528530134982425,
+      "point": {
+        "x": 91.86123301302636,
+        "y": 33.51275292323265,
+        "z": 36.97288718292925
+      },
+      "chunkId": "imported-motion",
+      "surfaceId": "glb:10"
+    },
+    "render": {
+      "gpuMs": 179.9566,
+      "calls": 92,
+      "triangles": 7582,
+      "points": 560,
+      "lines": 0,
+      "fps": 11.651387071657322,
+      "geometries": 22,
+      "textures": 18,
+      "inversionAngle": 0,
+      "mirrorSky": {
+        "seed": null,
+        "triangles": 0,
+        "cameraOffset": 96.97355273564918,
+        "ground": null
+      }
+    }
+  },
+  "contact": {
+    "impacts": 1,
+    "tasks": [
+      "AVOID",
+      "FORMATION_FOLLOW",
+      "AVOID"
+    ]
+  },
+  "release": {
+    "seed": 3016777078,
+    "bvhBefore": 2,
+    "bvhAfter": 0,
+    "dynamicBvhBefore": 1,
+    "dynamicBvhAfter": 0,
+    "rootChildrenAfter": 0,
+    "disposedGeometryCount": 4
+  }
+}

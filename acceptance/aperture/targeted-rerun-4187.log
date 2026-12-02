@@ -1,0 +1,16 @@
+
+> skimmer-scraper@0.11.0 test:e2e
+> playwright test --config ../validation/browser/aperture-rerun.config.ts
+
+[WebServer] (node:5300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:11600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › tests\e2e\navigation.spec.ts:7:1 › minimal live title, guide and keyboard navigation (23.4s)
+  ok 2 [chromium] › tests\e2e\navigation.spec.ts:117:1 › standard gamepad navigates the title, nested menus, settings and flight (15.7s)
+  ok 3 [chromium] › tests\e2e\world-catalog.spec.ts:4:1 › world catalog preserves favorites, visits and local import management across reloads (18.8s)
+
+  3 passed (1.0m)

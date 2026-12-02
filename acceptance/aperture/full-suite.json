@@ -1,0 +1,3162 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.config.ts"
+    ],
+    "configFile": "E:\\GitHub\\architecture-in-motion\\validation\\browser\\playwright.config.ts",
+    "rootDir": "E:/GitHub/architecture-in-motion/Skimmer-Scraper/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/GitHub/architecture-in-motion/Skimmer-Scraper/acceptance/aperture/full-suite",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "E:/GitHub/architecture-in-motion/Skimmer-Scraper/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\tests\\e2e",
+        "snapshotDir": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4186",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "locale": "zh-CN",
+          "launchOptions": {
+            "args": [
+              "--use-angle=swiftshader",
+              "--enable-webgl",
+              "--ignore-gpu-blocklist"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview -- --port 4186 --strictPort",
+      "url": "http://127.0.0.1:4186",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "cwd": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper"
+    }
+  },
+  "suites": [
+    {
+      "title": "aircraft-presets.spec.ts",
+      "file": "aircraft-presets.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "kite-w loads from the built-in hangar, flies and restores on reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15101,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:22:40.335Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dade2728022c92954b9c-2bfa8631880397750656",
+          "file": "aircraft-presets.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "kite-s loads from the built-in hangar, flies and restores on reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13384,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:22:55.548Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dade2728022c92954b9c-1a77b2ccbec6a418363e",
+          "file": "aircraft-presets.spec.ts",
+          "line": 4,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "aperture-hud.spec.ts",
+      "file": "aperture-hud.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "immersive HUD preserves flight, independent shortcuts and saved preferences",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11784,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:23:08.960Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66215d636353aaf81eb8-a119334b58ff1eb0a503",
+          "file": "aperture-hud.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "mobile settings remain reachable and routine captions do not hide replies or danger",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4959,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:23:20.754Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "66215d636353aaf81eb8-413081cd00333e4ccdb5",
+          "file": "aperture-hud.spec.ts",
+          "line": 39,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "character-radio.spec.ts",
+      "file": "character-radio.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "previews bundled character calls on demand and handles an unavailable clip",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 32230,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:23:25.733Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ec9568f64ddc28539ba8-a9a7b338e00b27424abb",
+          "file": "character-radio.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "continuous-sky.spec.ts",
+      "file": "continuous-sky.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "five crossings carry both camera modes and keep the changing mirror skyline out of the collision world",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 60850,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:23:57.991Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea523ddcb9be2620c974-1a1b9e65faf19439ba49",
+          "file": "continuous-sky.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "default-experience.spec.ts",
+      "file": "default-experience.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "new players take off with a shield, chase view and three offline companions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12831,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:24:58.892Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "flight-hud-updates",
+                      "contentType": "application/json",
+                      "body": "eyJiZWZvcmUiOiIwMDowMC4wMCIsImFmdGVyIjoiMDA6MDEuMDYiLCJ3cml0ZXMiOnsiYmVzdCI6MCwiZ3JhY2VNYXhpbXVtIjowLCJoYWxvVmlzaWJpbGl0eSI6MH19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "959b4035b82267b9dc81-0e436b9de59040e48714",
+          "file": "default-experience.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "old pilot data is retained and imported models get independent live cockpit presets",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9697,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:25:11.731Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "959b4035b82267b9dc81-234347d8642a16429a5d",
+          "file": "default-experience.spec.ts",
+          "line": 71,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "dense-city.spec.ts",
+      "file": "dense-city.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "city can launch before its geometry worker downloads and use it afterwards",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14825,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:25:21.449Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab394ea95c80a85bf083-bb1f86d96a43d54648ac",
+          "file": "dense-city.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "reproduces legacy URLs and flies through five dense-city worlds with three companions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19387,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:25:36.283Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab394ea95c80a85bf083-f6c9a40e0a752f1d6323",
+          "file": "dense-city.spec.ts",
+          "line": 27,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "dragon-realm.spec.ts",
+      "file": "dragon-realm.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "opens Dragonspine from the world menu, streams local tiles and restores the city",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16037,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:25:55.699Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cc71072a8812634d1bf2-03683899364d34b6ee42",
+          "file": "dragon-realm.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "historical links retain the seed and explain how to recover the original world",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 85000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10604,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:26:11.744Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cc71072a8812634d1bf2-4285efe874c8c966956e",
+          "file": "dragon-realm.spec.ts",
+          "line": 60,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "dynamic-world.spec.ts",
+      "file": "dynamic-world.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "moves seeded architecture during close flight and resets its phase on retry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9677,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:26:22.424Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f066c8d7ed4b302cd077-306e40e193ed8a095ca7",
+          "file": "dynamic-world.spec.ts",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "imports an animated lift, previews and pauses it, then uses its moving collider during flight",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21131,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:26:32.109Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f066c8d7ed4b302cd077-aaef1b9a1f09eb74ee7f",
+          "file": "dynamic-world.spec.ts",
+          "line": 60,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ephemeral-world.spec.ts",
+      "file": "ephemeral-world.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "v0.2 phase 4 ephemeral world",
+          "file": "ephemeral-world.spec.ts",
+          "line": 109,
+          "column": 6,
+          "specs": [
+            {
+              "title": "keeps stable maps repeatable and changes Ephemeral interiors only after full unload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 57154,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T14:26:53.263Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9615cc90516dc2ed509d-0f0ff04b8e1ab713a9b0",
+              "file": "ephemeral-world.spec.ts",
+              "line": 112,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "final-qa.spec.ts",
+      "file": "final-qa.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "v0.2.0 final QA",
+          "file": "final-qa.spec.ts",
+          "line": 101,
+          "column": 6,
+          "specs": [
+            {
+              "title": "records software-rendered frame proxies and scene budgets without claiming hardware certification",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 28432,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T14:27:50.442Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa495ce11f72697787a8-95f5c1787f7da09b3a74",
+              "file": "final-qa.spec.ts",
+              "line": 104,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "flight-experience.spec.ts",
+      "file": "flight-experience.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "v0.2 phase 1 flight experience",
+          "file": "flight-experience.spec.ts",
+          "line": 46,
+          "column": 6,
+          "specs": [
+            {
+              "title": "switches views, feeds proximity continuously and remembers comfort choices",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 28571,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T14:28:18.893Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c416ad2bfa3d33049f27-035689189003db4fabd7",
+              "file": "flight-experience.spec.ts",
+              "line": 49,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "flight.spec.ts",
+      "file": "flight.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "phase 1 flight prototype",
+          "file": "flight.spec.ts",
+          "line": 23,
+          "column": 6,
+          "specs": [
+            {
+              "title": "renders the title and a controllable WebGL2 flight scene",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 18356,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T14:28:47.501Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "271b014798164c815d5d-7ea068396d77f1067fd1",
+              "file": "flight.spec.ts",
+              "line": 25,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "forge-flight.spec.ts",
+      "file": "forge-flight.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "streams a seeded WorldForge flight, plays local music and releases it on pause",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16766,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:29:05.898Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a29422502f1468261771-40cd4723d62995ac6aab",
+          "file": "forge-flight.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "generated-passages.spec.ts",
+      "file": "generated-passages.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "flies through an authored city passage and streams it again after leaving the area",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16606,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:29:22.696Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a287d5e444b816eabadb-36fe1bca143b57270076",
+          "file": "generated-passages.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "glide-score.spec.ts",
+      "file": "glide-score.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "an attached Challenge run saves to its glide category after detach and resets on retry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9621,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:29:39.358Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cdaafe8c60bdef60494b-7032ac8e308031f6c93e",
+          "file": "glide-score.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "journey-memory.spec.ts",
+      "file": "journey-memory.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "a real flight visit survives a reload and can be inspected and erased offline",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 43458,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:29:49.049Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c723b0372243080fb9bd-77211ac48fbaf040a7bb",
+          "file": "journey-memory.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "kinetic-city.spec.ts",
+      "file": "kinetic-city.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "selects Kinetic City, flies a shared opening, evicts and restores the district, then inverts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 39018,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:30:32.572Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "kinetic-streaming",
+                      "contentType": "application/json",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\kinetic-city-selects-Kinet-bcd77-s-the-district-then-inverts-chromium\\attachments\\kinetic-streaming-80de59b4b58721c3ee4f613e058f5d8f847a1f79.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e667064fe86d3534cbc-261e6c95470076f024df",
+          "file": "kinetic-city.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "flies past the revision-2 stone span in the Dragonspine variant",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18525,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:31:11.610Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e667064fe86d3534cbc-bb2f110d292a69fdf6d4",
+          "file": "kinetic-city.spec.ts",
+          "line": 80,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "local-world.spec.ts",
+      "file": "local-world.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "flies an imported arch with three companions, collides with an obstacle and restores the procedural world",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 112955,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:31:30.208Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c486dd50b30ed42d15f6-5fb41b25569f4fbfec78",
+          "file": "local-world.spec.ts",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "imports simple, high-detail and animated GLB worlds with local-only decoding",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 35619,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:33:23.551Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c486dd50b30ed42d15f6-3ee02b51db61b402826a",
+          "file": "local-world.spec.ts",
+          "line": 130,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "localization.spec.ts",
+      "file": "localization.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "en-US",
+          "file": "localization.spec.ts",
+          "line": 4,
+          "column": 8,
+          "specs": [
+            {
+              "title": "localizes the shell, searchable guide, settings and HUD",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 49578,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T14:33:59.228Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ec9c160bd566307036e9-ac81ff929f24b85af20a",
+              "file": "localization.spec.ts",
+              "line": 7,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "zh-TW",
+          "file": "localization.spec.ts",
+          "line": 4,
+          "column": 8,
+          "specs": [
+            {
+              "title": "localizes the shell, searchable guide, settings and HUD",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 87356,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T14:34:48.830Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ec9c160bd566307036e9-e9e6493629dd20fef84a",
+              "file": "localization.spec.ts",
+              "line": 7,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "model-import.spec.ts",
+      "file": "model-import.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "phase 3 local GLB aircraft library",
+          "file": "model-import.spec.ts",
+          "line": 18,
+          "column": 6,
+          "specs": [
+            {
+              "title": "imports, renders, persists, rotates and removes a local GLB without network transfer",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 96251,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T14:36:16.221Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c3dd09c48d02910f3809-18a44c42f65e880427e8",
+              "file": "model-import.spec.ts",
+              "line": 21,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "navigation.spec.ts",
+      "file": "navigation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "minimal live title, guide and keyboard navigation",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 109879,
+                  "error": {
+                    "message": "\u001b[31mTearing down \"context\" exceeded the test timeout of 90000ms.\u001b[39m",
+                    "stack": "\u001b[31mTearing down \"context\" exceeded the test timeout of 90000ms.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTearing down \"context\" exceeded the test timeout of 90000ms.\u001b[39m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:37:52.508Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\navigation-minimal-live-title-guide-and-keyboard-navigation-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\navigation-minimal-live-title-guide-and-keyboard-navigation-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\navigation-minimal-live-title-guide-and-keyboard-navigation-chromium\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5d2868f7d23420c27cca-722919a4a1d492398ed3",
+          "file": "navigation.spec.ts",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "standard gamepad navigates the title, nested menus, settings and flight",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 31771,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:40:37.357Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5d2868f7d23420c27cca-8fa418c67b53bb639cb8",
+          "file": "navigation.spec.ts",
+          "line": 116,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "partner-world.spec.ts",
+      "file": "partner-world.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "selects a partner without a request, verifies the GLB, exports the active flight and exact seed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 59530,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:41:09.265Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "faa268a7e09a9ee5c136-51431e51035d0020afbf",
+          "file": "partner-world.spec.ts",
+          "line": 8,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "platform-window.spec.ts",
+      "file": "platform-window.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "top-level flight survives a rejected request and stays paused after visibility returns",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8329,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:42:08.839Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "27df32d0a1a28a6289bd-3e258fb87511911a67e5",
+          "file": "platform-window.spec.ts",
+          "line": 35,
+          "column": 1
+        },
+        {
+          "title": "delegated iframe enters fullscreen, preserves the paused run, and pauses on mouse release",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 38150,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:42:17.187Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "27df32d0a1a28a6289bd-082f6bb8c4f63cff5213",
+          "file": "platform-window.spec.ts",
+          "line": 61,
+          "column": 1
+        },
+        {
+          "title": "restricted iframe keeps flying with the keyboard and clears held input on host focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 23167,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:42:55.353Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "27df32d0a1a28a6289bd-b62124dca1cebd5d13a9",
+          "file": "platform-window.spec.ts",
+          "line": 92,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "proximity.spec.ts",
+      "file": "proximity.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "phase 2 proximity and collision rules",
+          "file": "proximity.spec.ts",
+          "line": 35,
+          "column": 6,
+          "specs": [
+            {
+              "title": "enforces surface lock, grace expiry, impact and instant retry",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 28067,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T14:43:18.637Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2c152ad46a3aab9b31a8-a1a74aa03cff31317c15",
+              "file": "proximity.spec.ts",
+              "line": 38,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "radio-dialogue.spec.ts",
+      "file": "radio-dialogue.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "local radio responds to text, changes a scout route and keeps concise muted history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20589,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:43:46.943Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfca6a83d40f9a9fd172-670c47f8ad6ec1b8afc6",
+          "file": "radio-dialogue.spec.ts",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "a delayed character clip enters history before the audible subtitle and clears it on completion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22906,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:44:07.549Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfca6a83d40f9a9fd172-2b454359cbf0c231db86",
+          "file": "radio-dialogue.spec.ts",
+          "line": 70,
+          "column": 1
+        },
+        {
+          "title": "a mocked model validates orders, disconnect restores local radio, and reconnect resumes model orders",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12789,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:44:30.465Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dfca6a83d40f9a9fd172-f3c8dcaa7935b89650cb",
+          "file": "radio-dialogue.spec.ts",
+          "line": 96,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "release.spec.ts",
+      "file": "release.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "v0.1.0 release acceptance",
+          "file": "release.spec.ts",
+          "line": 57,
+          "column": 6,
+          "specs": [
+            {
+              "title": "passes desktop, mobile, WebGL2 and runtime evidence gates",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 18917,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T14:44:43.427Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7324964a6aa193ebd049-cfecc667c60ecf505429",
+              "file": "release.spec.ts",
+              "line": 60,
+              "column": 3
+            },
+            {
+              "title": "shows a clear fallback when WebGL2 is unavailable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2064,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T14:45:02.353Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7324964a6aa193ebd049-5adca04184ddd11dd764",
+              "file": "release.spec.ts",
+              "line": 172,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "semantic-missions.spec.ts",
+      "file": "semantic-missions.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "flies three independent local missions from an imported semantic GLB",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11952,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:45:04.712Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b7292a183eae3f37bc3d-ad604273f018fa452d4f",
+          "file": "semantic-missions.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "surface-glide-tower.spec.ts",
+      "file": "surface-glide-tower.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Space redirects a head-on approach, climbs the imported tower and launches",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 68069,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:45:16.685Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "wall climb",
+                      "contentType": "image/png",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\surface-glide-tower-Space--1e1e1-imported-tower-and-launches-chromium\\attachments\\wall-climb-b41e8ee3c51141dcfe0ecdd47740e79b0fbfcbbb.png"
+                    },
+                    {
+                      "name": "surface glide state trace",
+                      "contentType": "application/json",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\surface-glide-tower-Space--1e1e1-imported-tower-and-launches-chromium\\attachments\\surface-glide-state-trace-3c4dd5b10717f765795c5361b9a7f9fd939cfe7f.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7bd777d321d717df0817-4b416116cf878546a65c",
+          "file": "surface-glide-tower.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "surface-patch-glide.spec.ts",
+      "file": "surface-patch-glide.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Space flight on the imported glide-helix with kite-w",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 77505,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:46:25.019Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "glide-helix",
+                      "contentType": "image/png",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\surface-patch-glide-Space--9e98c-ted-glide-helix-with-kite-w-chromium\\attachments\\glide-helix-6975fee4405c41aa1b20399281b56c954e9c6809.png"
+                    },
+                    {
+                      "name": "controlled flight trace",
+                      "contentType": "application/json",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\surface-patch-glide-Space--9e98c-ted-glide-helix-with-kite-w-chromium\\attachments\\controlled-flight-trace-33f70b2c5ea5e09c1e1ff36ad82a49aa894d32b1.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fe421495ff6a81991a1-60cac30ca008dc6e2c0c",
+          "file": "surface-patch-glide.spec.ts",
+          "line": 15,
+          "column": 53
+        },
+        {
+          "title": "Space flight on the imported glide-gallery with kite-s",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 27227,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:47:42.533Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "glide-gallery",
+                      "contentType": "image/png",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\surface-patch-glide-Space--29b9a-d-glide-gallery-with-kite-s-chromium\\attachments\\glide-gallery-98fce364d471f0b98d573c65e47d0b91fc51e47c.png"
+                    },
+                    {
+                      "name": "controlled flight trace",
+                      "contentType": "application/json",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\surface-patch-glide-Space--29b9a-d-glide-gallery-with-kite-s-chromium\\attachments\\controlled-flight-trace-3e7c573c7023005fd854dbe1be167eeeadb3647d.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fe421495ff6a81991a1-9eeb1df849185d43a64b",
+          "file": "surface-patch-glide.spec.ts",
+          "line": 15,
+          "column": 53
+        },
+        {
+          "title": "Space flight on the imported glide-gallery with procedural",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 38258,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:48:09.774Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "glide-gallery",
+                      "contentType": "image/png",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\surface-patch-glide-Space--9b0c1-ide-gallery-with-procedural-chromium\\attachments\\glide-gallery-9e54fec893551d26260aac6c5f719a332a4bfbc1.png"
+                    },
+                    {
+                      "name": "controlled flight trace",
+                      "contentType": "application/json",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\surface-patch-glide-Space--9b0c1-ide-gallery-with-procedural-chromium\\attachments\\controlled-flight-trace-b4e3dc10099723c3285831a5f28f218585080188.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fe421495ff6a81991a1-b59644e6529c724c1a02",
+          "file": "surface-patch-glide.spec.ts",
+          "line": 15,
+          "column": 53
+        },
+        {
+          "title": "Space flight on the imported glide-gap with procedural",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 31918,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:48:48.040Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "glide-gap",
+                      "contentType": "image/png",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\surface-patch-glide-Space--4b916-d-glide-gap-with-procedural-chromium\\attachments\\glide-gap-65e6b9d94c4f857ada23de149bd9ff88d75b982b.png"
+                    },
+                    {
+                      "name": "controlled flight trace",
+                      "contentType": "application/json",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\surface-patch-glide-Space--4b916-d-glide-gap-with-procedural-chromium\\attachments\\controlled-flight-trace-a309edf0092c8b39aebbfa314497987f104101c4.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fe421495ff6a81991a1-31545b01defce7b5dbd2",
+          "file": "surface-patch-glide.spec.ts",
+          "line": 15,
+          "column": 53
+        }
+      ]
+    },
+    {
+      "title": "v03-ai.spec.ts",
+      "file": "v03-ai.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "BYOK validates real game state, executes a synthetic test response, forgets the key and falls back",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15263,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:49:20.021Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f2b9cc5386628da9f379-0fcf0e5fc307302eb992",
+          "file": "v03-ai.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "pause cancels an in-flight plan synchronously and rejects its late response",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11385,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:49:35.294Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f2b9cc5386628da9f379-aca36448839a71b865a5",
+          "file": "v03-ai.spec.ts",
+          "line": 23,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "v03-companions.spec.ts",
+      "file": "v03-companions.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "three companions retain shared geometry and recover during 120 seconds of boost",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18203,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:49:46.736Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d2ac54530d7a5026b929-0a70bab74a443fd9fdef",
+          "file": "v03-companions.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "1 local autonomous companions fly, regroup after rebase and release on retry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10583,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:50:04.947Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d2ac54530d7a5026b929-b46e9d4b690cab32af76",
+          "file": "v03-companions.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "2 local autonomous companions fly, regroup after rebase and release on retry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10763,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:50:15.538Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d2ac54530d7a5026b929-a1df737c7283998c341f",
+          "file": "v03-companions.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "3 local autonomous companions fly, regroup after rebase and release on retry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14195,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:50:26.309Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d2ac54530d7a5026b929-e24420866654cc681eae",
+          "file": "v03-companions.spec.ts",
+          "line": 28,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "v03-flight.spec.ts",
+      "file": "v03-flight.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "two views and a real shield contact keep free flight playable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12817,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:50:40.530Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0379f196258eac5a429b-41a49c3ec2cbf36bed61",
+          "file": "v03-flight.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "browser Gamepad API input hotplug, camera, pause, retry and keyboard fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 28504,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:50:53.356Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0379f196258eac5a429b-92de5f135d9d1bc74bde",
+          "file": "v03-flight.spec.ts",
+          "line": 36,
+          "column": 1
+        },
+        {
+          "title": "audio resume rejection keeps flight and page teardown usable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10089,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:51:21.868Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0379f196258eac5a429b-6cae970bf2a4a87c2ea3",
+          "file": "v03-flight.spec.ts",
+          "line": 87,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "v03-journey.spec.ts",
+      "file": "v03-journey.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "five valid sky crossings exchange worlds, preserve the team and unlock the original fifth-sky signature",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 37408,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:51:32.012Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5b63302d2f40922e4081-187e48bf7b2b057db991",
+          "file": "v03-journey.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "1 companions survive a challenge crossing, skip, and a cancelled retry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7283,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:52:09.433Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5b63302d2f40922e4081-64608cc73c110c652cf3",
+          "file": "v03-journey.spec.ts",
+          "line": 34,
+          "column": 26
+        },
+        {
+          "title": "2 companions survive a challenge crossing, skip, and a cancelled retry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7327,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:52:16.727Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5b63302d2f40922e4081-463e9e8b13226aceeeb6",
+          "file": "v03-journey.spec.ts",
+          "line": 34,
+          "column": 26
+        }
+      ]
+    },
+    {
+      "title": "v03-relay.spec.ts",
+      "file": "v03-relay.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "earned Trust and a real nearby surface partner provide only a finite challenge rescue",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5708,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:52:24.295Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f88bc4e7f0f27b1417ac-c4f1beedc5c7a17b2ffa",
+          "file": "v03-relay.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "v03-release.spec.ts",
+      "file": "v03-release.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "static distribution includes full licenses, exact source provenance and the candidate version",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1123,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\tests\\e2e\\v03-release.spec.ts:8:108",
+                    "location": {
+                      "file": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\tests\\e2e\\v03-release.spec.ts",
+                      "column": 108,
+                      "line": 8
+                    },
+                    "snippet": " \u001b[90m  6 |\u001b[39m test(\u001b[32m'static distribution includes full licenses, exact source provenance and the candidate version'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page\u001b[33m,\u001b[39mrequest})\u001b[33m=>\u001b[39m{\n \u001b[90m  7 |\u001b[39m  \u001b[36mconst\u001b[39m metadata\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m request\u001b[33m.\u001b[39mget(\u001b[32m'/build-info.json'\u001b[39m)\u001b[33m;\u001b[39mexpect(metadata\u001b[33m.\u001b[39mok())\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m info\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m metadata\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  8 |\u001b[39m  expect(info\u001b[33m.\u001b[39mversion)\u001b[33m.\u001b[39mtoBe(version)\u001b[33m;\u001b[39mexpect(info\u001b[33m.\u001b[39msourceCommit)\u001b[33m.\u001b[39mtoMatch(\u001b[35m/^[a-f0-9]{40}$/\u001b[39m)\u001b[33m;\u001b[39mexpect(info\u001b[33m.\u001b[39mdirty)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m  9 |\u001b[39m  \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [file\u001b[33m,\u001b[39mcontent]\u001b[36mof\u001b[39m [[\u001b[32m'LICENSE'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'GNU AFFERO GENERAL PUBLIC LICENSE'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'licenses/PROJECT-MIT-v0.2.0.txt'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Permission is hereby granted'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'licenses/THIRD-PARTY-NOTICES.txt'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'SIL OPEN FONT LICENSE'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'CREDITS.md'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'AGPL-3.0-only'\u001b[39m]]){\n \u001b[90m 10 |\u001b[39m   \u001b[36mconst\u001b[39m response\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m request\u001b[33m.\u001b[39mget(\u001b[32m`/${file}`\u001b[39m)\u001b[33m;\u001b[39mexpect(response\u001b[33m.\u001b[39mok())\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39mexpect(\u001b[36mawait\u001b[39m response\u001b[33m.\u001b[39mtext())\u001b[33m.\u001b[39mtoContain(content)\u001b[33m;\u001b[39m\n \u001b[90m 11 |\u001b[39m  }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\tests\\e2e\\v03-release.spec.ts",
+                        "column": 108,
+                        "line": 8
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   6 | test('static distribution includes full licenses, exact source provenance and the candidate version',async({page,request})=>{\n   7 |  const metadata=await request.get('/build-info.json');expect(metadata.ok()).toBe(true);const info=await metadata.json();\n>  8 |  expect(info.version).toBe(version);expect(info.sourceCommit).toMatch(/^[a-f0-9]{40}$/);expect(info.dirty).toBe(false);\n     |                                                                                                            ^\n   9 |  for(const [file,content]of [['LICENSE','GNU AFFERO GENERAL PUBLIC LICENSE'],['licenses/PROJECT-MIT-v0.2.0.txt','Permission is hereby granted'],['licenses/THIRD-PARTY-NOTICES.txt','SIL OPEN FONT LICENSE'],['CREDITS.md','AGPL-3.0-only']]){\n  10 |   const response=await request.get(`/${file}`);expect(response.ok()).toBe(true);expect(await response.text()).toContain(content);\n  11 |  }\n    at E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\tests\\e2e\\v03-release.spec.ts:8:108"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:52:30.278Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\v03-release-static-distrib-40742-e-and-the-candidate-version-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\v03-release-static-distrib-40742-e-and-the-candidate-version-chromium\\video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\v03-release-static-distrib-40742-e-and-the-candidate-version-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\v03-release-static-distrib-40742-e-and-the-candidate-version-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\tests\\e2e\\v03-release.spec.ts",
+                    "column": 108,
+                    "line": 8
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "de7bd4ea3ac1d0ad656d-511dc9633ed8cf7b48b1",
+          "file": "v03-release.spec.ts",
+          "line": 6,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "v03-resources.spec.ts",
+      "file": "v03-resources.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "repeated journeys release shadow-map texture references at the same normalized base view",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21698,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:52:44.498Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8373f4a085fdc5f9cff3-4913859542d982dec9d0",
+          "file": "v03-resources.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "v03-rules.spec.ts",
+      "file": "v03-rules.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "free flight, custom grace persistence and retry rule lock",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18603,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:53:06.323Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a2fe7f6b0450b3d74871-5f2e4f5f6d41ffdbe557",
+          "file": "v03-rules.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "voice-radio.spec.ts",
+      "file": "voice-radio.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "the AudioWorklet supplies a WAV to mocked DeepSeek, flies the scout order and plays streamed PCM",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 160000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21074,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:53:25.012Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2cea26e534b068cb0f3a-3dc6bfd8683d05682c49",
+          "file": "voice-radio.spec.ts",
+          "line": 80,
+          "column": 1
+        },
+        {
+          "title": "no-key mode requires on-device recognition and preserves typed input and subtitles",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12844,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:53:46.097Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2cea26e534b068cb0f3a-a974d1c12c6a5eca6c77",
+          "file": "voice-radio.spec.ts",
+          "line": 172,
+          "column": 1
+        },
+        {
+          "title": "Escape and leaving flight release the microphone without uploading or reusing a cancelled clip",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12458,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:53:58.949Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2cea26e534b068cb0f3a-d6654c3cf51433d93439",
+          "file": "voice-radio.spec.ts",
+          "line": 216,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "world-catalog.spec.ts",
+      "file": "world-catalog.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "world catalog preserves favorites, visits and local import management across reloads",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 16797,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#world-catalog-select').locator('option').first()\nExpected: \u001b[32m\"local:f081067586fa34c8cc796153bfedaf872061454f9ef54f0e1660d0c104b5a4d4\"\u001b[39m\nError: Not an input element\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" locator('#world-catalog-select').locator('option').first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('#world-catalog-select').locator('option').first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#world-catalog-select').locator('option').first()\nExpected: \u001b[32m\"local:f081067586fa34c8cc796153bfedaf872061454f9ef54f0e1660d0c104b5a4d4\"\u001b[39m\nError: Not an input element\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" locator('#world-catalog-select').locator('option').first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('#world-catalog-select').locator('option').first()\u001b[22m\n\n    at E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\tests\\e2e\\world-catalog.spec.ts:40:51",
+                    "location": {
+                      "file": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\tests\\e2e\\world-catalog.spec.ts",
+                      "column": 51,
+                      "line": 40
+                    },
+                    "snippet": " \u001b[90m 38 |\u001b[39m   \u001b[36mawait\u001b[39m expect(catalog)\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m'builtin:city'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 39 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'#world-catalog-filter'\u001b[39m)\u001b[33m.\u001b[39mselectOption(\u001b[32m'recent'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 40 |\u001b[39m   \u001b[36mawait\u001b[39m expect(catalog\u001b[33m.\u001b[39mlocator(\u001b[32m'option'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m'local:'\u001b[39m \u001b[33m+\u001b[39m id)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 41 |\u001b[39m   \u001b[36mawait\u001b[39m catalog\u001b[33m.\u001b[39mselectOption(\u001b[32m'local:'\u001b[39m \u001b[33m+\u001b[39m id)\u001b[33m;\u001b[39m\n \u001b[90m 42 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#world-catalog-detail'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(id)\u001b[33m;\u001b[39m\n \u001b[90m 43 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#world-catalog-detail'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'legacy'\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\tests\\e2e\\world-catalog.spec.ts",
+                        "column": 51,
+                        "line": 40
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#world-catalog-select').locator('option').first()\nExpected: \u001b[32m\"local:f081067586fa34c8cc796153bfedaf872061454f9ef54f0e1660d0c104b5a4d4\"\u001b[39m\nError: Not an input element\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" locator('#world-catalog-select').locator('option').first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('#world-catalog-select').locator('option').first()\u001b[22m\n\n\n  38 |   await expect(catalog).toHaveValue('builtin:city');\n  39 |   await page.locator('#world-catalog-filter').selectOption('recent');\n> 40 |   await expect(catalog.locator('option').first()).toHaveValue('local:' + id);\n     |                                                   ^\n  41 |   await catalog.selectOption('local:' + id);\n  42 |   await expect(page.locator('#world-catalog-detail')).toContainText(id);\n  43 |   await expect(page.locator('#world-catalog-detail')).toContainText('legacy');\n    at E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\tests\\e2e\\world-catalog.spec.ts:40:51"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:54:11.489Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\world-catalog-world-catalo-74805-t-management-across-reloads-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\world-catalog-world-catalo-74805-t-management-across-reloads-chromium\\video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\world-catalog-world-catalo-74805-t-management-across-reloads-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\acceptance\\aperture\\full-suite\\world-catalog-world-catalo-74805-t-management-across-reloads-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\GitHub\\architecture-in-motion\\Skimmer-Scraper\\tests\\e2e\\world-catalog.spec.ts",
+                    "column": 51,
+                    "line": 40
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "d3e8ffd5820958a8c507-0323667d18b3a1df0c8b",
+          "file": "world-catalog.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "world-seed.spec.ts",
+      "file": "world-seed.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "v0.2 phase 2 seeded city",
+          "file": "world-seed.spec.ts",
+          "line": 31,
+          "column": 6,
+          "specs": [
+            {
+              "title": "reproduces shared URLs and changes the city for another seed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 40596,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T14:54:29.898Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2026836cead6666c4359-c413949c7bf1f7ae0766",
+              "file": "world-seed.spec.ts",
+              "line": 34,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "world-streaming.spec.ts",
+      "file": "world-streaming.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "v0.2 phase 3 infinite world streaming",
+          "file": "world-streaming.spec.ts",
+          "line": 83,
+          "column": 6,
+          "specs": [
+            {
+              "title": "streams collision coverage across chunks, releases resources and rebases locally",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17943,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T14:55:10.655Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "36e5cdae28c7d60e0be4-64ba65704b6a9d58e218",
+              "file": "world-streaming.spec.ts",
+              "line": 86,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "world-variant.spec.ts",
+      "file": "world-variant.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "copies and replays real separable city layouts, refreshing unlocked visits and retaining a kept layout",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 70938,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:55:28.685Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "215a672f30cccb0d4eda-2fd782d26ce33b048c99",
+          "file": "world-variant.spec.ts",
+          "line": 83,
+          "column": 1
+        },
+        {
+          "title": "uses whole-layout variation for a merged mesh and preserves the real moving GLB BVH",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17301,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T14:56:39.679Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "215a672f30cccb0d4eda-62463cf4f7efb4a72f88",
+          "file": "world-variant.spec.ts",
+          "line": 197,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-02T14:22:37.044Z",
+    "duration": 2060776.004,
+    "expected": 68,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

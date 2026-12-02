@@ -88,6 +88,10 @@ for (const { course, preset, frames } of scenarios) test(`Space flight on the im
         await info.attach(course, { path, contentType: 'image/png' });
       }
     }
+    if (!reference) {
+      await expect(page.locator('html')).toHaveAttribute('data-motion-engine',
+        course === 'glide-gap' ? 'legacy' : 'jielliuq/0.4.0');
+    }
     const captured = trace.slice(0, frames + 1);
     const distance = (a: typeof trace[number]['p'], b: typeof a) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
     let continuous = 0, longest = 0, climbAngle = 0, sampledAcceleration = 0, contactLosses = 0;
