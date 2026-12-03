@@ -1,9 +1,12 @@
 import { t } from './i18n';
+import { advanceMotion, inspectMotionState, requestSurface } from 'jielliuq';
 import { localizeDiagnostic } from './i18n/diagnostics';
 import { bindPackPanel } from './ui/WorldPackPanel';
 import { BufferingEvents } from './core/bufferingEvents';
 import { freeGlide, glideChangedMotion, glideRange, needsGlideContact, stepGlide, toggleGlide, type GlideState } from './flight/surfaceGlide';
 import { ActionRouter } from './ui/ActionRouter';
+import { HudSettings } from './ui/HudSettings';
+import { WorldCatalog } from './ui/WorldCatalog';
 import { OverlayManager } from './ui/OverlayManager';
 import { bindGameTutorial } from './ui/GameTutorial';
 import { RadioPanel } from './ui/RadioPanel';
@@ -165,6 +168,7 @@ interface DebugSnapshot {
   buffering: boolean;
   bufferingEvents: ReturnType<BufferingEvents['snapshot']>;
   glide: GlideState;
+  motion: ReturnType<typeof inspectMotionState>;
   surfaceGlideAssisted: boolean;
   renderOrigin: { x: number; y: number; z: number };
   revisionHistory: ChunkRevisionSnapshot | null;
@@ -242,6 +246,7 @@ let skyPassage: SkyPassage | null = null;
 let worldReleases:DebugSnapshot['worldReleases']=[];
 const bufferEvents = new BufferingEvents();
 let glide = freeGlide();
+let packageCaptureRequested = false;
 let usedGlide = false;
 let nextDragonCheck = 0;
 let dragonNearby = false;
@@ -336,7 +341,7 @@ const waitForCollisionCoverage = async (
 };
 const audio = new FlightAudio();
 const aircraftLibrary = new AircraftLibrary();
-const worldImporter = new WorldImporter();
+const worldImporter = new WorldImporter(new URLSearchParams(location.search).get('motion') === 'legacy');
 const worldResources = createWorldLibrary();
 const keyboard = new KeyboardInputSource();
 keyboard.setEnabled(false);
@@ -394,6 +399,7 @@ const persistPreferences = (next: Partial<GamePreferences>): void => {
   preferences = { ...preferences, ...next };
   savePreferences(preferences);
 };
+const hudSettings = new HudSettings(preferences.hud, hud => persistPreferences({ hud }));
 
 const applyCameraMode = (view: CameraMode): CameraMode => {
   persistPreferences({ cameraMode: view });
@@ -490,6 +496,7 @@ const applyAircraft = (root: Group | null): void => {
   const previous = currentImportedAircraft;
   currentImportedAircraft = root;
   renderer?.setAircraftModel(root);
+  packageCaptureRequested = false;
   glide = freeGlide();
   renderer?.setCameraAnchor(currentAnchor().anchor);
   if (previous) disposeObject3D(previous);
@@ -596,6 +603,7 @@ const createStreamer = (settings:typeof worldSettings, history = revisionHistory
 };
 const releaseActiveWorld = (): void => {
   renderer?.releaseWorld();
+  packageCaptureRequested = false;
   glide = freeGlide();
   if (!activeWorld) return;
   const before = activeWorld.getAdapterStats().bvhCount;
@@ -710,7 +718,7 @@ const simulateJourneyStep = (dt: number): boolean => {
   return true;
 };
 
-const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosition = false): boolean => {
+const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosition: boolean = false): boolean => {
   if (mode !== 'running' || !flightState || !activeWorld) return false;
   if(journey.active)return simulateJourneyStep(dt);
   if (!activeWorld.isCollisionCovered(flightState.position)) {
@@ -723,11 +731,18 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
   const keys = inputSource.sample(flightState.elapsed);
   const keyboardActive = keys.boost || Math.abs(keys.pitch) + Math.abs(keys.roll) + Math.abs(keys.yaw) > 0;
   const input = debugInputEnabled ? keys : keyboardActive ? shapeInput(keys, controls) : gamepad.sample(controls);
-  const free = stepFlight(flightState, input, dt, controls);
-  const hit = !holdPosition && !glide.trajectory && needsGlideContact(glide)
-    ? activeWorld.queryGlide(flightState.position, glideRange) : null;
-  const candidate = stepGlide(glide, flightState, free, hit, dt, holdPosition ? undefined :
-    { world: activeWorld, worldUp: activeWorld.root.up, bodyRadius: COLLISION_RADIUS, input, settings: controls });
+  const engine = activeWorld instanceof ImportedWorldAdapter ? activeWorld.motionCompatibility.engine : 'legacy';
+  if (document.documentElement.dataset.motionEngine !== engine) document.documentElement.dataset.motionEngine = engine;
+  const context = { world: activeWorld, worldUp: activeWorld.root.up, bodyRadius: COLLISION_RADIUS, input, settings: controls };
+  let free, candidate;
+  if (engine !== 'legacy') {
+    ({ free, candidate } = advanceMotion(flightState, glide, input, context, dt, holdPosition));
+  } else {
+    free = stepFlight(flightState, input, dt, controls);
+    const hit = !holdPosition && !glide.trajectory && needsGlideContact(glide)
+      ? activeWorld.queryGlide(flightState.position, glideRange) : null;
+    candidate = stepGlide(glide, flightState, free, hit, dt, holdPosition ? undefined : context);
+  }
   let nextState = candidate.flight;
   if (holdPosition) {
     nextState = {
@@ -798,6 +813,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
   if(activeWorld instanceof WorldStreamer && supportsSkyInversion(activeWorld.settings) && journey.observe(previousY,flightState,runRules,dt)){
     pendingRadio=null;
     voiceRadio.reset();
+    packageCaptureRequested = false;
     glide = freeGlide();
     symbiosis.invalidate();companions.clearTargets();
     for(const agent of companions.agents)companions.setTarget(agent.id,flightState.position,'REGROUP',12);
@@ -816,6 +832,7 @@ const finishRun = (): void => {
   if (!flightState || runRules.status !== 'failed' || mode === 'failed') return;
   mode = 'failed';
   releaseFlightPointer();
+  packageCaptureRequested = false;
   glide = freeGlide();
   voiceRadio.reset();
   symbiosis.suspend();
@@ -843,6 +860,7 @@ const resetFlightState = (): void => {
   motionPreview = false;
   pendingRadio = null;
   activeWorld.resetMotion();
+  packageCaptureRequested = false;
   glide = freeGlide();
   usedGlide = false;
   nextDragonCheck = 0;
@@ -1033,7 +1051,7 @@ const debugSnapshot = (): DebugSnapshot => {
     streaming: activeWorld instanceof WorldStreamer ? activeWorld.getStreamerStats() : null,
     buffering: bufferEvents.active,
     bufferingEvents: bufferEvents.snapshot(performance.now()),
-    glide: { ...glide }, surfaceGlideAssisted: usedGlide,
+    glide: { ...glide }, motion: inspectMotionState(glide, flightState?.speed ?? 0), surfaceGlideAssisted: usedGlide,
     renderOrigin: activeWorld?.getRenderOrigin() ?? { x: 0, y: 0, z: 0 },
     render: renderer.getStats(),
     seed:worldSettings.seed,
@@ -1186,9 +1204,13 @@ const actionRouter = new ActionRouter(overlays, {
   start: () => { void startRun(); },
   title: () => { void returnToTitle(); },
   camera: toggleCameraMode,
+  hud: key => hudSettings.toggle(key),
   glide: () => {
     if (journey.active) return false;
-    glide = toggleGlide(glide);
+    if (activeWorld instanceof ImportedWorldAdapter && activeWorld.motionCompatibility.engine !== 'legacy') {
+      packageCaptureRequested = !packageCaptureRequested;
+      glide = requestSurface(glide, packageCaptureRequested ? 'capture' : 'release');
+    } else glide = toggleGlide(glide);
     return true;
   },
   radioAvailable,
@@ -1238,11 +1260,12 @@ const activateWorld = (world: ImportedWorldAdapter | WorldStreamer, history: Chu
   resetFlightState();
   ui.setWorldSettings(baseWorldSettings);
   worldPanel.setActive(world instanceof ImportedWorldAdapter ? world : null, source);
+  worldCatalog.visit(world instanceof ImportedWorldAdapter ? 'local:' + world.manifest.id : 'builtin:' + (world.settings.theme ?? 'city'));
   ui.finishLoading();
   ui.showTitle();
 };
 
-bindPackPanel();
+const inspectWorldPack = bindPackPanel();
 const worldPanel = new WorldImportPanel(worldResources, {
   recording: playerDiagnostic,
   read: file => worldImporter.read(file),
@@ -1270,6 +1293,7 @@ const worldPanel = new WorldImportPanel(worldResources, {
     }
   },
 });
+const worldCatalog = new WorldCatalog(worldResources, id => worldPanel.inspectSaved(id), inspectWorldPack);
 document.getElementById('library-panel')!.addEventListener('skimmer:open', refreshModelOptions);
 keyboard.onAction(actionRouter.route);
 
@@ -1415,6 +1439,7 @@ const boot = async (): Promise<void> => {
     saveCompanions(companionSettings);
   }
   await worldPanel.restoreVisit();
+  if (activeWorld instanceof WorldStreamer) worldCatalog.visit('builtin:' + (worldSettings.theme ?? 'city'));
   best = loadBest(runScoreContext(selectedRules));
   ui.setBest(best);
   bindFlightOptions();
@@ -1452,6 +1477,7 @@ const boot = async (): Promise<void> => {
 };
 
 const loseFocus = (): void => {
+  packageCaptureRequested = false;
   glide = freeGlide();
   if (mode === 'running') actionRouter.route('menu');
   keyboard.reset();

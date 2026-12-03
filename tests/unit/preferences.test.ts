@@ -4,6 +4,7 @@ import {
   loadPreferences,
   savePreferences,
   type GamePreferences,
+  hudPreset,
 } from '../../src/game/preferences';
 import { loadFlightSetup } from '../../src/game/flightSetup';
 import { loadCameraAnchor, recommendCameraAnchor, saveCameraAnchor } from '../../src/model/cameraAnchors';
@@ -25,6 +26,7 @@ describe('game preferences', () => {
       cameraMode: 'cockpit',
       visualStimulation: 'reduced',
       recordingHintDismissed: true,
+      hud: hudPreset('minimal'),
     };
     savePreferences(preferences, storage);
     expect(loadPreferences(storage)).toEqual(preferences);
@@ -42,9 +44,26 @@ describe('game preferences', () => {
     storage.setItem('skimmer-scraper.preferences.v2', JSON.stringify({
       cameraMode: 'nose', visualStimulation: 'reduced', recordingHintDismissed: true,
     }));
-    const migrated = { cameraMode: 'cockpit', visualStimulation: 'reduced', recordingHintDismissed: true };
+    const migrated = { cameraMode: 'cockpit', visualStimulation: 'reduced', recordingHintDismissed: true, hud: hudPreset('full') };
     expect(loadPreferences(storage)).toEqual(migrated);
     expect(JSON.parse(storage.getItem('skimmer-scraper.preferences.v2')!)).toEqual(migrated);
+  });
+
+  it('starts immersive while keeping returning pilots on their historical HUD', () => {
+    const storage = new MemoryStorage();
+    expect(loadPreferences(storage).hud).toEqual(hudPreset('immersive'));
+    storage.setItem('skimmer-scraper.preferences.v2', JSON.stringify({ cameraMode: 'chase' }));
+    expect(loadPreferences(storage).hud).toEqual(hudPreset('full'));
+  });
+
+  it('preserves independent HUD overrides and rejects invalid toggle values', () => {
+    const storage = new MemoryStorage();
+    savePreferences({ ...DEFAULT_PREFERENCES, hud: { ...hudPreset('immersive'), subtitles: true } }, storage);
+    expect(loadPreferences(storage).hud).toEqual({ ...hudPreset('immersive'), subtitles: true });
+    storage.setItem('skimmer-scraper.preferences.v2', JSON.stringify({
+      hud: { preset: 'minimal', subtitles: 'true', companions: 1, telemetry: true },
+    }));
+    expect(loadPreferences(storage).hud).toEqual({ ...hudPreset('minimal'), telemetry: true });
   });
 });
 

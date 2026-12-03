@@ -1,0 +1,58 @@
+
+> skimmer-scraper@0.11.0 build
+> tsc -p tsconfig.json --noEmit && vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 326 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/build-info.json                                                   0.35 kB │ gzip:   0.24 kB
+dist/licenses/BASIS-UNIVERSAL-NOTICE.txt                               1.01 kB │ gzip:   0.58 kB
+dist/licenses/MZK-MIT.txt                                              1.08 kB │ gzip:   0.66 kB
+dist/licenses/PROJECT-MIT-v0.2.0.txt                                   1.08 kB │ gzip:   0.66 kB
+dist/licenses/HUGGINGFACE-JINJA-MIT.txt                                1.09 kB │ gzip:   0.66 kB
+dist/licenses/PINYIN-PRO-MIT.txt                                       1.09 kB │ gzip:   0.67 kB
+dist/licenses/ONNX-RUNTIME-MIT.txt                                     1.09 kB │ gzip:   0.66 kB
+dist/licenses/V2Wpro-MIT.txt                                           1.09 kB │ gzip:   0.67 kB
+dist/licenses/V2Wpro-kinetic-MIT.txt                                   1.09 kB │ gzip:   0.67 kB
+dist/licenses/KTX-PARSE-LICENSE.txt                                    1.09 kB │ gzip:   0.67 kB
+dist/licenses/MESHOPTIMIZER-MIT.txt                                    1.10 kB │ gzip:   0.68 kB
+dist/assets/micWorklet-CbLmQlMz.js                                     1.76 kB
+dist/licenses/CMU-ARCTIC-SLT.txt                                       2.31 kB │ gzip:   0.77 kB
+dist/licenses/ZSTDDEC-LICENSE.txt                                      2.67 kB │ gzip:   1.28 kB
+dist/assets/syne-greek-wght-normal-5tOOQDeJ.woff2                     11.20 kB
+dist/licenses/THIRD-PARTY-NOTICES.txt                                 11.39 kB │ gzip:   2.55 kB
+dist/licenses/APACHE-2.0.txt                                          11.56 kB │ gzip:   3.96 kB
+dist/CREDITS.md                                                       12.88 kB
+dist/assets/ibm-plex-sans-vietnamese-wght-normal-Dg1JeJN0.woff2       13.16 kB
+dist/assets/syne-latin-ext-wght-normal-JjI8ZrW1.woff2                 14.72 kB
+dist/licenses/DEPENDENCIES.json                                       17.67 kB │ gzip:   1.41 kB
+dist/assets/ibm-plex-sans-greek-wght-normal-CmyJS8uq.woff2            19.50 kB
+dist/assets/ibm-plex-sans-cyrillic-ext-wght-normal-d45eAU9y.woff2     23.56 kB
+dist/assets/ibm-plex-sans-cyrillic-wght-normal-BAAhND-U.woff2         29.51 kB
+dist/assets/ibm-plex-sans-latin-ext-wght-normal-CIII54If.woff2        30.96 kB
+dist/assets/syne-latin-wght-normal-BVsvWWA4.woff2                     34.60 kB
+dist/LICENSE                                                          35.18 kB
+dist/index.html                                                       44.37 kB │ gzip:   9.19 kB
+dist/assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2            45.71 kB
+dist/assets/basis_transcoder-o4Hde_L7.js                              57.52 kB
+dist/assets/draco_wasm_wrapper-fZCQGLGb.js                            58.45 kB
+dist/assets/draco_wasm_wrapper-DxJM36Ib.js                            58.76 kB
+dist/assets/draco_decoder-Z1_iN-Ht.wasm                              192.42 kB │ gzip:  64.11 kB
+dist/assets/cityChunk.worker-C-dJTWjk.js                             283.72 kB
+dist/assets/draco_decoder-C32yEggz.wasm                              285.74 kB │ gzip:  89.66 kB
+dist/licenses/ONNX-RUNTIME-THIRD-PARTY.txt                           344.45 kB │ gzip:  49.15 kB
+dist/assets/basis_transcoder-VXdx5NbI.wasm                           527.33 kB │ gzip: 248.94 kB
+dist/assets/draco_decoder-fzg4nYZr.js                                719.41 kB
+dist/assets/index-CoURM9qD.css                                        29.65 kB │ gzip:   7.44 kB
+dist/assets/worldCodecs-CoT4-qny.js                                   94.28 kB │ gzip:  34.88 kB
+dist/assets/kinetic-flight-modules.r2-DsN8DY3t.js                    251.03 kB │ gzip:  63.16 kB
+dist/assets/index-S6jJKw8l.js                                      1,391.45 kB │ gzip: 413.38 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.22s

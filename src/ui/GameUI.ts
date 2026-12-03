@@ -248,6 +248,10 @@ export class GameUI {
     this.surfaceStatus.classList.toggle('is-buffering', buffering);
     app?.classList.toggle('is-danger', !snapshot.freeFlight && !buffering && !snapshot.locked && !snapshot.prototype && snapshot.grace < 2.4);
     app?.classList.toggle('is-buffering', buffering);
+    const critical = String(buffering || snapshot.shieldContact === true
+      || (!snapshot.freeFlight && !snapshot.locked && !snapshot.prototype)
+      || snapshot.zone === 'extreme');
+    if (this.hud.dataset.critical !== critical) this.hud.dataset.critical = critical;
     if (buffering) {
       updateHudText(this.surfaceState, t('gameUI.worldStreaming'));
       updateHudText(this.flightStatus, t('gameUI.loadingTheCityAheadSurvivalTimerPaused'));

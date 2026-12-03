@@ -1,0 +1,64 @@
+[WebServer] (node:20164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 9 tests using 1 worker
+
+(node:12192) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › tests\e2e\aperture-hud.spec.ts:3:1 › immersive HUD preserves flight, independent shortcuts and saved preferences (16.0s)
+  ok 2 [chromium] › tests\e2e\aperture-hud.spec.ts:39:1 › mobile settings remain reachable and routine captions do not hide replies or danger (13.8s)
+  ok 3 [chromium] › tests\e2e\default-experience.spec.ts:6:1 › new players take off with a shield, chase view and three offline companions (14.0s)
+  ok 4 [chromium] › tests\e2e\default-experience.spec.ts:71:1 › old pilot data is retained and imported models get independent live cockpit presets (13.8s)
+  ok 5 [chromium] › tests\e2e\surface-patch-glide.spec.ts:15:53 › Space flight on the imported glide-helix with kite-w (38.1s)
+  ok 6 [chromium] › tests\e2e\surface-patch-glide.spec.ts:15:53 › Space flight on the imported glide-gallery with kite-s (37.8s)
+  ok 7 [chromium] › tests\e2e\surface-patch-glide.spec.ts:15:53 › Space flight on the imported glide-gallery with procedural (42.0s)
+  ok 8 [chromium] › tests\e2e\surface-patch-glide.spec.ts:15:53 › Space flight on the imported glide-gap with procedural (45.4s)
+  x  9 [chromium] › tests\e2e\world-catalog.spec.ts:4:1 › world catalog preserves favorites, visits and local import management across reloads (29.0s)
+
+
+  1) [chromium] › tests\e2e\world-catalog.spec.ts:4:1 › world catalog preserves favorites, visits and local import management across reloads 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  locator('#world-catalog-select')
+    Expected: "builtin:city"
+    Received: ""
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveValue" locator('#world-catalog-select') with timeout 10000ms
+      - waiting for locator('#world-catalog-select')
+        23 × locator resolved to <select size="5" aria-label="世界" id="world-catalog-select" data-i18n-aria-label="ui.world">…</select>
+           - unexpected value ""
+
+
+      36 |   await page.keyboard.press('g');
+      37 |   await page.locator('#world-catalog-filter').selectOption('favorites');
+    > 38 |   await expect(catalog).toHaveValue('builtin:city');
+         |                         ^
+      39 |   await page.locator('#world-catalog-filter').selectOption('recent');
+      40 |   await expect(catalog.locator('option').first()).toHaveValue('local:' + id);
+      41 |   await catalog.selectOption('local:' + id);
+        at E:\GitHub\architecture-in-motion\Skimmer-Scraper\tests\e2e\world-catalog.spec.ts:38:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    acceptance\aperture\catalog-integration\world-catalog-world-catalo-74805-t-management-across-reloads-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    acceptance\aperture\catalog-integration\world-catalog-world-catalo-74805-t-management-across-reloads-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: acceptance\aperture\catalog-integration\world-catalog-world-catalo-74805-t-management-across-reloads-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    acceptance\aperture\catalog-integration\world-catalog-world-catalo-74805-t-management-across-reloads-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace acceptance\aperture\catalog-integration\world-catalog-world-catalo-74805-t-management-across-reloads-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests\e2e\world-catalog.spec.ts:4:1 › world catalog preserves favorites, visits and local import management across reloads 
+  8 passed (4.4m)

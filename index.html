@@ -188,6 +188,14 @@
         <p id="rules-note" class="setting-status" hidden></p>
         <div class="setting-heading"><label><span data-i18n="ui.gameMode">Game mode</span> <select id="run-mode"><option value="challenge" data-i18n="ui.surfaceChallenge">Surface Challenge</option><option value="free" data-i18n="ui.freeFlight">Free Flight</option></select></label><button class="setting-help" type="button" aria-label="Game mode help" data-i18n-aria-label="ui.gameModeHelp" data-help-section="guide-modes">?</button></div>
         <div class="setting-heading"><label><span data-i18n="ui.view">View</span> <select id="camera-mode"><option value="chase" data-i18n="ui.chase">Chase</option><option value="cockpit" data-i18n="ui.cockpit">Cockpit</option></select></label><button class="setting-help" type="button" aria-label="Camera help" data-i18n-aria-label="ui.cameraHelp" data-help-section="guide-view">?</button></div>
+        <label class="world-field"><span data-i18n="aperture.hud">Flight display</span><select id="hud-preset"><option value="immersive" data-i18n="aperture.immersive">Immersive</option><option value="minimal" data-i18n="aperture.minimal">Minimal</option><option value="full" data-i18n="aperture.full">Full</option></select></label>
+        <p class="world-description" data-i18n="aperture.feedback">Hazards and replies remain visible. Open the menu or guide at any time.</p>
+        <details>
+          <summary data-i18n="aperture.details">Display preferences</summary>
+          <label><input id="hud-subtitles" type="checkbox" /> <span data-i18n="aperture.subtitles">Routine subtitles</span> <kbd>Shift+C</kbd></label>
+          <label><input id="hud-companions" type="checkbox" /> <span data-i18n="aperture.companions">Wingmate status</span> <kbd>Shift+B</kbd></label>
+          <label><input id="hud-telemetry" type="checkbox" /> <span data-i18n="aperture.telemetry">Telemetry</span> <kbd>Shift+H</kbd></label>
+        </details>
         <div class="setting-heading"><label><span data-i18n="ui.wingmates">Wingmates</span> <select id="companion-count"><option value="0" data-i18n="ui.off">Off</option><option value="1" data-i18n="ui.1Wingmate">1 wingmate</option><option value="2" data-i18n="ui.2Wingmates">2 wingmates</option><option value="3" data-i18n="ui.3Wingmates">3 wingmates</option></select></label><button class="setting-help" type="button" aria-label="Wingmate count help" data-i18n-aria-label="ui.wingmateCountHelp" data-help-section="guide-companions">?</button></div>
         <details id="advanced-flight-settings">
           <summary data-i18n="ui.advancedSettings">Advanced settings</summary>
@@ -296,6 +304,16 @@
           </div>
           <button id="world-close" data-action="close" data-panel-focus class="icon-button" type="button" aria-label="Close world settings" data-i18n-aria-label="ui.closeWorldSettings" data-i18n="ui.close">Close</button>
         </div>
+        <section class="world-catalog" aria-label="World library" data-i18n-aria-label="ui.worldLibrary">
+          <label class="world-field"><span data-i18n="ui.worldLibrary">World library</span><select id="world-catalog-filter"><option value="all" data-i18n="aperture.allWorlds">All worlds</option><option value="favorites" data-i18n="aperture.favorites">Favorites</option><option value="recent" data-i18n="aperture.recent">Recently visited</option></select></label>
+          <select id="world-catalog-select" size="5" aria-label="World" data-i18n-aria-label="ui.world"></select>
+          <p id="world-catalog-detail" class="world-description" role="status"></p>
+          <div class="world-inline-actions">
+            <button id="world-catalog-open" class="secondary-button" type="button" data-i18n="aperture.inspect">Inspect and select</button>
+            <button id="world-catalog-favorite" class="text-button" type="button" aria-pressed="false" data-i18n="aperture.favorite">Favorite</button>
+            <button id="world-catalog-import" class="text-button" type="button" data-i18n="ui.importLocalGlb">Import local GLB</button>
+          </div>
+        </section>
         <section class="local-world" aria-label="Local GLB worlds" data-i18n-aria-label="ui.localGlbWorlds">
           <div id="local-world-active" hidden>
             <p id="local-world-name" class="world-description"></p>

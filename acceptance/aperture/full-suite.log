@@ -1,0 +1,183 @@
+[WebServer] (node:10624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 71 tests using 1 worker
+
+(node:13812) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\aircraft-presets.spec.ts:4:3 › kite-w loads from the built-in hangar, flies and restores on reload (15.1s)
+  ok  2 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\aircraft-presets.spec.ts:4:3 › kite-s loads from the built-in hangar, flies and restores on reload (13.4s)
+  ok  3 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\aperture-hud.spec.ts:3:1 › immersive HUD preserves flight, independent shortcuts and saved preferences (11.8s)
+  ok  4 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\aperture-hud.spec.ts:39:1 › mobile settings remain reachable and routine captions do not hide replies or danger (5.0s)
+  ok  5 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\character-radio.spec.ts:4:1 › previews bundled character calls on demand and handles an unavailable clip (32.2s)
+  ok  6 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\continuous-sky.spec.ts:4:1 › five crossings carry both camera modes and keep the changing mirror skyline out of the collision world (1.0m)
+  ok  7 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\default-experience.spec.ts:6:1 › new players take off with a shield, chase view and three offline companions (12.8s)
+  ok  8 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\default-experience.spec.ts:71:1 › old pilot data is retained and imported models get independent live cockpit presets (9.7s)
+  ok  9 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\dense-city.spec.ts:3:1 › city can launch before its geometry worker downloads and use it afterwards (14.8s)
+  ok 10 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\dense-city.spec.ts:27:1 › reproduces legacy URLs and flies through five dense-city worlds with three companions (19.4s)
+  ok 11 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\dragon-realm.spec.ts:2:1 › opens Dragonspine from the world menu, streams local tiles and restores the city (16.0s)
+  ok 12 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\dragon-realm.spec.ts:60:1 › historical links retain the seed and explain how to recover the original world (10.6s)
+  ok 13 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\dynamic-world.spec.ts:12:1 › moves seeded architecture during close flight and resets its phase on retry (9.7s)
+  ok 14 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\dynamic-world.spec.ts:60:1 › imports an animated lift, previews and pauses it, then uses its moving collider during flight (21.1s)
+  ok 15 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\ephemeral-world.spec.ts:112:3 › v0.2 phase 4 ephemeral world › keeps stable maps repeatable and changes Ephemeral interiors only after full unload (57.2s)
+  ok 16 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\final-qa.spec.ts:104:3 › v0.2.0 final QA › records software-rendered frame proxies and scene budgets without claiming hardware certification (28.4s)
+  ok 17 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\flight-experience.spec.ts:49:3 › v0.2 phase 1 flight experience › switches views, feeds proximity continuously and remembers comfort choices (28.6s)
+  ok 18 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\flight.spec.ts:25:3 › phase 1 flight prototype › renders the title and a controllable WebGL2 flight scene (18.4s)
+  ok 19 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\forge-flight.spec.ts:3:1 › streams a seeded WorldForge flight, plays local music and releases it on pause (16.8s)
+  ok 20 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\generated-passages.spec.ts:3:1 › flies through an authored city passage and streams it again after leaving the area (16.6s)
+  ok 21 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\glide-score.spec.ts:4:1 › an attached Challenge run saves to its glide category after detach and resets on retry (9.6s)
+  ok 22 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\journey-memory.spec.ts:5:1 › a real flight visit survives a reload and can be inspected and erased offline (43.5s)
+  ok 23 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\kinetic-city.spec.ts:6:1 › selects Kinetic City, flies a shared opening, evicts and restores the district, then inverts (39.0s)
+  ok 24 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\kinetic-city.spec.ts:80:1 › flies past the revision-2 stone span in the Dragonspine variant (18.5s)
+  ok 25 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\local-world.spec.ts:20:1 › flies an imported arch with three companions, collides with an obstacle and restores the procedural world (1.9m)
+  ok 26 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\local-world.spec.ts:130:1 › imports simple, high-detail and animated GLB worlds with local-only decoding (35.6s)
+  ok 27 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\localization.spec.ts:7:5 › en-US › localizes the shell, searchable guide, settings and HUD (49.6s)
+  ok 28 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\localization.spec.ts:7:5 › zh-TW › localizes the shell, searchable guide, settings and HUD (1.5m)
+  ok 29 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\model-import.spec.ts:21:3 › phase 3 local GLB aircraft library › imports, renders, persists, rotates and removes a local GLB without network transfer (1.6m)
+  x  30 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\navigation.spec.ts:7:1 › minimal live title, guide and keyboard navigation (1.8m)
+(node:6416) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 31 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\navigation.spec.ts:116:1 › standard gamepad navigates the title, nested menus, settings and flight (31.8s)
+  ok 32 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\partner-world.spec.ts:8:1 › selects a partner without a request, verifies the GLB, exports the active flight and exact seed (59.5s)
+  ok 33 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\platform-window.spec.ts:35:1 › top-level flight survives a rejected request and stays paused after visibility returns (8.3s)
+  ok 34 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\platform-window.spec.ts:61:1 › delegated iframe enters fullscreen, preserves the paused run, and pauses on mouse release (38.1s)
+  ok 35 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\platform-window.spec.ts:92:1 › restricted iframe keeps flying with the keyboard and clears held input on host focus (23.2s)
+  ok 36 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\proximity.spec.ts:38:3 › phase 2 proximity and collision rules › enforces surface lock, grace expiry, impact and instant retry (28.1s)
+  ok 37 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\radio-dialogue.spec.ts:25:1 › local radio responds to text, changes a scout route and keeps concise muted history (20.6s)
+  ok 38 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\radio-dialogue.spec.ts:70:1 › a delayed character clip enters history before the audible subtitle and clears it on completion (22.9s)
+  ok 39 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\radio-dialogue.spec.ts:96:1 › a mocked model validates orders, disconnect restores local radio, and reconnect resumes model orders (12.8s)
+  ok 40 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\release.spec.ts:60:3 › v0.1.0 release acceptance › passes desktop, mobile, WebGL2 and runtime evidence gates (18.9s)
+  ok 41 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\release.spec.ts:172:3 › v0.1.0 release acceptance › shows a clear fallback when WebGL2 is unavailable (2.1s)
+  ok 42 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\semantic-missions.spec.ts:5:1 › flies three independent local missions from an imported semantic GLB (12.0s)
+  ok 43 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\surface-glide-tower.spec.ts:5:1 › Space redirects a head-on approach, climbs the imported tower and launches (1.1m)
+  ok 44 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\surface-patch-glide.spec.ts:15:53 › Space flight on the imported glide-helix with kite-w (1.3m)
+  ok 45 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\surface-patch-glide.spec.ts:15:53 › Space flight on the imported glide-gallery with kite-s (27.2s)
+  ok 46 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\surface-patch-glide.spec.ts:15:53 › Space flight on the imported glide-gallery with procedural (38.3s)
+  ok 47 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\surface-patch-glide.spec.ts:15:53 › Space flight on the imported glide-gap with procedural (31.9s)
+  ok 48 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\v03-ai.spec.ts:3:1 › BYOK validates real game state, executes a synthetic test response, forgets the key and falls back (15.3s)
+  ok 49 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\v03-ai.spec.ts:23:1 › pause cancels an in-flight plan synchronously and rejects its late response (11.4s)
+  ok 50 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\v03-companions.spec.ts:4:1 › three companions retain shared geometry and recover during 120 seconds of boost (18.2s)
+  ok 51 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\v03-companions.spec.ts:28:3 › 1 local autonomous companions fly, regroup after rebase and release on retry (10.6s)
+  ok 52 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\v03-companions.spec.ts:28:3 › 2 local autonomous companions fly, regroup after rebase and release on retry (10.8s)
+  ok 53 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\v03-companions.spec.ts:28:3 › 3 local autonomous companions fly, regroup after rebase and release on retry (14.2s)
+  ok 54 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\v03-flight.spec.ts:4:1 › two views and a real shield contact keep free flight playable (12.8s)
+  ok 55 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\v03-flight.spec.ts:36:1 › browser Gamepad API input hotplug, camera, pause, retry and keyboard fallback (28.5s)
+  ok 56 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\v03-flight.spec.ts:87:1 › audio resume rejection keeps flight and page teardown usable (10.1s)
+  ok 57 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\v03-journey.spec.ts:3:1 › five valid sky crossings exchange worlds, preserve the team and unlock the original fifth-sky signature (37.4s)
+  ok 58 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\v03-journey.spec.ts:34:26 › 1 companions survive a challenge crossing, skip, and a cancelled retry (7.3s)
+  ok 59 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\v03-journey.spec.ts:34:26 › 2 companions survive a challenge crossing, skip, and a cancelled retry (7.3s)
+  ok 60 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\v03-relay.spec.ts:3:1 › earned Trust and a real nearby surface partner provide only a finite challenge rescue (5.7s)
+  x  61 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\v03-release.spec.ts:6:1 › static distribution includes full licenses, exact source provenance and the candidate version (1.1s)
+(node:26056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 62 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\v03-resources.spec.ts:3:1 › repeated journeys release shadow-map texture references at the same normalized base view (21.7s)
+  ok 63 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\v03-rules.spec.ts:3:1 › free flight, custom grace persistence and retry rule lock (18.6s)
+  ok 64 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\voice-radio.spec.ts:80:1 › the AudioWorklet supplies a WAV to mocked DeepSeek, flies the scout order and plays streamed PCM (21.1s)
+  ok 65 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\voice-radio.spec.ts:172:1 › no-key mode requires on-device recognition and preserves typed input and subtitles (12.8s)
+  ok 66 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\voice-radio.spec.ts:216:1 › Escape and leaving flight release the microphone without uploading or reusing a cancelled clip (12.5s)
+  x  67 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\world-catalog.spec.ts:4:1 › world catalog preserves favorites, visits and local import management across reloads (16.8s)
+(node:14744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 68 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\world-seed.spec.ts:34:3 › v0.2 phase 2 seeded city › reproduces shared URLs and changes the city for another seed (40.6s)
+  ok 69 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\world-streaming.spec.ts:86:3 › v0.2 phase 3 infinite world streaming › streams collision coverage across chunks, releases resources and rebases locally (17.9s)
+  ok 70 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\world-variant.spec.ts:83:1 › copies and replays real separable city layouts, refreshing unlocked visits and retaining a kept layout (1.2m)
+  ok 71 [chromium] › ..\..\Skimmer-Scraper\tests\e2e\world-variant.spec.ts:197:1 › uses whole-layout variation for a merged mesh and preserves the real moving GLB BVH (17.3s)
+
+
+  1) [chromium] › ..\..\Skimmer-Scraper\tests\e2e\navigation.spec.ts:7:1 › minimal live title, guide and keyboard navigation 
+
+    Tearing down "context" exceeded the test timeout of 90000ms.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\Skimmer-Scraper\acceptance\aperture\full-suite\navigation-minimal-live-title-guide-and-keyboard-navigation-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\Skimmer-Scraper\acceptance\aperture\full-suite\navigation-minimal-live-title-guide-and-keyboard-navigation-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\Skimmer-Scraper\acceptance\aperture\full-suite\navigation-minimal-live-title-guide-and-keyboard-navigation-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\Skimmer-Scraper\acceptance\aperture\full-suite\navigation-minimal-live-title-guide-and-keyboard-navigation-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › ..\..\Skimmer-Scraper\tests\e2e\v03-release.spec.ts:6:1 › static distribution includes full licenses, exact source provenance and the candidate version 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+       6 | test('static distribution includes full licenses, exact source provenance and the candidate version',async({page,request})=>{
+       7 |  const metadata=await request.get('/build-info.json');expect(metadata.ok()).toBe(true);const info=await metadata.json();
+    >  8 |  expect(info.version).toBe(version);expect(info.sourceCommit).toMatch(/^[a-f0-9]{40}$/);expect(info.dirty).toBe(false);
+         |                                                                                                            ^
+       9 |  for(const [file,content]of [['LICENSE','GNU AFFERO GENERAL PUBLIC LICENSE'],['licenses/PROJECT-MIT-v0.2.0.txt','Permission is hereby granted'],['licenses/THIRD-PARTY-NOTICES.txt','SIL OPEN FONT LICENSE'],['CREDITS.md','AGPL-3.0-only']]){
+      10 |   const response=await request.get(`/${file}`);expect(response.ok()).toBe(true);expect(await response.text()).toContain(content);
+      11 |  }
+        at E:\GitHub\architecture-in-motion\Skimmer-Scraper\tests\e2e\v03-release.spec.ts:8:108
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\Skimmer-Scraper\acceptance\aperture\full-suite\v03-release-static-distrib-40742-e-and-the-candidate-version-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\..\Skimmer-Scraper\acceptance\aperture\full-suite\v03-release-static-distrib-40742-e-and-the-candidate-version-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\Skimmer-Scraper\acceptance\aperture\full-suite\v03-release-static-distrib-40742-e-and-the-candidate-version-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\Skimmer-Scraper\acceptance\aperture\full-suite\v03-release-static-distrib-40742-e-and-the-candidate-version-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\Skimmer-Scraper\acceptance\aperture\full-suite\v03-release-static-distrib-40742-e-and-the-candidate-version-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › ..\..\Skimmer-Scraper\tests\e2e\world-catalog.spec.ts:4:1 › world catalog preserves favorites, visits and local import management across reloads 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: locator('#world-catalog-select').locator('option').first()
+    Expected: "local:f081067586fa34c8cc796153bfedaf872061454f9ef54f0e1660d0c104b5a4d4"
+    Error: Not an input element
+
+    Call log:
+      - Expect "toHaveValue" locator('#world-catalog-select').locator('option').first() with timeout 10000ms
+      - waiting for locator('#world-catalog-select').locator('option').first()
+
+
+      38 |   await expect(catalog).toHaveValue('builtin:city');
+      39 |   await page.locator('#world-catalog-filter').selectOption('recent');
+    > 40 |   await expect(catalog.locator('option').first()).toHaveValue('local:' + id);
+         |                                                   ^
+      41 |   await catalog.selectOption('local:' + id);
+      42 |   await expect(page.locator('#world-catalog-detail')).toContainText(id);
+      43 |   await expect(page.locator('#world-catalog-detail')).toContainText('legacy');
+        at E:\GitHub\architecture-in-motion\Skimmer-Scraper\tests\e2e\world-catalog.spec.ts:40:51
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\Skimmer-Scraper\acceptance\aperture\full-suite\world-catalog-world-catalo-74805-t-management-across-reloads-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\..\Skimmer-Scraper\acceptance\aperture\full-suite\world-catalog-world-catalo-74805-t-management-across-reloads-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\Skimmer-Scraper\acceptance\aperture\full-suite\world-catalog-world-catalo-74805-t-management-across-reloads-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\Skimmer-Scraper\acceptance\aperture\full-suite\world-catalog-world-catalo-74805-t-management-across-reloads-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\Skimmer-Scraper\acceptance\aperture\full-suite\world-catalog-world-catalo-74805-t-management-across-reloads-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [chromium] › ..\..\Skimmer-Scraper\tests\e2e\navigation.spec.ts:7:1 › minimal live title, guide and keyboard navigation 
+    [chromium] › ..\..\Skimmer-Scraper\tests\e2e\v03-release.spec.ts:6:1 › static distribution includes full licenses, exact source provenance and the candidate version 
+    [chromium] › ..\..\Skimmer-Scraper\tests\e2e\world-catalog.spec.ts:4:1 › world catalog preserves favorites, visits and local import management across reloads 
+  68 passed (34.3m)

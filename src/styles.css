@@ -683,3 +683,24 @@ kbd {
 .flight-settings details > summary { padding: 0.36rem 0; font-size: 0.88rem; cursor: pointer; }
 .journey-halo { position:fixed; inset:0; z-index:2; pointer-events:none; background:radial-gradient(ellipse, transparent 54%, #f4cd692e 80%, #e5985552 100%); }
 .sky-veil { position:fixed;inset:0;background:#101720;opacity:0;pointer-events:none;z-index:2; }
+[data-telemetry="false"] .hud-top,
+[data-companions="false"] #companion-status,
+[data-subtitles="false"] #radio-subtitle[data-priority="notice"],
+[data-hud="immersive"] .hud-hint,
+[data-hud="immersive"] #hud[data-critical="false"] #surface-status,
+[data-hud="immersive"] #hud[data-critical="false"] #flight-status,
+[data-hud="minimal"] #hud[data-critical="false"] .surface-distance,
+[data-hud="minimal"] #hud[data-critical="false"] .surface-status__row--muted {
+  display: none;
+}
+
+#hud[data-critical="true"] .flight-status:not(:empty) {
+  display: block;
+}
+
+.world-catalog { border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
+.world-catalog select { width: 100%; min-height: 2.4rem; color: var(--paper); background: var(--void); border: 1px solid var(--line-strong); font: inherit; }
+#world-catalog-select { margin-top: 0.6rem; padding: 0.4rem; }
+#world-catalog-select option { padding: 0.45rem; }
+#world-catalog-detail { overflow-wrap: anywhere; }
+#world-catalog-favorite[aria-pressed="true"] { color: var(--teal); }

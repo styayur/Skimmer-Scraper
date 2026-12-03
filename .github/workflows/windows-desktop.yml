@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       installer_lifecycle:
-        description: Qualify this v0.11.0 SHA with four historical installers and rollback
+        description: Qualify this candidate SHA with historical installers and rollback
         default: false
         type: boolean
       windows_build_run:

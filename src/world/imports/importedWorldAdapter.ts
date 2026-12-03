@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { ChunkedWorldAdapter as PackageAdapter } from 'jielliuq/three';
 import { forwardFromAttitude, type Vec3 } from '../../core/math';
 import { ChunkedWorldAdapter } from '../chunkedWorldAdapter';
 import { fingerprintValues, seededRandom } from '../deterministic';
@@ -10,12 +11,14 @@ import { UnifiedSurfaceQuery } from '../unifiedSurfaceQuery';
 import type { ImportedMotion } from './importedMotion';
 import { disposeWorldScenes, type AnalyzedWorldScene } from './sceneAnalyzer';
 import type { WorldManifest } from './worldManifest';
+import { motionCompatibility } from './motionCompatibility';
 
 export class ImportedWorldAdapter implements RenderableWorld, SurfaceProvider {
   public readonly kind = 'imported';
   public readonly settings;
   public readonly root: THREE.Group;
-  private readonly adapter = new ChunkedWorldAdapter();
+  public readonly motionCompatibility;
+  private readonly adapter: ChunkedWorldAdapter | PackageAdapter;
   private readonly surfaces = new UnifiedSurfaceQuery({
     queryNearest: (position, range) => this.adapter.queryNearest(position, range),
     queryProximity: (position, range) => this.adapter.queryNearest(position, range, this.surfaceId),
@@ -32,7 +35,10 @@ export class ImportedWorldAdapter implements RenderableWorld, SurfaceProvider {
     private readonly scene: AnalyzedWorldScene,
     private readonly sourceScenes: readonly THREE.Group[],
     private readonly motion?: ImportedMotion,
+    forceLegacy = false,
   ) {
+    this.motionCompatibility = motionCompatibility(manifest, forceLegacy);
+    this.adapter = this.motionCompatibility.engine === 'legacy' ? new ChunkedWorldAdapter() : new PackageAdapter();
     this.settings = resolveWorldSettings({ seed: String(Number.parseInt(manifest.id.slice(0, 8), 16)) });
     const origin = { x: 0, y: 0, z: 0 };
     this.surfaceId = `local-${manifest.id}-surface`;
@@ -89,6 +95,7 @@ export class ImportedWorldAdapter implements RenderableWorld, SurfaceProvider {
   }
   public isGlideVolumeCovered(center: Vec3) { return this.isCollisionCovered(center); }
   public glideChordClear(from: Vec3, to: Vec3, radius: number, start: number, end: number) {
+    if (this.adapter instanceof PackageAdapter) return !this.adapter.sweepSphere(from, to, radius);
     return this.surfaces.glideChordClear(from, to, radius, start, end);
   }
   public queryProximity(position: Vec3, maxDistance: number) { return this.surfaces.queryProximity(position, maxDistance); }

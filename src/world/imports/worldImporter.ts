@@ -1,4 +1,5 @@
 import { Vector3 } from 'three';
+import { readWorldCatalogMetadata } from './worldCatalogMetadata';
 import { ImportedWorldAdapter } from './importedWorldAdapter';
 import { ImportedMotion } from './importedMotion';
 import { analyzeWorldScene, disposeWorldScenes, type AnalyzedWorldScene } from './sceneAnalyzer';
@@ -13,6 +14,8 @@ export interface ImportVariantRequest {
 }
 
 export class WorldImporter {
+  public constructor(private readonly forceLegacy = false) {}
+
   public async read(file: File): Promise<ArrayBuffer> {
     if (!file.name.toLowerCase().endsWith('.glb') || file.size < 20) throw new Error('请选择有效的 .glb 世界文件。');
     if (file.size > limits.bytes) throw new Error('世界文件须小于或等于 128 MB。');
@@ -53,6 +56,7 @@ export class WorldImporter {
       analyzed = analyzeWorldScene(gltf.scene, options, motion, variant ? { fingerprint, seed: variant } : undefined);
       const { x, y, z } = analyzed.bounds.getSize(new Vector3());
       const manifest: WorldManifest = {
+        catalog: readWorldCatalogMetadata(gltf.scene.userData.worldCatalog),
         id: fingerprint,
         name: (name.replace(/\.glb$/i, '').trim() || '本地世界').slice(0, 64),
         bytes: data.byteLength,
@@ -68,7 +72,7 @@ export class WorldImporter {
         options: structuredClone(options),
         ...(analyzed.variant && variant ? { variant: { seed: variant, ...analyzed.variant } } : {}),
       };
-      world = new ImportedWorldAdapter(manifest, analyzed, gltf.scenes, motion);
+      world = new ImportedWorldAdapter(manifest, analyzed, gltf.scenes, motion, this.forceLegacy);
       world.getDefaultSpawn();
       return world;
     } catch (error) {

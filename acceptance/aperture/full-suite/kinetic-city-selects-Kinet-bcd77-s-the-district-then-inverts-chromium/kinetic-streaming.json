@@ -1,0 +1,73 @@
+{
+  "seed": 334458,
+  "portal": {
+    "x": 115,
+    "y": 84,
+    "z": 220
+  },
+  "first": {
+    "key": "0:0",
+    "state": "ACTIVE",
+    "revision": 0,
+    "fingerprint": 1854590936,
+    "layout": "junction"
+  },
+  "restored": {
+    "key": "0:0",
+    "state": "ACTIVE",
+    "revision": 0,
+    "fingerprint": 1854590936,
+    "layout": "junction"
+  },
+  "crossed": {
+    "x": 115,
+    "y": 93,
+    "z": 188.4994648874345
+  },
+  "inversion": {
+    "seed": 479568308,
+    "crossings": 1,
+    "release": {
+      "seed": 334458,
+      "bvhBefore": 21,
+      "bvhAfter": 0,
+      "dynamicBvhBefore": 0,
+      "dynamicBvhAfter": 0,
+      "rootChildrenAfter": 0,
+      "disposedGeometryCount": 407
+    }
+  },
+  "streaming": {
+    "stateCounts": {
+      "UNLOADED": 0,
+      "QUEUED": 15,
+      "GENERATING": 1,
+      "READY": 0,
+      "ACTIVE": 14,
+      "RETIRING": 0,
+      "DISPOSED": 0
+    },
+    "loadedChunks": 14,
+    "activeChunks": 14,
+    "queuedChunks": 15,
+    "generatingChunks": 1,
+    "generatedTotal": 18,
+    "retiredTotal": 5,
+    "disposedGeometryCount": 20,
+    "bvhCount": 14,
+    "dynamicBvhCount": 0,
+    "renderObjectCount": 36,
+    "estimatedCpuGeometryBytes": 5772600,
+    "generationAvgMs": 21.57894736214688,
+    "generationP95Ms": 248.5,
+    "generationMinMs": 4.700000047683716,
+    "generationMaxMs": 248.5,
+    "generationSampleCount": 19,
+    "synchronousBuildP95Ms": 13.100000023841858,
+    "workerBuildP95Ms": 247.69999998807907,
+    "activationP95Ms": 248.5,
+    "maxLoadedChunks": 41,
+    "coverageComplete": true,
+    "rebaseCount": 0
+  }
+}

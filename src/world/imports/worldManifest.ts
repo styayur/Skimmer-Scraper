@@ -1,4 +1,5 @@
 import type { Vec3 } from '../../core/math';
+import type { WorldCatalogMetadata } from './worldCatalogMetadata';
 
 export const WORLD_IMPORT_LIMITS = Object.freeze({
   bytes: 128 * 1024 * 1024,
@@ -78,6 +79,7 @@ export const validateWorldOptions = (options: WorldImportOptions): void => {
 };
 
 export interface WorldManifest {
+  catalog?: WorldCatalogMetadata;
   id: string;
   name: string;
   bytes: number;

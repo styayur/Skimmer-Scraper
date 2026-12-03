@@ -12,9 +12,9 @@ import {
 
 const activePackKey = 'skimmer-scraper.active-pack';
 
-export function bindPackPanel(): void {
+export function bindPackPanel(): (id: string) => Promise<void> {
   const panel = document.querySelector<HTMLDetailsElement>('#world-packs')!;
-  if (!nativePacksAvailable()) return;
+  if (!nativePacksAvailable()) return async () => {};
   panel.hidden = false;
   const file = panel.querySelector<HTMLInputElement>('input[type=file]')!;
   const select = panel.querySelector('select')!;
@@ -48,6 +48,7 @@ export function bindPackPanel(): void {
     updateSelection();
     download.textContent = packs.some(p => p.pack?.tier === 'high' && p.pack.seed === 334458)
       ? t('worldPackPanel.repairOfficialDragonspineHighPack') : t('ui.installOfficialDragonspineHighPack');
+    document.getElementById('world-panel')!.dispatchEvent(new Event('skimmer:library-changed'));
   }
   panel.addEventListener('toggle', () => {
     if (panel.open && !install)
@@ -125,5 +126,12 @@ export function bindPackPanel(): void {
     } catch (e) {
       status.textContent = localizeDiagnostic(String(e));
     }
+  };
+  return async id => {
+    await refresh();
+    select.value = id;
+    updateSelection();
+    panel.open = true;
+    select.focus();
   };
 }
