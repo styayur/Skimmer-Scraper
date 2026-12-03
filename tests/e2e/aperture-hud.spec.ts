@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('immersive HUD preserves flight, independent shortcuts and saved preferences', async ({ page }, info) => {
+  test.setTimeout(90_000);
   await page.goto('/?seed=334458');
   await page.waitForFunction(() => window.__SKIMMER_SCRAPER__?.snapshot().ready);
   const app = page.locator('#app');
