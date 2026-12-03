@@ -36,3 +36,29 @@ joint validation directory. A subsequent candidate needs fresh full regression,
 Windows build and lifecycle evidence. This follow-up grants no release approval.
 Issue #96's asset, input, 120 Hz schedule, 2.300-second deadline, unsupported
 disposition and all historical failures remain unchanged.
+
+The local HUD follow-up for `d4c0a1f` retained one passing test and one failure:
+the mobile test directly overwrote `data-critical` and the flight-status text,
+which the next `syncHud()` correctly replaced with the current flight state.
+The mobile test now uses the existing deterministic debug input, a real floor
+collision and the production shield path. It checks shield impacts, clearance,
+the critical HUD attribute and the localized visible status. The existing debug
+pause freezes the observed contact after the fixed steps so screenshot latency
+cannot consume the transient feedback. It does not synthesize a motion state,
+change product behavior or relax collision thresholds. The snapshot and
+screenshot are attached to the test result.
+
+The first real-contact attempt advanced 0.4 seconds and correctly observed an
+impact, but the 1/3-second shield glow had already ended. That failure is retained
+in `validation/hud-real-contact` in the joint workspace. The follow-up advances
+one 120 Hz tick at a time until a new shield impact, then pauses immediately.
+It requires a newly observed impact rather than relying on a cumulative counter.
+
+The first single-tick attempt passed every assertion and saved its contact
+snapshot and screenshot, then exceeded the 90-second browser-context teardown
+budget while trace/video capture was enabled. Its complete failed run remains in
+`validation/hud-first-impact`. With the existing CI recording policy and zero
+retries, both HUD tests passed in 55.5 seconds in
+`validation/hud-first-impact-ci`. This distinguishes the verified HUD behavior
+from the unresolved local recorder teardown; it does not turn the failed run
+into a pass or replace the next candidate's full regression.

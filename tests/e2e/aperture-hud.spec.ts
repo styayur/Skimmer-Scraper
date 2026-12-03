@@ -38,10 +38,10 @@ test('immersive HUD preserves flight, independent shortcuts and saved preference
 });
 
 test('mobile settings remain reachable and routine captions do not hide replies or danger', async ({ page }, info) => {
+  test.setTimeout(90_000);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/?seed=334458');
-  await page.waitForFunction(() => window.__SKIMMER_SCRAPER__?.snapshot().ready);
-  await page.locator('#start-button').click();
+  await page.goto('/?debug=1&seed=334458');
+  await page.waitForFunction(() => window.__SKIMMER_SCRAPER__?.snapshot().mode === 'running');
   await page.keyboard.press('f');
   await page.locator('#hud-preset').selectOption('minimal');
   await page.locator('details').filter({ has: page.locator('#hud-telemetry') }).locator(':scope > summary').click();
@@ -61,9 +61,28 @@ test('mobile settings remain reachable and routine captions do not hide replies 
     }, priority);
     await expect(page.locator('#radio-subtitle')).toBeVisible();
   }
-  await page.evaluate(() => {
-    document.getElementById('hud')!.dataset.critical = 'true';
-    document.getElementById('flight-status')!.textContent = 'Shield contact';
+  const contact = await page.evaluate(async () => {
+    const game = window.__SKIMMER_SCRAPER__!;
+    game.pause();
+    await game.setPose({ x: 0, y: 3.8, z: 120 }, { pitch: -1 });
+    let snapshot = game.snapshot();
+    const previousImpacts = snapshot.shieldImpacts;
+    game.resume();
+    for (let tick = 0; tick < 120 && snapshot.shieldImpacts === previousImpacts; tick++) {
+      snapshot = await game.advance(1 / 120);
+    }
+    game.pause();
+    return { ...snapshot, newShieldImpacts: snapshot.shieldImpacts - previousImpacts };
   });
+  expect(contact.mode).toBe('running');
+  expect(contact.newShieldImpacts).toBeGreaterThan(0);
+  expect(contact.surfaceDistance).toBeGreaterThan(3.2);
+  await expect(page.locator('#hud')).toHaveAttribute('data-critical', 'true');
+  await expect(page.locator('#flight-status')).toHaveText('防护罩已吸收撞击');
   await expect(page.locator('#flight-status')).toBeVisible();
+  await info.attach('mobile-shield-contact', {
+    body: JSON.stringify(contact, null, 2),
+    contentType: 'application/json',
+  });
+  await page.screenshot({ path: info.outputPath('mobile-shield-contact.png') });
 });
