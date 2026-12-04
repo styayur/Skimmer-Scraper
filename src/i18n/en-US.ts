@@ -13,6 +13,7 @@ export const en = {
   "partner.contact": "Contact Deck",
   "partner.kinetic": "Kinetic City",
   "partner.switchyard": "Switchyard · finite district",
+  "partner.continuum": "Continuum District",
   "partner.procedural": "Built-in procedural city",
   "partner.requiresCity": "This game build has no Kinetic City streaming source. Switchyard is available as a finite GLB.",
   "partner.world": "World",

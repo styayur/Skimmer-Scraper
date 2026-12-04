@@ -137,6 +137,24 @@ World music and its composition scripts are original project works. The music se
 
 KITE-W, KITE-S and the WorldForge terrain and vault recipes are original project assets under AGPL-3.0-only. Blender source and generation scripts are under art/aircraft and art/world-modules.
 
+### Continuum District and Surface Flow
+
+Continuum District is an original finite static world by the V2Wpro contributors under MIT.
+The producer commit, GLB digest and capability contract are pinned in `src/world/continuum/upstream.json`
+and `public/contracts/continuum.manifest.json`. The source recipe is `src/continuum-world.js`
+at https://github.com/styayur/V2Wpro/tree/f51e616e74cd2e32bcfbc2a13b8a2d044df1965f .
+The existing `licenses/V2Wpro-kinetic-MIT.txt` retains the producer's MIT notice.
+
+Jielliuq 0.5.0 (AGPL-3.0-only) supplies Surface Flow for the exact Continuum GLB.
+`vendor/jielliuq-0.5.0.tgz` contains the engine source and license, SHA-256
+`7383800bb867f87e5b1fa8cc2f5d90c93c0958018b1d65628dd4e8c8d64628bf`.
+Jielliuq 0.4.0 remains separately installed as `jielliuq-aperture` for the verified Aperture
+gallery and helix; its unchanged package SHA-256 is
+`40a6800f17797012aeb89a4ee4c14644d9e20fbf0d744a57779b7fb1c7c3ab9e`.
+Source: https://github.com/styayur/Jielliuq . Unknown, altered, dynamic, streaming and Issue #96
+geometry retains Legacy Flight. Synthesized flight and Surface Flow sounds are original code;
+no sound samples or external audio service are introduced.
+
 ### Kinetic City and Dragonspine canyon spans
 
 Jielliuq 0.3.0 (AGPL-3.0-only) supplies finite static-world motion and continuous sphere sweeps. The unmodified release package is vendored as `vendor/jielliuq-0.3.0.tgz`, SHA-256 `fbb47979a48016cc9e144eee1549a49e7521e0a9331dd7fb073495147544a3d5`. It includes corresponding source and license; upstream source: https://github.com/styayur/Jielliuq/tree/v0.3.0 . Only the original gallery and helix geometry is enabled. Altered geometry, dynamic worlds and unverified assets retain Legacy Flight.

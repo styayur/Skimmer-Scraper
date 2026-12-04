@@ -15,6 +15,7 @@ export const zh = {
   "partner.contact": "贴面飞行甲板",
   "partner.kinetic": "动能之城",
   "partner.switchyard": "道岔区 · 有限城区",
+  "partner.continuum": "连续体城区 · Continuum District",
   "partner.procedural": "内置程序化城市",
   "partner.requiresCity": "当前版本未包含动能之城的区块流送。道岔区提供有限 GLB 试飞。",
   "partner.world": "世界",

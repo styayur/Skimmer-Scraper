@@ -9,7 +9,8 @@ test('world catalog preserves favorites, visits and local import management acro
   await page.waitForFunction(() => window.__SKIMMER_SCRAPER__?.snapshot().ready);
   await page.keyboard.press('g');
   const catalog = page.locator('#world-catalog-select');
-  await expect(catalog.locator('option')).toHaveCount(7);
+  await expect(catalog.locator('option')).toHaveCount(8);
+  await expect(catalog.locator('option[value="partner:continuum"]')).toHaveCount(1);
   await catalog.selectOption('builtin:city');
   await page.locator('#world-catalog-favorite').click();
   await expect(page.locator('#world-catalog-favorite')).toHaveAttribute('aria-pressed', 'true');

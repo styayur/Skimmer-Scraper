@@ -1,0 +1,57 @@
+{
+  "schema": "continuum-delivery/1",
+  "world": "continuum",
+  "version": "1.0.0",
+  "seed": 334458,
+  "ruleRevision": 7,
+  "geometry": "finite-static",
+  "license": "MIT",
+  "source": "src/continuum-world.js",
+  "capabilities": {
+    "schema": "jielliuq-host/1",
+    "version": "0.5.0",
+    "source": "c8f421379906eb1af2697bda1d9b7f19eecdfba52f8891c248f4420cecd3318c",
+    "fixedHz": 120,
+    "fixedDt": 0.008333333333333333,
+    "geometry": "finite-static",
+    "coordinates": "RH-Y-up-meters",
+    "bodyRadius": 3.2,
+    "collisionOwner": "host",
+    "clockOwner": "host",
+    "crossRuntimeBitExact": false,
+    "surfaceFlow": {
+      "schema": "jielliuq-surface-flow/1",
+      "clearanceM": 6,
+      "minimumSpeedMps": 34,
+      "maximumSpeedMps": 116,
+      "followingAccelerationMps2": 230,
+      "designNormalAccelerationMps2": 149.5,
+      "brakingDecelerationMps2": 90,
+      "forwardAccelerationMps2": 55,
+      "releaseAccelerationMps2": 110,
+      "followingJerkTargetMps3": 2400,
+      "planningHz": 15,
+      "releaseHandoffSeconds": 0.25,
+      "requiresSweptClearance": true,
+      "curvatureSmoothingAccelerationLimitMps2": 149.5,
+      "curvatureSmoothingHoldSeconds": 0.06666666666666667,
+      "continuityOverrides": [
+        "COLLISION_CLEARANCE",
+        "SURFACE_CURVATURE"
+      ],
+      "dynamicGeometry": false
+    }
+  },
+  "assets": {
+    "worldir": {
+      "sha256": "6fdb1d4fefa0f09f4fd1b508e0acde03e4760126b8c2dc1e5e05b95251db89d0",
+      "bytes": 4191
+    },
+    "glb": {
+      "sha256": "d825d1751a6a3ba25d4aaf03bbfc8ff2391f18379a0e5dcdfb4f54a78a0bdd2c",
+      "bytes": 809392
+    }
+  },
+  "qualification": "unverified-development",
+  "humanAcceptance": "not_executed"
+}

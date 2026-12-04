@@ -1,10 +1,11 @@
 import { t } from '../i18n';
 import { WORLD_IMPORT_LIMITS } from '../world/imports/worldManifest';
 import kineticUpstream from '../world/kinetic/upstream.json';
+import continuum from '../world/continuum/upstream.json';
 
 export interface PartnerWorld {
   id: string;
-  label: 'partner.relay' | 'partner.contact' | 'partner.switchyard';
+  label: 'partner.relay' | 'partner.contact' | 'partner.switchyard' | 'partner.continuum';
   source: string;
   inspector: string;
   bytes: number;
@@ -23,6 +24,9 @@ export const partnerWorlds: readonly PartnerWorld[] = [
     source: 'https://raw.githubusercontent.com/styayur/V2Wpro/' + kineticUpstream.sourceCommit + '/examples/switchyard.glb',
     inspector: inspector + 'topogenesis', bytes: 326792,
     sha256: '7227e0cfe7d9c4051ea509e298028c7ae7eece2cde0e1d54b324f7f09197a348' },
+  { id: 'continuum', label: 'partner.continuum',
+    source: 'https://raw.githubusercontent.com/styayur/V2Wpro/' + continuum.sourceCommit + '/' + continuum.asset.path,
+    inspector: inspector + 'continuum', bytes: continuum.asset.bytes, sha256: continuum.asset.sha256 },
 ];
 
 export function partnerFromSearch(search: string): PartnerWorld | undefined {

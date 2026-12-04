@@ -1,0 +1,38 @@
+{
+  "schema": "continuum-candidate-evidence/1",
+  "stage": "development_before_frozen_regression",
+  "baseline": "dede8dae4d43dba7fdd3cee286b050302feba52f",
+  "version": "0.13.0",
+  "upstream": {
+    "jielliuqCommit": "76803594a00fdbf1b0fd9c40fad0f4eca0f20acf",
+    "packageSha256": "7383800bb867f87e5b1fa8cc2f5d90c93c0958018b1d65628dd4e8c8d64628bf",
+    "v2wproCommit": "f51e616e74cd2e32bcfbc2a13b8a2d044df1965f",
+    "worldSha256": "d825d1751a6a3ba25d4aaf03bbfc8ff2391f18379a0e5dcdfb4f54a78a0bdd2c",
+    "worldIrSha256": "6fdb1d4fefa0f09f4fd1b508e0acde03e4760126b8c2dc1e5e05b95251db89d0"
+  },
+  "incrementalVerification": {
+    "typecheck": "passed",
+    "unit": { "passed": 371, "skipped": 1, "files": 54 },
+    "build": "passed",
+    "targetedBrowser": {
+      "passed": 3,
+      "scope": "Continuum import, flight, diagnostics, save/reload, Legacy fallback and world catalog",
+      "softwareRendering": true,
+      "isFullRegression": false
+    }
+  },
+  "issue96": {
+    "status": "known_limitation_excluded",
+    "deadlineSeconds": 2.3,
+    "surfaceFlowFirstFlightSeconds": 2.558333333333333,
+    "fixedHz": 120,
+    "originalAssetAndInputsPreserved": true
+  },
+  "geometry": "finite-static",
+  "dynamicAndStreamingMigration": false,
+  "realGpu": "not_executed",
+  "humanFlight": "not_executed",
+  "physicalController": "not_executed",
+  "apertureWaiverApplies": false,
+  "releaseApproved": false
+}

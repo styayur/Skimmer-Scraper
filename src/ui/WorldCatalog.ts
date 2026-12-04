@@ -1,6 +1,6 @@
 import { t } from '../i18n';
 import type { WorldLibrary } from '../platform/worldLibrary';
-import { partnerWorlds } from '../platform/partnerWorlds';
+import { partnerFromSearch, partnerWorlds } from '../platform/partnerWorlds';
 import { libraryPacks, nativePacksAvailable } from '../platform/worldPacks';
 import { motionCompatibility } from '../world/imports/motionCompatibility';
 
@@ -24,6 +24,7 @@ export class WorldCatalog {
   private entries: Entry[] = [];
   private history: { favorites: string[]; recent: string[] } = { favorites: [], recent: [] };
   private generation = 0;
+  private initialSelection = partnerFromSearch(location.search)?.id;
 
   public constructor(
     private readonly store: WorldLibrary,
@@ -122,7 +123,8 @@ export class WorldCatalog {
   }
 
   private render(): void {
-    const previous = this.select.value;
+    const previous = this.initialSelection ? 'partner:' + this.initialSelection : this.select.value;
+    this.initialSelection = undefined;
     const ids = this.filter.value === 'favorites' ? this.history.favorites
       : this.filter.value === 'recent' ? this.history.recent : null;
     const entries = ids ? ids.flatMap(id => this.entries.filter(entry => entry.id === id)) : this.entries;

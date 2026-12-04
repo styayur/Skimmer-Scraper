@@ -1,0 +1,18 @@
+import * as surfaceFlow from 'jielliuq';
+import * as aperture from 'jielliuq-aperture';
+
+export function packagedMotion(engine: string) {
+  if (engine === 'jielliuq/0.5.0') return surfaceFlow;
+  if (engine === 'jielliuq/0.4.0') return aperture;
+  throw new Error('Unsupported packaged motion engine: ' + engine);
+}
+
+export function inspectActiveMotion(engine: string, state: surfaceFlow.GlideState, speed: number) {
+  if (engine === 'jielliuq/0.5.0') {
+    return { engine: 'jielliuq/0.5.0' as const, ...surfaceFlow.inspectMotionState(state, speed) };
+  }
+  if (engine === 'legacy' || engine === 'jielliuq/0.4.0') {
+    return { engine, ...aperture.inspectMotionState(state, speed) } as const;
+  }
+  throw new Error('Unsupported motion diagnostics: ' + engine);
+}

@@ -337,7 +337,7 @@ export class GameRenderer {
     this.draw(now);
   }
 
-  public renderFlight(state: FlightState, dt: number, now: number, proximity = 0, gliding = false): void {
+  public renderFlight(state: FlightState, dt: number, now: number, proximity = 0, gliding = false, flow?: import('./cameraRig').SurfaceFlowView): void {
     if (this.world?.settings.theme === 'dragonspine' && this.scene.fog instanceof THREE.FogExp2) {
       const altitude=state.position.y;
       const low=THREE.MathUtils.smoothstep(altitude,-110,420);
@@ -347,11 +347,11 @@ export class GameRenderer {
     }
     this.aircraftModelMount.visible = this.cameraRig.getMode() === 'chase' && this.cameraRig.getSnapshot().blend < 0.96;
     this.atmosphere.update(now);
-    this.cameraRig.update(dt, state, proximity, this.visualScale);
+    this.cameraRig.update(dt, state, proximity, this.visualScale, flow);
     if(this.inversion)this.camera.rotateZ(this.inversion);
     this.setAircraftTransform(state.position, state.attitude, state.boosting);
     this.petals.update(dt, state.position);
-    this.speedRibbons.update(state.speed, state.boosting || gliding, dt, proximity, this.visualScale);
+    this.speedRibbons.update(state.speed, state.boosting || (gliding && !flow), dt, proximity * (flow ? 0.65 : 1), this.visualScale);
     this.draw(now);
   }
 

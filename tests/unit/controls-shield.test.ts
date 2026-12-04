@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { DEFAULT_CONTROLS, normalizeControls, shapeAxis } from '../../src/flight/controlSettings';
 import { GamepadInputSource } from '../../src/flight/gamepad';
 import { createFlightState, stepFlight } from '../../src/flight/flightModel';
@@ -9,6 +9,22 @@ const wall: SurfaceProvider = { queryNearest: (p, radius) => Math.abs(p.x) <= ra
   ? { distance: Math.abs(p.x), point: { x: 0, y: p.y, z: p.z }, chunkId: 'wall', surfaceId: 'thin' } : null };
 
 describe('flight controls and shield', () => {
+  it('sends bounded distinct Surface Flow pulses and tolerates rejected haptics', async () => {
+    const playEffect = vi.fn().mockResolvedValue('complete');
+    const pad = { connected: true, index: 0, id: 'test actuator', mapping: 'standard', axes: [], buttons: [],
+      vibrationActuator: { playEffect } } as unknown as Gamepad;
+    const source = new GamepadInputSource(() => [pad]);
+    source.poll(DEFAULT_CONTROLS, () => {});
+    for (const cue of ['capture', 'transfer', 'release', 'lost'] as const) source.surface(cue);
+    const pulses = playEffect.mock.calls.map(call => call[1]);
+    expect(new Set(pulses.map(pulse => JSON.stringify(pulse))).size).toBe(4);
+    expect(pulses.every(pulse => pulse.duration <= 80 && pulse.strongMagnitude <= 0.18 && pulse.weakMagnitude <= 0.16)).toBe(true);
+    source.surface('capture', true);
+    expect(playEffect.mock.calls.at(-1)![1].strongMagnitude).toBeLessThan(pulses[0].strongMagnitude);
+    playEffect.mockRejectedValueOnce(new Error('disconnected'));
+    expect(() => source.surface('lost')).not.toThrow();
+    await Promise.resolve();
+  });
   it('removes stick drift, clamps values and supports precision curves', () => {
     expect(shapeAxis(0.1, 0.14, 1.4, 1)).toBe(0);
     expect(shapeAxis(0.4, 0.14, 2, 1)).toBeLessThan(0.2);

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { motionCompatibility } from '../../src/world/imports/motionCompatibility';
 import { defaultWorldImportOptions, type WorldManifest } from '../../src/world/imports/worldManifest';
+import continuum from '../../src/world/continuum/upstream.json';
+import { packagedMotion } from '../../src/flight/packagedMotion';
 
 const manifest: WorldManifest = {
   id: 'fae558777456ce914e1fb0a74cec3eb2f7cc7aa26b5ef3a2b19784ddf7a7e445',
@@ -27,5 +29,15 @@ describe('finite motion compatibility', () => {
       { variant: { seed: 1, layout: 'grouped' as const, movedGroups: 1 } },
       { meshRoles: [{ ...manifest.meshRoles[0], role: 'DECORATION' as const }] },
     ]) expect(motionCompatibility({ ...manifest, ...change }).engine).toBe('legacy');
+  });
+  it('binds Surface Flow to exact Continuum bytes and preserves the Aperture runtime', () => {
+    expect(motionCompatibility({ ...manifest, id: continuum.asset.sha256 }).engine).toBe('jielliuq/0.5.0');
+    expect(packagedMotion(motionCompatibility(manifest).engine).MOTION_CAPABILITIES.version).toBe('0.4.0');
+    expect(packagedMotion('jielliuq/0.5.0').MOTION_CAPABILITIES.source).toBe(continuum.motion.source);
+    expect(() => packagedMotion('legacy')).toThrow();
+    for (const options of [{ ...manifest.options, scale: 2 }, { ...manifest.options, yaw: 15 }]) {
+      expect(motionCompatibility({ ...manifest, id: continuum.asset.sha256, options }).engine).toBe('legacy');
+    }
+    expect(motionCompatibility({ ...manifest, id: continuum.asset.sha256 }, true).engine).toBe('legacy');
   });
 });

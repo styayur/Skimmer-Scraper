@@ -6,6 +6,8 @@ import { KINETIC_CATALOG_SHA256 } from '../../src/world/kinetic/recipe';
 import { downloadPartnerWorld, partnerFromSearch, partnerWorlds } from '../../src/platform/partnerWorlds';
 import { WORLD_IMPORT_LIMITS } from '../../src/world/imports/worldManifest';
 import desktop from '../../src-tauri/tauri.conf.json';
+import continuum from '../../src/world/continuum/upstream.json';
+import { MOTION_CAPABILITIES } from 'jielliuq';
 
 const world = partnerWorlds[0]!;
 const signal = new AbortController().signal;
@@ -22,9 +24,23 @@ describe('confirmed partner downloads', () => {
     const files = new Map(manifest.files.map(file => [file.path, file]));
     expect(files.get('examples/kinetic-flight-modules.json')?.sha256).toBe(KINETIC_CATALOG_SHA256);
     for (const world of partnerWorlds) {
+      if (world.id === 'continuum') continue;
       const name = new URL(world.source).pathname.split('/').at(-1);
       expect(files.get('examples/' + name)).toMatchObject({bytes: world.bytes, sha256: world.sha256});
     }
+  });
+  it('binds the original Continuum asset and engine bytes to the producer capability contract', () => {
+    const manifest = JSON.parse(readFileSync(continuum.manifest, 'utf8'));
+    const bytes = readFileSync('tests/fixtures/v2w-continuum.glb');
+    const packageBytes = readFileSync('vendor/jielliuq-0.5.0.tgz');
+    const world = partnerFromSearch('?catalog=continuum')!;
+    expect(world.source).toContain('/' + continuum.sourceCommit + '/');
+    expect(bytes.length).toBe(world.bytes);
+    expect(createHash('sha256').update(bytes).digest('hex')).toBe(world.sha256);
+    expect(manifest.assets.glb).toEqual({ bytes: world.bytes, sha256: world.sha256 });
+    expect(manifest.capabilities).toEqual(MOTION_CAPABILITIES);
+    expect(manifest.ruleRevision).toBe(continuum.ruleRevision);
+    expect(createHash('sha256').update(packageBytes).digest('hex')).toBe(continuum.motion.packageSha256);
   });
   it('limits the desktop connection permission to the pinned producer repository path', () => {
     const repository = new URL('https://raw.githubusercontent.com/styayur/V2Wpro/');

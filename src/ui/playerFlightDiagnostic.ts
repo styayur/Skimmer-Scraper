@@ -2,6 +2,7 @@ import type { Vec3 } from '../core/math';
 import type { GlideState } from '../flight/surfaceGlide';
 import type { WorldManifest } from '../world/imports/worldManifest';
 import { version } from '../../package.json';
+import type { inspectActiveMotion } from '../flight/packagedMotion';
 
 interface Observation {
   time: number;
@@ -15,6 +16,8 @@ interface Observation {
   mode: string;
   failureReason?: string;
   deployed: number;
+  motion?: ReturnType<typeof inspectActiveMotion>;
+  companionImpacts?: number;
 }
 
 const stride = 8;
@@ -68,11 +71,12 @@ export class PlayerFlightDiagnostic {
         row.position.y - previous.position.y, row.position.z - previous.position.z);
     });
     return { format: 'flight-diagnostic-2', sha256: manifest.id, build, binary, browser: navigator.userAgent,
-      world: { sha256: manifest.id, bytes: manifest.bytes, layoutSeed }, imported, replayed: reopened ? imported : null,
+      world: { sha256: manifest.id, bytes: manifest.bytes, layoutSeed, catalog: manifest.catalog ?? null },
+      motionEngine: this.trace[0].motion?.engine ?? 'legacy', imported, replayed: reopened ? imported : null,
       recording: { kind: 'player', truncated: this.truncated }, experiment: null, returnedToBuiltin: false,
       outcome: 'player-observation', input: 'player controls', fixedHz: 120, sampleMs: stride * 1000 / 120,
       releaseTick: null, boost: this.boost, errors: [], trace: this.trace,
       metrics: { sampledGlideM: glideMeters, minimumSampledGlideClearanceM: minimum,
-        shieldImpacts: this.trace.at(-1)!.impacts } };
+        shieldImpacts: this.trace.at(-1)!.impacts, companionImpacts: this.trace.at(-1)!.companionImpacts ?? 0 } };
   }
 }
