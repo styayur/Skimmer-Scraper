@@ -32,6 +32,11 @@ jobs:
       artifact_name: ${{ steps.artifact.outputs.name }}
       artifact_id: ${{ steps.upload.outputs.artifact_id }}
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
       - name: Verify requested commit
         env:
           EXPECTED_SHA: ${{ inputs.expected_sha }}
@@ -41,18 +46,10 @@ jobs:
             echo "::error::The dispatched main commit differs from the verified commit."
             exit 1
           fi
-          conclusion=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs" \
-            -f branch=main -f event=push -f head_sha="$EXPECTED_SHA" -f per_page=1 \
-            --jq '.workflow_runs[0].conclusion')
-          if [[ "$conclusion" != success ]]; then
-            echo "::error::The main CI run for the requested source commit must pass before deployment."
-            exit 1
-          fi
-
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$EXPECTED_SHA"
+          gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs" \
+            -f branch=main -f head_sha="$EXPECTED_SHA" -f per_page=100 |
+            python3 scripts/verify-main-ci.py --source "$EXPECTED_SHA" --repository "$GITHUB_REPOSITORY"
 
       - name: Set up Node
         if: ${{ !inputs.restore_latest }}
