@@ -8,7 +8,7 @@ Continuum District is a finite, static world for free exploration. Open World, c
 
 The existing 120 Hz simulation owner calls one selected motion package. Surface Flow adds continuous support tracking, curvature prediction, early braking, swept hull checks and bounded release. Camera roll blends during supported motion; turn preview stays small and disappears in comfort mode. Synthesized surface resonance and capture/transfer/release/lost cues complement the flight view. Controller pulses are optional and unsupported actuators never interrupt flight.
 
-Use reduced visual stimulation and the camera comfort option to compare presentation. The flight UI keeps Aperture's immersive/minimal/full presets; no new persistent panel is required. Existing wingmates use the same collision world and formation controller. Diagnostics now record motion continuity and companion impacts; automated observations do not establish subjective comfort or physical vibration quality.
+Use reduced visual stimulation and the camera comfort option to compare presentation. The flight UI keeps Aperture's immersive/minimal/full presets; no new persistent panel is required. Wingmates use the same collision world and apply clearance-based braking every fixed step. Formation steering yields to the available stopping distance, and low-speed braking is no longer undone by a minimum-speed clamp. Acceleration remains bounded at 85 m/s²; shields still record actual impacts. Diagnostics record motion continuity and companion impacts; automated observations do not establish subjective comfort or physical vibration quality.
 
 ## Versioned compatibility
 
@@ -21,6 +21,8 @@ Use reduced visual stimulation and the camera comfort option to compare presenta
 | Original Issue #96 S-curve | Legacy Flight | Excluded known limitation |
 
 The producer commit, GLB bytes and SHA-256, engine commit, source digest and package digest are pinned in `src/world/continuum/upstream.json`. The delivery and engine capabilities are served under `contracts/`. A manifest or capability declaration alone does not qualify an arbitrary world.
+
+The original District GLB and producer manifest remain byte-identical. `generationMotionSource` identifies the solver used to generate that artifact; `motion.source` identifies the optimized solver executed by this client. The contract test requires every capability field except that explicitly recorded source identity to match, and verifies both the original manifest digest and the exact runtime package digest. Geometry, inputs and performance thresholds are unchanged.
 
 ## Evidence and limits
 

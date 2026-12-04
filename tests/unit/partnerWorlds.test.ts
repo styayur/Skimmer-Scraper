@@ -30,7 +30,9 @@ describe('confirmed partner downloads', () => {
     }
   });
   it('binds the original Continuum asset and engine bytes to the producer capability contract', () => {
-    const manifest = JSON.parse(readFileSync(continuum.manifest, 'utf8'));
+    const manifestBytes = readFileSync(continuum.manifest);
+    const manifest = JSON.parse(manifestBytes.toString());
+    const runtimeCapabilities = JSON.parse(readFileSync('public/contracts/jielliuq-surface-flow.json', 'utf8'));
     const bytes = readFileSync('tests/fixtures/v2w-continuum.glb');
     const packageBytes = readFileSync('vendor/jielliuq-0.5.0.tgz');
     const world = partnerFromSearch('?catalog=continuum')!;
@@ -38,7 +40,10 @@ describe('confirmed partner downloads', () => {
     expect(bytes.length).toBe(world.bytes);
     expect(createHash('sha256').update(bytes).digest('hex')).toBe(world.sha256);
     expect(manifest.assets.glb).toEqual({ bytes: world.bytes, sha256: world.sha256 });
-    expect(manifest.capabilities).toEqual(MOTION_CAPABILITIES);
+    expect(createHash('sha256').update(manifestBytes).digest('hex')).toBe(continuum.manifestSha256);
+    expect(manifest.capabilities).toEqual({ ...MOTION_CAPABILITIES, source: continuum.generationMotionSource });
+    expect(runtimeCapabilities).toEqual(MOTION_CAPABILITIES);
+    expect(MOTION_CAPABILITIES.source).toBe(continuum.motion.source);
     expect(manifest.ruleRevision).toBe(continuum.ruleRevision);
     expect(createHash('sha256').update(packageBytes).digest('hex')).toBe(continuum.motion.packageSha256);
   });
