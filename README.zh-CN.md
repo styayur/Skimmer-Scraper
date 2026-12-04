@@ -2,6 +2,12 @@
 
 **Make the surface your escape route.** 在樱色巨城贴着屋顶和墙面飞行，带领三台伴机穿过世界翻转。在稳定世界中可用种子重飞同一条航线。[在线游玩](https://styayur.github.io/Skimmer-Scraper/) · [Windows 下载](https://github.com/styayur/Skimmer-Scraper/releases/latest) · [English](README.md)
 
+## Continuum 候选
+
+从世界入口选择连续体城区，探索缎带墙、螺旋塔、天空碗、分支步道和空中庭院。未经变换的固定城区采用 Jielliuq 0.5.0，加入连续镜头、贴面共鸣和区别捕获、转移、脱离的手柄反馈。空格/LB、Aperture 极简界面及已有快捷键保持原有语义。[候选试玩与兼容性](docs/CONTINUUM.md)
+
+本分支仍是研发候选，真实 GPU、人工飞行和实体手柄验收单独记录。公开站点显示实际正式版本。
+
 ## 可飞行建筑
 
 在世界面板选择 **Kinetic City**。沿高架桥前行，在开阔的交汇平台转向，或俯冲到下一层桥面。每个 220 米区块从固定版本的 V2Wpro 模块库构建自己的路段，相邻区块共享同一个接口。龙脊峡谷也采用其中的拱桥。轻按 LB 或空格尝试捕获桥面，再按一次主动脱离。[从交汇点起飞](https://styayur.github.io/Skimmer-Scraper/?theme=kinetic-city&seed=334458&gen=4) · [城市实景与流送测量](docs/KINETIC-CITY.md)

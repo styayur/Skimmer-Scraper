@@ -34,6 +34,7 @@ const sub = (a: Vec3, b: Vec3): Vec3 => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - 
 const scale = (v: Vec3, n: number): Vec3 => ({ x: v.x * n, y: v.y * n, z: v.z * n });
 const unit = (v: Vec3): Vec3 => scale(v, 1 / (Math.hypot(v.x, v.y, v.z) || 1));
 const limit = (v: Vec3, max: number): Vec3 => scale(v, Math.min(1, max / (Math.hypot(v.x, v.y, v.z) || 1)));
+const dot = (left: Vec3, right: Vec3): number => left.x * right.x + left.y * right.y + left.z * right.z;
 const covered = (world: CompanionWorld, position: Vec3): boolean =>
   (world.isCompanionCovered?.(position) ?? world.isCollisionCovered?.(position)) !== false;
 
@@ -165,14 +166,16 @@ export class CompanionTeam {
       const playerGap = Math.hypot(fromPlayer.x, fromPlayer.y, fromPlayer.z);
       if (playerGap < 11) acceleration = add(acceleration, scale(unit(fromPlayer), (11 - playerGap) * 14));
       acceleration = limit(acceleration, 85);
+      acceleration = this.clearanceAcceleration(agent, world, acceleration, dt);
       let velocity = add(agent.flight.velocity, scale(acceleration, dt));
-      const speed = clamp(Math.hypot(velocity.x, velocity.y, velocity.z), 18, 116);
+      const speed = Math.min(Math.hypot(velocity.x, velocity.y, velocity.z), 116);
       velocity = scale(unit(velocity), speed);
-      const heading = Math.atan2(-velocity.x, -velocity.z);
+      const heading = speed > 1e-6 ? Math.atan2(-velocity.x, -velocity.z) : agent.flight.attitude.yaw;
       const turn = Math.atan2(Math.sin(heading - agent.flight.attitude.yaw), Math.cos(heading - agent.flight.attitude.yaw));
       const next: FlightState = { ...agent.flight, velocity, speed,
         position: add(agent.flight.position, scale(velocity, dt)), elapsed: agent.flight.elapsed + dt,
-        attitude: { yaw: heading, pitch: Math.asin(clamp(velocity.y / speed, -1, 1)), roll: clamp(turn * 3, -0.9, 0.9) },
+        attitude: { yaw: heading, pitch: speed > 1e-6 ? Math.asin(clamp(velocity.y / speed, -1, 1)) : agent.flight.attitude.pitch,
+          roll: clamp(turn * 3, -0.9, 0.9) },
         boosting: speed > 90 };
       if (!covered(world, next.position)) { this.task(agent, 'RECOVER'); continue; }
       const contact = resolveShield(agent.flight, next, world);
@@ -182,6 +185,22 @@ export class CompanionTeam {
         agent.avoidance = unit(contact.flight.velocity); this.task(agent, 'RECOVER'); this.record(agent, 'impact');
       }
     }
+  }
+  private clearanceAcceleration(agent: AgentState, world: CompanionWorld, acceleration: Vec3, dt: number): Vec3 {
+    const clearance = 6;
+    const braking = 60;
+    const reach = clearance + agent.flight.speed ** 2 / (2 * braking) + agent.flight.speed * dt;
+    const hit = world.queryNearest(agent.flight.position, reach);
+    if (!hit) return acceleration;
+    const normal = unit(sub(agent.flight.position, hit.point));
+    const inwardLimit = Math.sqrt(2 * braking * Math.max(0, hit.distance - clearance));
+    const required = clamp((-inwardLimit - dot(agent.flight.velocity, normal)) / dt, -85, 85);
+    const along = dot(acceleration, normal);
+    if (along >= required) return acceleration;
+    const tangent = limit(sub(acceleration, scale(normal, along)), Math.sqrt(Math.max(0, 85 ** 2 - required ** 2)));
+    agent.avoidanceFor = Math.max(agent.avoidanceFor, 0.2);
+    this.task(agent, 'AVOID');
+    return add(tangent, scale(normal, required));
   }
   private perceive(agent: AgentState, player: FlightState, world: CompanionWorld): void {
     agent.decisions++;

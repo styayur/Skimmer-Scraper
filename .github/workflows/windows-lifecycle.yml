@@ -94,7 +94,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        from: ['0.8.2', '0.9.1', '0.9.2', '0.10.0', '0.11.0']
+        from: ['0.8.2', '0.9.1', '0.9.2', '0.10.0', '0.11.0', '0.12.0']
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:

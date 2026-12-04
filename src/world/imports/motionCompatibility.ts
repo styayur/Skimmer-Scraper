@@ -1,5 +1,7 @@
 import type { WorldManifest } from './worldManifest';
-import { assessMotionCompatibility } from 'jielliuq';
+import { assessMotionCompatibility as assessSurfaceFlow } from 'jielliuq';
+import { assessMotionCompatibility as assessAperture } from 'jielliuq-aperture';
+import continuum from '../continuum/upstream.json';
 
 const staticAssets = new Set([
   'fae558777456ce914e1fb0a74cec3eb2f7cc7aa26b5ef3a2b19784ddf7a7e445',
@@ -8,7 +10,8 @@ const staticAssets = new Set([
 
 export function motionCompatibility(manifest: WorldManifest, forceLegacy = false) {
   if (forceLegacy) return { engine: 'legacy', reason: 'requested' } as const;
-  if (!staticAssets.has(manifest.id)) return { engine: 'legacy', reason: 'unverified-asset' } as const;
+  const surfaceFlow = manifest.id === continuum.asset.sha256;
+  if (!surfaceFlow && !staticAssets.has(manifest.id)) return { engine: 'legacy', reason: 'unverified-asset' } as const;
   if (manifest.animations.length || manifest.meshRoles.some(mesh => mesh.motion)
     || manifest.options.motion || manifest.variant) {
     return { engine: 'legacy', reason: 'dynamic-or-variant' } as const;
@@ -17,10 +20,13 @@ export function motionCompatibility(manifest: WorldManifest, forceLegacy = false
   if (scale !== 1 || yaw !== 0 || up !== 'y' || manifest.meshRoles.some(mesh => mesh.role !== mesh.inferred)) {
     return { engine: 'legacy', reason: 'modified-geometry' } as const;
   }
-  const compatibility = assessMotionCompatibility({
+  const compatibility = (surfaceFlow ? assessSurfaceFlow : assessAperture)({
     geometry: 'finite-static', coordinates: 'RH-Y-up-meters', fixedHz: 120, bodyRadius: 3.2,
-    assetVerified: staticAssets.has(manifest.id), geometryUnchanged: true,
+    assetVerified: true, geometryUnchanged: true,
   });
+  if (surfaceFlow && (compatibility.version !== continuum.motion.version || compatibility.source !== continuum.motion.source)) {
+    return { engine: 'legacy', reason: 'capability-mismatch' } as const;
+  }
   return {
     engine: compatibility.supported ? `jielliuq/${compatibility.version}` : 'legacy',
     reason: compatibility.reason,

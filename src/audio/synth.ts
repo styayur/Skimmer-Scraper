@@ -1,3 +1,5 @@
+import type { SurfaceFlowCue } from '../game/surfaceFlowFeedback';
+
 type AudioContextClass = new () => AudioContext;
 
 const audioContextClass = (): AudioContextClass | null => {
@@ -18,6 +20,10 @@ export class FlightAudio {
   private engineFilter: BiquadFilterNode | null = null;
   private engineGain: GainNode | null = null;
   private noiseGain: GainNode | null = null;
+  private surfaceGain: GainNode | null = null;
+  private surfaceFilter: BiquadFilterNode | null = null;
+  private noiseSource: AudioBufferSourceNode | null = null;
+  private transients = new Set<AudioBufferSourceNode>();
   private engineOscillators: OscillatorNode[] = [];
   private noiseBuffer: AudioBuffer | null = null;
   private muted = false;
@@ -68,7 +74,7 @@ export class FlightAudio {
 
   private flightVolume(): number { return this.muted || this.paused ? 0 : this.ducked ? 0.035 : 0.24; }
 
-  public update(speed: number, boosting: boolean, proximity = 0, gliding = false): void {
+  public update(speed: number, boosting: boolean, proximity = 0, gliding = false, surfaceLoad?: number): void {
     if (!this.context || !this.engineFilter || !this.engineGain || !this.noiseGain || this.paused) return;
     const now = this.context.currentTime;
     const speedFactor = Math.max(0, Math.min(1.4, speed / 100));
@@ -80,6 +86,34 @@ export class FlightAudio {
     for (const [index, oscillator] of this.engineOscillators.entries()) {
       oscillator.frequency.setTargetAtTime(frequency * (index === 0 ? 1 : 1.505), now, 0.15);
     }
+    this.surfaceGain?.gain.setTargetAtTime(gliding && surfaceLoad !== undefined
+      ? 0.035 + Math.min(1, Math.max(0, surfaceLoad)) * 0.025 : 0, now, 0.12);
+    this.surfaceFilter?.frequency.setTargetAtTime(180 + speedFactor * 260, now, 0.18);
+  }
+
+  public surface(cue: SurfaceFlowCue): void {
+    if (!this.context || !this.master || !this.noiseBuffer || !this.started || this.paused) return;
+    const now = this.context.currentTime;
+    const source = this.context.createBufferSource();
+    source.buffer = this.noiseBuffer;
+    const filter = this.context.createBiquadFilter();
+    filter.type = 'bandpass';
+    const releasing = cue === 'release';
+    filter.frequency.setValueAtTime(releasing ? 480 : 900, now);
+    filter.frequency.exponentialRampToValueAtTime(releasing ? 1600 : 260, now + 0.22);
+    filter.Q.value = 1.2;
+    const gain = this.context.createGain();
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(cue === 'lost' ? 0.05 : 0.035, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+    source.connect(filter).connect(gain).connect(this.master);
+    this.transients.add(source);
+    source.onended = () => {
+      source.disconnect(); filter.disconnect(); gain.disconnect();
+      this.transients.delete(source);
+    };
+    source.start(now);
+    source.stop(now + 0.26);
   }
 
   public fail(): void {
@@ -98,6 +132,11 @@ export class FlightAudio {
     gain.gain.setValueAtTime(0.34, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
     source.connect(filter).connect(gain).connect(this.master);
+    this.transients.add(source);
+    source.onended = () => {
+      source.disconnect(); filter.disconnect(); gain.disconnect();
+      this.transients.delete(source);
+    };
     source.start(now);
     source.stop(now + 0.8);
   }
@@ -118,8 +157,15 @@ export class FlightAudio {
       }
     }
     this.engineOscillators = [];
+    this.noiseSource?.stop();
+    for (const source of this.transients) { source.stop(); source.disconnect(); }
+    this.transients.clear();
+    this.noiseSource = null;
     void this.context?.close().catch(() => { /* Closing an already closed context is harmless. */ });
     this.context = null;
+    this.master = this.engineFilter = this.engineGain = this.noiseGain = this.surfaceGain = this.surfaceFilter = null;
+    this.noiseBuffer = null;
+    this.started = false;
   }
 
   private createGraph(): void {
@@ -181,5 +227,13 @@ export class FlightAudio {
     noise.connect(noiseFilter).connect(noiseGain).connect(master);
     noise.start();
     this.noiseGain = noiseGain;
+    this.noiseSource = noise;
+    this.surfaceFilter = context.createBiquadFilter();
+    this.surfaceFilter.type = 'bandpass';
+    this.surfaceFilter.frequency.value = 320;
+    this.surfaceFilter.Q.value = 2.5;
+    this.surfaceGain = context.createGain();
+    this.surfaceGain.gain.value = 0;
+    noise.connect(this.surfaceFilter).connect(this.surfaceGain).connect(master);
   }
 }

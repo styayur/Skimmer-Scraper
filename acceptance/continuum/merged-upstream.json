@@ -1,0 +1,39 @@
+{
+  "schema": "continuum-merged-upstream-evidence/1",
+  "stage": "upstream_merged_consumer_candidate",
+  "baseline": "dede8dae4d43dba7fdd3cee286b050302feba52f",
+  "jielliuq": {
+    "sourceCommit": "c2bae2114a71617834477166b82ddcecc762ed23",
+    "candidateCommit": "7e2899fa23d9cbc09a45a826ceb382e85fdbef5b",
+    "sameTree": true,
+    "packageSha256": "1b43507ca1d937352d6a457f9455ee44945a039446df9f70bfddfc746a29ff18",
+    "rebuiltPackageMatchesVendor": true,
+    "packageMembersChecked": 65,
+    "capabilitiesMatch": true
+  },
+  "v2wpro": {
+    "sourceCommit": "ce1f2fb66a73367f4a3be08b85afe6636d1b72f2",
+    "candidateCommit": "5149356c1e48dca137af7000c5bd842876b34bc0",
+    "sameTree": true,
+    "assetSha256": "d825d1751a6a3ba25d4aaf03bbfc8ff2391f18379a0e5dcdfb4f54a78a0bdd2c",
+    "manifestSha256": "67994fbc81f9e9520d4e75f2f65f920276b9b45589b38e199ed7f0f6a5070f51"
+  },
+  "previousCandidateFlight": {
+    "sourceCommit": "791d86e62f046cfc1e71989d00c57f7cbe85f762",
+    "evidence": "continuum/experiments/app-flight-791d86e-final-01/result.json",
+    "sha256": "0f06d8b75475d7b463badaab1f6f981e9f62df1b1039854626129ac0f8c94517",
+    "seconds": 30.00833333333227,
+    "shieldImpacts": 0,
+    "companionImpacts": 0,
+    "contactLosses": 0,
+    "resourcesReleased": true,
+    "softwareRenderer": true,
+    "isCurrentSourceRegression": false
+  },
+  "history": "candidate.json remains the original development snapshot; complete consumer regression and merged-source qualification are recorded separately.",
+  "realGpu": "not_executed",
+  "humanFlight": "not_executed",
+  "physicalController": "not_executed",
+  "apertureWaiverApplies": false,
+  "releaseApproved": false
+}

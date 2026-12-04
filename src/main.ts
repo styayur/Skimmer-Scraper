@@ -1,5 +1,6 @@
 import { t } from './i18n';
-import { advanceMotion, inspectMotionState, requestSurface } from 'jielliuq';
+import { packagedMotion, inspectActiveMotion } from './flight/packagedMotion';
+import { surfaceFlowCue, surfaceSupported } from './game/surfaceFlowFeedback';
 import { localizeDiagnostic } from './i18n/diagnostics';
 import { bindPackPanel } from './ui/WorldPackPanel';
 import { BufferingEvents } from './core/bufferingEvents';
@@ -168,7 +169,7 @@ interface DebugSnapshot {
   buffering: boolean;
   bufferingEvents: ReturnType<BufferingEvents['snapshot']>;
   glide: GlideState;
-  motion: ReturnType<typeof inspectMotionState>;
+  motion: ReturnType<typeof inspectActiveMotion>;
   surfaceGlideAssisted: boolean;
   renderOrigin: { x: number; y: number; z: number };
   revisionHistory: ChunkRevisionSnapshot | null;
@@ -246,6 +247,7 @@ let skyPassage: SkyPassage | null = null;
 let worldReleases:DebugSnapshot['worldReleases']=[];
 const bufferEvents = new BufferingEvents();
 let glide = freeGlide();
+let feedbackGlide = glide;
 let packageCaptureRequested = false;
 let usedGlide = false;
 let nextDragonCheck = 0;
@@ -279,6 +281,8 @@ function recordImportedFlight(): void {
   playerDiagnostic.add({ time: runRules.elapsed, position: { ...flightState.position }, velocity: { ...flightState.velocity },
     speed: flightState.speed, phase: glide.phase, normal: glide.normal ? { ...glide.normal } : null,
     clearance: lastSurfaceHit?.distance ?? null, impacts: shieldImpacts, mode,
+    motion: inspectActiveMotion(activeWorld.motionCompatibility.engine, glide, flightState.speed),
+    companionImpacts: companions.agents.reduce((sum, agent) => sum + agent.impacts, 0),
     ...(runRules.failureReason && { failureReason: runRules.failureReason }),
     deployed: companions.agents.filter(a => a.deployed && !a.uncovered).length });
 }
@@ -498,6 +502,7 @@ const applyAircraft = (root: Group | null): void => {
   renderer?.setAircraftModel(root);
   packageCaptureRequested = false;
   glide = freeGlide();
+  feedbackGlide = glide;
   renderer?.setCameraAnchor(currentAnchor().anchor);
   if (previous) disposeObject3D(previous);
 };
@@ -605,6 +610,7 @@ const releaseActiveWorld = (): void => {
   renderer?.releaseWorld();
   packageCaptureRequested = false;
   glide = freeGlide();
+  feedbackGlide = glide;
   if (!activeWorld) return;
   const before = activeWorld.getAdapterStats().bvhCount;
   const dynamicBvhBefore = activeWorld.getDynamicSnapshot().length;
@@ -736,7 +742,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
   const context = { world: activeWorld, worldUp: activeWorld.root.up, bodyRadius: COLLISION_RADIUS, input, settings: controls };
   let free, candidate;
   if (engine !== 'legacy') {
-    ({ free, candidate } = advanceMotion(flightState, glide, input, context, dt, holdPosition));
+    ({ free, candidate } = packagedMotion(engine).advanceMotion(flightState, glide, input, context, dt, holdPosition));
   } else {
     free = stepFlight(flightState, input, dt, controls);
     const hit = !holdPosition && !glide.trajectory && needsGlideContact(glide)
@@ -789,7 +795,15 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
       (candidate.state.phase === 'ATTACHING' || candidate.state.phase === 'GLIDING')) {
     symbiosis.flightReport(1, 'glide', 'notice');
   }
+  if (engine === 'jielliuq/0.5.0' && shieldGlow === 0) {
+    const cue = surfaceFlowCue(feedbackGlide, candidate.state);
+    if (cue) {
+      audio.surface(cue);
+      gamepad.surface(cue, preferences.visualStimulation === 'reduced' || reducedMotion.matches);
+    }
+  }
   glide = candidate.state;
+  feedbackGlide = glide;
   const previousY=flightState.position.y;
   flightState = nextState;
   const previousSurface = lastSurfaceHit;
@@ -815,6 +829,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     voiceRadio.reset();
     packageCaptureRequested = false;
     glide = freeGlide();
+    feedbackGlide = glide;
     symbiosis.invalidate();companions.clearTargets();
     for(const agent of companions.agents)companions.setTarget(agent.id,flightState.position,'REGROUP',12);
   }
@@ -834,6 +849,7 @@ const finishRun = (): void => {
   releaseFlightPointer();
   packageCaptureRequested = false;
   glide = freeGlide();
+  feedbackGlide = glide;
   voiceRadio.reset();
   symbiosis.suspend();
   keyboard.setEnabled(false);
@@ -862,6 +878,7 @@ const resetFlightState = (): void => {
   activeWorld.resetMotion();
   packageCaptureRequested = false;
   glide = freeGlide();
+  feedbackGlide = glide;
   usedGlide = false;
   nextDragonCheck = 0;
   dragonNearby = false;
@@ -1051,7 +1068,9 @@ const debugSnapshot = (): DebugSnapshot => {
     streaming: activeWorld instanceof WorldStreamer ? activeWorld.getStreamerStats() : null,
     buffering: bufferEvents.active,
     bufferingEvents: bufferEvents.snapshot(performance.now()),
-    glide: { ...glide }, motion: inspectMotionState(glide, flightState?.speed ?? 0), surfaceGlideAssisted: usedGlide,
+    glide: { ...glide }, motion: inspectActiveMotion(
+      activeWorld instanceof ImportedWorldAdapter ? activeWorld.motionCompatibility.engine : 'legacy',
+      glide, flightState?.speed ?? 0), surfaceGlideAssisted: usedGlide,
     renderOrigin: activeWorld?.getRenderOrigin() ?? { x: 0, y: 0, z: 0 },
     render: renderer.getStats(),
     seed:worldSettings.seed,
@@ -1209,7 +1228,7 @@ const actionRouter = new ActionRouter(overlays, {
     if (journey.active) return false;
     if (activeWorld instanceof ImportedWorldAdapter && activeWorld.motionCompatibility.engine !== 'legacy') {
       packageCaptureRequested = !packageCaptureRequested;
-      glide = requestSurface(glide, packageCaptureRequested ? 'capture' : 'release');
+      glide = packagedMotion(activeWorld.motionCompatibility.engine).requestSurface(glide, packageCaptureRequested ? 'capture' : 'release');
     } else glide = toggleGlide(glide);
     return true;
   },
@@ -1324,6 +1343,7 @@ const frame = (now: number): void => {
   updateModelStatus();
   journeyHud.update(journey, mode === 'running' && activeWorld instanceof WorldStreamer);
   const reducedRotation=preferences.visualStimulation==='reduced'||reducedMotion.matches;
+  renderer?.setVisualStimulation(reducedRotation ? 'reduced' : 'standard');
   const inversion=journey.phase==='INVERSION'?Math.PI*journey.progress:journey.phase==='WORLD_SWAP'?Math.PI:journey.phase==='DIVE'?Math.PI*(1-journey.progress):0;
   renderer?.setInversion(reducedRotation?0:inversion);
   const menuInput = ui.canInteract && (mode === 'title' || mode === 'failed' || Boolean(overlays.current));
@@ -1365,13 +1385,19 @@ const frame = (now: number): void => {
       syncHud();
       if (runRules.status === 'failed') finishRun();
       const gliding = glide.phase === 'GLIDING' || glide.phase === 'ATTACHING' || glide.phase === 'TRANSFER' || glide.phase === 'REDIRECT';
-      audio.update(flightState.speed, flightState.boosting, proximityFeedback.intensity, gliding);
+      const motion = inspectActiveMotion(activeWorld instanceof ImportedWorldAdapter ? activeWorld.motionCompatibility.engine : 'legacy',
+        glide, flightState.speed);
+      const flow = motion.engine === 'jielliuq/0.5.0' && surfaceSupported(glide) && glide.normal
+        ? { normal: glide.normal, turnRateRadps: motion.turnRateRadps } : undefined;
+      audio.update(flightState.speed, flightState.boosting, proximityFeedback.intensity, gliding,
+        flow && motion.engine === 'jielliuq/0.5.0' ? motion.normalAccelerationMps2 / 230 : undefined);
       if (!pendingWorldSwap) renderer.renderFlight(
         toRenderFlightState(flightState),
         delta,
         now,
         proximityFeedback.intensity,
         gliding,
+        flow,
       );
       renderer.setShieldImpact(shieldGlow);
     } else if (mode === 'title' && !cockpitPreview) {
@@ -1479,6 +1505,7 @@ const boot = async (): Promise<void> => {
 const loseFocus = (): void => {
   packageCaptureRequested = false;
   glide = freeGlide();
+  feedbackGlide = glide;
   if (mode === 'running') actionRouter.route('menu');
   keyboard.reset();
   gamepad.suspend();

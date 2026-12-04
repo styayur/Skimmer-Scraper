@@ -1,6 +1,7 @@
 import { NEUTRAL_INPUT, type FlightInput } from './flightModel';
 import { shapeInput, type ControlSettings } from './controlSettings';
 import type { GameAction } from './input';
+import type { SurfaceFlowCue } from '../game/surfaceFlowFeedback';
 
 // Chrome on Windows exposes the ShanWan Android/OTG controller without a
 // standard mapping. Keep View and Menu in the same slots used by saved controls.
@@ -120,9 +121,22 @@ export class GamepadInputSource {
       boost: (pad.buttons[this.buttonIndex(settings.boostButton)]?.value ?? 0) > 0.35 }, settings, true);
   }
   public impact(): void {
+    this.rumble(70, 0.3, 0.1);
+  }
+  public surface(cue: SurfaceFlowCue, reduced = false): void {
+    const pulses = {
+      capture: [45, 0.08, 0.16],
+      transfer: [30, 0.04, 0.12],
+      release: [80, 0.12, 0.04],
+      lost: [55, 0.18, 0.05],
+    } as const;
+    const [duration, strong, weak] = pulses[cue];
+    this.rumble(duration, strong * (reduced ? 0.4 : 1), weak * (reduced ? 0.4 : 1));
+  }
+  private rumble(duration: number, strongMagnitude: number, weakMagnitude: number): void {
     const actuator = this.current?.vibrationActuator;
     if (!actuator) return;
-    try { void actuator.playEffect('dual-rumble', { duration: 70, strongMagnitude: 0.3, weakMagnitude: 0.1 }).catch(() => {}); }
+    try { void actuator.playEffect('dual-rumble', { duration, strongMagnitude, weakMagnitude }).catch(() => {}); }
     catch { /* Unsupported haptics never interrupt flight. */ }
   }
 }

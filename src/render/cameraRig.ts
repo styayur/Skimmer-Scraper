@@ -12,6 +12,11 @@ export interface CameraRigSnapshot {
   position: Vec3;
 }
 
+export interface SurfaceFlowView {
+  normal: Vec3;
+  turnRateRadps: number;
+}
+
 const speedFactor = (speed: number): number => clamp((speed - 58) / 58, 0, 1);
 
 export const targetFovForMode = (
@@ -39,6 +44,10 @@ export class FlightCameraRig {
   private readonly orientedRight = new THREE.Vector3();
   private readonly orientedUp = new THREE.Vector3();
   private readonly aircraftQuaternion = new THREE.Quaternion();
+  private readonly chaseQuaternion = new THREE.Quaternion();
+  private readonly viewQuaternion = new THREE.Quaternion();
+  private readonly flowNormal = new THREE.Vector3(0, 1, 0);
+  private readonly lookForward = new THREE.Vector3();
   private readonly aircraftEuler = new THREE.Euler(0, 0, 0, 'YXZ');
   private mode: CameraMode = 'chase';
   private modeBlend = 0;
@@ -48,6 +57,8 @@ export class FlightCameraRig {
   private speed = 0;
   private boosting = false;
   private anchor: Vec3 | null = null;
+  private previewAngle = 0;
+  private flowBlend = 0;
 
   public constructor(public readonly camera: THREE.PerspectiveCamera) {}
   public setAnchor(anchor: Vec3 | null): void { this.anchor = anchor; this.initialized = false; }
@@ -74,6 +85,8 @@ export class FlightCameraRig {
   }
 
   public snapTo(state: Pick<FlightState, 'position' | 'attitude' | 'speed' | 'boosting' | 'elapsed'>): void {
+    this.previewAngle = 0;
+    this.flowBlend = 0;
     this.updateTargets(state);
     this.modeBlend = this.mode === 'chase' ? 0 : 1;
     const blend = this.smoothBlend();
@@ -82,6 +95,7 @@ export class FlightCameraRig {
     this.camera.position.lerpVectors(this.smoothedChasePosition, this.cockpitPosition, blend);
     this.blendedLook.lerpVectors(this.smoothedChaseLook, this.cockpitLook, blend);
     this.camera.up.copy(this.orientedUp);
+    this.chaseQuaternion.copy(this.aircraftQuaternion);
     this.camera.lookAt(this.blendedLook);
     this.currentFov = this.targetFov();
     this.camera.fov = this.currentFov;
@@ -89,8 +103,12 @@ export class FlightCameraRig {
     this.initialized = true;
   }
 
-  public update(dt: number, state: FlightState, proximity = 0, visualScale = 1): void {
+  public update(dt: number, state: FlightState, proximity = 0, visualScale = 1, flow?: SurfaceFlowView): void {
     if (!this.initialized) this.snapTo(state);
+    const preview = flow && !this.comfortMode ? clamp(flow.turnRateRadps * 0.2, -0.12, 0.12) * clamp(visualScale, 0, 1) : 0;
+    this.previewAngle = damp(this.previewAngle, preview, 5, Math.max(0, dt));
+    this.flowBlend = damp(this.flowBlend, flow ? 1 : 0, 8, Math.max(0, dt));
+    if (flow) this.flowNormal.set(flow.normal.x, flow.normal.y, flow.normal.z).normalize();
     this.updateTargets(state);
     const targetBlend = this.mode === 'chase' ? 0 : 1;
     this.modeBlend = damp(this.modeBlend, targetBlend, EXPERIENCE_CONFIG.camera.transitionLambda, Math.max(0, dt));
@@ -103,7 +121,9 @@ export class FlightCameraRig {
 
     this.camera.position.lerpVectors(this.smoothedChasePosition, this.cockpitPosition, blend);
     this.blendedLook.lerpVectors(this.smoothedChaseLook, this.cockpitLook, blend);
-    this.camera.up.copy(this.orientedUp);
+    this.chaseQuaternion.slerp(this.aircraftQuaternion, 1 - Math.exp(-8 * Math.max(0, dt)));
+    this.viewQuaternion.copy(this.aircraftQuaternion).slerp(this.chaseQuaternion, this.flowBlend * (1 - blend));
+    this.camera.up.set(0, 1, 0).applyQuaternion(this.viewQuaternion);
 
     const shakeScale = clamp(visualScale, 0, 1) *
       (this.comfortMode ? EXPERIENCE_CONFIG.camera.reducedShake : EXPERIENCE_CONFIG.camera.standardShake);
@@ -182,7 +202,7 @@ export class FlightCameraRig {
       .addScaledVector(this.orientedUp, chase.height);
     this.desiredChaseLook
       .set(state.position.x, state.position.y, state.position.z)
-      .addScaledVector(this.forward, 15)
+      .addScaledVector(this.lookForward.copy(this.forward).applyAxisAngle(this.flowNormal, this.previewAngle), 15)
       .addScaledVector(this.orientedUp, 2.2);
     this.cockpitPosition
       .set(state.position.x, state.position.y, state.position.z)

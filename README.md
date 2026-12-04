@@ -2,6 +2,12 @@
 
 [简体中文](README.zh-CN.md) · [Play online](https://styayur.github.io/Skimmer-Scraper/) · [Windows downloads](https://github.com/styayur/Skimmer-Scraper/releases/latest)
 
+## Continuum candidate
+
+Open World and choose Continuum District to explore its ribbon, helix, sky bowl, branching promenades and aerial courtyard. The exact unchanged district uses Jielliuq 0.5.0 Surface Flow with continuous camera transitions, surface resonance and distinct controller cues. Space/LB still captures and releases; Aperture's immersive HUD and existing shortcuts remain available. [Candidate guide and compatibility](docs/CONTINUUM.md)
+
+This branch is a development candidate. Hardware performance, human flight and physical controller observations require separate qualification. The production site identifies the currently published version.
+
 ## Kinetic City
 
 Choose Kinetic City in the World panel. Fly along the elevated spine, turn across an open plaza or drop between decks. Each 220 m cell builds its own part of the route from a pinned V2Wpro module library. Neighboring cells agree on the same endpoints. The Dragonspine canyon also uses a sky-arch from this library. [Start at the junction](https://styayur.github.io/Skimmer-Scraper/?theme=kinetic-city&seed=334458&gen=4) · [City geometry, captures and streaming measurements](docs/KINETIC-CITY.md)

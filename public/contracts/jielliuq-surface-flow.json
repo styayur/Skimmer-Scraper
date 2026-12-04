@@ -1,0 +1,35 @@
+{
+  "schema": "jielliuq-host/1",
+  "version": "0.5.0",
+  "source": "292e2be10678716599358bc6dd2a2f3b5dd8a34f83eec32e09b88174fa11bd75",
+  "fixedHz": 120,
+  "fixedDt": 0.008333333333333333,
+  "geometry": "finite-static",
+  "coordinates": "RH-Y-up-meters",
+  "bodyRadius": 3.2,
+  "collisionOwner": "host",
+  "clockOwner": "host",
+  "crossRuntimeBitExact": false,
+  "surfaceFlow": {
+    "schema": "jielliuq-surface-flow/1",
+    "clearanceM": 6,
+    "minimumSpeedMps": 34,
+    "maximumSpeedMps": 116,
+    "followingAccelerationMps2": 230,
+    "designNormalAccelerationMps2": 149.5,
+    "brakingDecelerationMps2": 90,
+    "forwardAccelerationMps2": 55,
+    "releaseAccelerationMps2": 110,
+    "followingJerkTargetMps3": 2400,
+    "planningHz": 15,
+    "releaseHandoffSeconds": 0.25,
+    "requiresSweptClearance": true,
+    "curvatureSmoothingAccelerationLimitMps2": 149.5,
+    "curvatureSmoothingHoldSeconds": 0.06666666666666667,
+    "continuityOverrides": [
+      "COLLISION_CLEARANCE",
+      "SURFACE_CURVATURE"
+    ],
+    "dynamicGeometry": false
+  }
+}
