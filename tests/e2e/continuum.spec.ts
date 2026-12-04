@@ -28,11 +28,14 @@ for (const engine of ['jielliuq/0.5.0', 'legacy'] as const) {
     await expect(page.locator('#partner-world-source')).toContainText(`${bytes.length}`);
     await expect(page.locator('#partner-world-play-link')).toHaveAttribute('href', '?catalog=continuum');
     expect(external).toEqual([]);
-    const delivery = await (await page.request.get('/contracts/continuum.manifest.json')).json();
+    const deliveryBytes = await (await page.request.get('/contracts/continuum.manifest.json')).body();
+    expect(createHash('sha256').update(deliveryBytes).digest('hex')).toBe(upstream.manifestSha256);
+    const delivery = JSON.parse(deliveryBytes.toString('utf8'));
     const capabilities = await (await page.request.get('/contracts/jielliuq-surface-flow.json')).json();
     expect(delivery).toMatchObject({ geometry: 'finite-static', seed: 334458, ruleRevision: 7,
       assets: { glb: { sha256: digest, bytes: bytes.length } },
-      capabilities: { version: upstream.motion.version, source: upstream.motion.source } });
+      capabilities: { version: upstream.motion.version, source: upstream.generationMotionSource } });
+    expect(delivery.capabilities).toEqual({ ...capabilities, source: upstream.generationMotionSource });
     expect(capabilities).toMatchObject({ version: upstream.motion.version, source: upstream.motion.source,
       fixedHz: 120, geometry: 'finite-static', surfaceFlow: { dynamicGeometry: false } });
     await page.locator('#partner-world-import').click();
