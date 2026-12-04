@@ -1,9 +1,11 @@
 param(
-    [Parameter(Mandatory)][ValidateSet('0.8.2','0.9.1','0.9.2','0.10.0','0.11.0')][string]$From,
+    [Parameter(Mandatory)][ValidatePattern('^\d+\.\d+\.\d+$')][string]$From,
     [AllowEmptyString()][string]$CandidateSha = ''
 )
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
+$releases = Get-Content "$PSScriptRoot/releases.json" -Raw | ConvertFrom-Json -AsHashtable
+if (!$releases.ContainsKey($From)) { throw "No verified release identity for $From" }
 if (!$IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted') {
     throw 'This installer test requires a fresh GitHub-hosted Windows job.'
 }
@@ -27,7 +29,6 @@ if ((Test-Path $appData) -or (Test-Path $registration) -or (Test-Path $scratch) 
 }
 if ($CandidateSha -and $CandidateSha -cnotmatch '^[0-9a-f]{40}$') { throw 'Expected a full candidate commit' }
 New-Item -ItemType Directory $scratch,$out | Out-Null
-$releases = Get-Content "$PSScriptRoot/releases.json" -Raw | ConvertFrom-Json -AsHashtable
 $target = '0.10.0'
 $rollback = '0.9.2'
 $scope = 'historical rehearsal'
