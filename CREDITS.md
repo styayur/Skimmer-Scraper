@@ -142,12 +142,12 @@ KITE-W, KITE-S and the WorldForge terrain and vault recipes are original project
 Continuum District is an original finite static world by the V2Wpro contributors under MIT.
 The producer commit, GLB digest and capability contract are pinned in `src/world/continuum/upstream.json`
 and `public/contracts/continuum.manifest.json`. The source recipe is `src/continuum-world.js`
-at https://github.com/styayur/V2Wpro/tree/f51e616e74cd2e32bcfbc2a13b8a2d044df1965f .
+at https://github.com/styayur/V2Wpro/tree/ce1f2fb66a73367f4a3be08b85afe6636d1b72f2 .
 The existing `licenses/V2Wpro-kinetic-MIT.txt` retains the producer's MIT notice.
 
 Jielliuq 0.5.0 (AGPL-3.0-only) supplies Surface Flow for the exact Continuum GLB.
 `vendor/jielliuq-0.5.0.tgz` contains the engine source and license, SHA-256
-`7383800bb867f87e5b1fa8cc2f5d90c93c0958018b1d65628dd4e8c8d64628bf`.
+`1b43507ca1d937352d6a457f9455ee44945a039446df9f70bfddfc746a29ff18`.
 Jielliuq 0.4.0 remains separately installed as `jielliuq-aperture` for the verified Aperture
 gallery and helix; its unchanged package SHA-256 is
 `40a6800f17797012aeb89a4ee4c14644d9e20fbf0d744a57779b7fb1c7c3ab9e`.
