@@ -10,7 +10,7 @@ on:
       - '.github/workflows/linux-glib.yml'
       - '.gitattributes'
   push:
-    branches: [main, codex/linux-glib-0185]
+    branches: [main]
     paths: *native_paths
   workflow_dispatch:
 
