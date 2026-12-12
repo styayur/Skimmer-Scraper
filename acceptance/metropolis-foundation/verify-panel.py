@@ -38,15 +38,19 @@ def inspect(folder):
         cases[name] = measured
         print(f"{name}: {measured['meanFps']:.2f} FPS, p50/p95/p99 "
               f"{measured['p50Ms']:.2f}/{measured['p95Ms']:.2f}/{measured['p99Ms']:.2f} ms")
-    for theme in ("sakura", "dragonspine", "worldforge"):
-        for order in ("final-", "final-repeat-"):
-            base, new = (cases.get(order + tag + theme) for tag in ("stable-", "candidate-"))
-            if base and new:
-                fps = new["meanFps"] / base["meanFps"]
-                p95 = new["p95Ms"] / base["p95Ms"]
-                passed = fps >= .95 and p95 <= 1.10
-                print(f"{order}{theme}: FPS {(fps-1)*100:+.2f}%, p95 {(p95-1)*100:+.2f}%, "
-                      f"{'PASS' if passed else 'OUTSIDE GATE'}")
+    pairs = [(prefix + "stable-" + theme, prefix + "candidate-" + theme)
+             for theme in ("sakura", "dragonspine", "worldforge") for prefix in ("final-", "final-repeat-")]
+    pairs += [(f"final-quiet-sakura-stable-{suffix}", f"final-quiet-sakura-candidate-{suffix}") for suffix in ("a","b")]
+    pairs += [(f"final-window-{theme}-{stable}-stable", f"final-window-{theme}-{new}-candidate")
+              for theme,stable,new in (("sakura",1,2),("sakura",4,3),("dragonspine",1,2),("worldforge",2,1))]
+    for reference, candidate in pairs:
+        if reference not in cases or candidate not in cases:
+            continue
+        fps = cases[candidate]["meanFps"] / cases[reference]["meanFps"]
+        p95 = cases[candidate]["p95Ms"] / cases[reference]["p95Ms"]
+        passed = fps >= .95 and p95 <= 1.10
+        print(f"{reference} / {candidate}: FPS {(fps-1)*100:+.2f}%, p95 {(p95-1)*100:+.2f}%, "
+              f"{'PASS' if passed else 'OUTSIDE GATE'}")
     return cases
 
 

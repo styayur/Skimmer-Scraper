@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | V2Wpro | `272c0135d6fef314148c9458b402e142e03061e7` | [架构 #12](https://github.com/styayur/V2Wpro/pull/12) · [实现 #13](https://github.com/styayur/V2Wpro/pull/13) |
 | Jielliuq | `5f3c9907f49e8ce5cf72939ef79b9955b11d6ff5` | [架构 #5](https://github.com/styayur/Jielliuq/pull/5) · [实现 #6](https://github.com/styayur/Jielliuq/pull/6) |
-| Skimmer-Scraper | `9d86d1d3e64ab4e7b7a924698eef638638eebc02` | [架构 #112](https://github.com/styayur/Skimmer-Scraper/pull/112) · [实现 #114](https://github.com/styayur/Skimmer-Scraper/pull/114) · [联合验收 #115](https://github.com/styayur/Skimmer-Scraper/pull/115) |
+| Skimmer-Scraper | 城区实现 `9d86d1d3e64ab4e7b7a924698eef638638eebc02`，材质回收修订 `f32e53aebb114af88dc335ecba4b5f20a8fa1ef5` | [架构 #112](https://github.com/styayur/Skimmer-Scraper/pull/112) · [实现 #114](https://github.com/styayur/Skimmer-Scraper/pull/114) · [联合验收 #115](https://github.com/styayur/Skimmer-Scraper/pull/115) |
 
 ## 城区与资产
 
@@ -35,6 +35,10 @@
 
 ## 安全与历史记录
 
+独立安全修复已于上海时间 2026 年 12 月 12 日 13:47 通过既有保护合入 main，提交 `4e75a6c5872194c1b4a11f8309c9dd31f2c38f5c`。既有飞塔测试分片第一次超时，原样重跑后全部分片和总检查通过。为该 main 提交单独启动了仓库已有的 Linux GLib 审计流程。 [受保护的合并记录](https://github.com/styayur/Skimmer-Scraper/pull/113) · [精确 main 审计](https://github.com/styayur/Skimmer-Scraper/actions/runs/48938213506)
+
+合并后的 Cargo 审计为 0 个漏洞，仍列出 2 条未维护、4 条撤回版本提示。npm 审计覆盖含开发依赖在内的 114 个依赖条目，0 个漏洞。完整 ZIP 的 SHA-256 与 Actions 上游摘要一致，为 `c470b4857a147eaacf77a7a4791c9d20cd5b2940c7d1bd97e48226aff840a47c`。 [main 审计作业](https://github.com/styayur/Skimmer-Scraper/actions/runs/48938213506/job/150516589231)
+
 原 main 审计扫描 471 个 Cargo 条目，命中了 serde_json 1.0.154 的 RUSTSEC-2026-0649、0650、0659。npm 生产及开发依赖审计报告为零。两套扫描器均运行完成。独立修复把直接依赖和锁文件更新到 1.0.157；原配置、阈值和历史产物均保留。Cargo 的未维护和撤回版本提示继续出现在报告中。独立审查 #111 的默认帧缓冲改动留在该 PR。 [原审计](https://github.com/styayur/Skimmer-Scraper/actions/runs/48811753910) · [修复 #113](https://github.com/styayur/Skimmer-Scraper/pull/113) · [修复审计](https://github.com/styayur/Skimmer-Scraper/actions/runs/48930972977) · [#111 审查](https://github.com/styayur/Skimmer-Scraper/pull/111#pullrequestreview-6310645081)
 
 ## 复现与边界
@@ -55,11 +59,25 @@ Web 游戏使用 1920 × 1080、DPR 1、High、原装飞机、三台伴机及默
 
 Hybrid 复测同时采集系统整体使用率，68 次采样平均 99.997%。进程快照显示多个 rustc 正在其他任务中编译。保留这组负载下的样本。12 次开关后，Mesh-only 状态均回到 32 份几何、25 张纹理。进程级内存的 CIM 采样在该次复测超时，不能由这些计数推断整机持续内存趋势。
 
+在每次启动前记录五秒主机空闲程度，取初始 CPU 忙碌率低于 25% 的窗口，以原版、实验版、实验版、原版的顺序测试。原版 Hybrid 得到 64.69/61.77 FPS、15.70/16.70 毫秒 p95。缩小 Spark 场景遍历范围的实验得到 59.97/64.23 FPS、17.00/15.90 毫秒 p95。两组都达到了城区预算，实验的收益未重复出现，保留在独立分支。 [实验构建和浏览器证据](https://github.com/styayur/Skimmer-Scraper/actions/runs/48934739782)
+
+单独检查 24 次开关，在关闭远景的第 2、12、24 次，浏览器工作集合计为 1,980、2,053、2,101 MiB，GPU 专用内存为 230、209、166 MiB。另一轮 50 次开关中，工作集从第 2 次的 1,951 MiB 上升至第 24 次的 2,054 MiB，随后回落至第 50 次的 1,880 MiB；自然空闲一分钟后为 1,324 MiB。这些操作系统计数会波动。静态检查另外发现 Three 的材质缓存仍可引用 Spark 为已卸载远景创建的计算材质。修订 `f32e53a` 在拥有该生成器的页面销毁时释放对应材质。材质检查脚本修正了正常换图后重新进入游戏的步骤；修正前的 CI 运行保留为取消记录。 [实际游戏材质对照](https://github.com/styayur/Skimmer-Scraper/actions/runs/48938219955) · [已取消的首次采集](https://github.com/styayur/Skimmer-Scraper/actions/runs/48938040345)
+
+修订 `f32e53a` 的物理 Radeon 780M Web 实测为 Mesh-only 66.56 FPS、p50/p95/p99 15.00/15.20/15.40 毫秒，Hybrid 60.73 FPS、16.50/16.80/16.80 毫秒。修订包完成 50 次视觉开关，关闭时几何/纹理计数为 32/25，布局指纹保持 227248598，碰撞为 9,772 三角形。第 2 次和第 50 次的工作集为 1,854 和 1,825 MiB；自然空闲一分钟后为 1,355 MiB。卸载城区使两个 BVH、场景根子对象归零。本项覆盖有限时长及明确的加载/卸载序列。
+
+在物理设备上启用材质取证，使用同一份 Chrome CDP 脚本显式回收并检查实际 Three 类实例。原版六个关闭检查点仍有 1/2/3/4/5/6 个计算材质。修订版为 1/2/2/2/2/2；首次材质始终存在，另一个随每次加载替换。取证运行自身的 30 秒计时为原版 53.84、修订版 53.23 FPS，均低于 55 FPS，p95 分别为 22.40、22.60 毫秒。实际帧、调试设置和去重后的材质 ID 均已保留。
+
+旧世界另在同一前台 Chrome 窗口、同一标签页依次运行稳定版与修订版。每次导航前后隔离来源与存储，核对各自入口 JS、GPU、种子和画质。Sakura 的两组稳定版 → 修订版分别为 74.64 → 74.64 和 74.64 → 74.62 FPS，四次 p95 均为 13.70 毫秒。Dragonspine 为 74.64 → 103.56 FPS、p95 13.70 → 13.60 毫秒。WorldForge 为 116.13 → 116.69 FPS、p95 均为 8.50 毫秒。三项均满足平均 FPS 回退不超过 5%、p95 增幅不超过 10% 的门槛。单独启动浏览器时的顺序差异、超限和原始分布继续保留；这些实测不能推断其他设备的吞吐上限。
+
 从上述安装器提取的客户端与 CI 安装后运行的 EXE 哈希完全一致。在本机隔离用户资料目录中启动该客户端后，WebView2 158.0.4370.61 报告物理 Radeon 780M。60 秒 Hybrid 航路取得 67.95 FPS，p50/p95/p99 为 11.10/31.00/34.00 毫秒。60 秒 Mesh-only 航路取得 77.17 FPS，p50/p95/p99 为 13.00/13.80/15.80 毫秒。两次运行均未记录外部网络请求或未处理的页面错误。
 
-Web 包为 `Metropolis-Phase1-Web-9d86d1d.zip`，7,088,124 字节，SHA-256 为 `bb9bdce2b2ecc3ed459f6e910aebbdcb07532c7c1815dbfbc0afcc3d27602a02`。解压后在该目录执行 `python -m http.server 8765 --bind 127.0.0.1`。打开下方的本机入口就能从城区出生点进入游戏。 [Hybrid 入口](http://127.0.0.1:8765/?district=vertical-core&visual=hybrid) · [Mesh-only 入口](http://127.0.0.1:8765/?district=vertical-core&visual=mesh)
+材质回收修订的 Web 包为 `Metropolis-Phase1-Web-f32e53a.zip`，7,061,762 字节，SHA-256 为 `f7958eb6621c95f59a4e838002e4379b6c5a04b00e2f35e1eedafa57816c2650`。先前的对照包 `Metropolis-Phase1-Web-9d86d1d.zip` 也已保留，SHA-256 为 `bb9bdce2b2ecc3ed459f6e910aebbdcb07532c7c1815dbfbc0afcc3d27602a02`。解压后在该目录执行 `python -m http.server 8765 --bind 127.0.0.1`。打开下方的本机入口就能从城区出生点进入游戏。 [Hybrid 入口](http://127.0.0.1:8765/?district=vertical-core&visual=hybrid) · [Mesh-only 入口](http://127.0.0.1:8765/?district=vertical-core&visual=mesh)
 
 CI 在 Windows 上实际安装 NSIS，运行安装后的 WebView2 客户端，分别检查 Mesh-only 与 Hybrid 的物理身份、离线运行、GPU 遮挡查询和截图。安装构建源为 `9d86d1d`。Actions 压缩包 SHA-256 为 `5702f0d721cd99a602f87269a74541a4ea6892727900311dc57adb0a39420423`，安装器为 `82f92caee9b44b3d5fd07179f9cdc6178f6458c8f3f00a8cec5f9eae85692e52`，安装后运行的客户端为 `f9c409d2efda0888e1fd73a404fbfebea2e55165e79c694c3e2486cb7abe6dfe`。二者的 Authenticode 状态均为 NotSigned。托管机使用 SwiftShader，物理 GPU 数据另行采集。 [Windows 构建、安装和飞行日志](https://github.com/styayur/Skimmer-Scraper/actions/runs/48933177900)
+
+对修订 `f32e53a` 重复了构建、安装和两种视觉模式的运行检查。Actions 压缩包 SHA-256 为 `b6042842707c38ede811a9f4d15c55ad9f52927623d8077524c9b94b681abfae`，安装器为 `9b2c0a5ab8882913349a7ea67d0dcb7e098ca12c8f720855e01451f40735ac06`，客户端为 `a03041bf78a45544b776672af5fbfaa8f0f324efc9c26df7bac1a3bcbca4ce05`。安装器和客户端均未签名。 [修订版 Windows 安装器和运行日志](https://github.com/styayur/Skimmer-Scraper/actions/runs/48937738863)
+
+这份经过哈希核对的 `f32e53a` 客户端也在本机 WebView2 158.0.4370.61 与 Radeon 780M 上完成两次 60 秒飞行。Mesh-only 为 108.15 FPS、p50/p95/p99 9.20/10.20/11.00 毫秒，Hybrid 为 105.46 FPS、8.40/14.20/17.50 毫秒。进程身份、实际 ANGLE D3D11 GPU、入口资产、三台伴机和逐帧时间均有记录。
 
 生产端的 53 项测试以及 300 秒耐久、Windows 和 macOS 兼容性检查通过。引擎端通过 50 项测试及构建。游戏端通过 376 项单元测试，保留一项既有跳过项。联合脚本可从压缩的逐帧时间戳重新计算均值和各分位，独立检查索引中每份文件的 SHA-256。 [V2Wpro CI](https://github.com/styayur/V2Wpro/actions/runs/48933001645) · [Jielliuq 实现与 CI](https://github.com/styayur/Jielliuq/pull/6) · [Skimmer 实现与 CI](https://github.com/styayur/Skimmer-Scraper/pull/114)
 

@@ -33,11 +33,12 @@ Run the commands below from this directory with a clean game checkout and an aut
 
 ```powershell
 python archive-web.py $Dist $NewZip $Source
-python run-panel.py --repo $Game --stable $StableDist --candidate $Dist --output $Evidence
-python repeat-panel.py --repo $Game --stable $StableDist --candidate $Dist --output $Evidence
-python quiet-panel.py --repo $Game --stable $StableDist --candidate $Dist --experiment $ScopedExperimentDist --output $Evidence
-python verify_windows.py 48933177900 9d86d1d3e64ab4e7b7a924698eef638638eebc02
-./extract_verified_client.ps1 -EvidenceDirectory ./evidence/windows-48933177900
+python run-panel.py --repo $Game --stable $StableDist --candidate $PreRepairDist --output $Evidence
+python repeat-panel.py --repo $Game --stable $StableDist --candidate $PreRepairDist --output $Evidence
+python quiet-panel.py --repo $Game --stable $StableDist --candidate $PreRepairDist --experiment $ScopedExperimentDist --output $Evidence
+node same-window.mjs --repo $Game --stable $StableDist --candidate $Dist --output $Evidence
+python verify_windows.py 48937738863 f32e53aebb114af88dc335ecba4b5f20a8fa1ef5
+./extract_verified_client.ps1 -EvidenceDirectory ./evidence/windows-48937738863
 node measure-flight.mjs --repo $Game --dist $Dist --sha $Source --exe $VerifiedClient --exeSha $ClientHash --query 'district=vertical-core&visual=hybrid' --city --seconds 60 --output $NewNativeEvidence
 ```
 
