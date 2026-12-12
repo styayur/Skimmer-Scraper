@@ -25,6 +25,52 @@ permissions:
   contents: read
 
 jobs:
+  skyline-experiment:
+    name: Scoped Spark Web build and browser comparison
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/codex/metropolis-spark-scope'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the requested experiment revision
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: test "$GITHUB_SHA" = "$EXPECTED_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Check clean source and archive the Web comparison build
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const info = JSON.parse(readFileSync('dist/build-info.json', 'utf8'));
+          assert.equal(info.sourceCommit, process.env.GITHUB_SHA);
+          assert.equal(info.dirty, false);
+          JS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: skyline-experiment-web-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          include-hidden-files: true
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/e2e/metropolis.spec.ts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: skyline-experiment-browser-${{ github.sha }}
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+
   installer-lifecycle:
     if: github.event_name == 'workflow_dispatch' && inputs.installer_lifecycle
     permissions:
