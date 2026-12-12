@@ -24,4 +24,18 @@ npx playwright install chromium
 npx playwright test tests/e2e/metropolis.spec.ts
 ```
 
-The first 1920 × 1080 High Radeon 780M Web sample measured 85.74 FPS and p95 25.00 ms in Mesh, and 63.66 FPS and p95 33.40 ms in Hybrid. A second Hybrid sample recorded 63.33 FPS and p95 33.30 ms. The two runs straddle the preregistered 33.33 ms gate. The [isolated Spark discovery experiment](https://github.com/styayur/Skimmer-Scraper/actions/runs/48934739782) is being compared against the frozen build on the same device. Expansion is paused pending the complete joint hardware panel. Human physical gamepad and subjective flight qualification remain outstanding.
+The first 1920 × 1080 High Radeon 780M Web sample measured 85.74 FPS and p95 25.00 ms in Mesh, and 63.66 FPS and p95 33.40 ms in Hybrid. A second Hybrid sample recorded 63.33 FPS and p95 33.30 ms. The two runs straddled the preregistered 33.33 ms gate. A four-run interleaved hardware comparison found no repeatable gain from narrowing Spark's per-frame generator search. [Isolated discovery experiment](https://github.com/styayur/Skimmer-Scraper/actions/runs/48934739782)
+
+## Corrected skyline retirement
+
+The qualified runtime source for material retirement is `b4a8406215aeb7ee331589bc241f96620b0374b2`. The clean Node 26.14.0 Windows-built Web archive has SHA-256 `019006ea742a5832e05613a1978f5740594893b6f6e65f3b0f7fbae9ed664f6b`. Chromium exercised five visual on/off cycles, destruction of a visible district and re-entry in the same document. Each **off** checkpoint, including after unloading and re-entry, had zero reachable compute materials after two explicit GCs. Every submitted material ID received a real disposal event. The exact-source control, intermediate and repaired browser records are attached to the [retirement comparison](https://github.com/styayur/Skimmer-Scraper/actions/runs/48939924454). The [installed Windows workflow](https://github.com/styayur/Skimmer-Scraper/actions/runs/48939830036) records exact installer bytes and WebView2 behavior.
+
+The original `9d86d1d` control retained 1, 2, 3, 4 and 5 material IDs across its first five OFF checkpoints. Seven remained after re-entry. Its heap graph showed Three's shader material cache retained them. The first repair, `f32e53a`, dispatched every disposal and cut the counts to 1, 2, 2, 2 and 2. The remaining two wrappers belonged to the last opaque draw on Spark's full-screen quad at depths zero and one. The final correction releases only draw-item references that match both the retiring material and the quad mesh. [Earlier heap and world-reentry observations](https://github.com/styayur/Skimmer-Scraper/actions/runs/48939011321)
+
+To reproduce from a reviewed checkout, build the application as above and serve `dist/` on loopback port 4173. In another shell run the [Chromium material sampler](../../scripts/qualification/skyline-materials.mjs).
+
+```sh
+REQUIRE_ZERO=true node scripts/qualification/skyline-materials.mjs --url http://127.0.0.1:4173 --output materials.json --cycles 5
+```
+
+On the physical 780M, six normal OFF checkpoints reached zero materials; fifty visual cycles preserved collision and resident geometry counts. The 60-second High Web runs on the repaired build measured Mesh at 52.06 FPS (p95 22.60 ms) and Hybrid at 53.64 FPS (p95 22.40 ms), below the preregistered 55 FPS mean. Expansion is paused pending the joint hardware gate. Human physical gamepad and subjective flight qualification remain outstanding.
