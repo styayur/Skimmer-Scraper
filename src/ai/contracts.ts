@@ -6,6 +6,7 @@ export interface PerceivedTarget {
   id: string; kind: 'route' | 'surface' | 'player' | 'structure' | 'floating-island';
   position: Vec3; clearance: number | null; agentId?: number;
   semanticKind?: SemanticKind;
+  evidence?: 'authored-and-queried' | 'queried';
   capabilities?: readonly ('inspect' | 'glide' | 'guide' | 'scout' | 'release')[];
 }
 export interface Perception {

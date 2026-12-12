@@ -1,6 +1,6 @@
 import type { Vec3 } from '../core/math';
 
-const kinds = ['surface', 'route', 'landmark', 'socket', 'escape'] as const;
+const kinds = ['surface', 'route', 'landmark', 'socket', 'escape', 'district'] as const;
 const capabilities = ['glide', 'guide', 'scout', 'release', 'observe'] as const;
 export type SemanticKind = (typeof kinds)[number];
 export type SemanticCapability = (typeof capabilities)[number];

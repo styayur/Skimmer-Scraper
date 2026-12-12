@@ -105,7 +105,7 @@ export class SemanticTargets {
       this.entries.set(id, {
         chunkId: hit.chunkId,
         surfaceId: hit.surfaceId,
-        target: { id, kind, position, clearance: standOff, capabilities },
+        target: { id, kind, position, clearance: standOff, capabilities, evidence: 'queried' },
       });
       if (![...this.sites.values()].some(s => s.paths.inspect && s.paths.glide)) {
         addSite({ semantic: { version: 1, id, kind: 'landmark', capabilities: ['guide', 'observe', 'glide'] },

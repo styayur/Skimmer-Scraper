@@ -82,6 +82,13 @@ export function verifySite(world: CompanionWorld, c: MotionSemanticCandidate, di
     if (path && clearApproach(world, position, routeStart)) paths.glide = path;
   }
   const forward = unit({ x: direction.x, y: 0, z: direction.z });
+  if (authored && forward && semantic.kind === 'district' && has('scout')) {
+    const right = { x: -forward.z, y: 0, z: forward.x };
+    const first = offset(offset(position, forward, 34), right, -18);
+    const second = offset(offset(position, forward, 70), right, 18);
+    if (clearApproach(world, position, first, 10) && clearApproach(world, first, second, 10))
+      paths.scout = [first, second];
+  }
   if (forward && has('scout') && (semantic.kind === 'route' || semantic.kind === 'socket')) {
     const center = offset(position, forward, 32), right = { x: -forward.z, y: 0, z: forward.x };
     const branches = [-1, 1].map(side => offset(center, right, side*24));
@@ -98,6 +105,7 @@ export function verifySite(world: CompanionWorld, c: MotionSemanticCandidate, di
   const target: PerceivedTarget = {
     id: `site-${epoch}-${hashString(JSON.stringify([c.lease, semantic.id]))}`,
     kind: solidSite ? 'structure' : 'route', semanticKind: semantic.kind,
+    evidence: authored ? 'authored-and-queried' : 'queried',
     position, clearance: world.queryNearest(position, 65)?.distance ?? null, capabilities,
   };
   if (solidSite && solid && /^moving:-?\d+:-?\d+:garden$/.test(solid.surfaceId)) target.kind = 'floating-island';

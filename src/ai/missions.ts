@@ -15,14 +15,28 @@ export const missionTypes = [
   'FIND_GLIDE_ROUTE',
   'GUIDE_LANDMARK',
   'SCOUT_BRANCH',
+  'SCOUT_DISTRICT',
   'FIND_ESCAPE',
   'WAIT_AND_REGROUP',
   'PATROL',
   'SURFACE_RELAY',
 ] as const;
 export type MissionType = (typeof missionTypes)[number];
+// Both generations of the radio protocol use the same validated mission executor.
+const cityOrders = {
+  LEAD_TO_LANDMARK: 'GUIDE_LANDMARK',
+  FIND_ESCAPE_ROUTE: 'FIND_ESCAPE',
+  INSPECT_STRUCTURE: 'INSPECT_LANDMARK',
+  EXPLORE_BRANCH: 'SCOUT_BRANCH',
+} as const;
+export function readMissionType(value: unknown): MissionType | undefined {
+  if (typeof value !== 'string') return;
+  if (Object.hasOwn(cityOrders, value)) return cityOrders[value as keyof typeof cityOrders];
+  return missionTypes.find(type => type === value);
+}
 export const siteMissions = {
   FIND_GLIDE_ROUTE: 'glide', GUIDE_LANDMARK: 'guide', SCOUT_BRANCH: 'scout', FIND_ESCAPE: 'release',
+  SCOUT_DISTRICT: 'scout',
 } as const;
 export interface Assignment {
   agentIds: number[];
@@ -133,11 +147,11 @@ export function validateMissions(
         'timeoutSeconds',
         ...(value.waitSeconds !== undefined ? ['waitSeconds'] : []),
       ]) ||
-      !missionTypes.includes(value.type as MissionType) ||
       !integer(value.timeoutSeconds, 2, 120)
     )
       return fail('mission-schema');
-    const type = value.type as MissionType;
+    const type = readMissionType(value.type);
+    if (!type) return fail('mission-schema');
     if (
       value.waitSeconds !== undefined &&
       (type !== 'WAIT_AND_REGROUP' ||
@@ -184,6 +198,8 @@ export function validateMissions(
       : type === 'FIND_GLIDE_SURFACE' ? 'glide' : type === 'FIND_PASSAGE' ? 'guide' : undefined;
     const candidate = target && registry.site(target.id);
     if (Object.hasOwn(siteMissions, type) && !candidate) return fail('target-kind');
+    if (type === 'SCOUT_DISTRICT' && candidate?.target.semanticKind !== 'district') return fail('target-kind');
+    if (type === 'SCOUT_BRANCH' && candidate?.target.semanticKind === 'district') return fail('target-kind');
     if (candidate && (!capability || !candidate.paths[capability] ||
       (type === 'GUIDE_LANDMARK' && !['landmark', 'surface'].includes(candidate.candidate.semantic.kind)))) return fail('target-kind');
     const site = candidate && capability && resolveSite(live.world, candidate, live.player, capability, false);
@@ -229,6 +245,7 @@ const firstPhase: Record<MissionType, Phase> = {
   FIND_GLIDE_ROUTE: 'approach',
   GUIDE_LANDMARK: 'approach',
   SCOUT_BRANCH: 'approach',
+  SCOUT_DISTRICT: 'approach',
   FIND_ESCAPE: 'approach',
   INSPECT_LANDMARK: 'approach',
   PATROL: 'approach',
@@ -246,7 +263,7 @@ export interface MissionRecord {
   deadline: number;
   progress: number;
   observed: 'passage' | 'structure' | 'floating-island' | 'glide-surface' | 'patrol-waypoint'
-    | 'glide-route' | 'guided-landmark' | 'branch' | 'escape' | null;
+    | 'glide-route' | 'guided-landmark' | 'branch' | 'district-survey' | 'escape' | null;
   outcome: 'running' | 'completed' | 'failed' | 'cancelled';
   reason: string | null;
 }
@@ -421,7 +438,9 @@ export class MissionExecutive {
           }
           if (safe && distance(agent.flight.position, point) <= 14) running.waypoint++;
           if (running.waypoint >= survey!.length) {
-            mission.observed = mission.type === 'FIND_GLIDE_ROUTE' ? 'glide-route' : mission.type === 'SCOUT_BRANCH' ? 'branch' : 'escape';
+            const observations = { FIND_GLIDE_ROUTE: 'glide-route', SCOUT_BRANCH: 'branch',
+              SCOUT_DISTRICT: 'district-survey', FIND_ESCAPE: 'escape' } as const;
+            mission.observed = observations[mission.type as keyof typeof observations];
             advancePhase('return', 0.75);
           }
           break;

@@ -1,5 +1,6 @@
 import type { Perception, PerceivedTarget } from './contracts';
 import type { Assignment, MissionPlan, MissionRecord, MissionType } from './missions';
+import { readMissionType } from './missions';
 import { addressedAgent, commandKind } from './radioCommands';
 
 const address =
@@ -27,6 +28,7 @@ const missionVerbs: ReadonlyArray<[MissionType, RegExp]> = [
   ['FIND_GLIDE_ROUTE', /^(?:find|trace|look for|search for|寻找|找|搜索|勘察).*(?:glide (?:route|run)|滑行航路|连续滑行)/i],
   ['GUIDE_LANDMARK', /^(?:guide|lead|navigate|带我|领航|引导).*(?:landmark|island|地标|浮岛)/i],
   ['SCOUT_BRANCH', /^(?:scout|explore|survey|侦察|勘察|探索).*(?:branch|fork|分支|岔路)/i],
+  ['SCOUT_DISTRICT', /^(?:scout|explore|survey|侦察|勘察|探索).*(?:district|neighbou?rhood|街区|城区|区域)/i],
   ['FIND_ESCAPE', /^(?:find|search|check|look for|寻找|找|搜索).*(?:escape|release|脱离|逃逸)/i],
   ['FIND_GLIDE_SURFACE', /^(?:find|look for|locate|search for|寻找|找|搜索).*(?:glid|滑行|贴面)/i],
   ['FIND_PASSAGE', /^(?:find|look for|locate|search for|寻找|找|搜索).*(?:passage|corridor|通道)/i],
@@ -44,7 +46,8 @@ function selectTarget(type: MissionType, clause: string, agentId: number, target
     case 'GUIDE_LANDMARK':
       return targets.find(t => (t.semanticKind === 'landmark' || t.semanticKind === 'surface') && t.capabilities?.includes('guide'));
     case 'FIND_GLIDE_ROUTE': return targets.find(t => t.semanticKind && t.capabilities?.includes('glide'));
-    case 'SCOUT_BRANCH': return targets.find(t => t.capabilities?.includes('scout'));
+    case 'SCOUT_BRANCH': return targets.find(t => t.semanticKind !== 'district' && t.capabilities?.includes('scout'));
+    case 'SCOUT_DISTRICT': return targets.find(t => t.semanticKind === 'district' && t.capabilities?.includes('scout'));
     case 'FIND_ESCAPE': return targets.find(t => t.capabilities?.includes('release'));
     case 'INSPECT_LANDMARK': {
       const wantsIsland = /island|浮岛/i.test(clause);
@@ -81,6 +84,7 @@ const preferredAgent: Record<MissionType, number> = {
   FIND_GLIDE_ROUTE: 1,
   GUIDE_LANDMARK: 1,
   SCOUT_BRANCH: 3,
+  SCOUT_DISTRICT: 3,
   FIND_ESCAPE: 2,
   WAIT_AND_REGROUP: 1,
   PATROL: 3,
@@ -99,7 +103,8 @@ export function missionCommand(message: string, p: Perception): MissionPlan | nu
   for (const clause of clauses) {
     const verb = directive(clause);
     if (!verb) return null;
-    let type = missionVerbs.find(([, pattern]) => pattern.test(verb))?.[0];
+    let type = (/^[A-Z_]+$/.test(verb) && verb.includes('_') ? readMissionType(verb) : undefined)
+      ?? missionVerbs.find(([, pattern]) => pattern.test(verb))?.[0];
     if (type) {
       advanced = true;
     } else {
@@ -146,6 +151,7 @@ const missionNames: Record<MissionType, [string, string]> = {
   FIND_GLIDE_ROUTE: ['勘察滑行航路', 'survey glide route'],
   GUIDE_LANDMARK: ['地标领航', 'guide to landmark'],
   SCOUT_BRANCH: ['侦察分支', 'scout branch'],
+  SCOUT_DISTRICT: ['侦察街区', 'scout district'],
   FIND_ESCAPE: ['寻找脱离空间', 'find escape space'],
   WAIT_AND_REGROUP: ['等待后归队', 'wait and regroup'],
   PATROL: ['巡航', 'patrol'],
@@ -161,6 +167,7 @@ const observations: Record<NonNullable<MissionRecord['observed']>, [string, stri
   'glide-route': ['已沿滑行面勘察航路', 'parallel glide route surveyed'],
   'guided-landmark': ['已带队抵达地标', 'pilot guided to landmark'],
   branch: ['已侦察岔路', 'branch scouted'],
+  'district-survey': ['已飞抵街区的两个观测点', 'both district survey points visited'],
   escape: ['已飞过脱离航路', 'escape corridor flown'],
 };
 export function missionReport(record: MissionRecord, english: boolean): string {
