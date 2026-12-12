@@ -75,6 +75,7 @@ export class GameRenderer {
 
   private readonly renderer: THREE.WebGLRenderer;
   private readonly skyline: DistrictSkyline;
+  private narrowEntrance = false;
   private skylineEnabled = true;
   private readonly gpuTimer: GpuFrameTimer;
   private readonly viewDirection = new THREE.Vector3();
@@ -286,6 +287,7 @@ export class GameRenderer {
     const dragon = world.settings.theme === 'dragonspine';
     const forge = world.settings.theme === 'worldforge';
     const abyss = (world as RenderableWorld & {district?: DistrictAssets}).district?.entry.key === 'verdant-abyss';
+    this.narrowEntrance = abyss;
     this.petals.points.visible = !dragon && !forge && !abyss;
     this.mirrorSky.group.visible = !dragon && !forge && !abyss;
     this.sun.color.setHex(abyss ? 0xffefd2 : 0xffd3ac);
@@ -347,7 +349,7 @@ export class GameRenderer {
     this.aircraftModelMount.visible = true;
     this.atmosphere.update(now);
     const spawn = this.world.getSpawn();
-    this.cameraRig.updateAttract(now, spawn.position);
+    this.cameraRig.updateAttract(now, spawn.position, this.narrowEntrance);
     const bob = Math.sin(now * 0.0012) * 0.35;
     this.setAircraftTransform(
       {
