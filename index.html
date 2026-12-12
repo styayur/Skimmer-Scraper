@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#160f1d" />
     <meta
       name="description" data-i18n-content="ui.description"
-      content="Skimmer-Scraper — a close-surface 3D flight challenge through a sakura-dusk megacity."
+      content="Skimmer-Scraper — Colorful Worlds Alpha. Skim copper towers, dive through stone arches and explore the waterfalls of Verdant Abyss."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title data-i18n="ui.skimmerScraperCloseSurfaceFlight">Skimmer-Scraper — Close-Surface Flight</title>
@@ -21,7 +21,7 @@
         <div class="loading-mark" aria-hidden="true">
           <span></span><span></span><span></span>
         </div>
-        <p class="kicker">SKIMMER / SCRAPER</p>
+        <p class="kicker">COLORFUL WORLDS ALPHA</p>
         <p id="loading-copy" class="loading-copy" data-i18n="ui.buildingTheSkyDistrict">Building the sky district</p>
         <div class="loading-line"><i></i></div>
       </div>
@@ -38,6 +38,10 @@
           </button>
           <a class="title-guide" href="#help-panel" data-action="help" data-i18n="ui.flightGuide">Flight Guide</a>
         </div>
+        <button class="title-worlds" data-action="world" type="button">
+          <span>Colorful Worlds Alpha</span>
+          <strong id="title-world-name" data-i18n="ui.worldLibrary">World Library</strong> <kbd>G</kbd>
+        </button>
       </section>
 
       <section id="hud" class="hud" aria-label="Flight status" data-i18n-aria-label="ui.flightStatus" hidden>
@@ -307,6 +311,7 @@
         <section class="world-catalog" aria-label="World library" data-i18n-aria-label="ui.worldLibrary">
           <label class="world-field"><span data-i18n="ui.worldLibrary">World library</span><select id="world-catalog-filter"><option value="all" data-i18n="aperture.allWorlds">All worlds</option><option value="favorites" data-i18n="aperture.favorites">Favorites</option><option value="recent" data-i18n="aperture.recent">Recently visited</option></select></label>
           <select id="world-catalog-select" size="5" aria-label="World" data-i18n-aria-label="ui.world"></select>
+          <img id="world-catalog-preview" width="720" height="250" alt="" hidden>
           <p id="world-catalog-detail" class="world-description" role="status"></p>
           <div class="world-inline-actions">
             <button id="world-catalog-open" class="secondary-button" type="button" data-i18n="aperture.inspect">Inspect and select</button>
@@ -315,6 +320,10 @@
           </div>
         </section>
         <section class="local-world" aria-label="Local GLB worlds" data-i18n-aria-label="ui.localGlbWorlds">
+          <div id="metropolis-options" hidden>
+            <label><input id="metropolis-skyline" type="checkbox" checked> <span data-i18n="metropolis.skyline">Hybrid · Gaussian backdrop</span></label>
+            <button id="metropolis-save" type="button" class="secondary-button" data-i18n="metropolis.save">Save world and view</button>
+          </div>
           <div id="local-world-active" hidden>
             <p id="local-world-name" class="world-description"></p>
             <div class="world-inline-actions">

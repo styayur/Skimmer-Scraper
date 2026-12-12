@@ -19,6 +19,97 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  exchange:
+    name: Cross-repository flight records and release bytes
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          path: game
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24.24.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          repository: styayur/V2Wpro
+          ref: d5d1008af76b35d05ab81d88a893243ff86732a2
+          path: producer
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          repository: styayur/Jielliuq
+          ref: f38334290db98c8ee86570d8d3882f360dfbf39c
+          path: solver
+      - name: Reproduce both layouts and measure the exchanged collision geometry
+        working-directory: producer
+        run: |
+          npm ci
+          node cli.js hybrid-verify examples/vertical-core --reproduce
+          node tools/qualify-abyss.js > "$RUNNER_TEMP/canyon.json"
+          diff -u acceptance/urbanogenesis/verdant-abyss.json "$RUNNER_TEMP/canyon.json"
+      - name: Rebuild the vendor tarball and replay stock flight records
+        working-directory: solver
+        run: |
+          npm ci
+          npm run build
+          mkdir -p release
+          npm pack --silent --pack-destination release
+          sha256sum --check acceptance/colorful-worlds/SHA256SUMS
+          npm run verify:worlds -- ../producer
+      - name: Compare both worlds, replay hashes, qualification records and every Web ZIP member
+        working-directory: game
+        run: |
+          npm ci
+          npm run build
+          python scripts/package-release.py ../delivery
+          python scripts/verify-colorful.py ../producer ../solver ../delivery dist
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: colorful-worlds-${{ github.sha }}
+          path: delivery/
+          if-no-files-found: error
+
+  history:
+    name: Recheck preserved Phase 1 evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: client
+          sparse-checkout: scripts
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          repository: styayur/Skimmer-Scraper
+          ref: ed89a565a5c9f4118488bbf12eaa969c02e0e9d1
+          path: review
+          sparse-checkout: |
+            acceptance/metropolis-foundation
+            src/world/hybrid
+            public/worlds/metropolis
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          repository: styayur/V2Wpro
+          ref: 272c0135d6fef314148c9458b402e142e03061e7
+          path: district
+          sparse-checkout: |
+            examples/vertical-core
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          repository: styayur/Jielliuq
+          ref: 5f3c9907f49e8ce5cf72939ef79b9955b11d6ff5
+          path: arrival
+          sparse-checkout: |
+            acceptance/vertical-core-phase1
+      - run: python client/scripts/verify-history.py review district arrival
+
   browser:
     name: Chromium shard ${{ matrix.shard }}/3
     runs-on: ubuntu-latest
@@ -39,10 +130,10 @@ jobs:
           test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$EXPECTED_SHA"
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # originally v4, v4.4.0
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # originally v4, v4.4.0
         with:
           node-version: 24
           cache: npm
@@ -72,7 +163,7 @@ jobs:
 
       - name: Upload browser evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # originally v4, v4.6.2
         with:
           name: playwright-report-${{ matrix.shard }}
           path: |
@@ -84,14 +175,14 @@ jobs:
     name: Typecheck, unit tests, build, browser tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    needs: browser
+    needs: [browser, exchange, history]
     if: always()
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # originally v4, v4.4.0
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # originally v4, v4.4.0
         with:
           node-version: 24
           cache: npm
@@ -116,3 +207,10 @@ jobs:
         env:
           BROWSER_RESULT: ${{ needs.browser.result }}
         run: test "${BROWSER_RESULT}" = success
+
+      - name: Require both evidence reviews
+        if: always()
+        env:
+          HISTORY: ${{ needs.history.result }}
+          EXCHANGE: ${{ needs.exchange.result }}
+        run: test "$HISTORY" = success && test "$EXCHANGE" = success

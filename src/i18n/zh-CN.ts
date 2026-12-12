@@ -1,6 +1,16 @@
 import type { en } from './en-US';
 
 export const zh = {
+  "metropolis.name": "动力都会 · 垂直核心区",
+  "metropolis.description": "穿过层叠螺旋塔、高架拱廊和弧形铜桥。城区随游戏提供，可离线飞行。",
+  "metropolis.skyline": "混合渲染 · 高斯远景（关闭后仅显示网格）",
+  "metropolis.save": "保存世界与渲染模式",
+  "metropolis.saved": "已保存世界布局与渲染模式，下次进入时恢复。",
+  "metropolis.failed": "世界资源未通过验证。请在世界库中重新打开。",
+  "verdant.name": "翠渊 · Verdant Abyss",
+  "verdant.description": "按空格键贴上翡翠岩台。向左沿裂谷线下探河湾，或向右爬升，穿越瀑帘石拱。再按空格键脱离。",
+  "district.loading": "正在校验「{world}」的地形与飞行数据…",
+  "district.open": "进入世界",
   "aperture.hud": "飞行界面",
   "aperture.immersive": "沉浸",
   "aperture.minimal": "极简",
@@ -203,7 +213,7 @@ export const zh = {
   "ui.customAnchor": "自定义锚点",
   "ui.customRoundTrip": "自定义往返路径",
   "ui.decoration": "装饰",
-  "ui.description": "在樱色黄昏的三维巨城中驾驶飞机，挑战近距飞行。",
+  "ui.description": "Skimmer-Scraper — Colorful Worlds Alpha。高速贴面飞越铜色高塔，在翠渊的瀑帘与石拱之间探索新航线。",
   "ui.dragonspine": "Dragonspine · 龙脊幻境",
   "ui.effectsStandard": "视觉 · 标准",
   "ui.enableHardwareAccelerationOrTryARecent": "请开启硬件加速，或使用最新版桌面 Chrome、Edge、Firefox 或 Safari。",

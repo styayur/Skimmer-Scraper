@@ -25,6 +25,8 @@ import { journeyProfile } from '../world/journeyWorlds';
 import { JourneyGate } from './journeyGate';
 import { CITY_SHADOW_LAYER, supportsSkyInversion } from '../world/worldConfig';
 import { GpuFrameTimer } from './gpuFrameTimer';
+import { DistrictSkyline } from './districtSkyline';
+import type { DistrictAssets } from '../world/hybrid/importDistrict';
 
 export class WebGL2UnavailableError extends Error {
   public constructor() {
@@ -34,6 +36,7 @@ export class WebGL2UnavailableError extends Error {
 }
 
 export interface RenderStats {
+  skyline?: {state: DistrictSkyline['status']; count: number; decodeMs: number; offset:Vec3|null};
   gpuMs: number | null;
   calls: number;
   triangles: number;
@@ -71,12 +74,17 @@ export class GameRenderer {
   public readonly scene = new THREE.Scene();
 
   private readonly renderer: THREE.WebGLRenderer;
+  private readonly skyline: DistrictSkyline;
+  private narrowEntrance = false;
+  private skylineEnabled = true;
   private readonly gpuTimer: GpuFrameTimer;
   private readonly viewDirection = new THREE.Vector3();
   private readonly composer: EffectComposer;
   private readonly bloomPass: UnrealBloomPass;
   private readonly cameraRig: FlightCameraRig;
   private readonly atmosphere: SkyAtmosphere;
+  private readonly hemisphere = new THREE.HemisphereLight(0xffd5bd, 0x5c5365, 1.65);
+  private readonly sun = new THREE.DirectionalLight(0xffd3ac, 3.4);
   private readonly mirrorSky = new MirrorSky();
   private readonly petals: PetalField;
   private readonly speedRibbons: SpeedRibbons;
@@ -97,6 +105,7 @@ export class GameRenderer {
   private readonly journeyGate = new JourneyGate();
   private inversion = 0;
   private readonly resizeObserver: ResizeObserver;
+  private readonly softwareRasterizer: boolean;
   private readonly aircraftEuler = new THREE.Euler(0, 0, 0, 'YXZ');
   private quality = QUALITY_PRESETS.balanced;
   private lastFrameTime = performance.now();
@@ -120,6 +129,9 @@ export class GameRenderer {
       depth: false, // Scene depth lives on the composer's offscreen render target.
     });
     if (!context) throw new WebGL2UnavailableError();
+    const debug = context.getExtension('WEBGL_debug_renderer_info');
+    const rendererName = context.getParameter(debug?.UNMASKED_RENDERER_WEBGL ?? context.RENDERER);
+    this.softwareRasterizer = /swiftshader|llvmpipe|software rasterizer|microsoft basic render driver/i.test(rendererName);
     this.gpuTimer = new GpuFrameTimer(context);
 
     this.world = world;
@@ -130,6 +142,7 @@ export class GameRenderer {
       depth: false,
       powerPreference: 'high-performance',
     });
+    this.skyline = new DistrictSkyline(this.renderer);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.01;
@@ -152,9 +165,8 @@ export class GameRenderer {
     this.atmosphere.setMirrorGround(this.mirrorSky.ground);
     this.scene.add(this.atmosphere.group, this.mirrorSky.group);
 
-    const hemisphere = new THREE.HemisphereLight(0xffd5bd, 0x5c5365, 1.65);
-    this.scene.add(hemisphere);
-    const sun = new THREE.DirectionalLight(0xffd3ac, 3.4);
+    this.scene.add(this.hemisphere);
+    const sun = this.sun;
     sun.position.copy(this.atmosphere.sunDirection).multiplyScalar(480);
     sun.castShadow = true;
     sun.shadow.camera.layers.enable(CITY_SHADOW_LAYER);
@@ -187,13 +199,13 @@ export class GameRenderer {
 
     this.petals = createPetalField();
     this.scene.add(this.petals.points);
-    this.applyRealmAtmosphere(world);
 
     this.composer = new EffectComposer(this.renderer);
     this.composer.addPass(new RenderPass(this.scene, this.camera));
     this.bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.36, 0.31, 0.86);
     this.composer.addPass(this.bloomPass);
     this.composer.addPass(new ScreenOutputPass());
+    this.applyRealmAtmosphere(world);
 
     this.resizeObserver = new ResizeObserver(() => this.resize());
     this.resizeObserver.observe(canvas);
@@ -250,6 +262,7 @@ export class GameRenderer {
   }
   public setCameraAnchor(anchor: Vec3 | null): void { this.cameraRig.setAnchor(anchor); }
   public releaseWorld(): void {
+    this.skyline.release();
     if (this.world) this.scene.remove(this.world.root);
     this.world = null;
     this.mirrorSky.clear();
@@ -266,12 +279,33 @@ export class GameRenderer {
     this.applyRealmAtmosphere(world);
     this.journeyGate.group.visible=index===5;
     const spawn=world.getSpawn();this.journeyGate.group.position.set(spawn.position.x,spawn.position.y+30,spawn.position.z-260);
+    this.setSkylineEnabled(this.skylineEnabled);
+  }
+  public setSkylineEnabled(enabled: boolean): void {
+    this.skylineEnabled = enabled;
+    const district = (this.world as (RenderableWorld & {district?:DistrictAssets}) | null)?.district;
+    const asset = district?.manifest.assets.find(a => a.role === 'splat');
+    if (enabled && this.world && district && asset) void this.skyline.load(this.world.root, district.base, asset, district.collision.bounds);
+    else this.skyline.release();
   }
   private applyRealmAtmosphere(world: RenderableWorld): void {
     const dragon = world.settings.theme === 'dragonspine';
     const forge = world.settings.theme === 'worldforge';
-    this.petals.points.visible = !dragon && !forge;
-    this.mirrorSky.group.visible = !dragon && !forge;
+    const abyss = (world as RenderableWorld & {district?: DistrictAssets}).district?.entry.key === 'verdant-abyss';
+    const changed = this.narrowEntrance !== abyss;
+    this.narrowEntrance = abyss;
+    if (changed && this.softwareRasterizer) this.resize();
+    this.petals.points.visible = !dragon && !forge && !abyss;
+    this.mirrorSky.group.visible = !dragon && !forge && !abyss;
+    this.sun.color.setHex(abyss ? 0xffefd2 : 0xffd3ac);
+    this.hemisphere.color.setHex(abyss ? 0xdaffff : 0xffd5bd);
+    this.hemisphere.groundColor.setHex(abyss ? 0x584579 : 0x5c5365);
+    this.bloomPass.strength = abyss ? .085 : .36;
+    if (abyss) {
+      this.atmosphere.palette(0x1c2d69, 0x69c9db, 0xffd69e);
+      this.atmosphere.setMirrorGround(null);
+      this.scene.fog = new THREE.FogExp2(0x92cbd0, .00082);
+    }
     if (forge) {
       this.atmosphere.palette(0x28334d, 0x8ea8a4, 0xefbd96);
       this.atmosphere.setMirrorGround(null);
@@ -322,7 +356,7 @@ export class GameRenderer {
     this.aircraftModelMount.visible = true;
     this.atmosphere.update(now);
     const spawn = this.world.getSpawn();
-    this.cameraRig.updateAttract(now, spawn.position);
+    this.cameraRig.updateAttract(now, spawn.position, this.narrowEntrance);
     const bob = Math.sin(now * 0.0012) * 0.35;
     this.setAircraftTransform(
       {
@@ -359,6 +393,7 @@ export class GameRenderer {
   public getStats(): RenderStats {
     return {
       gpuMs: this.gpuTimer.milliseconds,
+      skyline: {state:this.skyline.status,count:this.skyline.count,decodeMs:this.skyline.decodeMs,offset:this.skyline.offset},
       calls: this.drawnCalls,
       triangles: this.drawnTriangles,
       points: this.drawnPoints,
@@ -387,7 +422,11 @@ export class GameRenderer {
     if (this.disposed) return;
     const width = Math.max(1, this.canvas.clientWidth || window.innerWidth);
     const height = Math.max(1, this.canvas.clientHeight || window.innerHeight);
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, this.quality.pixelRatioCap);
+    // Software WebGL can spend seconds shading each full-screen canyon frame,
+    // blocking title input. Bound the 3D buffer only. DOM, FOV, fixed simulation
+    // steps and both visual passes keep the same semantics across a world swap.
+    const budget = this.narrowEntrance && this.softwareRasterizer ? Math.sqrt(640 * 360 / (width * height)) : Infinity;
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, this.quality.pixelRatioCap, budget);
     this.renderer.setPixelRatio(pixelRatio);
     this.renderer.setSize(width, height, false);
     this.composer.setPixelRatio(pixelRatio);
@@ -399,6 +438,7 @@ export class GameRenderer {
   public dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    this.skyline.release();
     this.resizeObserver.disconnect();
     this.canvas.removeEventListener('webglcontextlost', this.handleContextLost);
     this.gpuTimer.dispose();
@@ -430,6 +470,7 @@ export class GameRenderer {
   }
 
   private draw(now: number): void {
+    if (this.skyline.status === 'visible') this.skyline.follow(this.camera.position);
     this.atmosphere.follow(this.camera);
     this.mirrorSky.follow(this.camera);
     const frameMs = now - this.lastFrameTime;
@@ -449,6 +490,7 @@ export class GameRenderer {
 
   private handleContextLost = (event: Event): void => {
     event.preventDefault();
+    this.skyline.release();
     window.dispatchEvent(new CustomEvent('skimmer:webgl-context-lost'));
   };
 }

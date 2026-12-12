@@ -12,4 +12,9 @@ it('binds Dragonspine packs to one seed, tier and collision generator',()=>{
   expect(validatePack(pack, '0.9.0')).toEqual(pack);
   expect(() => validatePack({ ...pack, packVersion: '2.0.1' }, '0.9.0')).toThrow();
   expect(() => validatePack(pack, '0.8.1')).toThrow();
+  expect(() => validatePack(pack, '0.8.2-alpha.1')).toThrow();
+  expect(validatePack(pack, '0.14.0-alpha.1')).toEqual(pack);
+  expect(() => validatePack(pack, '0.14.0-alpha.bad')).toThrow();
+  expect(() => validatePack({...pack, minimumClient:'0.8.2-alpha.1'})).toThrow();
+  expect(() => validatePack({...pack, minimumClient:'0.14.0', maximumClient:undefined}, '0.14.0-alpha.1')).toThrow();
 });

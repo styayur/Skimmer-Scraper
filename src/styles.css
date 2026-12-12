@@ -180,6 +180,17 @@ kbd {
 .title-panel .primary-button { margin-top: clamp(1.5rem, 4vh, 3rem); pointer-events: auto; }
 .title-guide { display: inline-flex; align-items: center; min-height: 2.5rem; margin-top: 0.45rem; color: var(--paper); font-size: 0.9rem; text-decoration-color: var(--teal); text-underline-offset: 0.25em; text-shadow: 0 1px 8px var(--void); pointer-events: auto; }
 .title-guide:hover { color: var(--teal); }
+.title-worlds {
+  position: absolute; top: clamp(1rem, 4vh, 3rem); right: clamp(1rem, 4vw, 4rem);
+  pointer-events: auto; text-align: right; padding: .7rem 1rem; cursor: pointer;
+  border: 0; border-right: 3px solid var(--teal); background: rgba(11,13,29,.78);
+  max-width: calc(100% - 2rem);
+}
+.title-worlds span { display: block; text-transform: uppercase; font: 700 .69rem var(--body); letter-spacing: .14em; color: var(--teal); margin-bottom: .26rem; }
+.title-worlds:hover { background: #15182b; }
+.title-worlds kbd { margin-left: .6rem; }
+#title-screen[data-district="verdant-abyss"] { --rose: #78f5cf; }
+@media (max-height: 420px) { .title-worlds { top: auto; bottom: 1rem; } }
 
 .game-title {
   margin: 0;
@@ -702,5 +713,17 @@ kbd {
 .world-catalog select { width: 100%; min-height: 2.4rem; color: var(--paper); background: var(--void); border: 1px solid var(--line-strong); font: inherit; }
 #world-catalog-select { margin-top: 0.6rem; padding: 0.4rem; }
 #world-catalog-select option { padding: 0.45rem; }
-#world-catalog-detail { overflow-wrap: anywhere; }
+#world-catalog-select option[value="district:vertical-core"] { color: #ffb593; }
+#world-catalog-select option[value="district:verdant-abyss"] { color: #78f5cf; }
+#world-catalog-preview {
+  display: block; width: 100%; height: auto; object-fit: cover; margin-top: .6rem;
+  aspect-ratio: 72 / 25; border-bottom: 3px solid #ffb593;
+}
+#world-catalog-preview[data-district="verdant-abyss"] { border-color: #78f5cf; }
+#metropolis-options { display: grid; gap: .6rem; margin-block: .8rem; font-size: .9rem; }
+#metropolis-skyline { accent-color: var(--teal); }
+#world-catalog-detail {
+  overflow-wrap: anywhere; margin: .65rem 0 0; padding-bottom: .7rem;
+  font-size: .88rem; line-height: 1.5; color: var(--paper);
+}
 #world-catalog-favorite[aria-pressed="true"] { color: var(--teal); }
