@@ -160,7 +160,9 @@ export async function measureFlight(values, sharedWindow) {
     assert.match(report.identity.gpu, /Radeon.*780M/i);
     assert.doesNotMatch(report.identity.gpu, /swiftshader|warp|software|basic render/i);
     assert.deepEqual(report.identity.viewport, [1920,1080]);
+    assert.deepEqual(report.identity.buffer, [1920,1080]);
     assert.equal(report.identity.dpr, 1);
+    report.browserVersion = browser.version();
     await save('identity.json', report.identity);
     if (values.city) {
       await page.waitForFunction(() => !!window.__SKIMMER_SCRAPER__.snapshot().localWorld, null, { timeout: 60000 });
@@ -204,7 +206,7 @@ export async function measureFlight(values, sharedWindow) {
     await page.waitForTimeout(3000);
     if (metricsSession) report.performanceCountersBefore=await metricsSession.send('Performance.getMetrics');
     const run = await page.evaluate(async ({ms, district}) => {
-      const game = window.__SKIMMER_SCRAPER__, frames = [], samples = [];
+      const game = window.__SKIMMER_SCRAPER__, frames = [], samples = [], callbacks = [];
       const begin = performance.now();
       let previous, nextSample = begin, nextLeg = begin, leg = 0;
       const legs = [{x:0,y:54,z:215}, {x:68,y:98,z:100}];
@@ -212,13 +214,15 @@ export async function measureFlight(values, sharedWindow) {
       return new Promise((resolve, reject) => {
         const tick = async now => {
           if (document.hidden || !document.hasFocus()) { reject(new Error('Lost foreground focus')); return; }
+          // Preserve the full sequence even when a placement spans multiple slow callbacks.
+          callbacks.push(now - begin);
           if (district && now >= nextLeg) {
             try {
               const start = legs[leg++ % legs.length];
               if (!game.pause()) throw Error('Cannot position district circuit');
               await game.setPose(start,{pitch:0,roll:0,yaw:0});
               if (!game.resume()) throw Error('Cannot resume circuit');
-              placements.push({elapsedMs: now - begin,start});
+              placements.push({elapsedMs: now - begin,completedMs: performance.now() - begin,start});
               previous = undefined;
               nextLeg = now + 2200;
               requestAnimationFrame(tick);
@@ -238,7 +242,7 @@ export async function measureFlight(values, sharedWindow) {
               collisionTriangles: s.localWorld?.manifest?.collisionTriangles ?? null });
             nextSample = now + 1000;
           }
-          if (now - begin >= ms) resolve({ frames, samples, placements }); else requestAnimationFrame(tick);
+          if (now - begin >= ms) resolve({ frames, samples, placements, callbacks }); else requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
       });
@@ -331,7 +335,11 @@ export async function measureFlight(values, sharedWindow) {
         const profileDir=path.join(output,'profile-setup');
         await mkdir(profileDir);
         await page.goto(origin+'/?'+values.query+'&profile=flight');
-        await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__?.snapshot().render.skyline?.state==='visible');
+        const expectedSky = new URLSearchParams(values.query).get('visual') === 'mesh' ? 'off' : 'visible';
+        await page.waitForFunction(expected => {
+          const state = window.__SKIMMER_SCRAPER__?.snapshot();
+          return !!state?.localWorld && state.render.skyline?.state === expected;
+        }, expectedSky, {timeout:60000});
         await prepareFlight(page,profileDir,'metropolis');
         await page.waitForTimeout(3000);
         await page.evaluate(async () => {
@@ -353,6 +361,9 @@ export async function measureFlight(values, sharedWindow) {
       await metricsSession.detach();
     }
     assert.deepEqual(report.consoleErrors, []);
+    assert.deepEqual(report.externalRequests, []);
+    assert(run.samples.length > 0);
+    for (const sample of run.samples) assert.deepEqual(sample.glBuffer,[1920,1080]);
     report.status = 'MEASURED';
     console.log(JSON.stringify(report.performance));
   } catch (error) {

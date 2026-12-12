@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)] [string]$EvidenceDirectory)
+param([Parameter(Mandatory)] [string]$EvidenceDirectory, [string]$SevenZipPath)
 $ErrorActionPreference = 'Stop'
 $origin = (Resolve-Path -LiteralPath $EvidenceDirectory).Path
 $record = Get-Content -LiteralPath (Join-Path $origin 'verified-windows.json') -Raw | ConvertFrom-Json
@@ -6,8 +6,12 @@ $installer = Join-Path $origin ([IO.Path]::GetFileName($record.installer))
 if ((Get-FileHash -LiteralPath $installer).Hash -ine $record.installerSha256) { throw 'NSIS hash mismatch' }
 $portable = Join-Path $origin 'portable'
 $null = New-Item -ItemType Directory -Force $portable
-$seven = Get-Command '7z.exe' -ErrorAction SilentlyContinue
-$archiveTool = if ($seven) { $seven.Source } else { 'D:\apps\SevenZip\7z.exe' }
+$archiveTool = $SevenZipPath
+if (-not $archiveTool) {
+    $seven = Get-Command '7z.exe' -ErrorAction SilentlyContinue
+    $archiveTool = if ($seven) { $seven.Source } else { Join-Path $env:ProgramFiles '7-Zip\7z.exe' }
+}
+if (!(Test-Path -LiteralPath $archiveTool -PathType Leaf)) { throw 'Supply the full path to 7z.exe with -SevenZipPath' }
 & $archiveTool e -y "-o$portable" $installer 'skimmer-scraper.exe' | Out-Null
 if ($LASTEXITCODE) { throw 'Could not extract installed client bytes from NSIS' }
 $client = Join-Path $portable 'skimmer-scraper.exe'

@@ -12,11 +12,18 @@ def checksum(data):
 
 
 def collect(source, target, names):
-    rows = []
+    index = target / "index.json"
+    previous = index.read_bytes() if index.exists() else b"[]"
+    rows = json.loads(previous)
+    if len(set(names)) != len(names) or any((target / name).exists() for name in names):
+        raise FileExistsError("Each attempt needs a fresh case directory")
+    if set(names) & {row["case"] for row in rows}:
+        raise ValueError("An attempt is already in the archive")
+    first = len(rows)
     for name in names:
         folder = source / name
         dest = target / name
-        dest.mkdir(parents=True, exist_ok=True)
+        dest.mkdir(parents=True)
         report = json.loads((folder / "result.json").read_text(encoding="utf-8-sig"))
         row = {k: report.get(k) for k in ("status", "sha", "seconds", "query", "error", "performance", "lifecycle",
                                           "admission", "memoryBefore", "memoryAfter", "consoleErrors",
@@ -42,8 +49,11 @@ def collect(source, target, names):
                 shutil.copyfile(file, dest / entry)
             row["files"][entry] = checksum((dest / entry).read_bytes())
         rows.append(row)
-    (target / "index.json").write_text(json.dumps(rows,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-    return rows
+    temporary = target / "index.json.partial"
+    newline = "\r\n" if b"\r\n" in previous else "\n"
+    temporary.write_text(json.dumps(rows,indent=2,ensure_ascii=False)+"\n",encoding="utf-8",newline=newline)
+    temporary.replace(index)
+    return rows[first:]
 
 
 if __name__ == "__main__":

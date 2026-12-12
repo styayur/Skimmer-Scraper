@@ -13765,5 +13765,1816 @@
       "samples.json.gz": "f32bb2a2d212879c71f9de14ea5b45c53a5febce45b33705c5b98c02ed88dcd1",
       "setup.json": "cb791aaad00cf17209429bbd8cc9b21e29d9ebb36a8f720103a9985944c38a54"
     }
+  },
+  {
+    "status": "FAILED",
+    "sha": "eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+    "seconds": 60,
+    "query": "district=vertical-core&visual=mesh",
+    "error": "page.waitForFunction: Timeout 30000ms exceeded.\n    at measureFlight (E:\\GitHub\\Urbanogenesis-Continuity-Metropolis\\measure-flight.mjs:334:20)\n    at async file:///E:/GitHub/Urbanogenesis-Continuity-Metropolis/measure-flight.mjs:383:3",
+    "performance": {
+      "frames": 6788,
+      "meanFps": 114.06447970263922,
+      "p50Ms": 8.39999999999418,
+      "p95Ms": 9.399999999999636,
+      "p99Ms": 16.80000000000291
+    },
+    "lifecycle": null,
+    "admission": {
+      "elapsedSinceNavigationMs": 1956.5,
+      "fetchedAssets": [
+        {
+          "path": "/worlds/metropolis/manifest.json",
+          "durationMs": 4.399999991059303,
+          "transferBytes": 1543
+        },
+        {
+          "path": "/worlds/metropolis/assets/154e8eb87ce71bc94f09a24d9222bfa5f879cb6612425653ed2373b284f550e8.glb",
+          "durationMs": 12.5,
+          "transferBytes": 2338004
+        },
+        {
+          "path": "/worlds/metropolis/assets/1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5.glb",
+          "durationMs": 4.899999991059303,
+          "transferBytes": 177924
+        },
+        {
+          "path": "/worlds/metropolis/assets/e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7.json",
+          "durationMs": 4.200000002980232,
+          "transferBytes": 5482
+        },
+        {
+          "path": "/worlds/metropolis/assets/ce07c198ce264aa74da625ec2bcf12bf30770ef120d6c10156ac344fdcca3ea1.json",
+          "durationMs": 3.5999999940395355,
+          "transferBytes": 939
+        },
+        {
+          "path": "/worlds/metropolis/assets/4c09df066b5dfe2138d15137cc910cdc0d5cedafb1fcc85f1050964e00f6df51.json",
+          "durationMs": 3.4000000059604645,
+          "transferBytes": 1015
+        }
+      ]
+    },
+    "memoryBefore": {
+      "capturedUtc": "2026-12-12T07:17:00.722596+00:00",
+      "gpuPid": 6508,
+      "workingSets": {
+        "6508": 1417859072,
+        "14196": 72445952,
+        "14848": 146685952,
+        "15840": 22835200,
+        "19720": 21229568,
+        "21680": 198365184,
+        "22456": 33353728,
+        "22588": 69263360,
+        "22736": 40144896
+      },
+      "summedWorkingSetBytes": 2022182912,
+      "gpuProcessDedicatedBytes": 33742848,
+      "gpuProcessSharedBytes": 1162674176,
+      "browserProcessCount": 9,
+      "gpuCounterInstances": 1,
+      "gpuInstances": {
+        "gpuProcessDedicatedBytes": {
+          "pid_6508_luid_0x00000000_0x0000F955_phys_0": 33742848
+        },
+        "gpuProcessSharedBytes": {
+          "pid_6508_luid_0x00000000_0x0000F955_phys_0": 1162674176
+        }
+      },
+      "errors": [],
+      "elapsedMs": 296.5
+    },
+    "memoryAfter": {
+      "capturedUtc": "2026-12-12T07:18:08.597353+00:00",
+      "gpuPid": 6508,
+      "workingSets": {
+        "6508": 1074978816,
+        "14196": 71946240,
+        "14848": 157003776,
+        "15840": 26488832,
+        "19720": 21348352,
+        "21680": 234270720,
+        "22456": 33325056,
+        "22588": 69328896,
+        "22736": 41037824
+      },
+      "summedWorkingSetBytes": 1729728512,
+      "gpuProcessDedicatedBytes": 94605312,
+      "gpuProcessSharedBytes": 876580864,
+      "browserProcessCount": 9,
+      "gpuCounterInstances": 1,
+      "gpuInstances": {
+        "gpuProcessDedicatedBytes": {
+          "pid_6508_luid_0x00000000_0x0000F955_phys_0": 94605312
+        },
+        "gpuProcessSharedBytes": {
+          "pid_6508_luid_0x00000000_0x0000F955_phys_0": 876580864
+        }
+      },
+      "errors": [],
+      "elapsedMs": 357.7
+    },
+    "consoleErrors": [],
+    "externalRequests": [],
+    "webview2": null,
+    "binarySha256": null,
+    "launch": null,
+    "case": "final-focus-web-mesh",
+    "identity": {
+      "build": {
+        "version": "0.13.0",
+        "sourceCommit": "eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+        "sourceCommitTime": "2026-12-12T15:14:25+08:00",
+        "dirty": false,
+        "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+        "toolchain": {
+          "node": "v26.14.0",
+          "platform": "win32",
+          "architecture": "x64"
+        }
+      },
+      "entry": "assets/index-DcXnUcLw.js",
+      "entrySha256": "97d9055f0f957ddb52357a89a10e57b6bcd41bbe6d92270664dab3f92ca68e2a",
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+    },
+    "start": {
+      "seed": 11,
+      "worldFingerprint": 227248598,
+      "world": {
+        "chunks": 0,
+        "buildings": 0,
+        "bridges": 0,
+        "islands": 0,
+        "collisionTriangles": 9772,
+        "renderTriangles": 31316
+      },
+      "render": {
+        "gpuMs": 5.00688,
+        "skyline": {
+          "state": "off",
+          "count": 0,
+          "decodeMs": 0,
+          "offset": null
+        },
+        "calls": 86,
+        "triangles": 69920,
+        "points": 560,
+        "lines": 64,
+        "fps": 111.8226926613822,
+        "geometries": 32,
+        "textures": 22,
+        "inversionAngle": 0,
+        "mirrorSky": {
+          "seed": null,
+          "triangles": 0,
+          "cameraOffset": 0,
+          "ground": null
+        }
+      },
+      "mode": "running",
+      "shieldImpacts": 0,
+      "position": {
+        "x": 0,
+        "y": 54,
+        "z": 80.79999999999845
+      },
+      "runTime": 2.0333333333333288
+    },
+    "end": {
+      "seed": 11,
+      "worldFingerprint": 227248598,
+      "world": {
+        "chunks": 0,
+        "buildings": 0,
+        "bridges": 0,
+        "islands": 0,
+        "collisionTriangles": 9772,
+        "renderTriangles": 31316
+      },
+      "render": {
+        "gpuMs": 6.7596,
+        "skyline": {
+          "state": "off",
+          "count": 0,
+          "decodeMs": 0,
+          "offset": null
+        },
+        "calls": 86,
+        "triangles": 69920,
+        "points": 560,
+        "lines": 64,
+        "fps": 96.56911489913132,
+        "geometries": 32,
+        "textures": 22,
+        "inversionAngle": 0,
+        "mirrorSky": {
+          "seed": null,
+          "triangles": 0,
+          "cameraOffset": 0,
+          "ground": null
+        }
+      },
+      "mode": "running",
+      "shieldImpacts": 0,
+      "position": {
+        "x": 68,
+        "y": 98,
+        "z": 58.200000000000216
+      },
+      "runTime": 65.01666666666448
+    },
+    "files": {
+      "cadence-after.json": "6d663b38dacb7faeb2fa65bb3ac37393a90eae89d6e140de8ac1975ae80723f4",
+      "cadence-before.json": "1911f12fbec2a2a926776f00d519e8c309f0129f4ea14ce72f3cffe76b552fdf",
+      "district-overview.png": "3961e19c2ec9538ce871f967fa73e3942e4807c3b436f938a4d56d52e46dbe8e",
+      "flight.png": "4ae5dc849268e95ce86b37ef59e437598bdab99e7d7b9ffc205fb0a7ee6ca33a",
+      "identity.json": "3e1bf82e783dc7cb2b221c80d091aedc7ffbfdca78f0a1c90268215fac3c2019",
+      "result.json.gz": "3c07416eed6b7bfbfe911792bee7d35a2d9b0427b9959f2959d883a69b5ad4dd",
+      "samples.json.gz": "b1e7a8c44ec96ad43e59f4cabd2fe2ada61e245f4f5cd76472d500c641159043",
+      "setup.json": "879f79759634006a02abe215892034725abaaeb44d43bd459b18d0792185f0e4"
+    }
+  },
+  {
+    "status": "MEASURED",
+    "sha": "eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+    "seconds": 60,
+    "query": "district=vertical-core&visual=hybrid",
+    "error": null,
+    "performance": {
+      "frames": 6023,
+      "meanFps": 101.39372177077914,
+      "p50Ms": 8.399999999997817,
+      "p95Ms": 16.70000000001164,
+      "p99Ms": 16.900000000001455
+    },
+    "lifecycle": {
+      "cycles": 50,
+      "released": {
+        "seed": 11,
+        "bvhBefore": 2,
+        "bvhAfter": 0,
+        "dynamicBvhBefore": 0,
+        "dynamicBvhAfter": 0,
+        "rootChildrenAfter": 0,
+        "disposedGeometryCount": 84
+      },
+      "memoryAfterRetirement": {
+        "capturedUtc": "2026-12-12T07:21:23.824404+00:00",
+        "gpuPid": 28316,
+        "workingSets": {
+          "2348": 155742208,
+          "9220": 69246976,
+          "9512": 26390528,
+          "17120": 42913792,
+          "23560": 70524928,
+          "25660": 21422080,
+          "25740": 33312768,
+          "27992": 264470528,
+          "28316": 1647124480
+        },
+        "summedWorkingSetBytes": 2331148288,
+        "gpuProcessDedicatedBytes": 92311552,
+        "gpuProcessSharedBytes": 1281523712,
+        "browserProcessCount": 9,
+        "gpuCounterInstances": 1,
+        "gpuInstances": {
+          "gpuProcessDedicatedBytes": {
+            "pid_28316_luid_0x00000000_0x0000F955_phys_0": 92311552
+          },
+          "gpuProcessSharedBytes": {
+            "pid_28316_luid_0x00000000_0x0000F955_phys_0": 1281523712
+          }
+        },
+        "errors": [],
+        "elapsedMs": 285.3
+      }
+    },
+    "admission": {
+      "elapsedSinceNavigationMs": 3078.7999999970198,
+      "fetchedAssets": [
+        {
+          "path": "/worlds/metropolis/manifest.json",
+          "durationMs": 9.600000008940697,
+          "transferBytes": 1543
+        },
+        {
+          "path": "/worlds/metropolis/assets/154e8eb87ce71bc94f09a24d9222bfa5f879cb6612425653ed2373b284f550e8.glb",
+          "durationMs": 17.5,
+          "transferBytes": 2338004
+        },
+        {
+          "path": "/worlds/metropolis/assets/1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5.glb",
+          "durationMs": 7.899999991059303,
+          "transferBytes": 177924
+        },
+        {
+          "path": "/worlds/metropolis/assets/e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7.json",
+          "durationMs": 9.899999991059303,
+          "transferBytes": 5482
+        },
+        {
+          "path": "/worlds/metropolis/assets/ce07c198ce264aa74da625ec2bcf12bf30770ef120d6c10156ac344fdcca3ea1.json",
+          "durationMs": 7.200000002980232,
+          "transferBytes": 939
+        },
+        {
+          "path": "/worlds/metropolis/assets/4c09df066b5dfe2138d15137cc910cdc0d5cedafb1fcc85f1050964e00f6df51.json",
+          "durationMs": 7.700000002980232,
+          "transferBytes": 1015
+        },
+        {
+          "path": "/worlds/metropolis/assets/63f6e194d020351b3048ab56c865221a63fdfb87f41fc4ce344f1a9ed11b6a64.splat",
+          "durationMs": 25.200000002980232,
+          "transferBytes": 48863
+        }
+      ]
+    },
+    "memoryBefore": {
+      "capturedUtc": "2026-12-12T07:19:00.261030+00:00",
+      "gpuPid": 28316,
+      "workingSets": {
+        "2348": 147562496,
+        "9220": 69246976,
+        "9512": 22872064,
+        "17120": 42254336,
+        "23560": 72355840,
+        "25660": 21331968,
+        "25740": 33337344,
+        "27992": 221868032,
+        "28316": 1406939136
+      },
+      "summedWorkingSetBytes": 2037768192,
+      "gpuProcessDedicatedBytes": 11243520,
+      "gpuProcessSharedBytes": 786857984,
+      "browserProcessCount": 9,
+      "gpuCounterInstances": 1,
+      "gpuInstances": {
+        "gpuProcessDedicatedBytes": {
+          "pid_28316_luid_0x00000000_0x0000F955_phys_0": 11243520
+        },
+        "gpuProcessSharedBytes": {
+          "pid_28316_luid_0x00000000_0x0000F955_phys_0": 786857984
+        }
+      },
+      "errors": [],
+      "elapsedMs": 308.3
+    },
+    "memoryAfter": {
+      "capturedUtc": "2026-12-12T07:20:08.061650+00:00",
+      "gpuPid": 28316,
+      "workingSets": {
+        "2348": 157347840,
+        "9220": 69246976,
+        "9512": 26521600,
+        "17120": 42463232,
+        "23560": 72007680,
+        "25660": 21434368,
+        "25740": 33312768,
+        "27992": 212529152,
+        "28316": 1050775552
+      },
+      "summedWorkingSetBytes": 1685639168,
+      "gpuProcessDedicatedBytes": 91238400,
+      "gpuProcessSharedBytes": 859639808,
+      "browserProcessCount": 9,
+      "gpuCounterInstances": 1,
+      "gpuInstances": {
+        "gpuProcessDedicatedBytes": {
+          "pid_28316_luid_0x00000000_0x0000F955_phys_0": 91238400
+        },
+        "gpuProcessSharedBytes": {
+          "pid_28316_luid_0x00000000_0x0000F955_phys_0": 859639808
+        }
+      },
+      "errors": [],
+      "elapsedMs": 280
+    },
+    "consoleErrors": [],
+    "externalRequests": [],
+    "webview2": null,
+    "binarySha256": null,
+    "launch": null,
+    "case": "final-focus-web-hybrid",
+    "identity": {
+      "build": {
+        "version": "0.13.0",
+        "sourceCommit": "eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+        "sourceCommitTime": "2026-12-12T15:14:25+08:00",
+        "dirty": false,
+        "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+        "toolchain": {
+          "node": "v26.14.0",
+          "platform": "win32",
+          "architecture": "x64"
+        }
+      },
+      "entry": "assets/index-DcXnUcLw.js",
+      "entrySha256": "97d9055f0f957ddb52357a89a10e57b6bcd41bbe6d92270664dab3f92ca68e2a",
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+    },
+    "start": {
+      "seed": 11,
+      "worldFingerprint": 227248598,
+      "world": {
+        "chunks": 0,
+        "buildings": 0,
+        "bridges": 0,
+        "islands": 0,
+        "collisionTriangles": 9772,
+        "renderTriangles": 31316
+      },
+      "render": {
+        "gpuMs": 7.80606,
+        "skyline": {
+          "state": "visible",
+          "count": 7030,
+          "decodeMs": 45.400000005960464,
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "calls": 88,
+        "triangles": 83981,
+        "points": 560,
+        "lines": 64,
+        "fps": 107.36174409034487,
+        "geometries": 33,
+        "textures": 31,
+        "inversionAngle": 0,
+        "mirrorSky": {
+          "seed": null,
+          "triangles": 0,
+          "cameraOffset": 0,
+          "ground": null
+        }
+      },
+      "mode": "running",
+      "shieldImpacts": 0,
+      "position": {
+        "x": 0,
+        "y": 54,
+        "z": 81.89999999999844
+      },
+      "runTime": 2.016666666666662
+    },
+    "end": {
+      "seed": 11,
+      "worldFingerprint": 227248598,
+      "world": {
+        "chunks": 0,
+        "buildings": 0,
+        "bridges": 0,
+        "islands": 0,
+        "collisionTriangles": 9772,
+        "renderTriangles": 31316
+      },
+      "render": {
+        "gpuMs": 6.17612,
+        "skyline": {
+          "state": "visible",
+          "count": 7030,
+          "decodeMs": 45.400000005960464,
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "calls": 88,
+        "triangles": 83981,
+        "points": 560,
+        "lines": 64,
+        "fps": 109.49953980378884,
+        "geometries": 33,
+        "textures": 31,
+        "inversionAngle": 0,
+        "mirrorSky": {
+          "seed": null,
+          "triangles": 0,
+          "cameraOffset": 0,
+          "ground": null
+        }
+      },
+      "mode": "running",
+      "shieldImpacts": 0,
+      "position": {
+        "x": 68,
+        "y": 98,
+        "z": 65.35000000000018
+      },
+      "runTime": 64.8749999999977
+    },
+    "files": {
+      "cadence-after.json": "ae5416d27447d1125e12ef0ac677f5aeefa8ca629e955a97d72c0c5f517c4ca1",
+      "cadence-before.json": "f9b0b2da697eb67a663c422adc3aeed2931f5a09da94ccedd1db190cff531343",
+      "cooled-memory.json": "1e13f4460dab63121e560a4ac8b6b977276c3a2910e5bc4da6a9dfdd5fc0283e",
+      "cpuprofile.json.gz": "09404d7f2f287d9cf7992fdd616bd94bdea056c45a486f89e530896dcdc168df",
+      "district-overview.png": "62a59be1c43a6300adf31dd847c1815690d83bf6c09c5785c6124cd278db88e8",
+      "flight.png": "72c03e8ccf5b6f2aafbf82b55291d154c82c0ded9761db717ab263e66bd080f4",
+      "identity.json": "3e1bf82e783dc7cb2b221c80d091aedc7ffbfdca78f0a1c90268215fac3c2019",
+      "profile-fixed-step.json": "9d9576d105a61954ef5ad1b816c5c63e9036ebed56e8893da0829e4880484f48",
+      "profile-setup/setup.json": "879f79759634006a02abe215892034725abaaeb44d43bd459b18d0792185f0e4",
+      "result.json.gz": "b2948f5d326cbc462691700fb971343a04a9e421cb935a0dbf11f084bf72bd5d",
+      "samples.json.gz": "3cbaa1cc24e06b2e212d16bb50ebe8f41c9f20ea9b019eb6a21b26cb7ead2400",
+      "setup.json": "879f79759634006a02abe215892034725abaaeb44d43bd459b18d0792185f0e4",
+      "skyline-cycles.json.gz": "a586e643fe9e53a543b639c53c1c6f70b636d0b7e1fc16d31beea505585c20f3"
+    }
+  },
+  {
+    "status": "MEASURED",
+    "sha": "eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+    "seconds": 30,
+    "query": "district=vertical-core&visual=hybrid",
+    "error": null,
+    "performance": {
+      "frames": 3218,
+      "meanFps": 108.181885417297,
+      "p50Ms": 8.399999999997817,
+      "p95Ms": 16.700000000000728,
+      "p99Ms": 16.80000000000291
+    },
+    "lifecycle": {
+      "cycles": 6,
+      "released": {
+        "seed": 11,
+        "bvhBefore": 2,
+        "bvhAfter": 0,
+        "dynamicBvhBefore": 0,
+        "dynamicBvhAfter": 0,
+        "rootChildrenAfter": 0,
+        "disposedGeometryCount": 84
+      },
+      "memoryAfterRetirement": {
+        "capturedUtc": "2026-12-12T07:22:31.413823+00:00",
+        "gpuPid": 21740,
+        "workingSets": {
+          "1460": 71892992,
+          "4928": 67129344,
+          "7728": 159387648,
+          "21680": 21245952,
+          "21740": 1894625280,
+          "22076": 26845184,
+          "22904": 42123264,
+          "23712": 245952512,
+          "26992": 36020224
+        },
+        "summedWorkingSetBytes": 2565222400,
+        "gpuProcessDedicatedBytes": 197505024,
+        "gpuProcessSharedBytes": 1229193216,
+        "browserProcessCount": 9,
+        "gpuCounterInstances": 1,
+        "gpuInstances": {
+          "gpuProcessDedicatedBytes": {
+            "pid_21740_luid_0x00000000_0x0000F955_phys_0": 197505024
+          },
+          "gpuProcessSharedBytes": {
+            "pid_21740_luid_0x00000000_0x0000F955_phys_0": 1229193216
+          }
+        },
+        "errors": [],
+        "elapsedMs": 297
+      }
+    },
+    "admission": {
+      "elapsedSinceNavigationMs": 2004.2999999970198,
+      "fetchedAssets": [
+        {
+          "path": "/worlds/metropolis/manifest.json",
+          "durationMs": 3.2000000029802322,
+          "transferBytes": 1543
+        },
+        {
+          "path": "/worlds/metropolis/assets/154e8eb87ce71bc94f09a24d9222bfa5f879cb6612425653ed2373b284f550e8.glb",
+          "durationMs": 8.200000002980232,
+          "transferBytes": 2338004
+        },
+        {
+          "path": "/worlds/metropolis/assets/1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5.glb",
+          "durationMs": 3.5,
+          "transferBytes": 177924
+        },
+        {
+          "path": "/worlds/metropolis/assets/e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7.json",
+          "durationMs": 3,
+          "transferBytes": 5482
+        },
+        {
+          "path": "/worlds/metropolis/assets/ce07c198ce264aa74da625ec2bcf12bf30770ef120d6c10156ac344fdcca3ea1.json",
+          "durationMs": 2.2999999970197678,
+          "transferBytes": 939
+        },
+        {
+          "path": "/worlds/metropolis/assets/4c09df066b5dfe2138d15137cc910cdc0d5cedafb1fcc85f1050964e00f6df51.json",
+          "durationMs": 2.3999999910593033,
+          "transferBytes": 1015
+        },
+        {
+          "path": "/worlds/metropolis/assets/63f6e194d020351b3048ab56c865221a63fdfb87f41fc4ce344f1a9ed11b6a64.splat",
+          "durationMs": 15.399999991059303,
+          "transferBytes": 48863
+        }
+      ]
+    },
+    "memoryBefore": {
+      "capturedUtc": "2026-12-12T07:21:45.621658+00:00",
+      "gpuPid": 21740,
+      "workingSets": {
+        "1460": 71958528,
+        "4928": 67055616,
+        "7728": 147316736,
+        "21680": 21192704,
+        "21740": 1176584192,
+        "22076": 23334912,
+        "22904": 41889792,
+        "23712": 221433856,
+        "26992": 36061184
+      },
+      "summedWorkingSetBytes": 1806827520,
+      "gpuProcessDedicatedBytes": 262504448,
+      "gpuProcessSharedBytes": 921731072,
+      "browserProcessCount": 9,
+      "gpuCounterInstances": 1,
+      "gpuInstances": {
+        "gpuProcessDedicatedBytes": {
+          "pid_21740_luid_0x00000000_0x0000F955_phys_0": 262504448
+        },
+        "gpuProcessSharedBytes": {
+          "pid_21740_luid_0x00000000_0x0000F955_phys_0": 921731072
+        }
+      },
+      "errors": [],
+      "elapsedMs": 340
+    },
+    "memoryAfter": {
+      "capturedUtc": "2026-12-12T07:22:23.068682+00:00",
+      "gpuPid": 21740,
+      "workingSets": {
+        "1460": 71892992,
+        "4928": 67129344,
+        "7728": 157536256,
+        "21680": 21237760,
+        "21740": 1068281856,
+        "22076": 26599424,
+        "22904": 42553344,
+        "23712": 313344000,
+        "26992": 36020224
+      },
+      "summedWorkingSetBytes": 1804595200,
+      "gpuProcessDedicatedBytes": 198676480,
+      "gpuProcessSharedBytes": 775852032,
+      "browserProcessCount": 9,
+      "gpuCounterInstances": 1,
+      "gpuInstances": {
+        "gpuProcessDedicatedBytes": {
+          "pid_21740_luid_0x00000000_0x0000F955_phys_0": 198676480
+        },
+        "gpuProcessSharedBytes": {
+          "pid_21740_luid_0x00000000_0x0000F955_phys_0": 775852032
+        }
+      },
+      "errors": [],
+      "elapsedMs": 309.3
+    },
+    "consoleErrors": [],
+    "externalRequests": [],
+    "webview2": null,
+    "binarySha256": null,
+    "launch": null,
+    "case": "final-focus-material-probe",
+    "identity": {
+      "build": {
+        "version": "0.13.0",
+        "sourceCommit": "eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+        "sourceCommitTime": "2026-12-12T15:14:25+08:00",
+        "dirty": false,
+        "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+        "toolchain": {
+          "node": "v26.14.0",
+          "platform": "win32",
+          "architecture": "x64"
+        }
+      },
+      "entry": "assets/index-DcXnUcLw.js",
+      "entrySha256": "97d9055f0f957ddb52357a89a10e57b6bcd41bbe6d92270664dab3f92ca68e2a",
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+    },
+    "start": {
+      "seed": 11,
+      "worldFingerprint": 227248598,
+      "world": {
+        "chunks": 0,
+        "buildings": 0,
+        "bridges": 0,
+        "islands": 0,
+        "collisionTriangles": 9772,
+        "renderTriangles": 31316
+      },
+      "render": {
+        "gpuMs": 5.57664,
+        "skyline": {
+          "state": "visible",
+          "count": 7030,
+          "decodeMs": 46.20000000298023,
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "calls": 88,
+        "triangles": 83981,
+        "points": 560,
+        "lines": 64,
+        "fps": 109.97074682529488,
+        "geometries": 33,
+        "textures": 31,
+        "inversionAngle": 0,
+        "mirrorSky": {
+          "seed": null,
+          "triangles": 0,
+          "cameraOffset": 0,
+          "ground": null
+        }
+      },
+      "mode": "running",
+      "shieldImpacts": 0,
+      "position": {
+        "x": 0,
+        "y": 54,
+        "z": 81.34999999999845
+      },
+      "runTime": 2.0249999999999955
+    },
+    "end": {
+      "seed": 11,
+      "worldFingerprint": 227248598,
+      "world": {
+        "chunks": 0,
+        "buildings": 0,
+        "bridges": 0,
+        "islands": 0,
+        "collisionTriangles": 9772,
+        "renderTriangles": 31316
+      },
+      "render": {
+        "gpuMs": 4.94412,
+        "skyline": {
+          "state": "visible",
+          "count": 7030,
+          "decodeMs": 46.20000000298023,
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "calls": 88,
+        "triangles": 83981,
+        "points": 560,
+        "lines": 64,
+        "fps": 114.06602657632372,
+        "geometries": 33,
+        "textures": 31,
+        "inversionAngle": 0,
+        "mirrorSky": {
+          "seed": null,
+          "triangles": 0,
+          "cameraOffset": 0,
+          "ground": null
+        }
+      },
+      "mode": "running",
+      "shieldImpacts": 0,
+      "position": {
+        "x": 68,
+        "y": 98,
+        "z": 8.700000000000319
+      },
+      "runTime": 35.04166666666532
+    },
+    "files": {
+      "district-overview.png": "a1cae15e757731804b2e9acaa15dfbc38202093ff440ea1d0e07c3f921a84f64",
+      "flight.png": "22496714ce3fce7627f59deddc28d2af73390404cbe559c7413c257d9b4bb26a",
+      "identity.json": "3e1bf82e783dc7cb2b221c80d091aedc7ffbfdca78f0a1c90268215fac3c2019",
+      "material-counts.json": "385e091dd0fe5489e3687073bff8074aea62e93ddcb4157943e9e011d30263cb",
+      "result.json.gz": "d13441bdf121851197830254f51980573fc62abcf770378d6cae133e4f2f3c8e",
+      "samples.json.gz": "c4355a3780032491ca6602135b183d7cd4dd81b4397fb1576b384c268e1ed161",
+      "setup.json": "879f79759634006a02abe215892034725abaaeb44d43bd459b18d0792185f0e4",
+      "skyline-cycles.json.gz": "0bb524eaf9c6685b8e7013eb0f817b9a00417751cb52892a8e5ea4ced6c8b64b"
+    }
+  },
+  {
+    "status": "MEASURED",
+    "sha": "eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+    "seconds": 300,
+    "query": "district=vertical-core&visual=hybrid",
+    "error": null,
+    "performance": {
+      "frames": 17124,
+      "meanFps": 83.63729430129351,
+      "p50Ms": 8.39999999999418,
+      "p95Ms": 16.700000000000728,
+      "p99Ms": 16.899999999997817
+    },
+    "lifecycle": null,
+    "admission": {
+      "elapsedSinceNavigationMs": 1727.7999999970198,
+      "fetchedAssets": [
+        {
+          "path": "/worlds/metropolis/manifest.json",
+          "durationMs": 5.799999997019768,
+          "transferBytes": 1543
+        },
+        {
+          "path": "/worlds/metropolis/assets/154e8eb87ce71bc94f09a24d9222bfa5f879cb6612425653ed2373b284f550e8.glb",
+          "durationMs": 13.799999997019768,
+          "transferBytes": 2338004
+        },
+        {
+          "path": "/worlds/metropolis/assets/1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5.glb",
+          "durationMs": 6.100000008940697,
+          "transferBytes": 177924
+        },
+        {
+          "path": "/worlds/metropolis/assets/e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7.json",
+          "durationMs": 5.5,
+          "transferBytes": 5482
+        },
+        {
+          "path": "/worlds/metropolis/assets/ce07c198ce264aa74da625ec2bcf12bf30770ef120d6c10156ac344fdcca3ea1.json",
+          "durationMs": 4.9000000059604645,
+          "transferBytes": 939
+        },
+        {
+          "path": "/worlds/metropolis/assets/4c09df066b5dfe2138d15137cc910cdc0d5cedafb1fcc85f1050964e00f6df51.json",
+          "durationMs": 4.0999999940395355,
+          "transferBytes": 1015
+        },
+        {
+          "path": "/worlds/metropolis/assets/63f6e194d020351b3048ab56c865221a63fdfb87f41fc4ce344f1a9ed11b6a64.splat",
+          "durationMs": 39.3999999910593,
+          "transferBytes": 48863
+        }
+      ]
+    },
+    "memoryBefore": {
+      "capturedUtc": "2026-12-12T07:22:42.759529+00:00",
+      "gpuPid": 26856,
+      "workingSets": {
+        "6440": 22777856,
+        "7832": 33603584,
+        "12172": 167215104,
+        "12212": 199086080,
+        "12936": 67694592,
+        "14664": 40210432,
+        "14828": 43544576,
+        "16872": 40529920,
+        "20848": 18386944,
+        "24128": 65327104,
+        "26084": 53530624,
+        "26856": 1348857856,
+        "27068": 43171840
+      },
+      "summedWorkingSetBytes": 2143936512,
+      "gpuProcessDedicatedBytes": 113106944,
+      "gpuProcessSharedBytes": 1212350464,
+      "browserProcessCount": 13,
+      "gpuCounterInstances": 1,
+      "gpuInstances": {
+        "gpuProcessDedicatedBytes": {
+          "pid_26856_luid_0x00000000_0x0000F955_phys_0": 113106944
+        },
+        "gpuProcessSharedBytes": {
+          "pid_26856_luid_0x00000000_0x0000F955_phys_0": 1212350464
+        }
+      },
+      "errors": [],
+      "elapsedMs": 364.6
+    },
+    "memoryAfter": {
+      "capturedUtc": "2026-12-12T07:27:58.450665+00:00",
+      "gpuPid": 26856,
+      "workingSets": {
+        "6440": 26677248,
+        "7832": 33734656,
+        "12172": 214884352,
+        "12212": 200716288,
+        "12936": 67510272,
+        "14664": 40841216,
+        "14828": 43630592,
+        "16872": 40636416,
+        "20848": 18755584,
+        "24128": 65576960,
+        "26856": 735191040,
+        "27068": 43257856
+      },
+      "summedWorkingSetBytes": 1531412480,
+      "gpuProcessDedicatedBytes": 111587328,
+      "gpuProcessSharedBytes": 604684288,
+      "browserProcessCount": 12,
+      "gpuCounterInstances": 1,
+      "gpuInstances": {
+        "gpuProcessDedicatedBytes": {
+          "pid_26856_luid_0x00000000_0x0000F955_phys_0": 111587328
+        },
+        "gpuProcessSharedBytes": {
+          "pid_26856_luid_0x00000000_0x0000F955_phys_0": 604684288
+        }
+      },
+      "errors": [],
+      "elapsedMs": 227.5
+    },
+    "consoleErrors": [],
+    "externalRequests": [],
+    "webview2": null,
+    "binarySha256": null,
+    "launch": "installed Chrome with a fresh profile and loopback debugging",
+    "case": "final-focus-direct-endurance",
+    "identity": {
+      "build": {
+        "version": "0.13.0",
+        "sourceCommit": "eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+        "sourceCommitTime": "2026-12-12T15:14:25+08:00",
+        "dirty": false,
+        "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+        "toolchain": {
+          "node": "v26.14.0",
+          "platform": "win32",
+          "architecture": "x64"
+        }
+      },
+      "entry": "assets/index-DcXnUcLw.js",
+      "entrySha256": "97d9055f0f957ddb52357a89a10e57b6bcd41bbe6d92270664dab3f92ca68e2a",
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+    },
+    "start": {
+      "seed": 11,
+      "worldFingerprint": 227248598,
+      "world": {
+        "chunks": 0,
+        "buildings": 0,
+        "bridges": 0,
+        "islands": 0,
+        "collisionTriangles": 9772,
+        "renderTriangles": 31316
+      },
+      "render": {
+        "gpuMs": 5.46528,
+        "skyline": {
+          "state": "visible",
+          "count": 7030,
+          "decodeMs": 36.5,
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "calls": 88,
+        "triangles": 83981,
+        "points": 560,
+        "lines": 64,
+        "fps": 113.79130870385455,
+        "geometries": 33,
+        "textures": 31,
+        "inversionAngle": 0,
+        "mirrorSky": {
+          "seed": null,
+          "triangles": 0,
+          "cameraOffset": 0,
+          "ground": null
+        }
+      },
+      "mode": "running",
+      "shieldImpacts": 0,
+      "position": {
+        "x": 0,
+        "y": 54,
+        "z": 81.34999999999845
+      },
+      "runTime": 2.0249999999999955
+    },
+    "end": {
+      "seed": 11,
+      "worldFingerprint": 227248598,
+      "world": {
+        "chunks": 0,
+        "buildings": 0,
+        "bridges": 0,
+        "islands": 0,
+        "collisionTriangles": 9772,
+        "renderTriangles": 31316
+      },
+      "render": {
+        "gpuMs": 9.46996,
+        "skyline": {
+          "state": "visible",
+          "count": 7030,
+          "decodeMs": 36.5,
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "calls": 88,
+        "triangles": 83981,
+        "points": 560,
+        "lines": 64,
+        "fps": 1.0148952988064541,
+        "geometries": 33,
+        "textures": 31,
+        "inversionAngle": 0,
+        "mirrorSky": {
+          "seed": null,
+          "triangles": 0,
+          "cameraOffset": 0,
+          "ground": null
+        }
+      },
+      "mode": "running",
+      "shieldImpacts": 0,
+      "position": {
+        "x": 68,
+        "y": 98,
+        "z": 80.2000000000001
+      },
+      "runTime": 178.65833333333518
+    },
+    "files": {
+      "cadence-after.json": "ca8981456fc16f812cbae288d74c55dbc5a277c7aa36c8b68b2c74f507934b6a",
+      "cadence-before.json": "95bcb10e4acc1c20702155978a08ad3ba5cef7178fc0bb7caa5eacbdabac13a3",
+      "cpuprofile.json.gz": "5dbd6422b87873b7bb55ec7c678f6d4c2853ab88006c900e1bddbb7de30f54ec",
+      "district-overview.png": "d61ef067ede2f6d97aa44cbb56992c51da68d6e39b3b6a766ffbd4de0e474f2b",
+      "flight.png": "85955f843bcf5ab1864b53b6863456aba28294de6d18408f5286d19e1615d757",
+      "identity.json": "3e1bf82e783dc7cb2b221c80d091aedc7ffbfdca78f0a1c90268215fac3c2019",
+      "profile-fixed-step.json": "4836fccb44abb3d797b59f19dea95f24ad2cc393b0eaf8c475113b241fd37618",
+      "profile-setup/setup.json": "879f79759634006a02abe215892034725abaaeb44d43bd459b18d0792185f0e4",
+      "result.json.gz": "91765e98e4568e8ca7728e82964377ae391f239369e0b95619e5dd11f85be5a7",
+      "samples.json.gz": "6ed5b131546557d8de1321602ada4663f3f38769cc5cc7ee8d0be4013f678f37",
+      "setup.json": "879f79759634006a02abe215892034725abaaeb44d43bd459b18d0792185f0e4"
+    }
+  },
+  {
+    "status": "MEASURED",
+    "sha": "eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+    "seconds": 60,
+    "query": "district=vertical-core&visual=mesh",
+    "error": null,
+    "performance": {
+      "frames": 6982,
+      "meanFps": 117.27555219618705,
+      "p50Ms": 8.39999999999418,
+      "p95Ms": 8.5,
+      "p99Ms": 16.700000000000728
+    },
+    "lifecycle": null,
+    "admission": {
+      "elapsedSinceNavigationMs": 2149,
+      "fetchedAssets": [
+        {
+          "path": "/worlds/metropolis/manifest.json",
+          "durationMs": 4.600000008940697,
+          "transferBytes": 1543
+        },
+        {
+          "path": "/worlds/metropolis/assets/154e8eb87ce71bc94f09a24d9222bfa5f879cb6612425653ed2373b284f550e8.glb",
+          "durationMs": 11.600000008940697,
+          "transferBytes": 2338004
+        },
+        {
+          "path": "/worlds/metropolis/assets/1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5.glb",
+          "durationMs": 5.0999999940395355,
+          "transferBytes": 177924
+        },
+        {
+          "path": "/worlds/metropolis/assets/e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7.json",
+          "durationMs": 4.600000008940697,
+          "transferBytes": 5482
+        },
+        {
+          "path": "/worlds/metropolis/assets/ce07c198ce264aa74da625ec2bcf12bf30770ef120d6c10156ac344fdcca3ea1.json",
+          "durationMs": 3.5,
+          "transferBytes": 939
+        },
+        {
+          "path": "/worlds/metropolis/assets/4c09df066b5dfe2138d15137cc910cdc0d5cedafb1fcc85f1050964e00f6df51.json",
+          "durationMs": 3.7999999970197678,
+          "transferBytes": 1015
+        }
+      ]
+    },
+    "memoryBefore": {
+      "capturedUtc": "2026-12-12T07:28:37.222302+00:00",
+      "gpuPid": 16856,
+      "workingSets": {
+        "448": 40333312,
+        "4184": 195506176,
+        "12224": 33378304,
+        "14060": 22831104,
+        "14620": 21245952,
+        "16856": 1324482560,
+        "19484": 69328896,
+        "27888": 146264064,
+        "28344": 72204288
+      },
+      "summedWorkingSetBytes": 1925574656,
+      "gpuProcessDedicatedBytes": 37130240,
+      "gpuProcessSharedBytes": 1202618368,
+      "browserProcessCount": 9,
+      "gpuCounterInstances": 1,
+      "gpuInstances": {
+        "gpuProcessDedicatedBytes": {
+          "pid_16856_luid_0x00000000_0x0000F955_phys_0": 37130240
+        },
+        "gpuProcessSharedBytes": {
+          "pid_16856_luid_0x00000000_0x0000F955_phys_0": 1202618368
+        }
+      },
+      "errors": [],
+      "elapsedMs": 279.8
+    },
+    "memoryAfter": {
+      "capturedUtc": "2026-12-12T07:29:44.857922+00:00",
+      "gpuPid": 16856,
+      "workingSets": {
+        "448": 41259008,
+        "4184": 229879808,
+        "12224": 33357824,
+        "14060": 26447872,
+        "14620": 21360640,
+        "16856": 989011968,
+        "19484": 69345280,
+        "27888": 156790784,
+        "28344": 72081408
+      },
+      "summedWorkingSetBytes": 1639534592,
+      "gpuProcessDedicatedBytes": 205123584,
+      "gpuProcessSharedBytes": 766054400,
+      "browserProcessCount": 9,
+      "gpuCounterInstances": 1,
+      "gpuInstances": {
+        "gpuProcessDedicatedBytes": {
+          "pid_16856_luid_0x00000000_0x0000F955_phys_0": 205123584
+        },
+        "gpuProcessSharedBytes": {
+          "pid_16856_luid_0x00000000_0x0000F955_phys_0": 766054400
+        }
+      },
+      "errors": [],
+      "elapsedMs": 267.5
+    },
+    "consoleErrors": [],
+    "externalRequests": [],
+    "webview2": null,
+    "binarySha256": null,
+    "launch": null,
+    "case": "final-focus-web-mesh-retry",
+    "identity": {
+      "build": {
+        "version": "0.13.0",
+        "sourceCommit": "eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+        "sourceCommitTime": "2026-12-12T15:14:25+08:00",
+        "dirty": false,
+        "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+        "toolchain": {
+          "node": "v26.14.0",
+          "platform": "win32",
+          "architecture": "x64"
+        }
+      },
+      "entry": "assets/index-DcXnUcLw.js",
+      "entrySha256": "97d9055f0f957ddb52357a89a10e57b6bcd41bbe6d92270664dab3f92ca68e2a",
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+    },
+    "start": {
+      "seed": 11,
+      "worldFingerprint": 227248598,
+      "world": {
+        "chunks": 0,
+        "buildings": 0,
+        "bridges": 0,
+        "islands": 0,
+        "collisionTriangles": 9772,
+        "renderTriangles": 31316
+      },
+      "render": {
+        "gpuMs": 6.5484,
+        "skyline": {
+          "state": "off",
+          "count": 0,
+          "decodeMs": 0,
+          "offset": null
+        },
+        "calls": 86,
+        "triangles": 69920,
+        "points": 560,
+        "lines": 64,
+        "fps": 116.51421970815167,
+        "geometries": 32,
+        "textures": 22,
+        "inversionAngle": 0,
+        "mirrorSky": {
+          "seed": null,
+          "triangles": 0,
+          "cameraOffset": 0,
+          "ground": null
+        }
+      },
+      "mode": "running",
+      "shieldImpacts": 0,
+      "position": {
+        "x": 0,
+        "y": 54,
+        "z": 80.79999999999845
+      },
+      "runTime": 2.0333333333333288
+    },
+    "end": {
+      "seed": 11,
+      "worldFingerprint": 227248598,
+      "world": {
+        "chunks": 0,
+        "buildings": 0,
+        "bridges": 0,
+        "islands": 0,
+        "collisionTriangles": 9772,
+        "renderTriangles": 31316
+      },
+      "render": {
+        "gpuMs": 5.33572,
+        "skyline": {
+          "state": "off",
+          "count": 0,
+          "decodeMs": 0,
+          "offset": null
+        },
+        "calls": 86,
+        "triangles": 69920,
+        "points": 560,
+        "lines": 64,
+        "fps": 112.87445115815423,
+        "geometries": 32,
+        "textures": 22,
+        "inversionAngle": 0,
+        "mirrorSky": {
+          "seed": null,
+          "triangles": 0,
+          "cameraOffset": 0,
+          "ground": null
+        }
+      },
+      "mode": "running",
+      "shieldImpacts": 0,
+      "position": {
+        "x": 68,
+        "y": 98,
+        "z": 60.9500000000002
+      },
+      "runTime": 65.00833333333114
+    },
+    "files": {
+      "cadence-after.json": "cb2e628f31d2267febb56bc699ecf58f4f537c23d72ff46822eee51df2a2b565",
+      "cadence-before.json": "dc148935a9e536369d640b1c160f4d25af4710a0a5e7c05094646c8ace8ec723",
+      "cpuprofile.json.gz": "3136567580bb2c5167aae342c33582a6ee972a806e0b181f6d1903307165f4c7",
+      "district-overview.png": "b075e67b9dd5a386122c4466bce877bafba30cdf1596cca25ec0e7d09409bd3f",
+      "flight.png": "338c828e55e4643344ae9e1969e345299b6c8aace23b9a052d40d620673fb590",
+      "identity.json": "3e1bf82e783dc7cb2b221c80d091aedc7ffbfdca78f0a1c90268215fac3c2019",
+      "profile-fixed-step.json": "cd68aba66fc25eaffa34e65571a9a36010850a8fba3aa64155e28c2fe916ab50",
+      "profile-setup/setup.json": "879f79759634006a02abe215892034725abaaeb44d43bd459b18d0792185f0e4",
+      "result.json.gz": "166c9c29b07412e499a007f8b9c6071f43b5d747af8fbb890cbe259b046bcef9",
+      "samples.json.gz": "08b31a01987b1415cc1f207bf412ced1e72f47462cdc3c3632a4be985a797afc",
+      "setup.json": "879f79759634006a02abe215892034725abaaeb44d43bd459b18d0792185f0e4"
+    }
+  },
+  {
+    "status": "MEASURED",
+    "sha": "eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+    "seconds": 60,
+    "query": "district=vertical-core&visual=mesh",
+    "error": null,
+    "performance": {
+      "frames": 6852,
+      "meanFps": 115.10027599205112,
+      "p50Ms": 8.69999999999709,
+      "p95Ms": 9.200000000004366,
+      "p99Ms": 9.69999999999709
+    },
+    "lifecycle": null,
+    "admission": {
+      "elapsedSinceNavigationMs": 1324.9000000059605,
+      "fetchedAssets": [
+        {
+          "path": "/worlds/metropolis/manifest.json",
+          "durationMs": 2.6000000089406967,
+          "transferBytes": 7571
+        },
+        {
+          "path": "/worlds/metropolis/assets/154e8eb87ce71bc94f09a24d9222bfa5f879cb6612425653ed2373b284f550e8.glb",
+          "durationMs": 20.400000005960464,
+          "transferBytes": 2338004
+        },
+        {
+          "path": "/worlds/metropolis/assets/1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5.glb",
+          "durationMs": 4.700000002980232,
+          "transferBytes": 177924
+        },
+        {
+          "path": "/worlds/metropolis/assets/e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7.json",
+          "durationMs": 2.2999999970197678,
+          "transferBytes": 12825
+        },
+        {
+          "path": "/worlds/metropolis/assets/ce07c198ce264aa74da625ec2bcf12bf30770ef120d6c10156ac344fdcca3ea1.json",
+          "durationMs": 2,
+          "transferBytes": 939
+        },
+        {
+          "path": "/worlds/metropolis/assets/4c09df066b5dfe2138d15137cc910cdc0d5cedafb1fcc85f1050964e00f6df51.json",
+          "durationMs": 1.7000000029802322,
+          "transferBytes": 1015
+        }
+      ]
+    },
+    "memoryBefore": {
+      "capturedUtc": "2026-12-12T07:30:15.094009+00:00",
+      "gpuPid": 7668,
+      "workingSets": {
+        "240": 130990080,
+        "5708": 209670144,
+        "6676": 77778944,
+        "7668": 1196523520,
+        "15252": 28483584,
+        "17848": 46874624,
+        "25360": 24010752
+      },
+      "summedWorkingSetBytes": 1714331648,
+      "gpuProcessDedicatedBytes": 256614400,
+      "gpuProcessSharedBytes": 953909248,
+      "browserProcessCount": 7,
+      "gpuCounterInstances": 1,
+      "gpuInstances": {
+        "gpuProcessDedicatedBytes": {
+          "pid_7668_luid_0x00000000_0x0000F955_phys_0": 256614400
+        },
+        "gpuProcessSharedBytes": {
+          "pid_7668_luid_0x00000000_0x0000F955_phys_0": 953909248
+        }
+      },
+      "errors": [],
+      "elapsedMs": 289.8
+    },
+    "memoryAfter": {
+      "capturedUtc": "2026-12-12T07:31:23.611856+00:00",
+      "gpuPid": 7668,
+      "workingSets": {
+        "240": 143630336,
+        "5708": 204873728,
+        "7668": 831086592,
+        "15252": 32350208,
+        "17848": 46690304,
+        "25360": 24166400
+      },
+      "summedWorkingSetBytes": 1282797568,
+      "gpuProcessDedicatedBytes": 214999040,
+      "gpuProcessSharedBytes": 478404608,
+      "browserProcessCount": 6,
+      "gpuCounterInstances": 1,
+      "gpuInstances": {
+        "gpuProcessDedicatedBytes": {
+          "pid_7668_luid_0x00000000_0x0000F955_phys_0": 214999040
+        },
+        "gpuProcessSharedBytes": {
+          "pid_7668_luid_0x00000000_0x0000F955_phys_0": 478404608
+        }
+      },
+      "errors": [],
+      "elapsedMs": 282.7
+    },
+    "consoleErrors": [],
+    "externalRequests": [],
+    "webview2": "158.0.4370.61",
+    "binarySha256": "33fe8e0dbe408a2473e5b2d3258beeaeba52aceb9130cf546c9f98a5e1882f04",
+    "launch": null,
+    "case": "final-focus-native-mesh",
+    "identity": {
+      "build": {
+        "version": "0.13.0",
+        "sourceCommit": "eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+        "sourceCommitTime": "2026-12-12T15:14:25+08:00",
+        "dirty": false,
+        "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+        "toolchain": {
+          "node": "v24.23.0",
+          "platform": "win32",
+          "architecture": "x64"
+        }
+      },
+      "entry": "assets/index-DcXnUcLw.js",
+      "entrySha256": "97d9055f0f957ddb52357a89a10e57b6bcd41bbe6d92270664dab3f92ca68e2a",
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    "start": {
+      "seed": 11,
+      "worldFingerprint": 227248598,
+      "world": {
+        "chunks": 0,
+        "buildings": 0,
+        "bridges": 0,
+        "islands": 0,
+        "collisionTriangles": 9772,
+        "renderTriangles": 31316
+      },
+      "render": {
+        "gpuMs": 5.42936,
+        "skyline": {
+          "state": "off",
+          "count": 0,
+          "decodeMs": 0,
+          "offset": null
+        },
+        "calls": 86,
+        "triangles": 69920,
+        "points": 560,
+        "lines": 64,
+        "fps": 106.98187575808025,
+        "geometries": 32,
+        "textures": 22,
+        "inversionAngle": 0,
+        "mirrorSky": {
+          "seed": null,
+          "triangles": 0,
+          "cameraOffset": 0,
+          "ground": null
+        }
+      },
+      "mode": "running",
+      "shieldImpacts": 0,
+      "position": {
+        "x": 0,
+        "y": 54,
+        "z": 81.89999999999844
+      },
+      "runTime": 2.016666666666662
+    },
+    "end": {
+      "seed": 11,
+      "worldFingerprint": 227248598,
+      "world": {
+        "chunks": 0,
+        "buildings": 0,
+        "bridges": 0,
+        "islands": 0,
+        "collisionTriangles": 9772,
+        "renderTriangles": 31316
+      },
+      "render": {
+        "gpuMs": 5.5478,
+        "skyline": {
+          "state": "off",
+          "count": 0,
+          "decodeMs": 0,
+          "offset": null
+        },
+        "calls": 86,
+        "triangles": 69920,
+        "points": 560,
+        "lines": 64,
+        "fps": 104.89217628538775,
+        "geometries": 32,
+        "textures": 22,
+        "inversionAngle": 0,
+        "mirrorSky": {
+          "seed": null,
+          "triangles": 0,
+          "cameraOffset": 0,
+          "ground": null
+        }
+      },
+      "mode": "running",
+      "shieldImpacts": 0,
+      "position": {
+        "x": 68,
+        "y": 98,
+        "z": 58.75000000000021
+      },
+      "runTime": 65.01666666666448
+    },
+    "files": {
+      "district-overview.png": "114b40ddff596319e4a7143db36f35b46989ed5a82a89bdc0e976f0448568ef4",
+      "flight.png": "e94dbb61e162fa824e44e4e41cdd79c7ff00eb8d2d8171c9bdc7d2434f76db5b",
+      "identity.json": "5782b1ca4ec2b73dc74270ca27311dbe5c9d5cd46a804f8857f6bd0af098c136",
+      "result.json.gz": "fe76c4828b94e4ddf16493a06bbfb7339f6483a7c17313fdb78e451503def966",
+      "samples.json.gz": "f4bddb3a0ea8af35335e7f12bcb192e155e203d6d2ea97e73c9d7f06bb885241",
+      "setup.json": "cb791aaad00cf17209429bbd8cc9b21e29d9ebb36a8f720103a9985944c38a54"
+    }
+  },
+  {
+    "status": "MEASURED",
+    "sha": "eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+    "seconds": 60,
+    "query": "district=vertical-core&visual=hybrid",
+    "error": null,
+    "performance": {
+      "frames": 6507,
+      "meanFps": 109.35987415295253,
+      "p50Ms": 8.399999999997817,
+      "p95Ms": 12.700000000000728,
+      "p99Ms": 16.700000000000728
+    },
+    "lifecycle": null,
+    "admission": {
+      "elapsedSinceNavigationMs": 1624.9000000059605,
+      "fetchedAssets": [
+        {
+          "path": "/worlds/metropolis/manifest.json",
+          "durationMs": 2.6000000089406967,
+          "transferBytes": 7571
+        },
+        {
+          "path": "/worlds/metropolis/assets/154e8eb87ce71bc94f09a24d9222bfa5f879cb6612425653ed2373b284f550e8.glb",
+          "durationMs": 17.5,
+          "transferBytes": 2338004
+        },
+        {
+          "path": "/worlds/metropolis/assets/1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5.glb",
+          "durationMs": 4.0999999940395355,
+          "transferBytes": 177924
+        },
+        {
+          "path": "/worlds/metropolis/assets/e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7.json",
+          "durationMs": 2.2000000029802322,
+          "transferBytes": 12825
+        },
+        {
+          "path": "/worlds/metropolis/assets/ce07c198ce264aa74da625ec2bcf12bf30770ef120d6c10156ac344fdcca3ea1.json",
+          "durationMs": 1.7000000029802322,
+          "transferBytes": 939
+        },
+        {
+          "path": "/worlds/metropolis/assets/4c09df066b5dfe2138d15137cc910cdc0d5cedafb1fcc85f1050964e00f6df51.json",
+          "durationMs": 1.7000000029802322,
+          "transferBytes": 1015
+        },
+        {
+          "path": "/worlds/metropolis/assets/63f6e194d020351b3048ab56c865221a63fdfb87f41fc4ce344f1a9ed11b6a64.splat",
+          "durationMs": 80.20000000298023,
+          "transferBytes": 225260
+        }
+      ]
+    },
+    "memoryBefore": {
+      "capturedUtc": "2026-12-12T07:31:29.175851+00:00",
+      "gpuPid": 1196,
+      "workingSets": {
+        "1196": 1154859008,
+        "5436": 131072000,
+        "14640": 28471296,
+        "17824": 77815808,
+        "21676": 233820160,
+        "26328": 24018944,
+        "27524": 46870528
+      },
+      "summedWorkingSetBytes": 1696927744,
+      "gpuProcessDedicatedBytes": 243671040,
+      "gpuProcessSharedBytes": 958431232,
+      "browserProcessCount": 7,
+      "gpuCounterInstances": 1,
+      "gpuInstances": {
+        "gpuProcessDedicatedBytes": {
+          "pid_1196_luid_0x00000000_0x0000F955_phys_0": 243671040
+        },
+        "gpuProcessSharedBytes": {
+          "pid_1196_luid_0x00000000_0x0000F955_phys_0": 958431232
+        }
+      },
+      "errors": [],
+      "elapsedMs": 280.8
+    },
+    "memoryAfter": {
+      "capturedUtc": "2026-12-12T07:32:37.715469+00:00",
+      "gpuPid": 1196,
+      "workingSets": {
+        "1196": 797110272,
+        "5436": 144519168,
+        "14640": 32362496,
+        "21676": 216817664,
+        "26328": 24178688,
+        "27524": 46669824
+      },
+      "summedWorkingSetBytes": 1261658112,
+      "gpuProcessDedicatedBytes": 281894912,
+      "gpuProcessSharedBytes": 449552384,
+      "browserProcessCount": 6,
+      "gpuCounterInstances": 1,
+      "gpuInstances": {
+        "gpuProcessDedicatedBytes": {
+          "pid_1196_luid_0x00000000_0x0000F955_phys_0": 281894912
+        },
+        "gpuProcessSharedBytes": {
+          "pid_1196_luid_0x00000000_0x0000F955_phys_0": 449552384
+        }
+      },
+      "errors": [],
+      "elapsedMs": 300.9
+    },
+    "consoleErrors": [],
+    "externalRequests": [],
+    "webview2": "158.0.4370.61",
+    "binarySha256": "33fe8e0dbe408a2473e5b2d3258beeaeba52aceb9130cf546c9f98a5e1882f04",
+    "launch": null,
+    "case": "final-focus-native-hybrid",
+    "identity": {
+      "build": {
+        "version": "0.13.0",
+        "sourceCommit": "eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+        "sourceCommitTime": "2026-12-12T15:14:25+08:00",
+        "dirty": false,
+        "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+        "toolchain": {
+          "node": "v24.23.0",
+          "platform": "win32",
+          "architecture": "x64"
+        }
+      },
+      "entry": "assets/index-DcXnUcLw.js",
+      "entrySha256": "97d9055f0f957ddb52357a89a10e57b6bcd41bbe6d92270664dab3f92ca68e2a",
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    "start": {
+      "seed": 11,
+      "worldFingerprint": 227248598,
+      "world": {
+        "chunks": 0,
+        "buildings": 0,
+        "bridges": 0,
+        "islands": 0,
+        "collisionTriangles": 9772,
+        "renderTriangles": 31316
+      },
+      "render": {
+        "gpuMs": 5.53048,
+        "skyline": {
+          "state": "visible",
+          "count": 7030,
+          "decodeMs": 37.099999994039536,
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "calls": 88,
+        "triangles": 83981,
+        "points": 560,
+        "lines": 64,
+        "fps": 106.85734305956088,
+        "geometries": 33,
+        "textures": 31,
+        "inversionAngle": 0,
+        "mirrorSky": {
+          "seed": null,
+          "triangles": 0,
+          "cameraOffset": 0,
+          "ground": null
+        }
+      },
+      "mode": "running",
+      "shieldImpacts": 0,
+      "position": {
+        "x": 0,
+        "y": 54,
+        "z": 81.89999999999844
+      },
+      "runTime": 2.016666666666662
+    },
+    "end": {
+      "seed": 11,
+      "worldFingerprint": 227248598,
+      "world": {
+        "chunks": 0,
+        "buildings": 0,
+        "bridges": 0,
+        "islands": 0,
+        "collisionTriangles": 9772,
+        "renderTriangles": 31316
+      },
+      "render": {
+        "gpuMs": 5.44224,
+        "skyline": {
+          "state": "visible",
+          "count": 7030,
+          "decodeMs": 37.099999994039536,
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "calls": 88,
+        "triangles": 83981,
+        "points": 560,
+        "lines": 64,
+        "fps": 109.09855196676152,
+        "geometries": 33,
+        "textures": 31,
+        "inversionAngle": 0,
+        "mirrorSky": {
+          "seed": null,
+          "triangles": 0,
+          "cameraOffset": 0,
+          "ground": null
+        }
+      },
+      "mode": "running",
+      "shieldImpacts": 0,
+      "position": {
+        "x": 68,
+        "y": 98,
+        "z": 62.050000000000196
+      },
+      "runTime": 64.93333333333108
+    },
+    "files": {
+      "district-overview.png": "051a2c2b74d6f05b570ffa91220f214d2dcf24d14b21b502d362ef6e42834ea1",
+      "flight.png": "7afecbb1cf2f9b15f249265dce4f096c536d60943cda99f87fda341581fff352",
+      "identity.json": "5782b1ca4ec2b73dc74270ca27311dbe5c9d5cd46a804f8857f6bd0af098c136",
+      "result.json.gz": "eec4a5c9bc859c1eeb0f67fc628cf09147672684381431ae7a75b361cea1926f",
+      "samples.json.gz": "b431f6d16d9b0466f392e53ab0cbdc6c5c976e502a7cebb41da9668c1236e51c",
+      "setup.json": "cb791aaad00cf17209429bbd8cc9b21e29d9ebb36a8f720103a9985944c38a54"
+    }
   }
 ]

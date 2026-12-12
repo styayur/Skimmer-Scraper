@@ -78,7 +78,7 @@ async function main() {
   assert(values.cdp && values.url && values.out,'Supply --cdp, --url (exact page origin) and --out');
   const endpoint = new URL(values.cdp);
   assert(['127.0.0.1','[::1]','localhost'].includes(endpoint.hostname),'Use the local device CDP endpoint');
-  const playwrightCheckout = process.env.SKIMMER_PLAYWRIGHT_REPO ?? 'D:/data/codex/worktrees/metropolis/Skimmer-Scraper';
+  const playwrightCheckout = process.env.SKIMMER_PLAYWRIGHT_REPO ?? checkout;
   const require = createRequire(path.resolve(playwrightCheckout,'package.json'));
   const {chromium} = require('@playwright/test');
   const browser = await chromium.connectOverCDP(values.cdp);
