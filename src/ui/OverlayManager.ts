@@ -68,6 +68,9 @@ export class OverlayManager {
   private hideActive(suspend = false): void {
     const panel = this.panel;
     if (!panel) return;
+    // Space can activate a hidden button until the browser's next focus update.
+    const focused = document.activeElement;
+    if (focused instanceof HTMLElement && panel.contains(focused)) focused.blur();
     panel.hidden = true;
     panel.dispatchEvent(new Event(suspend ? 'skimmer:suspend' : 'skimmer:close'));
   }
