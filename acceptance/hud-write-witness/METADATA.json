@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "kind": "EVIDENCE_MIGRATION",
+  "phase": "B2-B",
+  "migrated_at": "2026-12-11",
+  "origin": {
+    "repository": "styayur/Skimmer-Scraper",
+    "branch": "codex/kinetic-hud-evidence",
+    "tip_sha": "0e33fa33d42340b33ffd24c45bebd1c82c28a9fd",
+    "commits": [
+      {
+        "sha": "b1582db7a1b1f88ec48435e0c3edf3b904cbda03",
+        "at": "2026-11-28T18:40:41+08:00",
+        "subject": "Avoid rewriting unchanged flight HUD text and accessibility state",
+        "migrated_as_product": "no",
+        "reason": "patch-equivalent already in main (git cherry '-')"
+      },
+      {
+        "sha": "7ea0f2887c1204a58666b71cd48070b67f878ea5",
+        "at": "2026-11-28T18:43:45+08:00",
+        "subject": "Observe repeated HUD writes on the two pinned product builds",
+        "migrated_as_product": "evidence"
+      },
+      {
+        "sha": "d39a41c5122d419156fdccd3c81a1bba64917d09",
+        "at": "2026-11-28T18:45:45+08:00",
+        "subject": "Stage the two performance changes together for hardware measurement",
+        "migrated_as_product": "evidence"
+      },
+      {
+        "sha": "0e33fa33d42340b33ffd24c45bebd1c82c28a9fd",
+        "at": "2026-11-28T18:47:09+08:00",
+        "subject": "Archive the paired 48-frame HUD mutation receipts",
+        "migrated_as_product": "evidence"
+      }
+    ]
+  },
+  "scope": "evidence assets and indexes only; no product source changes",
+  "pinned_builds": {
+    "before": "ac943acd6a2c6d21431aa138327bc3e64ed8552f",
+    "after": "b1582db7a1b1f88ec48435e0c3edf3b904cbda03",
+    "version": "0.11.0"
+  },
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "architecture": "x64",
+    "browser": "159.0.8154.6",
+    "software_rendering": true
+  },
+  "experiment_records": {
+    "frames": 48,
+    "builds_measured": 2,
+    "hosted_run": "https://github.com/styayur/Skimmer-Scraper/actions/runs/46136543249",
+    "hosted_artifact": {
+      "id": 15259982337,
+      "name": "flight-hud-write-observations",
+      "size_in_bytes": 1179,
+      "digest": "sha256:0d76675af1385dbb55c77727cd047b57e87db69bfdcb0ac0142307628ff4e15e"
+    }
+  },
+  "acceptance_conclusion": "Paired 48-frame DOM-mutation receipts for the two pinned builds (ac943ac before, b1582db after) plus hosted artifact; measures UI write counts under software rendering. Product change itself is patch-equivalent in main; only receipts are retained here.",
+  "tooling": {
+    "note": "Original workflow files archived verbatim; their push triggers on the retired branch are not activated under acceptance/",
+    "files": [
+      "acceptance/hud-write-witness/tooling/observe-flight-hud.yml",
+      "acceptance/hud-write-witness/tooling/prepare-kinetic-perf-probe.yml"
+    ]
+  },
+  "public_references_on_main": {
+    "searched": [
+      "repo tree",
+      "issues/PRs (search API)",
+      "release bodies"
+    ],
+    "found": 0
+  },
+  "restore": {
+    "b2a_bundle": "E:/GitHub/_consolidation/backups/phase_b2/Skimmer-Scraper-b2a-all-heads.bundle",
+    "secondary_bundle": "D:/portfolio-consolidation-backup/phase_b2b/Skimmer-Scraper/codex_kinetic-hud-evidence.bundle",
+    "procedure": [
+      "git bundle verify <bundle> (inside any repository)",
+      "git clone <bundle> restore && git -C restore checkout codex/kinetic-hud-evidence"
+    ]
+  },
+  "files": [
+    {
+      "original_path": "acceptance/hud-write-witness/observe.mjs",
+      "migrated_path": "acceptance/hud-write-witness/observe.mjs",
+      "git_blob_sha1": "214b4c23ca6fdd7d7b9263c87e22b9f88fc7193f",
+      "sha256": "835aefcb4f78b185cd1db4a2565e62405a249aa5a32fabb40f0b15ba2f59ee18",
+      "size": 4883
+    },
+    {
+      "original_path": "acceptance/hud-write-witness/results/before.json",
+      "migrated_path": "acceptance/hud-write-witness/results/before.json",
+      "git_blob_sha1": "43491ad9f2403ce5d856ae98230f07c3a292871a",
+      "sha256": "1e3419d06b11c9e74cd0dcde33ae1705b1e8214953cdfead4e47ca5436a11402",
+      "size": 1093
+    },
+    {
+      "original_path": "acceptance/hud-write-witness/results/after.json",
+      "migrated_path": "acceptance/hud-write-witness/results/after.json",
+      "git_blob_sha1": "8d581a07af581ded594fc8be998a0a13ee44d14f",
+      "sha256": "88993f9476907683e9d312adc371ab9ec2fd6c887fa535445e5f0034af518172",
+      "size": 1094
+    },
+    {
+      "original_path": "acceptance/hud-write-witness/results/hosted.json",
+      "migrated_path": "acceptance/hud-write-witness/results/hosted.json",
+      "git_blob_sha1": "c21915115a84a50940c1f1ae9a4c9cfe1a8eeda9",
+      "sha256": "dbd1eaf8a1e59c49e0cd68644ebb786e3f39c4e1403aeb2424985aa1bca97b0c",
+      "size": 544
+    },
+    {
+      "original_path": ".github/workflows/observe-flight-hud.yml",
+      "migrated_path": "acceptance/hud-write-witness/tooling/observe-flight-hud.yml",
+      "git_blob_sha1": "403e05a0e873db8ef8293c0ecc1ddc26baff08fd",
+      "sha256": "659bcca7e6bd96ef200169eb0673ce1346875ad9822e8fe6b5052fcf25a2dcfb",
+      "size": 1634
+    },
+    {
+      "original_path": ".github/workflows/prepare-kinetic-perf-probe.yml",
+      "migrated_path": "acceptance/hud-write-witness/tooling/prepare-kinetic-perf-probe.yml",
+      "git_blob_sha1": "6675cec51e62d44c885d07c1cb72904003bddc38",
+      "sha256": "c350a1664de97283c2ad297cccfc1945f3daf1d5435a502f9b08a807330b92d7",
+      "size": 1080
+    }
+  ]
+}
