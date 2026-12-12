@@ -18,8 +18,9 @@ def collect(source, target, names):
         dest = target / name
         dest.mkdir(parents=True, exist_ok=True)
         report = json.loads((folder / "result.json").read_text(encoding="utf-8-sig"))
-        row = {k: report.get(k) for k in ("status", "sha", "seconds","query","error","performance","lifecycle",
-                                          "admission","memoryBefore","memoryAfter","consoleErrors","externalRequests")}
+        row = {k: report.get(k) for k in ("status", "sha", "seconds", "query", "error", "performance", "lifecycle",
+                                          "admission", "memoryBefore", "memoryAfter", "consoleErrors",
+                                          "externalRequests", "webview2", "binarySha256")}
         row["case"] = name
         row["identity"] = report.get("identity")
         for when in ("start","end"):

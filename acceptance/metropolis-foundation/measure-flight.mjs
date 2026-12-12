@@ -220,7 +220,8 @@ try {
         assert.equal(row.fingerprint,report.start.worldFingerprint);
         assert.equal(row.collisionTriangles,report.start.world.collisionTriangles);
         assert.equal(row.skyline.count > 0,enabled);
-        lifecycle.push({cycle:i+1,enabled,...row});
+        const sampleMemory = !enabled && [2,Math.ceil(cycles/2),cycles].includes(i+1);
+        lifecycle.push({cycle:i+1,enabled,...row,...(sampleMemory ? {processMemory:await memory()} : {})});
       }
     }
     await page.locator('#local-world-builtin').click();
