@@ -18,6 +18,10 @@ The existing Jielliuq 0.5.0 package handles its verified finite-static world. A 
 
 ## Open work on main
 
+The Phase 1 package contains every physical surface of one finite district. The host can query the known-empty exterior while all collision triangles remain resident. Failure to decode the complete physical file blocks admission. Disposal revokes coverage. A trajectory must own a valid lease before the host accepts its step.
+
+The skyline is a distant backdrop. With the camera inside the physical district bounds it uses the original world transform exactly. Outside those bounds its effective observation point approaches a 32-metre margin per axis, continuously in both directions. Each Gaussian must remain at least 128 m beyond that envelope, accounting for a three-standard-deviation extent. Camera position is sampled for this visual effect alone. Meshes, collision, spawn, motion, input and save identity retain the authored coordinates in the exterior as well.
+
 | Work | Class | Acceptance still required |
 | --- | --- | --- |
 | [#70](https://github.com/styayur/Skimmer-Scraper/issues/70) | World Generation / Performance | Connected seeded layouts and long-life retirement, collision, resource and platform evidence |
