@@ -55,6 +55,10 @@ export async function importDistrict(url: URL, expectedManifest: string, epoch: 
     owned.push(...solids.scenes);
     if (solids.animations.length) throw Error('Animated collision is unsupported');
     scene = analyzeWorldScene(solids.scene, options, undefined, undefined, true);
+    const min = scene.bounds.min.toArray(), max = scene.bounds.max.toArray();
+    if (min.some((n,i) => Math.abs(n-collision.bounds.min[i]) > 0.0001) ||
+      max.some((n,i) => Math.abs(n-collision.bounds.max[i]) > 0.0001))
+      throw Error('Decoded collision bounds differ from the declared finite geometry');
     const surfaces = new Set(scene.surfaceSpans!.SURFACE.map(span => span.id));
     scene.routeHints = [];
     for (const route of routes) {

@@ -3,6 +3,7 @@ import { ChunkedWorldAdapter as PackageAdapter } from 'jielliuq/three';
 import { ChunkedWorldAdapter as ApertureAdapter } from 'jielliuq-aperture/three';
 import { ChunkedWorldAdapter as ContinuityAdapter } from 'jielliuq-continuity/three';
 import type { SurfaceLease } from 'jielliuq-continuity';
+import type { GlideState } from '../../flight/surfaceGlide';
 import { forwardFromAttitude, type Vec3 } from '../../core/math';
 import { ChunkedWorldAdapter } from '../chunkedWorldAdapter';
 import { fingerprintValues, seededRandom } from '../deterministic';
@@ -24,6 +25,7 @@ export class ImportedWorldAdapter implements RenderableWorld, SurfaceProvider {
   public readonly motionCompatibility;
   private readonly adapter: ChunkedWorldAdapter | PackageAdapter | ApertureAdapter | ContinuityAdapter;
   private trajectoryLease?: SurfaceLease;
+  private readonly districtSurfaces?: Set<string>;
   private readonly surfaces = new UnifiedSurfaceQuery({
     queryNearest: (position, range) => this.adapter.queryNearest(position, range),
     queryProximity: (position, range) => this.adapter.queryNearest(position, range, this.surfaceId),
@@ -50,6 +52,7 @@ export class ImportedWorldAdapter implements RenderableWorld, SurfaceProvider {
     const origin = { x: 0, y: 0, z: 0 };
     const physicalId = district?.collision.sha256 ?? manifest.id;
     this.surfaceId = `local-${physicalId}-surface`;
+    if (district) this.districtSurfaces = new Set(scene.surfaceSpans!.SURFACE.map(span => span.id));
     for (const [geometry, id, surfaceSpans] of [
       [scene.surfaces, this.surfaceId, scene.surfaceSpans?.SURFACE],
       [scene.obstacles, `local-${physicalId}-obstacle`, scene.surfaceSpans?.OBSTACLE],
@@ -75,11 +78,25 @@ export class ImportedWorldAdapter implements RenderableWorld, SurfaceProvider {
       () => this.releaseResources(),district.leases.worldEpoch);
   }
 
-  public pinTrajectory(surfaceId?: string): void {
-    if (!this.district || (this.trajectoryLease?.valid() && this.trajectoryLease.identity.surfaceId === surfaceId)) return;
-    const next = surfaceId ? this.district.leases.acquire(this.district.manifest.chunks[0].id, surfaceId) : undefined;
+  /** Hold support throughout capture, contact, reacquisition and the swept handoff. */
+  public retainMotion(state: GlideState): boolean {
+    if (!this.district) return true;
+    if (this.disposed) return false;
+    if (state.phase === 'FLIGHT' || state.phase === 'ARMED') return true;
+    const surface = state.trajectory?.surfaceId ?? state.logicalSurfaceId ?? state.surfaceId;
+    // A release or recovery step can carry forward the previous accepted surface.
+    if (this.trajectoryLease?.valid() && (!surface || this.trajectoryLease.identity.surfaceId === surface)) return true;
+    if (!surface || !this.districtSurfaces?.has(surface)) return false;
+    const next = this.district.leases.acquire(this.district.manifest.chunks[0].id, surface);
+    if (!next) return false;
     this.trajectoryLease?.release();
     this.trajectoryLease = next;
+    return true;
+  }
+
+  public releaseTrajectory(): void {
+    this.trajectoryLease?.release();
+    this.trajectoryLease = undefined;
   }
 
   public setCollisionVisible(visible: boolean): void {
@@ -100,18 +117,29 @@ export class ImportedWorldAdapter implements RenderableWorld, SurfaceProvider {
   public getRenderOrigin(): Vec3 { return { x: 0, y: 0, z: 0 }; }
   public getLocalPosition(position: Vec3): Vec3 { return { ...position }; }
   public isCollisionCovered(position: Vec3): boolean {
+    // A fully installed finite file contains its entire physical world, including
+    // empty exterior space. Retiring its last owner removes that proof of coverage.
     return !this.disposed && Number.isFinite(position.x + position.y + position.z);
   }
   public isCompanionCovered(position: Vec3): boolean { return this.isCollisionCovered(position); }
   public semanticCandidates(position: Vec3) { return this.scene.semantics?.near(position) ?? []; }
   public getAdapterStats() { return this.adapter.getStats(); }
-  public queryNearest(position: Vec3, maxDistance: number) { return this.surfaces.queryNearest(position, maxDistance); }
-  public queryGlide(position: Vec3, range: number) { return this.surfaces.queryGlide(position,range); }
+  public queryNearest(position: Vec3, maxDistance: number) { return this.isGlideVolumeCovered(position,maxDistance) ? this.surfaces.queryNearest(position, maxDistance) : null; }
+  public queryGlide(position: Vec3, range: number) { return this.queryGlideAhead(position, range, 0); }
   public queryGlideAhead(position: Vec3, range: number, seconds: number, includeObstacles = false) {
-    return this.surfaces.queryGlideAhead(position, range, seconds, includeObstacles);
+    if (!this.isGlideVolumeCovered(position,range) || !Number.isFinite(seconds)) return null;
+    const hit = this.surfaces.queryGlideAhead(position, range, seconds, includeObstacles);
+    if (!this.district || !hit) return hit;
+    // The BVH batches several surfaces. Publish the contacted face's stable ID
+    // to both trajectory planners and contact following, including first capture.
+    const id = hit.contact?.logicalSurfaceId;
+    return id && this.districtSurfaces?.has(id) ? {...hit, surfaceId:id} : null;
   }
-  public isGlideVolumeCovered(center: Vec3) { return this.isCollisionCovered(center); }
+  public isGlideVolumeCovered(center: Vec3, radius = 0) {
+    return Number.isFinite(radius) && radius >= 0 && this.isCollisionCovered(center);
+  }
   public glideChordClear(from: Vec3, to: Vec3, radius: number, start: number, end: number) {
+    if (!this.isGlideVolumeCovered(from,radius) || !this.isGlideVolumeCovered(to,radius) || !Number.isFinite(start) || !Number.isFinite(end)) return false;
     if (this.adapter instanceof PackageAdapter || this.adapter instanceof ApertureAdapter || this.adapter instanceof ContinuityAdapter) {
       return !this.adapter.sweepSphere(from, to, radius);
     }
@@ -157,11 +185,12 @@ export class ImportedWorldAdapter implements RenderableWorld, SurfaceProvider {
   public dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
-    this.pinTrajectory();
+    this.releaseTrajectory();
     if (this.district) this.district.leases.reset(this.district.leases.worldEpoch + 1);
     else this.releaseResources();
   }
   private releaseResources(): void {
+    this.disposed = true;
     this.scene.semantics?.dispose();
     this.adapter.dispose();
     const moving = this.surfaces.dynamic.count;

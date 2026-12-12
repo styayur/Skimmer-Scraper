@@ -31,10 +31,16 @@ const kinds = {
   semantic: ['application/json', 'json'], motion: ['application/json', 'json'],
   structure: ['application/json', 'json'], splat: ['application/octet-stream', 'splat'],
 } as const;
-const id = (v: unknown): v is string => typeof v === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$/.test(v);
+const id = (v: unknown): v is string => typeof v === 'string' && /^[a-z][a-z0-9-]{0,63}$/.test(v);
+const exactKeys = (v: unknown, keys: readonly string[]) => !!v && typeof v === 'object' &&
+  Object.keys(v).length === keys.length && keys.every(k => Object.hasOwn(v,k));
+const refinement = (v: {lod:number; geometricError:number}) => Number.isInteger(v.lod) && v.lod >= 0 && v.lod <= 16 &&
+  Number.isFinite(v.geometricError) && v.geometricError >= 0 && v.geometricError <= 12000;
+const contains = (outer: Asset['bounds'], inner: Asset['bounds']) =>
+  outer.min.every((n,i) => n <= inner.min[i]) && outer.max.every((n,i) => n >= inner.max[i]);
 export const point = (v: unknown): v is number[] => Array.isArray(v) && v.length === 3 &&
   v.every(n => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) <= WORLD_IMPORT_LIMITS.dimension);
-const hasBounds = (v: Asset['bounds']) => v && point(v.min) && point(v.max) && v.min.every((n,i) => n <= v.max[i]!);
+const hasBounds = (v: Asset['bounds']) => exactKeys(v,['min','max']) && point(v.min) && point(v.max) && v.min.every((n,i) => n <= v.max[i]!);
 export const sha256 = async (data: ArrayBuffer) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', data)),
   n => n.toString(16).padStart(2,'0')).join('');
 
@@ -42,30 +48,35 @@ export const sha256 = async (data: ArrayBuffer) => Array.from(new Uint8Array(awa
 export function readDistrictManifest(data: ArrayBuffer): DistrictManifest {
   if (data.byteLength > 128 * 1024) throw Error('Manifest exceeds the district budget');
   const m = JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(data));
-  if (m?.format !== 'v2w-hybrid-world' || m.version !== 1 || !id(m.worldId) || !id(m.worldVersion)
+  if (!exactKeys(m,['format','version','worldId','worldVersion','seed','generator','coordinateFrame','spawn','regions','chunks','assets','motion'])
+    || m.format !== 'v2w-hybrid-world' || m.version !== 1 || !id(m.worldId) || typeof m.worldVersion !== 'string' || !/^\d+\.\d+\.\d+$/.test(m.worldVersion)
+    || !exactKeys(m.generator,['name','version']) || !exactKeys(m.coordinateFrame,['units','up','handedness']) || !exactKeys(m.spawn,['position','toward'])
     || !Number.isInteger(m.seed) || m.seed < 0 || m.seed > 0xffffffff || !m.generator?.name || !m.generator.version
     || m.coordinateFrame?.units !== 'meters' || m.coordinateFrame.up !== 'Y' || m.coordinateFrame.handedness !== 'right'
     || !point(m.spawn?.position) || !point(m.spawn.toward)
     || m.spawn.position.every((v: number,i: number) => v === m.spawn.toward[i])
-    || !Array.isArray(m.motion?.required) || !m.motion.required.every(id) || !m.motion.required.length || !id(m.motion.profile))
+    || !exactKeys(m.motion,['required','profile']) || m.motion.profile !== 'stock' ||
+    m.motion.required?.length !== 1 || m.motion.required[0] !== 'static-surface')
     throw Error('Unsupported world frame, spawn or capability request');
   const chunk = m.chunks?.[0], region = m.regions?.[0];
   if (m.chunks?.length !== 1 || m.regions?.length !== 1 || !id(chunk?.id) || !id(region?.id)
     || region.chunks?.length !== 1 || region.chunks[0] !== chunk.id || chunk.regionId !== region.id
-    || !hasBounds(chunk.bounds) || !hasBounds(region.bounds) || !Array.isArray(chunk.assetIds)
+    || !exactKeys(chunk,['id','regionId','bounds','assetIds','lod','geometricError']) || !exactKeys(region,['id','bounds','chunks'])
+    || !hasBounds(chunk.bounds) || !hasBounds(region.bounds) || !contains(region.bounds,chunk.bounds) || !refinement(chunk) || !Array.isArray(chunk.assetIds)
     || !Array.isArray(m.assets) || m.assets.length < 5 || m.assets.length > 6)
     throw Error('Unsupported district hierarchy');
   const ids = new Set<string>(), roles = new Set<Asset['role']>();
   let total = 0;
   for (const a of m.assets) {
     const format = Object.hasOwn(kinds, a.role) && kinds[a.role as Asset['role']];
-    if (!format || !id(a.id) || ids.has(a.id) || roles.has(a.role) || !/^[0-9a-f]{64}$/.test(a.sha256)
+    if (!exactKeys(a,['id','role','uri','sha256','byteLength','mimeType','required','bounds','transform','source','license','dependencies','lod','geometricError'])
+      || !format || !id(a.id) || ids.has(a.id) || roles.has(a.role) || typeof a.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(a.sha256)
       || a.uri !== 'assets/' + a.sha256 + '.' + format[1] || a.mimeType !== format[0]
       || !Number.isSafeInteger(a.byteLength) || a.byteLength <= 0 || a.byteLength > 16777216
       || a.required !== (a.role !== 'splat') || typeof a.license !== 'string' || !a.license.trim() || a.license.length > 128
       || typeof a.source !== 'string' || !a.source.trim() || a.source.length > 512 || !hasBounds(a.bounds)
       || !Array.isArray(a.transform) || a.transform.length !== 16 || !a.transform.every((n: unknown,i: number) => n === (i % 5 === 0 ? 1 : 0))
-      || !Number.isInteger(a.lod) || a.lod < 0 || !Number.isFinite(a.geometricError) || a.geometricError < 0
+      || !refinement(a) || !contains(chunk.bounds,a.bounds)
       || !Array.isArray(a.dependencies) || !a.dependencies.every(id) || new Set(a.dependencies).size !== a.dependencies.length)
       throw Error('Invalid district asset descriptor');
     ids.add(a.id); roles.add(a.role); total += a.byteLength;
