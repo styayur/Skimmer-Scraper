@@ -129,10 +129,15 @@ async function exercise(page, options, report) {
   await page.locator('#local-world-builtin').click();
   await wait(() => window.__SKIMMER_SCRAPER__.snapshot().localWorld === null);
   await sample('destroyed',options.cycles + 1);
+  await page.locator('#world-open').click();
   const previousDraws = await page.evaluate(() => window.__districtDraws.calls);
   await page.locator('#world-catalog-select').selectOption('district:vertical-core');
   await page.locator('#world-catalog-open').click();
   await wait(id => window.__SKIMMER_SCRAPER__.snapshot().localWorld?.manifest.id === id, manifest);
+  await page.locator('#start-button').click();
+  await wait(() => window.__SKIMMER_SCRAPER__.snapshot().mode === 'running');
+  await faceSkyline();
+  await page.keyboard.press('g');
   await waitState('visible');
   await wait(n => window.__districtDraws.calls > n, previousDraws);
   await sample('reentered',options.cycles + 2);
