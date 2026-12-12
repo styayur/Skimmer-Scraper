@@ -2,7 +2,9 @@
 // REQUIRE_PLATEAU=false records a diagnostic baseline. The default requires a plateau.
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
-import {mkdir, writeFile} from 'node:fs/promises';
+import {appendFileSync} from 'node:fs';
+import {mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {parseArgs} from 'node:util';
@@ -72,6 +74,120 @@ export async function sampleMaterials(page, {recoverPrototype} = {}) {
   }
 }
 
+// Index the captured graph from the real root (node 0). A WeakMap's synthetic
+// key/value ephemeron cannot establish reachability on its own. Do not use its
+// explanatory edge, or a weak edge, as a strong owning path.
+function retentionGraph({snapshot:{meta},nodes,edges,strings}) {
+  const nf = Object.fromEntries(meta.node_fields.map((k,i) => [k,i]));
+  const ef = Object.fromEntries(meta.edge_fields.map((k,i) => [k,i]));
+  const nodeTypes = meta.node_types[nf.type], edgeTypes = meta.edge_types[ef.type];
+  const ns = meta.node_fields.length, es = meta.edge_fields.length, count = nodes.length / ns;
+  const start = new Uint32Array(count + 1);
+  const witnesses = [];
+  const kind = n => nodeTypes[nodes[n*ns + nf.type]];
+  const name = n => strings[nodes[n*ns + nf.name]];
+  const edgeType = e => edgeTypes[edges[e + ef.type]];
+  const edgeName = e => ['element','hidden'].includes(edgeType(e)) ? String(edges[e + ef.name_or_index]) : strings[edges[e + ef.name_or_index]];
+  const target = e => edges[e + ef.to_node] / ns;
+  const strong = e => edgeType(e) !== 'weak' && !(edgeType(e) === 'internal' && /part of key.*value pair in WeakMap/i.test(edgeName(e)));
+  for (let n=0; n<count; n++) {
+    start[n+1] = start[n] + es*nodes[n*ns + nf.edge_count];
+    if (kind(n) !== 'object') continue;
+    let rawFlag=false, rawType=false, shader=false;
+    for (let e=start[n]; e<start[n+1]; e+=es) {
+      if (edgeType(e) !== 'property') continue;
+      const p = edgeName(e);
+      if (p === 'isRawShaderMaterial') rawFlag=true;
+      if (p === 'type' && name(target(e)) === 'RawShaderMaterial') rawType=true;
+      if (p === 'fragmentShader') shader=true;
+    }
+    if (rawFlag && rawType && shader) witnesses.push({node:n,id:String(nodes[n*ns+nf.id])});
+  }
+  const parents = new Int32Array(count).fill(-1), via = new Uint32Array(count), queue = new Uint32Array(count);
+  parents[0] = 0;
+  let read=0, write=1;
+  while (read < write) {
+    const n = queue[read++];
+    for (let e=start[n]; e<start[n+1]; e+=es) {
+      const next = target(e);
+      if (parents[next] >= 0 || !strong(e)) continue;
+      parents[next] = n;
+      via[next] = e;
+      queue[write++] = next;
+    }
+  }
+  function describe(n) {
+    const properties = [];
+    let threeType;
+    for (let e=start[n]; e<start[n+1]; e+=es) {
+      if (edgeType(e) !== 'property') continue;
+      const p = edgeName(e);
+      if (p === 'type' && kind(target(e)) === 'string') threeType = name(target(e));
+      if (properties.length < 14) properties.push(p);
+    }
+    return {kind:kind(n),name:name(n).slice(0,100),heapId:nodes[n*ns+nf.id],threeType,properties};
+  }
+  function retainers(chosen) {
+    const owners = new Map(chosen.map(w => [w.node,[]]));
+    for (let n=0; n<count; n++) {
+      for (let e=start[n]; e<start[n+1]; e+=es) {
+        const id = target(e);
+        if (!owners.has(id) || !strong(e) || parents[n] < 0) continue;
+        const route = [];
+        let current = n;
+        while (current > 0 && current !== id) {
+          route.push({node:current,via:via[current]});
+          current = parents[current];
+        }
+        if (current !== 0) continue;
+        route.reverse();
+        const hops = route.map(hop => ({edge:edgeName(hop.via),edgeType:edgeType(hop.via),...describe(hop.node)}));
+        owners.get(id).push({materialEdge:edgeName(e),materialEdgeType:edgeType(e),rootPath:hops});
+      }
+    }
+    return chosen.map(w => ({materialId:w.materialId,heapId:w.id,paths:owners.get(w.node)}));
+  }
+  return {witnesses,retainers};
+}
+
+// Resolve material IDs after the snapshot. No CDP handle to an instance or array
+// exists during collection or graph capture; resolving IDs cannot create graph edges retroactively.
+export async function traceRetainers(page, ids) {
+  const temp = await mkdtemp(path.join(os.tmpdir(),'district-retainers-'));
+  const file = path.join(temp,'snapshot.json');
+  const cdp = await page.context().newCDPSession(page);
+  const writeChunk = ({chunk}) => appendFileSync(file,chunk);
+  const group = 'retainers-' + randomUUID();
+  try {
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await cdp.send('HeapProfiler.enable');
+    await cdp.send('HeapProfiler.collectGarbage');
+    await page.evaluate(() => new Promise(resolve => setTimeout(resolve,0)));
+    await cdp.send('HeapProfiler.collectGarbage');
+    cdp.on('HeapProfiler.addHeapSnapshotChunk',writeChunk);
+    try { await cdp.send('HeapProfiler.takeHeapSnapshot',{reportProgress:false}); }
+    finally { cdp.off('HeapProfiler.addHeapSnapshotChunk',writeChunk); }
+    const graph = retentionGraph(JSON.parse(await readFile(file,'utf8')));
+    const selected = [];
+    for (const candidate of graph.witnesses) {
+      let handle;
+      try {
+        const {result} = await cdp.send('HeapProfiler.getObjectByHeapObjectId',{objectId:candidate.id,objectGroup:group});
+        handle = result.objectId;
+        const reply = await cdp.send('Runtime.callFunctionOn',{objectId:handle,returnByValue:true,
+          functionDeclaration:'function(){return this.isRawShaderMaterial && this.id;}'});
+        if (ids.includes(reply.result.value)) selected.push({...candidate,materialId:reply.result.value});
+      } finally { if (handle) await cdp.send('Runtime.releaseObject',{objectId:handle}); }
+    }
+    const found = graph.retainers(selected);
+    return {scope:'One shortest root route per direct strong owner reachable without traversing the material. Weak and explanatory WeakMap ephemeron edges excluded; absence of such a route is inconclusive.',
+      expiredBeforeSnapshot:ids.filter(id => !selected.some(w => w.materialId === id)),materials:found};
+  } finally {
+    try { await cdp.send('Runtime.releaseObjectGroup',{objectGroup:group}); }
+    finally { try { await cdp.detach(); } finally { await rm(temp,{recursive:true,force:true}); } }
+  }
+}
+
 async function exercise(page, options, report) {
   await page.addInitScript(observeRawPrototype);
   await page.addInitScript(observeSplatDraws);
@@ -128,8 +244,9 @@ async function exercise(page, options, report) {
   await sample('before-destroy',options.cycles + 1);
   await page.locator('#local-world-builtin').click();
   await wait(() => window.__SKIMMER_SCRAPER__.snapshot().localWorld === null);
-  await sample('destroyed',options.cycles + 1);
-  await page.locator('#world-open').click();
+  const destroyed = await sample('destroyed',options.cycles + 1);
+  report.strongRetainersAtDestroy = await traceRetainers(page,destroyed.accumulatorMaterialIds);
+  await page.keyboard.press('g');
   const previousDraws = await page.evaluate(() => window.__districtDraws.calls);
   await page.locator('#world-catalog-select').selectOption('district:vertical-core');
   await page.locator('#world-catalog-open').click();
