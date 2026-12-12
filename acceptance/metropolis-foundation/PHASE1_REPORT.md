@@ -12,6 +12,12 @@
 
 最终 Web 包 `Metropolis-Phase1-Web-b4a8406.zip` 共 7,061,863 字节，SHA-256 为 `019006ea742a5832e05613a1978f5740594893b6f6e65f3b0f7fbae9ed664f6b`。117 个文件与实际运行目录逐字节一致，Manifest 和六个资源与生产端和宿主的 Git 原件相同。游戏中打开世界库，选择 **Kinetic Metropolis · Vertical Core** 并进入自由飞行。Web 包也可解压后在该目录运行 `python -m http.server 8765 --bind 127.0.0.1`，通过下方入口直接进入。 [Hybrid 入口](http://127.0.0.1:8765/?district=vertical-core&visual=hybrid) · [Mesh-only 入口](http://127.0.0.1:8765/?district=vertical-core&visual=mesh)
 
+审查分支随附本次实测的原始 Web ZIP，可跨设备下载后按上述 SHA-256 核对。 [获取离线 Web 包](https://github.com/styayur/Skimmer-Scraper/blob/codex/metropolis-phase1-qualification/acceptance/metropolis-foundation/packages/Metropolis-Phase1-Web-b4a8406.zip)
+
+最终 Windows x64 安装器为 `Skimmer-Scraper_0.13.0_x64-setup.exe`，9,763,175 字节，SHA-256 为 `68f5a62e79a5fd2f4886adb99e2eb2c65845e53c754926e167a6e04b5a06ed60`。CI 实际安装、运行过的客户端 SHA-256 为 `f9abbe7f681bd7d1f888b86801c19bbd5aeb749aabd1a6f3e869afdea3c156af`，完整 Actions 包 SHA-256 为 `2e8ec2e53bc76395d45897d2984647f5890f6e028b8f8c406f5f4b09ca6e2e6c`。安装器与客户端均未签名，版本号沿用开发基线。安装后在世界库选择 Vertical Core。 [最终 Windows 安装包及 WebView2 飞行记录](https://github.com/styayur/Skimmer-Scraper/actions/runs/48939830036)
+
+从该安装器提取并复核相同 EXE 后，在物理 780M 上使用独立资料目录运行 WebView2 158.0.4370.61。60 秒 Mesh-only 为 **102.99 FPS**，p50/p95/p99 为 9.60/10.70/11.40 毫秒；60 秒 Hybrid 为 **106.12 FPS**，8.40/13.90/22.00 毫秒。两次均无未处理页面错误或外部请求，两种画面均绑定到同一份城区。
+
 最终修订清理了 Three r187 对 Spark 计算材质的两条历史引用。直接堆取证把初版的线性增长定位在 Three 的材质缓存；先前修订 `f32e53a` 清除了缓存，但全屏计算通道在两个渲染深度各保留一个对象。候选 `b4a8406` 进一步清除属于该通道、该材质的已退役绘制项。 [三份构建的真实浏览器对照](https://github.com/styayur/Skimmer-Scraper/actions/runs/48939924454)
 
 在物理 780M 的 Chrome 中，最终候选在绘制远景时有 1 个目标计算材质，连续六个关闭检查点均为 0。另做 50 次普通视觉开关，关闭后的几何和纹理均为 32/25；第 2、24、50 次的浏览器工作集为 1,915、1,987、1,801 MiB，GPU 专用内存为 300、235、233 MiB，共享内存为 1,112、1,034、948 MiB。自然空闲 60 秒后工作集回落至 1,298 MiB，无单调增长。换回内置世界时两个 BVH 与场景根子对象均归零。
@@ -23,6 +29,8 @@
 Chrome 159.0.8154.58 的 300 秒 Hybrid 复测得到 **53.86 FPS，p95 22.50 毫秒**（15,884 个间隔）。相同窗口在加载游戏前及退出游戏后，各用八秒仅更新空白页背景，分别为 52.30 和 56.80 FPS。游戏 GPU 计时的中位数为 6.07 毫秒、p95 为 7.82 毫秒；300.25 秒内主线程任务用时 65.96 秒，其中脚本用时 34.80 秒。另一次短时剖析中，373 次固定物理步合计 44.4 毫秒。空白对照本身跨越门槛，当前证据无法把剩余差额归因于某一个游戏子系统。保留显示设置、画质与原门槛，暂停扩大城区。
 
 同机换用项目锁定的 Chromium 159.0.8154.6 真机渲染，再运行 60 秒，得到 53.79 FPS、p95 22.50 毫秒。该窗口的前后空白对照为 51.73、48.33 FPS。两种浏览器均识别 Radeon 780M 和 1920 × 1080 绘制缓冲。设备显示模式为 120 Hz，系统电源方案为平衡。
+
+另从操作系统直接启动已安装的 Chrome 159.0.8154.58，使用全新临时配置目录和回环调试端口，保持 High、DPR 1 和 1920 × 1080。Hybrid 的 60 秒航路为 **93.38 FPS、p95 16.80 毫秒**，前后空白页分别为 115.80、119.40 FPS。首次直接启动的试验在绘制尺寸检查处终止；保持 CDP 的尺寸覆盖会话后，正式样本的画布与视口都通过了 1080p 校验。试验及重试均已归档。
 
 | 同一前台标签页的旧世界对照 | 稳定版 → 最终候选 FPS | 稳定版 → 最终候选 p95，毫秒 | 相对门槛 |
 | --- | ---: | ---: | --- |

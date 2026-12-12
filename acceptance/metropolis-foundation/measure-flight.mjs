@@ -18,6 +18,7 @@ function commandLineOptions() {
   cycles: { type: 'string', default: '0' },
   exe: { type: 'string' }, exeSha: { type: 'string' }, materials: { type: 'boolean' },
   cadence: { type: 'boolean' },
+  plainChrome: { type: 'boolean' },
   chrome: { type: 'string', default: 'C:/Program Files/Google/Chrome/Application/chrome.exe' },
   } }).values;
 }
@@ -37,7 +38,7 @@ export async function measureFlight(values, sharedWindow) {
   const { prepareFlight } = await import(pathToFileURL(path.resolve(repo, 'scripts/qualification/flight.mjs')));
   const exec = promisify(execFile);
   let browser, server, app, origin, context, page, pageErrorHandler, heapProbe;
-  let metricsSession;
+  let metricsSession, displaySession;
   async function cadenceControl() {
     await page.goto('about:blank');
     await page.bringToFront();
@@ -95,6 +96,26 @@ export async function measureFlight(values, sharedWindow) {
       origin = 'http://127.0.0.1:' + server.httpServer.address().port;
       if (sharedWindow) {
         ({ browser, context, page } = sharedWindow);
+      } else if (values.plainChrome) {
+        const profile=await mkdtemp(path.join(os.tmpdir(),'metropolis-chrome-'));
+        app=spawn(path.resolve(values.chrome),[
+          '--user-data-dir='+profile,'--remote-debugging-address=127.0.0.1','--remote-debugging-port=0',
+          '--no-first-run','--no-default-browser-check','--window-size=1920,1080','about:blank',
+        ],{stdio:'ignore'});
+        let port;
+        for(let i=0;i<200 && !port;i++){
+          assert.equal(app.exitCode,null);
+          const portFile=await readFile(path.join(profile,'DevToolsActivePort'),'utf8').catch(()=>'');
+          port=Number(portFile.split('\n')[0]);
+          if(!port) await delay(200);
+        }
+        assert(port>0 && port<=65535);
+        browser=await chromium.connectOverCDP('http://127.0.0.1:'+port);
+        context=browser.contexts()[0];
+        page=context.pages()[0] ?? await context.waitForEvent('page');
+        displaySession=await context.newCDPSession(page);
+        await displaySession.send('Emulation.setDeviceMetricsOverride',{width:1920,height:1080,deviceScaleFactor:1,mobile:false});
+        report.launch='installed Chrome with a fresh profile and loopback debugging';
       } else {
         browser = await chromium.launch({ executablePath: values.chrome, headless: false,
           args: ['--use-angle=d3d11', '--disable-software-rasterizer', '--no-first-run'] });
@@ -341,6 +362,7 @@ export async function measureFlight(values, sharedWindow) {
     console.error(report.error);
   } finally {
     await save('result.json', report);
+    if (displaySession) await displaySession.detach();
     if (sharedWindow) {
       if (pageErrorHandler) page.off('pageerror',pageErrorHandler);
       await page.goto('about:blank');

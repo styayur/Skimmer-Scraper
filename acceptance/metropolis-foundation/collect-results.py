@@ -20,18 +20,19 @@ def collect(source, target, names):
         report = json.loads((folder / "result.json").read_text(encoding="utf-8-sig"))
         row = {k: report.get(k) for k in ("status", "sha", "seconds", "query", "error", "performance", "lifecycle",
                                           "admission", "memoryBefore", "memoryAfter", "consoleErrors",
-                                          "externalRequests", "webview2", "binarySha256")}
+                                          "externalRequests", "webview2", "binarySha256", "launch")}
         row["case"] = name
         row["identity"] = report.get("identity")
         for when in ("start","end"):
             s = report.get(when) or {}
             row[when] = {k:s.get(k) for k in ("seed","worldFingerprint","world","render","mode","shieldImpacts","position","runTime")}
         row["files"] = {}
-        for file in sorted(folder.iterdir()):
+        for file in sorted(folder.rglob("*")):
             if not file.is_file():
                 continue
             data = file.read_bytes()
-            entry = file.name
+            entry = file.relative_to(folder).as_posix()
+            (dest / entry).parent.mkdir(parents=True, exist_ok=True)
             if entry in ("samples.json","result.json","skyline-cycles.json","cpuprofile.json"):
                 entry += ".gz"
                 (dest / entry).write_bytes(gzip.compress(data, mtime=0))

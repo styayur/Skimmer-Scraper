@@ -17,7 +17,7 @@ The solver evidence folder contains qualification.json, replay.json and evidence
 
 ## Play the district offline
 
-Extract the Phase 1 Web ZIP into an empty directory. Start a server bound to loopback and open the district URL in a WebGL2 browser. The game loads its runtime, motion, meshes and splats from the local package.
+Extract the [reviewed offline Web ZIP](packages/Metropolis-Phase1-Web-b4a8406.zip) into an empty directory. Start a server bound to loopback and open the district URL in a WebGL2 browser. The game loads its runtime, motion, meshes and splats from the local package.
 
 ```powershell
 python -m http.server 8765 --bind 127.0.0.1 --directory $ExtractedWeb

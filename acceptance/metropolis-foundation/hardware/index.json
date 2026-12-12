@@ -20,6 +20,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "baseline-780m-01",
     "identity": {
       "build": {
@@ -160,6 +161,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "baseline-780m-02",
     "identity": {
       "build": {
@@ -310,6 +312,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "baseline-dragonspine-01",
     "identity": {
       "build": {
@@ -454,6 +457,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "baseline-worldforge-01",
     "identity": {
       "build": {
@@ -598,6 +602,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "candidate-hybrid-01",
     "identity": {
       "build": {
@@ -810,6 +815,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "candidate-lifecycle-01",
     "identity": {
       "build": {
@@ -965,6 +971,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "candidate-mesh-01",
     "identity": {
       "build": {
@@ -1119,6 +1126,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "candidate-sakura-01",
     "identity": {
       "build": {
@@ -1279,6 +1287,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-candidate-dragonspine",
     "identity": {
       "build": {
@@ -1436,6 +1445,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-candidate-sakura",
     "identity": {
       "build": {
@@ -1589,6 +1599,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-candidate-worldforge",
     "identity": {
       "build": {
@@ -1804,6 +1815,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-district-hybrid",
     "identity": {
       "build": {
@@ -2005,6 +2017,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-district-mesh",
     "identity": {
       "build": {
@@ -2287,6 +2300,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-materials-9d86d1d",
     "identity": {
       "build": {
@@ -2579,6 +2593,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-materials-f32e53a",
     "identity": {
       "build": {
@@ -2871,6 +2886,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-memory-50",
     "identity": {
       "build": {
@@ -3078,6 +3094,7 @@
     "externalRequests": [],
     "webview2": "158.0.4370.61",
     "binarySha256": "f9c409d2efda0888e1fd73a404fbfebea2e55165e79c694c3e2486cb7abe6dfe",
+    "launch": null,
     "case": "final-native-hybrid",
     "identity": {
       "build": {
@@ -3317,6 +3334,7 @@
     "externalRequests": [],
     "webview2": "158.0.4370.61",
     "binarySha256": "f9c409d2efda0888e1fd73a404fbfebea2e55165e79c694c3e2486cb7abe6dfe",
+    "launch": null,
     "case": "final-native-mesh",
     "identity": {
       "build": {
@@ -3441,6 +3459,337 @@
     }
   },
   {
+    "status": "FAILED",
+    "sha": "b4a8406215aeb7ee331589bc241f96620b0374b2",
+    "seconds": 60,
+    "query": "district=vertical-core&visual=hybrid",
+    "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   1442,\n+   822\n-   1920,\n-   1080\n  ]\n\n    at measureFlight (file:///E:/GitHub/Urbanogenesis-Continuity-Metropolis/measure-flight.mjs:164:12)\n    at async file:///E:/GitHub/Urbanogenesis-Continuity-Metropolis/measure-flight.mjs:384:3",
+    "performance": null,
+    "lifecycle": null,
+    "admission": null,
+    "memoryBefore": null,
+    "memoryAfter": null,
+    "consoleErrors": [],
+    "externalRequests": [],
+    "webview2": null,
+    "binarySha256": null,
+    "launch": "installed Chrome with a fresh profile and loopback debugging",
+    "case": "final-quad-chrome-default",
+    "identity": {
+      "build": {
+        "version": "0.13.0",
+        "sourceCommit": "b4a8406215aeb7ee331589bc241f96620b0374b2",
+        "sourceCommitTime": "2026-12-12T14:06:56+08:00",
+        "dirty": false,
+        "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/b4a8406215aeb7ee331589bc241f96620b0374b2",
+        "toolchain": {
+          "node": "v26.14.0",
+          "platform": "win32",
+          "architecture": "x64"
+        }
+      },
+      "entry": "assets/index-DDN3vdEs.js",
+      "entrySha256": "d5a5d21423fc161a09bc24323d61ee90ec8cd4e5b0f4f6c70910ca27bbcbcbe7",
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        1442,
+        822
+      ],
+      "buffer": [
+        2163,
+        1233
+      ],
+      "dpr": 2,
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+    },
+    "start": {
+      "seed": null,
+      "worldFingerprint": null,
+      "world": null,
+      "render": null,
+      "mode": null,
+      "shieldImpacts": null,
+      "position": null,
+      "runTime": null
+    },
+    "end": {
+      "seed": null,
+      "worldFingerprint": null,
+      "world": null,
+      "render": null,
+      "mode": null,
+      "shieldImpacts": null,
+      "position": null,
+      "runTime": null
+    },
+    "files": {
+      "cadence-before.json": "4de533e3be7b3194ca968aa9967af22b3e8463921ac91a023a859fdecb9931b8",
+      "result.json.gz": "babcbb146462c86dd4323e142240fcaeae3e9b0f3b1def202e18ce7e591562a4"
+    }
+  },
+  {
+    "status": "MEASURED",
+    "sha": "b4a8406215aeb7ee331589bc241f96620b0374b2",
+    "seconds": 60,
+    "query": "district=vertical-core&visual=hybrid",
+    "error": null,
+    "performance": {
+      "frames": 5546,
+      "meanFps": 93.37847917336642,
+      "p50Ms": 8.400000000001455,
+      "p95Ms": 16.80000000000291,
+      "p99Ms": 25.099999999998545
+    },
+    "lifecycle": null,
+    "admission": {
+      "elapsedSinceNavigationMs": 2000.9000000059605,
+      "fetchedAssets": [
+        {
+          "path": "/worlds/metropolis/manifest.json",
+          "durationMs": 5.199999995529652,
+          "transferBytes": 1543
+        },
+        {
+          "path": "/worlds/metropolis/assets/154e8eb87ce71bc94f09a24d9222bfa5f879cb6612425653ed2373b284f550e8.glb",
+          "durationMs": 30,
+          "transferBytes": 2338004
+        },
+        {
+          "path": "/worlds/metropolis/assets/1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5.glb",
+          "durationMs": 5.600000001490116,
+          "transferBytes": 177924
+        },
+        {
+          "path": "/worlds/metropolis/assets/e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7.json",
+          "durationMs": 5.100000001490116,
+          "transferBytes": 5482
+        },
+        {
+          "path": "/worlds/metropolis/assets/ce07c198ce264aa74da625ec2bcf12bf30770ef120d6c10156ac344fdcca3ea1.json",
+          "durationMs": 5.299999997019768,
+          "transferBytes": 939
+        },
+        {
+          "path": "/worlds/metropolis/assets/4c09df066b5dfe2138d15137cc910cdc0d5cedafb1fcc85f1050964e00f6df51.json",
+          "durationMs": 5.399999998509884,
+          "transferBytes": 1015
+        },
+        {
+          "path": "/worlds/metropolis/assets/63f6e194d020351b3048ab56c865221a63fdfb87f41fc4ce344f1a9ed11b6a64.splat",
+          "durationMs": 69,
+          "transferBytes": 48863
+        }
+      ]
+    },
+    "memoryBefore": {
+      "capturedUtc": "2026-12-12T06:38:19.088518+00:00",
+      "gpuPid": 14300,
+      "workingSets": {
+        "2704": 37928960,
+        "5116": 20832256,
+        "7720": 43102208,
+        "8160": 18259968,
+        "9684": 162897920,
+        "14300": 1336979456,
+        "16676": 198295552,
+        "16952": 42647552,
+        "20648": 43069440,
+        "24036": 33509376,
+        "24592": 53444608,
+        "24968": 88137728,
+        "27384": 61566976
+      },
+      "summedWorkingSetBytes": 2140672000,
+      "gpuProcessDedicatedBytes": 163196928,
+      "gpuProcessSharedBytes": 1022197760,
+      "browserProcessCount": 13,
+      "gpuCounterInstances": 1,
+      "gpuInstances": {
+        "gpuProcessDedicatedBytes": {
+          "pid_14300_luid_0x00000000_0x0000F955_phys_0": 163196928
+        },
+        "gpuProcessSharedBytes": {
+          "pid_14300_luid_0x00000000_0x0000F955_phys_0": 1022197760
+        }
+      },
+      "errors": [],
+      "elapsedMs": 343.8
+    },
+    "memoryAfter": {
+      "capturedUtc": "2026-12-12T06:39:29.322314+00:00",
+      "gpuPid": 14300,
+      "workingSets": {
+        "2704": 37998592,
+        "5116": 24281088,
+        "7720": 43261952,
+        "8160": 18526208,
+        "9684": 174641152,
+        "14300": 855085056,
+        "16676": 203956224,
+        "16952": 42811392,
+        "20648": 43229184,
+        "24036": 33325056,
+        "24968": 82333696,
+        "27384": 61603840
+      },
+      "summedWorkingSetBytes": 1621053440,
+      "gpuProcessDedicatedBytes": 129134592,
+      "gpuProcessSharedBytes": 571310080,
+      "browserProcessCount": 12,
+      "gpuCounterInstances": 1,
+      "gpuInstances": {
+        "gpuProcessDedicatedBytes": {
+          "pid_14300_luid_0x00000000_0x0000F955_phys_0": 129134592
+        },
+        "gpuProcessSharedBytes": {
+          "pid_14300_luid_0x00000000_0x0000F955_phys_0": 571310080
+        }
+      },
+      "errors": [],
+      "elapsedMs": 309.1
+    },
+    "consoleErrors": [],
+    "externalRequests": [],
+    "webview2": null,
+    "binarySha256": null,
+    "launch": "installed Chrome with a fresh profile and loopback debugging",
+    "case": "final-quad-chrome-default-1080",
+    "identity": {
+      "build": {
+        "version": "0.13.0",
+        "sourceCommit": "b4a8406215aeb7ee331589bc241f96620b0374b2",
+        "sourceCommitTime": "2026-12-12T14:06:56+08:00",
+        "dirty": false,
+        "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/b4a8406215aeb7ee331589bc241f96620b0374b2",
+        "toolchain": {
+          "node": "v26.14.0",
+          "platform": "win32",
+          "architecture": "x64"
+        }
+      },
+      "entry": "assets/index-DDN3vdEs.js",
+      "entrySha256": "d5a5d21423fc161a09bc24323d61ee90ec8cd4e5b0f4f6c70910ca27bbcbcbe7",
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+    },
+    "start": {
+      "seed": 11,
+      "worldFingerprint": 227248598,
+      "world": {
+        "chunks": 0,
+        "buildings": 0,
+        "bridges": 0,
+        "islands": 0,
+        "collisionTriangles": 9772,
+        "renderTriangles": 31316
+      },
+      "render": {
+        "gpuMs": 8.30736,
+        "skyline": {
+          "state": "visible",
+          "count": 7030,
+          "decodeMs": 50.399999998509884,
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "calls": 88,
+        "triangles": 83981,
+        "points": 560,
+        "lines": 64,
+        "fps": 92.60116906424376,
+        "geometries": 33,
+        "textures": 31,
+        "inversionAngle": 0,
+        "mirrorSky": {
+          "seed": null,
+          "triangles": 0,
+          "cameraOffset": 0,
+          "ground": null
+        }
+      },
+      "mode": "running",
+      "shieldImpacts": 0,
+      "position": {
+        "x": 0,
+        "y": 54,
+        "z": 80.24999999999845
+      },
+      "runTime": 2.041666666666662
+    },
+    "end": {
+      "seed": 11,
+      "worldFingerprint": 227248598,
+      "world": {
+        "chunks": 0,
+        "buildings": 0,
+        "bridges": 0,
+        "islands": 0,
+        "collisionTriangles": 9772,
+        "renderTriangles": 31316
+      },
+      "render": {
+        "gpuMs": 8.39092,
+        "skyline": {
+          "state": "visible",
+          "count": 7030,
+          "decodeMs": 50.399999998509884,
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "calls": 88,
+        "triangles": 83981,
+        "points": 560,
+        "lines": 64,
+        "fps": 95.61467506637686,
+        "geometries": 33,
+        "textures": 31,
+        "inversionAngle": 0,
+        "mirrorSky": {
+          "seed": null,
+          "triangles": 0,
+          "cameraOffset": 0,
+          "ground": null
+        }
+      },
+      "mode": "running",
+      "shieldImpacts": 0,
+      "position": {
+        "x": 68,
+        "y": 98,
+        "z": 61.5000000000002
+      },
+      "runTime": 64.93333333333108
+    },
+    "files": {
+      "cadence-after.json": "6321e64c4d3b8573987cbc4908178c0b535d9ee93d575784a531ab5c4c7a6345",
+      "cadence-before.json": "bdc654d71d10ac36725ecfae4891679e1d20b37f37e917cf785a9cdb93dbd646",
+      "cpuprofile.json.gz": "8b484a07a3845a379d0c539307a0a4a632ee13f170bc12836c6f7ac53eda782c",
+      "district-overview.png": "7c369cfdbca84842df44483f1cea39ff168a8d872e2b2ce17f44e4cd29266c71",
+      "flight.png": "77217a0c61d3eb83fbdee146c9c82fa7355fef316b391eedf2b2cdd840a4838d",
+      "identity.json": "9d0e2d54ab24636505f23a7e951d1683b703b315e52d00d2bac88db8fdd3036c",
+      "profile-fixed-step.json": "64f52e33d0d7c07cdcd5e8b5fb2836c2558097e26e2706845f81e8af6a9711c8",
+      "profile-setup/setup.json": "879f79759634006a02abe215892034725abaaeb44d43bd459b18d0792185f0e4",
+      "result.json.gz": "7092e79191ece550263bad1f024c45f2242c4d512cd18aff5f923d7550ad455c",
+      "samples.json.gz": "e695e6746875248d19822b5cb043ac764751c8d9317b0098c17b421237abfb9a",
+      "setup.json": "879f79759634006a02abe215892034725abaaeb44d43bd459b18d0792185f0e4"
+    }
+  },
+  {
     "status": "MEASURED",
     "sha": "b4a8406215aeb7ee331589bc241f96620b0374b2",
     "seconds": 60,
@@ -3558,6 +3907,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quad-chromium-comparison",
     "identity": {
       "build": {
@@ -3688,6 +4038,7 @@
       "flight.png": "e0ddd08f1310c17f111ff44cf71da29cc2f9cd2ae367339eacc22a40f55b8e7d",
       "identity.json": "9d0e2d54ab24636505f23a7e951d1683b703b315e52d00d2bac88db8fdd3036c",
       "profile-fixed-step.json": "6294cd01d889de962638edbe45acbee68a266a6f052bb6b4d425408be94d885c",
+      "profile-setup/setup.json": "879f79759634006a02abe215892034725abaaeb44d43bd459b18d0792185f0e4",
       "result.json.gz": "df78de4dc1c502b917cd58fbda563d01ab88309acaa19d5fa0a91b9a840e3875",
       "samples.json.gz": "d18175e7dcaf439af11f97df53c6b10fff1124f7e1352649f251145b32e8a7f5",
       "setup.json": "879f79759634006a02abe215892034725abaaeb44d43bd459b18d0792185f0e4"
@@ -3811,6 +4162,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quad-endurance",
     "identity": {
       "build": {
@@ -3941,6 +4293,7 @@
       "flight.png": "417be60253d1f9303c9016ca71ef32b0b1afe7e9364c00f50009d2ef638c547a",
       "identity.json": "9d0e2d54ab24636505f23a7e951d1683b703b315e52d00d2bac88db8fdd3036c",
       "profile-fixed-step.json": "97a1899c00b7eb5a220341fe524feea6ea55c3d6e949e9ce6ab683d7ab94b630",
+      "profile-setup/setup.json": "879f79759634006a02abe215892034725abaaeb44d43bd459b18d0792185f0e4",
       "result.json.gz": "b20d51524f873a0f87af18989256014f00a54d697d6e9801f31352cf15c8b01e",
       "samples.json.gz": "18e2c87a83f735a897c37110e9e8da9be7098df2cd2a88e36e98fd1c75fe8f0d",
       "setup.json": "879f79759634006a02abe215892034725abaaeb44d43bd459b18d0792185f0e4"
@@ -4105,6 +4458,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quad-material-probe",
     "identity": {
       "build": {
@@ -4236,6 +4590,483 @@
       "samples.json.gz": "498668648462968859740cdf0cd0a2e6623975a9e5b9fc17076d217bf7dcf72c",
       "setup.json": "879f79759634006a02abe215892034725abaaeb44d43bd459b18d0792185f0e4",
       "skyline-cycles.json.gz": "377a03092ec3454709fb04fe0e316c92a4d56a7c4f372f5deb96dc895028a363"
+    }
+  },
+  {
+    "status": "MEASURED",
+    "sha": "b4a8406215aeb7ee331589bc241f96620b0374b2",
+    "seconds": 60,
+    "query": "district=vertical-core&visual=hybrid",
+    "error": null,
+    "performance": {
+      "frames": 6311,
+      "meanFps": 106.12376677994835,
+      "p50Ms": 8.399999999999636,
+      "p95Ms": 13.900000000001455,
+      "p99Ms": 22
+    },
+    "lifecycle": null,
+    "admission": {
+      "elapsedSinceNavigationMs": 1517,
+      "fetchedAssets": [
+        {
+          "path": "/worlds/metropolis/manifest.json",
+          "durationMs": 2.5999999940395355,
+          "transferBytes": 7571
+        },
+        {
+          "path": "/worlds/metropolis/assets/154e8eb87ce71bc94f09a24d9222bfa5f879cb6612425653ed2373b284f550e8.glb",
+          "durationMs": 18.400000005960464,
+          "transferBytes": 2338004
+        },
+        {
+          "path": "/worlds/metropolis/assets/1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5.glb",
+          "durationMs": 4.200000002980232,
+          "transferBytes": 177924
+        },
+        {
+          "path": "/worlds/metropolis/assets/e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7.json",
+          "durationMs": 2.5999999940395355,
+          "transferBytes": 12825
+        },
+        {
+          "path": "/worlds/metropolis/assets/ce07c198ce264aa74da625ec2bcf12bf30770ef120d6c10156ac344fdcca3ea1.json",
+          "durationMs": 2,
+          "transferBytes": 939
+        },
+        {
+          "path": "/worlds/metropolis/assets/4c09df066b5dfe2138d15137cc910cdc0d5cedafb1fcc85f1050964e00f6df51.json",
+          "durationMs": 2,
+          "transferBytes": 1015
+        },
+        {
+          "path": "/worlds/metropolis/assets/63f6e194d020351b3048ab56c865221a63fdfb87f41fc4ce344f1a9ed11b6a64.splat",
+          "durationMs": 85,
+          "transferBytes": 225260
+        }
+      ]
+    },
+    "memoryBefore": {
+      "capturedUtc": "2026-12-12T06:41:13.801882+00:00",
+      "gpuPid": 10208,
+      "workingSets": {
+        "10208": 1341820928,
+        "13716": 125718528,
+        "20596": 43995136,
+        "24868": 222846976,
+        "25344": 26361856,
+        "27668": 73842688,
+        "28180": 24068096
+      },
+      "summedWorkingSetBytes": 1858654208,
+      "gpuProcessDedicatedBytes": 182321152,
+      "gpuProcessSharedBytes": 1071677440,
+      "browserProcessCount": 7,
+      "gpuCounterInstances": 1,
+      "gpuInstances": {
+        "gpuProcessDedicatedBytes": {
+          "pid_10208_luid_0x00000000_0x0000F955_phys_0": 182321152
+        },
+        "gpuProcessSharedBytes": {
+          "pid_10208_luid_0x00000000_0x0000F955_phys_0": 1071677440
+        }
+      },
+      "errors": [],
+      "elapsedMs": 286
+    },
+    "memoryAfter": {
+      "capturedUtc": "2026-12-12T06:42:22.230214+00:00",
+      "gpuPid": 10208,
+      "workingSets": {
+        "10208": 793800704,
+        "13716": 138694656,
+        "20596": 43757568,
+        "24868": 212008960,
+        "25344": 29995008,
+        "28180": 24227840
+      },
+      "summedWorkingSetBytes": 1242484736,
+      "gpuProcessDedicatedBytes": 180035584,
+      "gpuProcessSharedBytes": 546906112,
+      "browserProcessCount": 6,
+      "gpuCounterInstances": 1,
+      "gpuInstances": {
+        "gpuProcessDedicatedBytes": {
+          "pid_10208_luid_0x00000000_0x0000F955_phys_0": 180035584
+        },
+        "gpuProcessSharedBytes": {
+          "pid_10208_luid_0x00000000_0x0000F955_phys_0": 546906112
+        }
+      },
+      "errors": [],
+      "elapsedMs": 319.6
+    },
+    "consoleErrors": [],
+    "externalRequests": [],
+    "webview2": "158.0.4370.61",
+    "binarySha256": "f9abbe7f681bd7d1f888b86801c19bbd5aeb749aabd1a6f3e869afdea3c156af",
+    "launch": null,
+    "case": "final-quad-native-hybrid",
+    "identity": {
+      "build": {
+        "version": "0.13.0",
+        "sourceCommit": "b4a8406215aeb7ee331589bc241f96620b0374b2",
+        "sourceCommitTime": "2026-12-12T14:06:56+08:00",
+        "dirty": false,
+        "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/b4a8406215aeb7ee331589bc241f96620b0374b2",
+        "toolchain": {
+          "node": "v24.23.0",
+          "platform": "win32",
+          "architecture": "x64"
+        }
+      },
+      "entry": "assets/index-DDN3vdEs.js",
+      "entrySha256": "d5a5d21423fc161a09bc24323d61ee90ec8cd4e5b0f4f6c70910ca27bbcbcbe7",
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    "start": {
+      "seed": 11,
+      "worldFingerprint": 227248598,
+      "world": {
+        "chunks": 0,
+        "buildings": 0,
+        "bridges": 0,
+        "islands": 0,
+        "collisionTriangles": 9772,
+        "renderTriangles": 31316
+      },
+      "render": {
+        "gpuMs": 8.47004,
+        "skyline": {
+          "state": "visible",
+          "count": 7030,
+          "decodeMs": 36.70000000298023,
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "calls": 88,
+        "triangles": 83981,
+        "points": 560,
+        "lines": 64,
+        "fps": 108.94479551312385,
+        "geometries": 33,
+        "textures": 31,
+        "inversionAngle": 0,
+        "mirrorSky": {
+          "seed": null,
+          "triangles": 0,
+          "cameraOffset": 0,
+          "ground": null
+        }
+      },
+      "mode": "running",
+      "shieldImpacts": 0,
+      "position": {
+        "x": 0,
+        "y": 54,
+        "z": 81.89999999999844
+      },
+      "runTime": 2.016666666666662
+    },
+    "end": {
+      "seed": 11,
+      "worldFingerprint": 227248598,
+      "world": {
+        "chunks": 0,
+        "buildings": 0,
+        "bridges": 0,
+        "islands": 0,
+        "collisionTriangles": 9772,
+        "renderTriangles": 31316
+      },
+      "render": {
+        "gpuMs": 5.71896,
+        "skyline": {
+          "state": "visible",
+          "count": 7030,
+          "decodeMs": 36.70000000298023,
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "calls": 88,
+        "triangles": 83981,
+        "points": 560,
+        "lines": 64,
+        "fps": 107.58921374934985,
+        "geometries": 33,
+        "textures": 31,
+        "inversionAngle": 0,
+        "mirrorSky": {
+          "seed": null,
+          "triangles": 0,
+          "cameraOffset": 0,
+          "ground": null
+        }
+      },
+      "mode": "running",
+      "shieldImpacts": 0,
+      "position": {
+        "x": 68,
+        "y": 98,
+        "z": 62.050000000000196
+      },
+      "runTime": 64.90833333333106
+    },
+    "files": {
+      "district-overview.png": "80908b570b80907be9739f5a4e69768d0cde90d97707eeca976b4b61af08d913",
+      "flight.png": "8e32bc228de1638be53450678f6c6014c92b280ab3e59bb4ae98943ed4715684",
+      "identity.json": "d2c61284b43971bb148e066031fed986ba92e74a0c26614e90cd8f39f062c10b",
+      "result.json.gz": "00abe7d709bf98af6fad3628975314f65ddeb4e908708a6fd2792907d9eb6f06",
+      "samples.json.gz": "aeb32c3f050ea66559043202e28fdb8508aa16eb517c846a53bba2565e873819",
+      "setup.json": "cb791aaad00cf17209429bbd8cc9b21e29d9ebb36a8f720103a9985944c38a54"
+    }
+  },
+  {
+    "status": "MEASURED",
+    "sha": "b4a8406215aeb7ee331589bc241f96620b0374b2",
+    "seconds": 60,
+    "query": "district=vertical-core&visual=mesh",
+    "error": null,
+    "performance": {
+      "frames": 6126,
+      "meanFps": 102.9926025554809,
+      "p50Ms": 9.60000000000582,
+      "p95Ms": 10.699999999998909,
+      "p99Ms": 11.400000000001455
+    },
+    "lifecycle": null,
+    "admission": {
+      "elapsedSinceNavigationMs": 1239,
+      "fetchedAssets": [
+        {
+          "path": "/worlds/metropolis/manifest.json",
+          "durationMs": 2.4000000059604645,
+          "transferBytes": 7571
+        },
+        {
+          "path": "/worlds/metropolis/assets/154e8eb87ce71bc94f09a24d9222bfa5f879cb6612425653ed2373b284f550e8.glb",
+          "durationMs": 18.299999997019768,
+          "transferBytes": 2338004
+        },
+        {
+          "path": "/worlds/metropolis/assets/1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5.glb",
+          "durationMs": 4.600000008940697,
+          "transferBytes": 177924
+        },
+        {
+          "path": "/worlds/metropolis/assets/e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7.json",
+          "durationMs": 2.6000000089406967,
+          "transferBytes": 12825
+        },
+        {
+          "path": "/worlds/metropolis/assets/ce07c198ce264aa74da625ec2bcf12bf30770ef120d6c10156ac344fdcca3ea1.json",
+          "durationMs": 2.1000000089406967,
+          "transferBytes": 939
+        },
+        {
+          "path": "/worlds/metropolis/assets/4c09df066b5dfe2138d15137cc910cdc0d5cedafb1fcc85f1050964e00f6df51.json",
+          "durationMs": 1.9000000059604645,
+          "transferBytes": 1015
+        }
+      ]
+    },
+    "memoryBefore": {
+      "capturedUtc": "2026-12-12T06:39:59.796251+00:00",
+      "gpuPid": 7688,
+      "workingSets": {
+        "7688": 1307045888,
+        "16064": 24051712,
+        "16472": 127582208,
+        "24368": 73842688,
+        "26276": 209928192,
+        "26452": 44093440,
+        "28600": 26705920
+      },
+      "summedWorkingSetBytes": 1813250048,
+      "gpuProcessDedicatedBytes": 144916480,
+      "gpuProcessSharedBytes": 1052540928,
+      "browserProcessCount": 7,
+      "gpuCounterInstances": 1,
+      "gpuInstances": {
+        "gpuProcessDedicatedBytes": {
+          "pid_7688_luid_0x00000000_0x0000F955_phys_0": 144916480
+        },
+        "gpuProcessSharedBytes": {
+          "pid_7688_luid_0x00000000_0x0000F955_phys_0": 1052540928
+        }
+      },
+      "errors": [],
+      "elapsedMs": 282.7
+    },
+    "memoryAfter": {
+      "capturedUtc": "2026-12-12T06:41:08.316685+00:00",
+      "gpuPid": 7688,
+      "workingSets": {
+        "7688": 769921024,
+        "16064": 24211456,
+        "16472": 141053952,
+        "26276": 204341248,
+        "26452": 43843584,
+        "28600": 30281728
+      },
+      "summedWorkingSetBytes": 1213652992,
+      "gpuProcessDedicatedBytes": 133537792,
+      "gpuProcessSharedBytes": 591077376,
+      "browserProcessCount": 6,
+      "gpuCounterInstances": 1,
+      "gpuInstances": {
+        "gpuProcessDedicatedBytes": {
+          "pid_7688_luid_0x00000000_0x0000F955_phys_0": 133537792
+        },
+        "gpuProcessSharedBytes": {
+          "pid_7688_luid_0x00000000_0x0000F955_phys_0": 591077376
+        }
+      },
+      "errors": [],
+      "elapsedMs": 294.8
+    },
+    "consoleErrors": [],
+    "externalRequests": [],
+    "webview2": "158.0.4370.61",
+    "binarySha256": "f9abbe7f681bd7d1f888b86801c19bbd5aeb749aabd1a6f3e869afdea3c156af",
+    "launch": null,
+    "case": "final-quad-native-mesh",
+    "identity": {
+      "build": {
+        "version": "0.13.0",
+        "sourceCommit": "b4a8406215aeb7ee331589bc241f96620b0374b2",
+        "sourceCommitTime": "2026-12-12T14:06:56+08:00",
+        "dirty": false,
+        "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/b4a8406215aeb7ee331589bc241f96620b0374b2",
+        "toolchain": {
+          "node": "v24.23.0",
+          "platform": "win32",
+          "architecture": "x64"
+        }
+      },
+      "entry": "assets/index-DDN3vdEs.js",
+      "entrySha256": "d5a5d21423fc161a09bc24323d61ee90ec8cd4e5b0f4f6c70910ca27bbcbcbe7",
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    "start": {
+      "seed": 11,
+      "worldFingerprint": 227248598,
+      "world": {
+        "chunks": 0,
+        "buildings": 0,
+        "bridges": 0,
+        "islands": 0,
+        "collisionTriangles": 9772,
+        "renderTriangles": 31316
+      },
+      "render": {
+        "gpuMs": 5.99784,
+        "skyline": {
+          "state": "off",
+          "count": 0,
+          "decodeMs": 0,
+          "offset": null
+        },
+        "calls": 86,
+        "triangles": 69920,
+        "points": 560,
+        "lines": 64,
+        "fps": 98.94040741421414,
+        "geometries": 32,
+        "textures": 22,
+        "inversionAngle": 0,
+        "mirrorSky": {
+          "seed": null,
+          "triangles": 0,
+          "cameraOffset": 0,
+          "ground": null
+        }
+      },
+      "mode": "running",
+      "shieldImpacts": 0,
+      "position": {
+        "x": 0,
+        "y": 54,
+        "z": 81.34999999999845
+      },
+      "runTime": 2.0249999999999955
+    },
+    "end": {
+      "seed": 11,
+      "worldFingerprint": 227248598,
+      "world": {
+        "chunks": 0,
+        "buildings": 0,
+        "bridges": 0,
+        "islands": 0,
+        "collisionTriangles": 9772,
+        "renderTriangles": 31316
+      },
+      "render": {
+        "gpuMs": 5.9894,
+        "skyline": {
+          "state": "off",
+          "count": 0,
+          "decodeMs": 0,
+          "offset": null
+        },
+        "calls": 86,
+        "triangles": 69920,
+        "points": 560,
+        "lines": 64,
+        "fps": 97.55629178498646,
+        "geometries": 32,
+        "textures": 22,
+        "inversionAngle": 0,
+        "mirrorSky": {
+          "seed": null,
+          "triangles": 0,
+          "cameraOffset": 0,
+          "ground": null
+        }
+      },
+      "mode": "running",
+      "shieldImpacts": 0,
+      "position": {
+        "x": 68,
+        "y": 98,
+        "z": 64.80000000000018
+      },
+      "runTime": 64.92499999999774
+    },
+    "files": {
+      "district-overview.png": "c311581f4104e10c94436ad7a29f5550fa4df39d55f5b644038291071a5e272d",
+      "flight.png": "86c3c50ff339c9753a38ba73dc7f6eb7b42873f0aa9869ead0e89c7cdebb4b42",
+      "identity.json": "d2c61284b43971bb148e066031fed986ba92e74a0c26614e90cd8f39f062c10b",
+      "result.json.gz": "18795611358eb5ccc80f96c45a789f18f9a51b0809870d253f1f45bf4b0178a8",
+      "samples.json.gz": "1932af711500893e19b8c77788f4ba64b80f5d75f2c94766588693d3d15c13f4",
+      "setup.json": "cb791aaad00cf17209429bbd8cc9b21e29d9ebb36a8f720103a9985944c38a54"
     }
   },
   {
@@ -4397,6 +5228,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quad-web-hybrid",
     "identity": {
       "build": {
@@ -4643,6 +5475,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quad-web-mesh",
     "identity": {
       "build": {
@@ -4845,6 +5678,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quad-window-dragonspine-1-stable",
     "identity": {
       "build": {
@@ -5034,6 +5868,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quad-window-dragonspine-2-candidate",
     "identity": {
       "build": {
@@ -5235,6 +6070,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quad-window-sakura-1-stable",
     "identity": {
       "build": {
@@ -5430,6 +6266,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quad-window-sakura-2-candidate",
     "identity": {
       "build": {
@@ -5637,6 +6474,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quad-window-sakura-3-candidate",
     "identity": {
       "build": {
@@ -5844,6 +6682,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quad-window-sakura-4-stable",
     "identity": {
       "build": {
@@ -6039,6 +6878,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quad-window-worldforge-1-candidate",
     "identity": {
       "build": {
@@ -6240,6 +7080,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quad-window-worldforge-2-stable",
     "identity": {
       "build": {
@@ -6468,6 +7309,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quiet-hybrid-control-a",
     "identity": {
       "build": {
@@ -6760,6 +7602,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quiet-hybrid-control-b",
     "identity": {
       "build": {
@@ -7012,6 +7855,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quiet-hybrid-scope-a",
     "identity": {
       "build": {
@@ -7263,6 +8107,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quiet-hybrid-scope-b",
     "identity": {
       "build": {
@@ -7475,6 +8320,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quiet-sakura-candidate-a",
     "identity": {
       "build": {
@@ -7684,6 +8530,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quiet-sakura-candidate-b",
     "identity": {
       "build": {
@@ -7893,6 +8740,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quiet-sakura-stable-a",
     "identity": {
       "build": {
@@ -8090,6 +8938,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-quiet-sakura-stable-b",
     "identity": {
       "build": {
@@ -8233,6 +9082,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-repeat-candidate-sakura",
     "identity": {
       "build": {
@@ -8440,6 +9290,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-repeat-hybrid",
     "identity": {
       "build": {
@@ -8603,6 +9454,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-repeat-stable-sakura",
     "identity": {
       "build": {
@@ -8838,6 +9690,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-retirement-endurance",
     "identity": {
       "build": {
@@ -9082,6 +9935,7 @@
     "externalRequests": [],
     "webview2": "158.0.4370.61",
     "binarySha256": "a03041bf78a45544b776672af5fbfaa8f0f324efc9c26df7bac1a3bcbca4ce05",
+    "launch": null,
     "case": "final-retirement-native-hybrid",
     "identity": {
       "build": {
@@ -9321,6 +10175,7 @@
     "externalRequests": [],
     "webview2": "158.0.4370.61",
     "binarySha256": "a03041bf78a45544b776672af5fbfaa8f0f324efc9c26df7bac1a3bcbca4ce05",
+    "launch": null,
     "case": "final-retirement-native-mesh",
     "identity": {
       "build": {
@@ -9603,6 +10458,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-retirement-web-hybrid",
     "identity": {
       "build": {
@@ -9849,6 +10705,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-retirement-web-mesh",
     "identity": {
       "build": {
@@ -10007,6 +10864,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-stable-dragonspine",
     "identity": {
       "build": {
@@ -10152,6 +11010,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-stable-sakura",
     "identity": {
       "build": {
@@ -10293,6 +11152,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-stable-worldforge",
     "identity": {
       "build": {
@@ -10482,6 +11342,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-window-dragonspine-1-stable",
     "identity": {
       "build": {
@@ -10671,6 +11532,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-window-dragonspine-2-candidate",
     "identity": {
       "build": {
@@ -10872,6 +11734,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-window-sakura-1-stable",
     "identity": {
       "build": {
@@ -11067,6 +11930,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-window-sakura-2-candidate",
     "identity": {
       "build": {
@@ -11274,6 +12138,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-window-sakura-3-candidate",
     "identity": {
       "build": {
@@ -11481,6 +12346,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-window-sakura-4-stable",
     "identity": {
       "build": {
@@ -11676,6 +12542,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-window-worldforge-1-candidate",
     "identity": {
       "build": {
@@ -11877,6 +12744,7 @@
     "externalRequests": [],
     "webview2": null,
     "binarySha256": null,
+    "launch": null,
     "case": "final-window-worldforge-2-stable",
     "identity": {
       "build": {
@@ -12022,6 +12890,7 @@
     "externalRequests": [],
     "webview2": "158.0.4370.61",
     "binarySha256": "637cea38e4e4e04ac7c0541d74718d10c0c7e3952b07d25d548d315d9dc456c9",
+    "launch": null,
     "case": "native-baseline-01",
     "identity": {
       "build": {
