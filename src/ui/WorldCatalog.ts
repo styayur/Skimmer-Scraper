@@ -30,6 +30,7 @@ export class WorldCatalog {
     private readonly store: WorldLibrary,
     private readonly inspectSaved: (id: string) => Promise<void>,
     private readonly inspectPack: (id: string) => Promise<void>,
+    private readonly openDistrict: () => Promise<void>,
   ) {
     try {
       const saved = JSON.parse(localStorage.getItem(historyKey) ?? 'null');
@@ -90,6 +91,8 @@ export class WorldCatalog {
         theme.focus();
       },
     }));
+    entries.push({id:'district:vertical-core',name:t('metropolis.name'),source:t('aperture.builtin'),
+      detail:t('metropolis.description'),inspect:this.openDistrict});
     for (const world of partnerWorlds) entries.push({
       id: 'partner:' + world.id, name: t(world.label), source: 'V2Wpro',
       detail: `${world.bytes.toLocaleString()} B · SHA-256 ${world.sha256}`,

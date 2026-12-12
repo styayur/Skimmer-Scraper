@@ -1,6 +1,12 @@
 import type { en } from './en-US';
 
 export const zh = {
+  "metropolis.name": "动力都会 · 垂直核心区",
+  "metropolis.description": "穿过层叠螺旋塔、高架拱廊和弧形铜桥。城区随游戏提供，可离线飞行。",
+  "metropolis.skyline": "高斯天际线",
+  "metropolis.save": "保留本次城区布局",
+  "metropolis.saved": "已保存精确城区布局，下次进入时恢复。",
+  "metropolis.failed": "城区资源未通过验证。请在世界库中重新打开。",
   "aperture.hud": "飞行界面",
   "aperture.immersive": "沉浸",
   "aperture.minimal": "极简",

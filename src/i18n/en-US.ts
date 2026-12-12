@@ -1,4 +1,10 @@
 export const en = {
+  "metropolis.name": "Kinetic Metropolis · Vertical Core",
+  "metropolis.description": "Fly the terraced spiral tower, elevated galleries and curved copper bridge. Included offline.",
+  "metropolis.skyline": "Gaussian skyline",
+  "metropolis.save": "Keep this district layout",
+  "metropolis.saved": "Exact district layout saved for your next visit.",
+  "metropolis.failed": "The district could not be verified. Reopen it in the World Library.",
   "aperture.hud": "Flight display",
   "aperture.immersive": "Immersive",
   "aperture.minimal": "Minimal",

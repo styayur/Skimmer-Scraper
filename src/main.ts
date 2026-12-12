@@ -1,5 +1,6 @@
 import { t } from './i18n';
-import { packagedMotion, inspectActiveMotion } from './flight/packagedMotion';
+import { packagedMotion, inspectActiveMotion, continuityEngine } from './flight/packagedMotion';
+import { importDistrict } from './world/hybrid/importDistrict';
 import { surfaceFlowCue, surfaceSupported } from './game/surfaceFlowFeedback';
 import { localizeDiagnostic } from './i18n/diagnostics';
 import { bindPackPanel } from './ui/WorldPackPanel';
@@ -607,6 +608,7 @@ const createStreamer = (settings:typeof worldSettings, history = revisionHistory
     onChunkRetired:history?({chunkX,chunkZ,revision})=>history.markRetired(chunkX,chunkZ,revision):undefined});
 };
 const releaseActiveWorld = (): void => {
+  districtLoad?.abort();
   renderer?.releaseWorld();
   packageCaptureRequested = false;
   glide = freeGlide();
@@ -795,7 +797,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
       (candidate.state.phase === 'ATTACHING' || candidate.state.phase === 'GLIDING')) {
     symbiosis.flightReport(1, 'glide', 'notice');
   }
-  if (engine === 'jielliuq/0.5.0' && shieldGlow === 0) {
+  if ((engine === 'jielliuq/0.5.0' || engine === continuityEngine) && shieldGlow === 0) {
     const cue = surfaceFlowCue(feedbackGlide, candidate.state);
     if (cue) {
       audio.surface(cue);
@@ -803,6 +805,10 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     }
   }
   glide = candidate.state;
+  if (activeWorld instanceof ImportedWorldAdapter && activeWorld.district) {
+    if (!glide.trajectory) activeWorld.pinTrajectory();
+    else if (glide.logicalSurfaceId) activeWorld.pinTrajectory(glide.logicalSurfaceId);
+  }
   feedbackGlide = glide;
   const previousY=flightState.position.y;
   flightState = nextState;
@@ -1279,7 +1285,10 @@ const activateWorld = (world: ImportedWorldAdapter | WorldStreamer, history: Chu
   resetFlightState();
   ui.setWorldSettings(baseWorldSettings);
   worldPanel.setActive(world instanceof ImportedWorldAdapter ? world : null, source);
-  worldCatalog.visit(world instanceof ImportedWorldAdapter ? 'local:' + world.manifest.id : 'builtin:' + (world.settings.theme ?? 'city'));
+  const district = world instanceof ImportedWorldAdapter && world.district;
+  districtOptions.hidden = !district;
+  if (!district) { try { localStorage.removeItem(districtVisit); } catch {} }
+  worldCatalog.visit(district ? 'district:vertical-core' : world instanceof ImportedWorldAdapter ? 'local:' + world.manifest.id : 'builtin:' + (world.settings.theme ?? 'city'));
   ui.finishLoading();
   ui.showTitle();
 };
@@ -1312,7 +1321,31 @@ const worldPanel = new WorldImportPanel(worldResources, {
     }
   },
 });
-const worldCatalog = new WorldCatalog(worldResources, id => worldPanel.inspectSaved(id), inspectWorldPack);
+const districtHash = 'e461b282bcc1512f34135140ddf92998e271f20869c4252258c1dbbfb3ac17f9';
+const districtVisit = 'skimmer-scraper.metropolis.v1';
+const districtOptions = document.querySelector<HTMLElement>('#metropolis-options')!;
+const skylineToggle = document.querySelector<HTMLInputElement>('#metropolis-skyline')!;
+skylineToggle.checked = new URLSearchParams(location.search).get('visual') !== 'mesh';
+let districtLoad: AbortController | undefined;
+let districtEpoch = 0;
+async function openDistrict() {
+  if (!renderer) throw Error('Renderer unavailable');
+  districtLoad?.abort();
+  const request = districtLoad = new AbortController();
+  const url = new URL('worlds/metropolis/manifest.json', document.baseURI);
+  const world = await importDistrict(url, districtHash, ++districtEpoch, request.signal,
+    loader => renderer!.configureWorldTextures(loader), new URLSearchParams(location.search).get('motion') === 'legacy');
+  if (request.signal.aborted) { world.dispose(); return; }
+  districtLoad = undefined;
+  activateWorld(world, null);
+}
+skylineToggle.addEventListener('change', () => renderer?.setSkylineEnabled(skylineToggle.checked));
+document.getElementById('metropolis-save')!.addEventListener('click', () => {
+  if (!(activeWorld instanceof ImportedWorldAdapter) || !activeWorld.district) return;
+  try { localStorage.setItem(districtVisit, activeWorld.manifest.id); ui.showToast(t('metropolis.saved')); }
+  catch { ui.showToast(t('worldImportPanel.sessionOnly'), true); }
+});
+const worldCatalog = new WorldCatalog(worldResources, id => worldPanel.inspectSaved(id), inspectWorldPack, openDistrict);
 document.getElementById('library-panel')!.addEventListener('skimmer:open', refreshModelOptions);
 keyboard.onAction(actionRouter.route);
 
@@ -1387,10 +1420,10 @@ const frame = (now: number): void => {
       const gliding = glide.phase === 'GLIDING' || glide.phase === 'ATTACHING' || glide.phase === 'TRANSFER' || glide.phase === 'REDIRECT';
       const motion = inspectActiveMotion(activeWorld instanceof ImportedWorldAdapter ? activeWorld.motionCompatibility.engine : 'legacy',
         glide, flightState.speed);
-      const flow = motion.engine === 'jielliuq/0.5.0' && surfaceSupported(glide) && glide.normal
+      const flow = (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine) && surfaceSupported(glide) && glide.normal
         ? { normal: glide.normal, turnRateRadps: motion.turnRateRadps } : undefined;
       audio.update(flightState.speed, flightState.boosting, proximityFeedback.intensity, gliding,
-        flow && motion.engine === 'jielliuq/0.5.0' ? motion.normalAccelerationMps2 / 230 : undefined);
+        flow && (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine) ? motion.normalAccelerationMps2 / 230 : undefined);
       if (!pendingWorldSwap) renderer.renderFlight(
         toRenderFlightState(flightState),
         delta,
@@ -1464,7 +1497,13 @@ const boot = async (): Promise<void> => {
     saveRules(selectedRules);
     saveCompanions(companionSettings);
   }
-  await worldPanel.restoreVisit();
+  const params = new URLSearchParams(location.search);
+  renderer.setSkylineEnabled(skylineToggle.checked);
+  let savedDistrict: string | null = null;
+  try { savedDistrict = localStorage.getItem(districtVisit); } catch {}
+  if (params.get('district') === 'vertical-core' || (!params.has('theme') && !params.has('catalog') && savedDistrict === districtHash)) {
+    try { await openDistrict(); } catch { ui.showToast(t('metropolis.failed'), true); }
+  } else await worldPanel.restoreVisit();
   if (activeWorld instanceof WorldStreamer) worldCatalog.visit('builtin:' + (worldSettings.theme ?? 'city'));
   best = loadBest(runScoreContext(selectedRules));
   ui.setBest(best);

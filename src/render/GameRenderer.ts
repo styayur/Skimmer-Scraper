@@ -25,6 +25,8 @@ import { journeyProfile } from '../world/journeyWorlds';
 import { JourneyGate } from './journeyGate';
 import { CITY_SHADOW_LAYER, supportsSkyInversion } from '../world/worldConfig';
 import { GpuFrameTimer } from './gpuFrameTimer';
+import { DistrictSkyline } from './districtSkyline';
+import type { DistrictAssets } from '../world/hybrid/importDistrict';
 
 export class WebGL2UnavailableError extends Error {
   public constructor() {
@@ -34,6 +36,7 @@ export class WebGL2UnavailableError extends Error {
 }
 
 export interface RenderStats {
+  skyline?: {state: DistrictSkyline['status']; count: number; decodeMs: number};
   gpuMs: number | null;
   calls: number;
   triangles: number;
@@ -71,6 +74,8 @@ export class GameRenderer {
   public readonly scene = new THREE.Scene();
 
   private readonly renderer: THREE.WebGLRenderer;
+  private readonly skyline: DistrictSkyline;
+  private skylineEnabled = true;
   private readonly gpuTimer: GpuFrameTimer;
   private readonly viewDirection = new THREE.Vector3();
   private readonly composer: EffectComposer;
@@ -129,6 +134,7 @@ export class GameRenderer {
       antialias: true,
       powerPreference: 'high-performance',
     });
+    this.skyline = new DistrictSkyline(this.renderer);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.01;
@@ -249,6 +255,7 @@ export class GameRenderer {
   }
   public setCameraAnchor(anchor: Vec3 | null): void { this.cameraRig.setAnchor(anchor); }
   public releaseWorld(): void {
+    this.skyline.release();
     if (this.world) this.scene.remove(this.world.root);
     this.world = null;
     this.mirrorSky.clear();
@@ -265,6 +272,14 @@ export class GameRenderer {
     this.applyRealmAtmosphere(world);
     this.journeyGate.group.visible=index===5;
     const spawn=world.getSpawn();this.journeyGate.group.position.set(spawn.position.x,spawn.position.y+30,spawn.position.z-260);
+    this.setSkylineEnabled(this.skylineEnabled);
+  }
+  public setSkylineEnabled(enabled: boolean): void {
+    this.skylineEnabled = enabled;
+    const district = (this.world as (RenderableWorld & {district?:DistrictAssets}) | null)?.district;
+    const asset = district?.manifest.assets.find(a => a.role === 'splat');
+    if (enabled && this.world && district && asset) void this.skyline.load(this.world.root, district.base, asset);
+    else this.skyline.release();
   }
   private applyRealmAtmosphere(world: RenderableWorld): void {
     const dragon = world.settings.theme === 'dragonspine';
@@ -358,6 +373,7 @@ export class GameRenderer {
   public getStats(): RenderStats {
     return {
       gpuMs: this.gpuTimer.milliseconds,
+      skyline: {state:this.skyline.status,count:this.skyline.count,decodeMs:this.skyline.decodeMs},
       calls: this.drawnCalls,
       triangles: this.drawnTriangles,
       points: this.drawnPoints,
@@ -398,6 +414,7 @@ export class GameRenderer {
   public dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    this.skyline.release();
     this.resizeObserver.disconnect();
     this.canvas.removeEventListener('webglcontextlost', this.handleContextLost);
     this.gpuTimer.dispose();
@@ -448,6 +465,7 @@ export class GameRenderer {
 
   private handleContextLost = (event: Event): void => {
     event.preventDefault();
+    this.skyline.release();
     window.dispatchEvent(new CustomEvent('skimmer:webgl-context-lost'));
   };
 }
