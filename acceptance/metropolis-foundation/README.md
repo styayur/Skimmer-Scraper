@@ -38,6 +38,7 @@ python repeat-panel.py --repo $Game --stable $StableDist --candidate $PreRepairD
 python quiet-panel.py --repo $Game --stable $StableDist --candidate $PreRepairDist --experiment $ScopedExperimentDist --output $Evidence
 python qualify-build.py --repo $Game --stable $StableDist --dist $Dist --series quad --output $Evidence
 node measure-flight.mjs --repo $Game --dist $Dist --sha $Source --query 'district=vertical-core&visual=hybrid' --city --seconds 300 --cadence --output $NewEnduranceEvidence
+node measure-flight.mjs --repo $Game --dist $Dist --sha $Source --query 'district=vertical-core&visual=hybrid' --city --seconds 300 --cadence --plainChrome --output $NewDirectChromeEvidence
 python verify_windows.py 48939830036 b4a8406215aeb7ee331589bc241f96620b0374b2
 ./extract_verified_client.ps1 -EvidenceDirectory ./evidence/windows-48939830036
 python qualify-build.py --repo $Game --dist $Dist --windows ./evidence/windows-48939830036 --series quad --output $Evidence
