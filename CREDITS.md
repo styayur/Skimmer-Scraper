@@ -155,8 +155,6 @@ Source: https://github.com/styayur/Jielliuq . Unknown, altered, dynamic, streami
 geometry retains Legacy Flight. Synthesized flight and Surface Flow sounds are original code;
 no sound samples or external audio service are introduced.
 
-### Kinetic City and Dragonspine canyon spans
-
 ### Vertical Core
 
 The bundled Metropolis district uses V2Wpro geometry, materials, skyline Gaussians and route data under MIT. The package manifest records provenance and per-resource digests. [V2Wpro](https://github.com/styayur/V2Wpro)
@@ -164,6 +162,8 @@ The bundled Metropolis district uses V2Wpro geometry, materials, skyline Gaussia
 Spark 2.4.0 renders the optional Gaussian skyline using the same Three.js context as the game. The distribution includes its MIT notice. [Spark source](https://github.com/sparkjsdev/spark/tree/v2.4.0)
 
 The `jielliuq-continuity` development archive includes the AGPL-3.0-only source for the reviewed finite-static capability and lease implementation. SHA-256 `524f9ed5966a4e5536de198fcb28c04a9ca0251350b84ca807c9f8b5917e23e4`. [Jielliuq](https://github.com/styayur/Jielliuq)
+
+### Kinetic City and Dragonspine canyon spans
 
 Jielliuq 0.3.0 (AGPL-3.0-only) supplies finite static-world motion and continuous sphere sweeps. The unmodified release package is vendored as `vendor/jielliuq-0.3.0.tgz`, SHA-256 `fbb47979a48016cc9e144eee1549a49e7521e0a9331dd7fb073495147544a3d5`. It includes corresponding source and license; upstream source: https://github.com/styayur/Jielliuq/tree/v0.3.0 . Only the original gallery and helix geometry is enabled. Altered geometry, dynamic worlds and unverified assets retain Legacy Flight.
 

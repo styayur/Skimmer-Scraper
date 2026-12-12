@@ -30,14 +30,14 @@
       "id": "vertical-core",
       "bounds": {
         "min": [
-          -789.9124589015222,
-          -21.54285714285714,
-          -784.5754600757759
+          -780.8794987208062,
+          -24.742857142857144,
+          -775.2544359224123
         ],
         "max": [
-          786.9671167813839,
+          777.7418258159539,
           278.5,
-          790.4637420527727
+          781.52722260109
         ]
       },
       "chunks": [
@@ -51,14 +51,14 @@
       "regionId": "vertical-core",
       "bounds": {
         "min": [
-          -789.9124589015222,
-          -21.54285714285714,
-          -784.5754600757759
+          -780.8794987208062,
+          -24.742857142857144,
+          -775.2544359224123
         ],
         "max": [
-          786.9671167813839,
+          777.7418258159539,
           278.5,
-          790.4637420527727
+          781.52722260109
         ]
       },
       "assetIds": [
@@ -77,9 +77,9 @@
     {
       "id": "city-mesh",
       "role": "mesh",
-      "uri": "assets/94654d2b8b5c84e2688763ff6367271f9a250550ca73ca219b4b4e914673a37b.glb",
-      "sha256": "94654d2b8b5c84e2688763ff6367271f9a250550ca73ca219b4b4e914673a37b",
-      "byteLength": 2258760,
+      "uri": "assets/154e8eb87ce71bc94f09a24d9222bfa5f879cb6612425653ed2373b284f550e8.glb",
+      "sha256": "154e8eb87ce71bc94f09a24d9222bfa5f879cb6612425653ed2373b284f550e8",
+      "byteLength": 2337704,
       "mimeType": "model/gltf-binary",
       "required": true,
       "bounds": {
@@ -112,7 +112,7 @@
         0,
         1
       ],
-      "source": "V2Wpro/src/metropolis.js@sha256:b84f374f81cf20f190999b9042c4a9e4b7bf5de438b466e4060a9184a8e6979f",
+      "source": "V2Wpro/src/{metropolis,district-art}.js@sha256:eaea492d1508cc87a3e121fae4e489edd82a730fcc5da68af5fa1406aee4674a",
       "license": "MIT",
       "dependencies": [],
       "lod": 0,
@@ -156,7 +156,7 @@
         0,
         1
       ],
-      "source": "V2Wpro/src/metropolis.js@sha256:b84f374f81cf20f190999b9042c4a9e4b7bf5de438b466e4060a9184a8e6979f",
+      "source": "V2Wpro/src/{metropolis,district-art}.js@sha256:eaea492d1508cc87a3e121fae4e489edd82a730fcc5da68af5fa1406aee4674a",
       "license": "MIT",
       "dependencies": [],
       "lod": 0,
@@ -200,7 +200,7 @@
         0,
         1
       ],
-      "source": "V2Wpro/src/metropolis.js@sha256:b84f374f81cf20f190999b9042c4a9e4b7bf5de438b466e4060a9184a8e6979f",
+      "source": "V2Wpro/src/{metropolis,district-art}.js@sha256:eaea492d1508cc87a3e121fae4e489edd82a730fcc5da68af5fa1406aee4674a",
       "license": "MIT",
       "dependencies": [
         "city-collision"
@@ -246,7 +246,7 @@
         0,
         1
       ],
-      "source": "V2Wpro/src/metropolis.js@sha256:b84f374f81cf20f190999b9042c4a9e4b7bf5de438b466e4060a9184a8e6979f",
+      "source": "V2Wpro/src/{metropolis,district-art}.js@sha256:eaea492d1508cc87a3e121fae4e489edd82a730fcc5da68af5fa1406aee4674a",
       "license": "MIT",
       "dependencies": [
         "city-collision"
@@ -292,7 +292,7 @@
         0,
         1
       ],
-      "source": "V2Wpro/src/metropolis.js@sha256:b84f374f81cf20f190999b9042c4a9e4b7bf5de438b466e4060a9184a8e6979f",
+      "source": "V2Wpro/src/{metropolis,district-art}.js@sha256:eaea492d1508cc87a3e121fae4e489edd82a730fcc5da68af5fa1406aee4674a",
       "license": "MIT",
       "dependencies": [],
       "lod": 0,
@@ -301,21 +301,21 @@
     {
       "id": "skyline",
       "role": "splat",
-      "uri": "assets/c4c2324557439ebeecb7290a69194bc2743a24e9cf403ae4b192a9a4868d68f0.splat",
-      "sha256": "c4c2324557439ebeecb7290a69194bc2743a24e9cf403ae4b192a9a4868d68f0",
-      "byteLength": 152320,
+      "uri": "assets/63f6e194d020351b3048ab56c865221a63fdfb87f41fc4ce344f1a9ed11b6a64.splat",
+      "sha256": "63f6e194d020351b3048ab56c865221a63fdfb87f41fc4ce344f1a9ed11b6a64",
+      "byteLength": 224960,
       "mimeType": "application/octet-stream",
       "required": false,
       "bounds": {
         "min": [
-          -789.9124589015222,
-          -21.54285714285714,
-          -784.5754600757759
+          -780.8794987208062,
+          -24.742857142857144,
+          -775.2544359224123
         ],
         "max": [
-          786.9671167813839,
-          257.0363636363636,
-          790.4637420527727
+          777.7418258159539,
+          272,
+          781.52722260109
         ]
       },
       "transform": [
@@ -336,7 +336,7 @@
         0,
         1
       ],
-      "source": "V2Wpro/src/metropolis.js@sha256:b84f374f81cf20f190999b9042c4a9e4b7bf5de438b466e4060a9184a8e6979f",
+      "source": "V2Wpro/src/{metropolis,district-art}.js@sha256:eaea492d1508cc87a3e121fae4e489edd82a730fcc5da68af5fa1406aee4674a",
       "license": "MIT",
       "dependencies": [],
       "lod": 0,

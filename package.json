@@ -5,7 +5,7 @@
   "scripts": {
     "test": "vitest run",
     "dev": "vite --host 127.0.0.1",
-    "build": "npm run licenses:check && tsc -p tsconfig.json --noEmit && vite build",
+    "build": "npm run licenses:check && node scripts/verify-hybrid-package.mjs && tsc -p tsconfig.json --noEmit && vite build",
     "licenses:check": "node scripts/dependency-notices.mjs --check",
     "licenses:update": "node scripts/dependency-notices.mjs",
     "preview": "vite preview --host 127.0.0.1",
@@ -58,6 +58,7 @@
     "@tauri-apps/cli": "2.12.6",
     "@types/node": "26.6.11",
     "@types/three": "0.187.0",
+    "ajv": "8.20.0",
     "fake-indexeddb": "6.2.8",
     "typescript": "7.0.2",
     "vite": "8.4.0",

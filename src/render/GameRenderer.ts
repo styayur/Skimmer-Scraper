@@ -36,7 +36,7 @@ export class WebGL2UnavailableError extends Error {
 }
 
 export interface RenderStats {
-  skyline?: {state: DistrictSkyline['status']; count: number; decodeMs: number};
+  skyline?: {state: DistrictSkyline['status']; count: number; decodeMs: number; offset:Vec3|null};
   gpuMs: number | null;
   calls: number;
   triangles: number;
@@ -278,7 +278,7 @@ export class GameRenderer {
     this.skylineEnabled = enabled;
     const district = (this.world as (RenderableWorld & {district?:DistrictAssets}) | null)?.district;
     const asset = district?.manifest.assets.find(a => a.role === 'splat');
-    if (enabled && this.world && district && asset) void this.skyline.load(this.world.root, district.base, asset);
+    if (enabled && this.world && district && asset) void this.skyline.load(this.world.root, district.base, asset, district.collision.bounds);
     else this.skyline.release();
   }
   private applyRealmAtmosphere(world: RenderableWorld): void {
@@ -373,7 +373,7 @@ export class GameRenderer {
   public getStats(): RenderStats {
     return {
       gpuMs: this.gpuTimer.milliseconds,
-      skyline: {state:this.skyline.status,count:this.skyline.count,decodeMs:this.skyline.decodeMs},
+      skyline: {state:this.skyline.status,count:this.skyline.count,decodeMs:this.skyline.decodeMs,offset:this.skyline.offset},
       calls: this.drawnCalls,
       triangles: this.drawnTriangles,
       points: this.drawnPoints,
@@ -446,6 +446,7 @@ export class GameRenderer {
   }
 
   private draw(now: number): void {
+    if (this.skyline.status === 'visible') this.skyline.follow(this.camera.position);
     this.atmosphere.follow(this.camera);
     this.mirrorSky.follow(this.camera);
     const frameMs = now - this.lastFrameTime;

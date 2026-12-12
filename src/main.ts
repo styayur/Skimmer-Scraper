@@ -1,6 +1,7 @@
 import { t } from './i18n';
 import { packagedMotion, inspectActiveMotion, continuityEngine } from './flight/packagedMotion';
 import { importDistrict } from './world/hybrid/importDistrict';
+import districtPin from './world/hybrid/pin.json';
 import { surfaceFlowCue, surfaceSupported } from './game/surfaceFlowFeedback';
 import { localizeDiagnostic } from './i18n/diagnostics';
 import { bindPackPanel } from './ui/WorldPackPanel';
@@ -23,7 +24,7 @@ import './styles.css';
 import { version } from '../package.json';
 import { normalizeRules, saveRules, type RuleConfig } from './game/ruleConfig';
 import { RunSettingsPanel } from './ui/RunSettings';
-import { loadControls, shapeInput } from './flight/controlSettings';
+import { DEFAULT_CONTROLS, loadControls, shapeInput } from './flight/controlSettings';
 import { GamepadInputSource } from './flight/gamepad';
 import { bindControlSettings } from './ui/ControlSettings';
 import { flightWouldCollide, resolveShield } from './game/shield';
@@ -249,6 +250,17 @@ let worldReleases:DebugSnapshot['worldReleases']=[];
 const bufferEvents = new BufferingEvents();
 let glide = freeGlide();
 let feedbackGlide = glide;
+function flightEngine(): string {
+  if (!(activeWorld instanceof ImportedWorldAdapter)) return 'legacy';
+  if (activeWorld.district && (controls.profile !== DEFAULT_CONTROLS.profile ||
+    controls.autoCoordinate !== DEFAULT_CONTROLS.autoCoordinate || controls.levelAssist !== DEFAULT_CONTROLS.levelAssist)) return 'legacy';
+  return activeWorld.motionCompatibility.engine;
+}
+function discardSurfaceMotion() {
+  glide = freeGlide();
+  feedbackGlide = glide;
+  if (activeWorld instanceof ImportedWorldAdapter && activeWorld.district) activeWorld.releaseTrajectory();
+}
 let packageCaptureRequested = false;
 let usedGlide = false;
 let nextDragonCheck = 0;
@@ -282,7 +294,7 @@ function recordImportedFlight(): void {
   playerDiagnostic.add({ time: runRules.elapsed, position: { ...flightState.position }, velocity: { ...flightState.velocity },
     speed: flightState.speed, phase: glide.phase, normal: glide.normal ? { ...glide.normal } : null,
     clearance: lastSurfaceHit?.distance ?? null, impacts: shieldImpacts, mode,
-    motion: inspectActiveMotion(activeWorld.motionCompatibility.engine, glide, flightState.speed),
+    motion: inspectActiveMotion(flightEngine(), glide, flightState.speed),
     companionImpacts: companions.agents.reduce((sum, agent) => sum + agent.impacts, 0),
     ...(runRules.failureReason && { failureReason: runRules.failureReason }),
     deployed: companions.agents.filter(a => a.deployed && !a.uncovered).length });
@@ -502,8 +514,7 @@ const applyAircraft = (root: Group | null): void => {
   currentImportedAircraft = root;
   renderer?.setAircraftModel(root);
   packageCaptureRequested = false;
-  glide = freeGlide();
-  feedbackGlide = glide;
+  discardSurfaceMotion();
   renderer?.setCameraAnchor(currentAnchor().anchor);
   if (previous) disposeObject3D(previous);
 };
@@ -611,8 +622,7 @@ const releaseActiveWorld = (): void => {
   districtLoad?.abort();
   renderer?.releaseWorld();
   packageCaptureRequested = false;
-  glide = freeGlide();
-  feedbackGlide = glide;
+  discardSurfaceMotion();
   if (!activeWorld) return;
   const before = activeWorld.getAdapterStats().bvhCount;
   const dynamicBvhBefore = activeWorld.getDynamicSnapshot().length;
@@ -627,7 +637,9 @@ const releaseActiveWorld = (): void => {
 };
 
 const loadJourneyWorld = async (index:number, token:number): Promise<boolean> => {
+  const leavingDistrict = activeWorld instanceof ImportedWorldAdapter && !!activeWorld.district;
   releaseActiveWorld();
+  if (leavingDistrict) { worldPanel.setActive(null); districtOptions.hidden = true; }
   worldSettings=journeyWorld(baseWorldSettings,index);
   revisionHistory=worldSettings.mode==='ephemeral'?new ChunkRevisionHistory(DEFAULT_REVISION_HISTORY_SIZE):null;
   const next=createStreamer(worldSettings);activeWorld=next;
@@ -739,7 +751,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
   const keys = inputSource.sample(flightState.elapsed);
   const keyboardActive = keys.boost || Math.abs(keys.pitch) + Math.abs(keys.roll) + Math.abs(keys.yaw) > 0;
   const input = debugInputEnabled ? keys : keyboardActive ? shapeInput(keys, controls) : gamepad.sample(controls);
-  const engine = activeWorld instanceof ImportedWorldAdapter ? activeWorld.motionCompatibility.engine : 'legacy';
+  const engine = flightEngine();
   if (document.documentElement.dataset.motionEngine !== engine) document.documentElement.dataset.motionEngine = engine;
   const context = { world: activeWorld, worldUp: activeWorld.root.up, bodyRadius: COLLISION_RADIUS, input, settings: controls };
   let free, candidate;
@@ -759,7 +771,9 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
       velocity: { x: 0, y: 0, z: 0 },
     };
   }
-  if (!activeWorld.isCollisionCovered(nextState.position)) {
+  if (!activeWorld.isCollisionCovered(nextState.position) ||
+      (activeWorld instanceof ImportedWorldAdapter && activeWorld.district && !activeWorld.retainMotion(candidate.state))) {
+    if (activeWorld instanceof ImportedWorldAdapter && activeWorld.district) discardSurfaceMotion();
     neededCoverage = nextState;
     syncWorldStreaming(nextState);
     setBuffering(true);
@@ -805,10 +819,8 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     }
   }
   glide = candidate.state;
-  if (activeWorld instanceof ImportedWorldAdapter && activeWorld.district) {
-    if (!glide.trajectory) activeWorld.pinTrajectory();
-    else if (glide.logicalSurfaceId) activeWorld.pinTrajectory(glide.logicalSurfaceId);
-  }
+  if (activeWorld instanceof ImportedWorldAdapter && activeWorld.district &&
+    (glide.phase === 'FLIGHT' || glide.phase === 'ARMED')) activeWorld.releaseTrajectory();
   feedbackGlide = glide;
   const previousY=flightState.position.y;
   flightState = nextState;
@@ -830,12 +842,11 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
       symbiosis.flightReport(3, 'island', 'notice');
     }
   }
-  if(activeWorld instanceof WorldStreamer && supportsSkyInversion(activeWorld.settings) && journey.observe(previousY,flightState,runRules,dt)){
+  if (canCrossSky() && journey.observe(previousY,flightState,runRules,dt)){
     pendingRadio=null;
     voiceRadio.reset();
     packageCaptureRequested = false;
-    glide = freeGlide();
-    feedbackGlide = glide;
+    discardSurfaceMotion();
     symbiosis.invalidate();companions.clearTargets();
     for(const agent of companions.agents)companions.setTarget(agent.id,flightState.position,'REGROUP',12);
   }
@@ -854,8 +865,7 @@ const finishRun = (): void => {
   mode = 'failed';
   releaseFlightPointer();
   packageCaptureRequested = false;
-  glide = freeGlide();
-  feedbackGlide = glide;
+  discardSurfaceMotion();
   voiceRadio.reset();
   symbiosis.suspend();
   keyboard.setEnabled(false);
@@ -883,8 +893,7 @@ const resetFlightState = (): void => {
   pendingRadio = null;
   activeWorld.resetMotion();
   packageCaptureRequested = false;
-  glide = freeGlide();
-  feedbackGlide = glide;
+  discardSurfaceMotion();
   usedGlide = false;
   nextDragonCheck = 0;
   dragonNearby = false;
@@ -1075,7 +1084,7 @@ const debugSnapshot = (): DebugSnapshot => {
     buffering: bufferEvents.active,
     bufferingEvents: bufferEvents.snapshot(performance.now()),
     glide: { ...glide }, motion: inspectActiveMotion(
-      activeWorld instanceof ImportedWorldAdapter ? activeWorld.motionCompatibility.engine : 'legacy',
+      flightEngine(),
       glide, flightState?.speed ?? 0), surfaceGlideAssisted: usedGlide,
     renderOrigin: activeWorld?.getRenderOrigin() ?? { x: 0, y: 0, z: 0 },
     render: renderer.getStats(),
@@ -1180,7 +1189,11 @@ const bindFlightOptions = (): void => {
     best = loadBest(runScoreContext(selectedRules));
     ui.setBest(best);
   }, () => mode === 'title' || mode === 'failed');
-  bindControlSettings(next => { controls = next; });
+  bindControlSettings(next => {
+    const previous = flightEngine();
+    controls = next;
+    if (flightEngine() !== previous) { packageCaptureRequested = false; discardSurfaceMotion(); }
+  });
   bindCameraAnchorSettings({
     aircraft: () => aircraftLibrary.getSelectedId(),
     current: currentAnchor,
@@ -1232,9 +1245,10 @@ const actionRouter = new ActionRouter(overlays, {
   hud: key => hudSettings.toggle(key),
   glide: () => {
     if (journey.active) return false;
-    if (activeWorld instanceof ImportedWorldAdapter && activeWorld.motionCompatibility.engine !== 'legacy') {
+    const engine = flightEngine();
+    if (engine !== 'legacy') {
       packageCaptureRequested = !packageCaptureRequested;
-      glide = packagedMotion(activeWorld.motionCompatibility.engine).requestSurface(glide, packageCaptureRequested ? 'capture' : 'release');
+      glide = packagedMotion(engine).requestSurface(glide, packageCaptureRequested ? 'capture' : 'release');
     } else glide = toggleGlide(glide);
     return true;
   },
@@ -1287,6 +1301,7 @@ const activateWorld = (world: ImportedWorldAdapter | WorldStreamer, history: Chu
   worldPanel.setActive(world instanceof ImportedWorldAdapter ? world : null, source);
   const district = world instanceof ImportedWorldAdapter && world.district;
   districtOptions.hidden = !district;
+  if (district) document.getElementById('local-world-name')!.textContent = t('metropolis.name');
   if (!district) { try { localStorage.removeItem(districtVisit); } catch {} }
   worldCatalog.visit(district ? 'district:vertical-core' : world instanceof ImportedWorldAdapter ? 'local:' + world.manifest.id : 'builtin:' + (world.settings.theme ?? 'city'));
   ui.finishLoading();
@@ -1321,13 +1336,14 @@ const worldPanel = new WorldImportPanel(worldResources, {
     }
   },
 });
-const districtHash = 'e461b282bcc1512f34135140ddf92998e271f20869c4252258c1dbbfb3ac17f9';
+const districtHash = districtPin.manifestSha256;
 const districtVisit = 'skimmer-scraper.metropolis.v1';
 const districtOptions = document.querySelector<HTMLElement>('#metropolis-options')!;
 const skylineToggle = document.querySelector<HTMLInputElement>('#metropolis-skyline')!;
 skylineToggle.checked = new URLSearchParams(location.search).get('visual') !== 'mesh';
 let districtLoad: AbortController | undefined;
 let districtEpoch = 0;
+document.getElementById('world-panel')!.addEventListener('skimmer:close', () => districtLoad?.abort());
 async function openDistrict() {
   if (!renderer) throw Error('Renderer unavailable');
   districtLoad?.abort();
@@ -1349,6 +1365,10 @@ const worldCatalog = new WorldCatalog(worldResources, id => worldPanel.inspectSa
 document.getElementById('library-panel')!.addEventListener('skimmer:open', refreshModelOptions);
 keyboard.onAction(actionRouter.route);
 
+function canCrossSky() {
+  return activeWorld instanceof WorldStreamer ? supportsSkyInversion(activeWorld.settings)
+    : !!activeWorld?.district;
+}
 const inputDeviceLabel = document.querySelector('#input-device')!;
 let displayedDevice = '';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1374,7 +1394,7 @@ const frame = (now: number): void => {
   updateMusicPanel();
   updateVoicePanel(voiceInFlight);
   updateModelStatus();
-  journeyHud.update(journey, mode === 'running' && activeWorld instanceof WorldStreamer);
+  journeyHud.update(journey, mode === 'running' && canCrossSky());
   const reducedRotation=preferences.visualStimulation==='reduced'||reducedMotion.matches;
   renderer?.setVisualStimulation(reducedRotation ? 'reduced' : 'standard');
   const inversion=journey.phase==='INVERSION'?Math.PI*journey.progress:journey.phase==='WORLD_SWAP'?Math.PI:journey.phase==='DIVE'?Math.PI*(1-journey.progress):0;
@@ -1418,7 +1438,7 @@ const frame = (now: number): void => {
       syncHud();
       if (runRules.status === 'failed') finishRun();
       const gliding = glide.phase === 'GLIDING' || glide.phase === 'ATTACHING' || glide.phase === 'TRANSFER' || glide.phase === 'REDIRECT';
-      const motion = inspectActiveMotion(activeWorld instanceof ImportedWorldAdapter ? activeWorld.motionCompatibility.engine : 'legacy',
+      const motion = inspectActiveMotion(flightEngine(),
         glide, flightState.speed);
       const flow = (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine) && surfaceSupported(glide) && glide.normal
         ? { normal: glide.normal, turnRateRadps: motion.turnRateRadps } : undefined;
@@ -1543,8 +1563,7 @@ const boot = async (): Promise<void> => {
 
 const loseFocus = (): void => {
   packageCaptureRequested = false;
-  glide = freeGlide();
-  feedbackGlide = glide;
+  discardSurfaceMotion();
   if (mode === 'running') actionRouter.route('menu');
   keyboard.reset();
   gamepad.suspend();
