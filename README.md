@@ -2,6 +2,10 @@
 
 [简体中文](README.zh-CN.md) · [Play online](https://styayur.github.io/Skimmer-Scraper/) · [Windows downloads](https://github.com/styayur/Skimmer-Scraper/releases/latest)
 
+## Colorful Worlds Alpha
+
+Choose **Verdant Abyss** or **Kinetic Metropolis** in the World Library. In the canyon, tap Space or LB near the rock shelf and steer toward the amber descent or the coral waterfall ascent. [Download the Alpha](https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.14.0-alpha.1) · [How to play offline and known issues](release-notes/v0.14.0-alpha.1.md)
+
 ## Continuum candidate
 
 Open World and choose Continuum District to explore its ribbon, helix, sky bowl, branching promenades and aerial courtyard. The exact unchanged district uses Jielliuq 0.5.0 Surface Flow with continuous camera transitions, surface resonance and distinct controller cues. Space/LB still captures and releases; Aperture's immersive HUD and existing shortcuts remain available. [Candidate guide and compatibility](docs/CONTINUUM.md)

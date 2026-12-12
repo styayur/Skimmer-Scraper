@@ -2,6 +2,10 @@
 
 **Make the surface your escape route.** 在樱色巨城贴着屋顶和墙面飞行，带领三台伴机穿过世界翻转。在稳定世界中可用种子重飞同一条航线。[在线游玩](https://styayur.github.io/Skimmer-Scraper/) · [Windows 下载](https://github.com/styayur/Skimmer-Scraper/releases/latest) · [English](README.md)
 
+## Colorful Worlds Alpha
+
+在世界库中选择翠渊或 Kinetic Metropolis。贴近翠渊入口的岩架，轻按空格或 LB 捕获曲面。沿琥珀色左线俯冲至谷底，或沿珊瑚色右线爬升穿过瀑布。[下载 Alpha](https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.14.0-alpha.1) · [离线运行与已知问题](release-notes/v0.14.0-alpha.1.md)
+
 ## Continuum 候选
 
 从世界入口选择连续体城区，探索缎带墙、螺旋塔、天空碗、分支步道和空中庭院。未经变换的固定城区采用 Jielliuq 0.5.0，加入连续镜头、贴面共鸣和区别捕获、转移、脱离的手柄反馈。空格/LB、Aperture 极简界面及已有快捷键保持原有语义。[候选试玩与兼容性](docs/CONTINUUM.md)

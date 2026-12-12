@@ -59,12 +59,19 @@ export function observeSplatDraws() {
 }
 
 export async function checkDesktopDistrict(page, output, runtime) {
-  const manifestBytes = await readFile('public/worlds/metropolis/manifest.json');
+  await page.addInitScript(observeSplatDraws);
+  await checkInstalledWorld(page, output, runtime, 'metropolis', 'vertical-core');
+  await checkInstalledWorld(page, output, runtime, 'verdant-abyss', 'verdant-abyss');
+}
+
+async function checkInstalledWorld(page, output, runtime, folder, key) {
+  const manifestBytes = await readFile('public/worlds/' + folder + '/manifest.json');
   const id = createHash('sha256').update(manifestBytes).digest('hex');
   const manifest = JSON.parse(manifestBytes);
   const splats = manifest.assets.find(a => a.role === 'splat').byteLength / 32;
   const modes = {}, errors = [], external = [];
-  page.on('pageerror', error => errors.push(error.message));
+  const onError = error => errors.push(error.message);
+  page.on('pageerror', onError);
   const offline = async route => {
     const url = new URL(route.request().url());
     if (['http:','https:'].includes(url.protocol) && !['tauri.localhost','ipc.localhost'].includes(url.hostname)) {
@@ -73,10 +80,9 @@ export async function checkDesktopDistrict(page, output, runtime) {
     } else await route.continue();
   };
   await page.route('**/*', offline);
-  await page.addInitScript(observeSplatDraws);
   try {
     for (const mode of ['mesh','hybrid']) {
-      await page.goto(runtime.origin + '/?district=vertical-core&visual=' + mode);
+      await page.goto(runtime.origin + '/?district=' + key + '&visual=' + mode);
       await page.waitForFunction(id => window.__SKIMMER_SCRAPER__?.snapshot().localWorld?.manifest.id === id, id, {timeout:60000});
       await page.locator('#start-button').click();
       await page.waitForFunction(() => window.__SKIMMER_SCRAPER__.snapshot().runTime > 0.5);
@@ -89,7 +95,7 @@ export async function checkDesktopDistrict(page, output, runtime) {
           companions:s.companions.filter(a => a.deployed).length, shieldImpacts:s.shieldImpacts };
       });
       modes[mode] = result;
-      assert.equal(result.engine, 'jielliuq/0.6.0-dev.1');
+      assert.equal(result.engine, 'jielliuq/0.6.0-alpha.1');
       assert.equal(result.companions, 3);
       assert.equal(result.shieldImpacts, 0);
       assert(result.collisionTriangles > 0);
@@ -97,16 +103,17 @@ export async function checkDesktopDistrict(page, output, runtime) {
       assert.equal(result.skyline.state, mode === 'mesh' ? 'off' : 'visible');
       assert.equal(result.skyline.count, mode === 'mesh' ? 0 : splats);
       if (mode === 'mesh') assert.equal(result.draws.calls, 0);
-      await page.screenshot({path:path.join(output,'metropolis-'+mode+'-webview2.png')});
+      await page.screenshot({path:path.join(output,folder+'-'+mode+'-webview2.png')});
     }
     assert.deepEqual(modes.mesh.spawn, modes.hybrid.spawn);
     assert.equal(modes.mesh.collisionTriangles, modes.hybrid.collisionTriangles);
     assert.deepEqual(external, []);
     assert.deepEqual(errors, []);
-    await writeFile(path.join(output,'metropolis-webview2.json'), JSON.stringify({
+    await writeFile(path.join(output,folder+'-webview2.json'), JSON.stringify({
       runtime, modes, external, errors, qualification:'installed WebView2 automated runtime',
     },null,2) + '\n');
   } finally {
+    page.off('pageerror', onError);
     await page.unroute('**/*',offline);
   }
 }
