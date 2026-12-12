@@ -82,9 +82,23 @@ async function checkInstalledWorld(page, output, runtime, folder, key) {
   await page.route('**/*', offline);
   try {
     for (const mode of ['mesh','hybrid']) {
+      const started = Date.now();
+      console.log('Opening installed world', folder, mode, runtime.renderer);
       await page.goto(runtime.origin + '/?district=' + key + '&visual=' + mode);
       await page.waitForFunction(id => window.__SKIMMER_SCRAPER__?.snapshot().localWorld?.manifest.id === id, id, {timeout:60000});
+      const title = await page.evaluate(() => {
+        const canvas = document.getElementById('game-canvas');
+        const button = document.getElementById('start-button');
+        return {buffer:[canvas.width,canvas.height], viewport:[innerWidth,innerHeight],
+          lost:canvas.getContext('webgl2').isContextLost(), hidden:document.hidden,
+          phase:window.__SKIMMER_SCRAPER__.snapshot().mode, buttonWidth:button.getBoundingClientRect().width};
+      });
+      const loaded = Date.now();
+      console.log('Title ready', folder, mode, loaded-started, title);
+      assert(!title.lost && !title.hidden && title.phase === 'title' && title.buttonWidth > 0);
       await page.locator('#start-button').click();
+      const clickMs = Date.now() - loaded;
+      console.log('Start clicked', folder, mode, clickMs);
       await page.waitForFunction(() => window.__SKIMMER_SCRAPER__.snapshot().runTime > 0.5);
       if (mode === 'hybrid') await page.waitForFunction(() => window.__districtDraws.samplesPassed, null, {timeout:60000});
       const result = await page.evaluate(() => {
@@ -94,7 +108,7 @@ async function checkInstalledWorld(page, output, runtime, folder, key) {
           skyline:s.render.skyline, draws:{...window.__districtDraws}, seconds:s.runTime,
           companions:s.companions.filter(a => a.deployed).length, shieldImpacts:s.shieldImpacts };
       });
-      modes[mode] = result;
+      modes[mode] = {...result, title, clickMs, loadMs:loaded-started};
       assert.equal(result.engine, 'jielliuq/0.6.0-alpha.1');
       assert.equal(result.companions, 3);
       assert.equal(result.shieldImpacts, 0);

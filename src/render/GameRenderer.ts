@@ -105,6 +105,7 @@ export class GameRenderer {
   private readonly journeyGate = new JourneyGate();
   private inversion = 0;
   private readonly resizeObserver: ResizeObserver;
+  private readonly softwareRasterizer: boolean;
   private readonly aircraftEuler = new THREE.Euler(0, 0, 0, 'YXZ');
   private quality = QUALITY_PRESETS.balanced;
   private lastFrameTime = performance.now();
@@ -128,6 +129,9 @@ export class GameRenderer {
       depth: true,
     });
     if (!context) throw new WebGL2UnavailableError();
+    const debug = context.getExtension('WEBGL_debug_renderer_info');
+    const rendererName = context.getParameter(debug?.UNMASKED_RENDERER_WEBGL ?? context.RENDERER);
+    this.softwareRasterizer = /swiftshader|llvmpipe|software rasterizer|microsoft basic render driver/i.test(rendererName);
     this.gpuTimer = new GpuFrameTimer(context);
 
     this.world = world;
@@ -287,7 +291,9 @@ export class GameRenderer {
     const dragon = world.settings.theme === 'dragonspine';
     const forge = world.settings.theme === 'worldforge';
     const abyss = (world as RenderableWorld & {district?: DistrictAssets}).district?.entry.key === 'verdant-abyss';
+    const changed = this.narrowEntrance !== abyss;
     this.narrowEntrance = abyss;
+    if (changed && this.softwareRasterizer) this.resize();
     this.petals.points.visible = !dragon && !forge && !abyss;
     this.mirrorSky.group.visible = !dragon && !forge && !abyss;
     this.sun.color.setHex(abyss ? 0xffefd2 : 0xffd3ac);
@@ -415,7 +421,11 @@ export class GameRenderer {
     if (this.disposed) return;
     const width = Math.max(1, this.canvas.clientWidth || window.innerWidth);
     const height = Math.max(1, this.canvas.clientHeight || window.innerHeight);
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, this.quality.pixelRatioCap);
+    // Software WebGL can spend seconds shading each full-screen canyon frame,
+    // blocking title input. Bound the 3D buffer only. DOM, FOV, fixed simulation
+    // steps and both visual passes keep the same semantics across a world swap.
+    const budget = this.narrowEntrance && this.softwareRasterizer ? Math.sqrt(640 * 360 / (width * height)) : Infinity;
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, this.quality.pixelRatioCap, budget);
     this.renderer.setPixelRatio(pixelRatio);
     this.renderer.setSize(width, height, false);
     this.composer.setPixelRatio(pixelRatio);

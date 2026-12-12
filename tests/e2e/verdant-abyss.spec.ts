@@ -93,6 +93,15 @@ test('switches, saves and restores both packaged worlds without sharing assets o
   const errors = await offline(page, 2);
   await page.goto('/?district=vertical-core');
   await ready(page, city.manifestSha256);
+  const buffer = () => page.evaluate(() => {
+    const canvas = document.querySelector<HTMLCanvasElement>('#game-canvas')!;
+    const gl = canvas.getContext('webgl2')!;
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    const renderer = gl.getParameter(ext?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER);
+    return { width:canvas.width, height:canvas.height, cssWidth:canvas.clientWidth, cssHeight:canvas.clientHeight,
+      software:/swiftshader|llvmpipe|software rasterizer|microsoft basic render driver/i.test(renderer) };
+  });
+  const original = await buffer();
   const library = page.locator('.title-worlds'), select = page.locator('#world-catalog-select');
   for (const [key, hash, hybrid] of [
     ['verdant-abyss', canyon.manifestSha256, false], ['vertical-core', city.manifestSha256, true],
@@ -103,6 +112,13 @@ test('switches, saves and restores both packaged worlds without sharing assets o
     await page.screenshot({path: info.outputPath(key + '-library.png')});
     await page.locator('#world-catalog-open').click();
     await ready(page, hash);
+    const current = await buffer();
+    if (current.software && key === 'verdant-abyss') {
+      expect(current.cssWidth).toBe(original.cssWidth);
+      expect(current.cssHeight).toBe(original.cssHeight);
+      expect(current.width * current.height).toBeLessThanOrEqual(640 * 360);
+      expect(current.width).toBeGreaterThan(0);
+    } else expect(current).toEqual(original);
     expect((await snapshot(page)).worldReleases.at(-1)).toMatchObject({bvhAfter: 0, rootChildrenAfter: 0});
     await page.keyboard.press('g');
     await page.locator('#metropolis-skyline').setChecked(hybrid);
