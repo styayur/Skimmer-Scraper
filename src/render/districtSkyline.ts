@@ -57,7 +57,7 @@ export class DistrictSkyline {
       controller.signal.throwIfAborted();
       const start = performance.now();
       mesh = new api.DistrictSplatMesh({fileBytes: bytes, fileType: api.SplatFileType.SPLAT, raycastable: false,
-        maxSplats: bytes.byteLength / 32, editable: false, enableLod: false});
+        maxSplats: bytes.byteLength / 32, editable: false, enableLod: false}, this.renderer);
       await mesh.initialized;
       controller.signal.throwIfAborted();
       spark = new api.SparkRenderer({renderer: this.renderer, enableLod: false, maxPagedSplats: maximumSplats});
