@@ -1,5 +1,9 @@
 # Vertical Core qualification
 
+## Handing keyboard control back to flight
+
+While testing the extracted Web package from `b4a8406`, closing world settings and immediately pressing Space reproduced a trusted click on the hidden close button. The menu opened again and paused flight. The overlay manager now blurs its own focused control before hiding the panel. The existing district test checks focus and running mode in the same task as the close. Run `npm run build` followed by `npm run test:e2e -- tests/e2e/metropolis.spec.ts` to repeat the check. The device measurements below identify the earlier builds they exercised.
+
 The Phase 1 district uses V2Wpro seed 11 and the trusted stock static Jielliuq qualification. Open the World Library, select **Kinetic Metropolis · Vertical Core**, then start Free Flight. Direct entry uses `?district=vertical-core&visual=mesh` or `?district=vertical-core&visual=hybrid`.
 
 | Observation | Frozen runtime `9d86d1d` |

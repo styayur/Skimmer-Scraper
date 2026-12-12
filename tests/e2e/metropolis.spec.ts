@@ -40,7 +40,17 @@ test('the built-in district flies offline with the same physics and saved layout
   await page.locator('#metropolis-skyline').check();
   await expect.poll(() => page.evaluate(() => window.__SKIMMER_SCRAPER__!.snapshot().render.skyline?.state),{timeout:40000}).toBe('visible');
   expect(await geometry()).toEqual(mesh);
-  await page.locator('#world-close').click();
+  // Observe focus in the close task, before Chromium can clear it on the next frame.
+  const afterClose = await page.evaluate(() => {
+    const button = document.getElementById('world-close')!;
+    button.focus();
+    button.click();
+    return {
+      hiddenFocus: !!document.activeElement?.closest('[hidden]'),
+      mode: window.__SKIMMER_SCRAPER__!.snapshot().mode,
+    };
+  });
+  expect(afterClose).toEqual({hiddenFocus:false, mode:'running'});
   await page.waitForTimeout(1200);
   await page.screenshot({path:info.outputPath('hybrid-flight.png')});
   await page.goto('/');
