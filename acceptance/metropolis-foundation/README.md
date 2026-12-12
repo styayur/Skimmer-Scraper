@@ -35,9 +35,10 @@ Run the commands below from this directory with a clean game checkout and an aut
 python archive-web.py $Dist $NewZip $Source
 python run-panel.py --repo $Game --stable $StableDist --candidate $Dist --output $Evidence
 python repeat-panel.py --repo $Game --stable $StableDist --candidate $Dist --output $Evidence
+python quiet-panel.py --repo $Game --stable $StableDist --candidate $Dist --experiment $ScopedExperimentDist --output $Evidence
 python verify_windows.py 48933177900 9d86d1d3e64ab4e7b7a924698eef638638eebc02
 ./extract_verified_client.ps1 -EvidenceDirectory ./evidence/windows-48933177900
 node measure-flight.mjs --repo $Game --dist $Dist --sha $Source --exe $VerifiedClient --exeSha $ClientHash --query 'district=vertical-core&visual=hybrid' --city --seconds 60 --output $NewNativeEvidence
 ```
 
-Use unique output directories to retain every attempt. Compressed result and sample files expand with standard gzip. The case index contains SHA-256 digests of the stored bytes. The [measurement plan](PERFORMANCE_BASELINE.md) defines the thresholds and procedure for reverse-order comparisons.
+Use unique output directories to retain every attempt. Run `python verify-panel.py hardware` to verify every stored file digest and independently reconstruct the FPS and frame percentiles from the compressed samples. The [measurement plan](PERFORMANCE_BASELINE.md) defines the thresholds and procedure for reverse-order comparisons. Prior CIM-based Windows memory samples remain in the archive. New captures use PSAPI process working sets and PDH per-GPU-process dedicated/shared gauges. Set `METROPOLIS_PYTHON` to a Python executable to select the interpreter for those counters.

@@ -119,8 +119,10 @@ try {
       const {processInfo} = await cdp.send('SystemInfo.getProcessInfo');
       const gpu = processInfo.find(p=>p.type.toLowerCase()==='gpu');
       assert(gpu);
-      const script = fileURLToPath(new URL('process-memory.ps1',import.meta.url));
-      const {stdout} = await exec('pwsh.exe',['-NoProfile','-File',script,processInfo.map(p=>p.id).join(','),String(gpu.id)],{windowsHide:true,timeout:20000});
+      const script = fileURLToPath(new URL('process-memory.py',import.meta.url));
+      const {stdout} = await exec(process.env.METROPOLIS_PYTHON || 'python.exe',
+        ['-S',script,'--gpu-pid',String(gpu.id),'--pids',processInfo.map(p=>p.id).join(',')],
+        {windowsHide:true,timeout:30000});
       return JSON.parse(stdout);
     } catch (error) { return {unavailable:String(error)}; } finally {await cdp.detach();}
   }

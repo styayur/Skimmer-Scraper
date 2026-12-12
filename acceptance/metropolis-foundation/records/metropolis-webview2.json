@@ -1,0 +1,81 @@
+{
+  "runtime": {
+    "origin": "http://tauri.localhost",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "app": {
+      "version": "0.13.0",
+      "sourceCommit": "9d86d1d3e64ab4e7b7a924698eef638638eebc02",
+      "sourceCommitTime": "2026-12-12T12:52:45+08:00",
+      "dirty": false,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/9d86d1d3e64ab4e7b7a924698eef638638eebc02",
+      "toolchain": {
+        "node": "v24.23.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "wasm": true,
+    "webgpu": false,
+    "localRadio": true
+  },
+  "modes": {
+    "mesh": {
+      "manifestSha256": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+      "spawn": {
+        "x": 0,
+        "y": 54,
+        "z": 215
+      },
+      "collisionTriangles": 9772,
+      "engine": "jielliuq/0.6.0-dev.1",
+      "skyline": {
+        "state": "off",
+        "count": 0,
+        "decodeMs": 0,
+        "offset": null
+      },
+      "draws": {
+        "calls": 0,
+        "maxInstances": 0,
+        "queries": 0,
+        "samplesPassed": false
+      },
+      "seconds": 0.5000000000000007,
+      "companions": 3,
+      "shieldImpacts": 0
+    },
+    "hybrid": {
+      "manifestSha256": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+      "spawn": {
+        "x": 0,
+        "y": 54,
+        "z": 215
+      },
+      "collisionTriangles": 9772,
+      "engine": "jielliuq/0.6.0-dev.1",
+      "skyline": {
+        "state": "visible",
+        "count": 7030,
+        "decodeMs": 2342.6999999999534,
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "draws": {
+        "calls": 2,
+        "maxInstances": 7030,
+        "queries": 1,
+        "samplesPassed": true
+      },
+      "seconds": 0.9999999999999989,
+      "companions": 3,
+      "shieldImpacts": 0
+    }
+  },
+  "external": [],
+  "errors": [],
+  "qualification": "installed WebView2 automated runtime"
+}
