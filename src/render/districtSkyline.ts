@@ -53,11 +53,11 @@ export class DistrictSkyline {
         if (Math.hypot(data.getFloat32(offset,true),data.getFloat32(offset+8,true)) - extent < safeRadius)
           throw Error('Skyline enters the playable district');
       }
-      const api = await import('@sparkjsdev/spark');
+      const api = await import('./districtSplatMesh');
       controller.signal.throwIfAborted();
       const start = performance.now();
-      mesh = new api.SplatMesh({fileBytes: bytes, fileType: api.SplatFileType.SPLAT, raycastable: false,
-        maxSplats: bytes.byteLength / 32, editable: false, enableLod: false});
+      mesh = new api.DistrictSplatMesh({fileBytes: bytes, fileType: api.SplatFileType.SPLAT, raycastable: false,
+        maxSplats: bytes.byteLength / 32, editable: false, enableLod: false}, this.renderer);
       await mesh.initialized;
       controller.signal.throwIfAborted();
       spark = new api.SparkRenderer({renderer: this.renderer, enableLod: false, maxPagedSplats: maximumSplats});
@@ -67,7 +67,8 @@ export class DistrictSkyline {
       this.decodeMs = performance.now() - start;
       this.status = 'visible';
     } catch {
-      mesh?.dispose(); spark?.dispose();
+      spark?.removeFromParent(); spark?.dispose();
+      mesh?.removeFromParent(); mesh?.dispose();
       if (!controller.signal.aborted) this.status = 'unavailable';
     } finally {
       if (this.pending === pending) this.pending = undefined;
@@ -88,8 +89,8 @@ export class DistrictSkyline {
     this.districtBounds = undefined;
     this.controller?.abort();
     this.controller = undefined;
-    this.mesh?.removeFromParent(); this.mesh?.dispose(); this.mesh = undefined;
     this.spark?.removeFromParent(); this.spark?.dispose(); this.spark = undefined;
+    this.mesh?.removeFromParent(); this.mesh?.dispose(); this.mesh = undefined;
     this.status = 'off'; this.count = 0; this.decodeMs = 0;
   }
 }
