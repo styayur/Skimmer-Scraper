@@ -1,4 +1,4 @@
-import type { Group, Vector3, WebGLRenderer } from 'three';
+import { Scene, type Camera, type Group, type Vector3, type WebGLRenderer } from 'three';
 import type { SparkRenderer, SplatMesh } from '@sparkjsdev/spark';
 import { loadAsset, type Asset } from '../world/hybrid/package';
 
@@ -19,6 +19,7 @@ export class DistrictSkyline {
   private pending?: Promise<void>;
   private mesh?: SplatMesh;
   private spark?: SparkRenderer;
+  private scope?: Scene;
   private districtBounds?: Bounds;
   public status: 'off'|'loading'|'visible'|'unavailable' = 'off';
   public count = 0;
@@ -60,8 +61,20 @@ export class DistrictSkyline {
         maxSplats: bytes.byteLength / 32, editable: false, enableLod: false});
       await mesh.initialized;
       controller.signal.throwIfAborted();
-      spark = new api.SparkRenderer({renderer: this.renderer, enableLod: false, maxPagedSplats: maximumSplats});
-      root.add(spark, mesh);
+      // This immutable generator has no global splat edits or dependencies on
+      // game objects. Spark can discover its generators in this subtree while
+      // Three still draws it in the original scene, camera and depth buffer.
+      const scope = new Scene();
+      scope.name = 'Vertical Core Gaussian skyline';
+      class SkylineRenderer extends api.SparkRenderer {
+        override onBeforeRender(renderer: WebGLRenderer, _scene: Scene, camera: Camera) {
+          super.onBeforeRender(renderer, scope, camera);
+        }
+      }
+      spark = new SkylineRenderer({renderer: this.renderer, enableLod: false, maxPagedSplats: maximumSplats});
+      scope.add(spark, mesh);
+      root.add(scope);
+      this.scope = scope;
       this.spark = spark; this.mesh = mesh; this.districtBounds = physical;
       this.count = bytes.byteLength / 32;
       this.decodeMs = performance.now() - start;
@@ -88,6 +101,7 @@ export class DistrictSkyline {
     this.districtBounds = undefined;
     this.controller?.abort();
     this.controller = undefined;
+    this.scope?.removeFromParent(); this.scope = undefined;
     this.mesh?.removeFromParent(); this.mesh?.dispose(); this.mesh = undefined;
     this.spark?.removeFromParent(); this.spark?.dispose(); this.spark = undefined;
     this.status = 'off'; this.count = 0; this.decodeMs = 0;
