@@ -1,0 +1,97 @@
+{
+  "candidate": {
+    "build": {
+      "version": "0.14.0-alpha.1",
+      "sourceCommit": "34c3148cc2eaa5f91ae159cb96d66509f879e570",
+      "sourceCommitTime": "2026-12-12T17:43:20+08:00",
+      "dirty": false,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/34c3148cc2eaa5f91ae159cb96d66509f879e570",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "route": "riftline",
+    "hash": "d8f856ceb458d6477a8a0aa9e33c248ca9c5829c2fd51233f39f01424b02320d",
+    "errors": [],
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "method": "Playwright headless Chromium, virtual standard gamepad, stock controls, live game clock, all requestAnimationFrame intervals including long frames. Short smoke flight only.",
+    "browser": "159.0.8154.6",
+    "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "phases": [
+      "FLIGHT",
+      "ATTACHING",
+      "GLIDING",
+      "DETACHING",
+      "FLIGHT"
+    ],
+    "gateCount": 179,
+    "maxGateErrorM": 4,
+    "engine": "jielliuq/0.6.0-alpha.1",
+    "skyline": {
+      "state": "visible",
+      "count": 3086,
+      "decodeMs": 13.299999997019768,
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    "wingmates": [
+      {
+        "decisions": 75,
+        "impacts": 1
+      },
+      {
+        "decisions": 75,
+        "impacts": 0
+      },
+      {
+        "decisions": 75,
+        "impacts": 2
+      }
+    ],
+    "elapsed": 14.933333333333126,
+    "finalPhase": "FLIGHT",
+    "frameIntervalsMs": {
+      "count": 880,
+      "p50": 16.69999999999891,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000109,
+      "max": 33.30000000000018,
+      "over50": 0,
+      "over100": 0
+    },
+    "passed": true
+  },
+  "rawFlightSha256": "79e6b64ebd184c1dbb7873523e18267a3c4ca461bccb5ca0246b68125ce4fd3f",
+  "initialTests": {
+    "passed": 375,
+    "skipped": 1,
+    "failed": [
+      "dragonPackCollision alpha version",
+      "dragonspinePack alpha version",
+      "partnerWorlds Continuum checkout line endings"
+    ]
+  },
+  "retest": {
+    "passed": 378,
+    "skipped": 1,
+    "release": 21
+  },
+  "attempts": [
+    "Initial city title camera drifted into cliff, corrected in 5f63f74.",
+    "Two alternate wingmate spacing experiments retained shield bumps and were not adopted."
+  ],
+  "limits": [
+    "Live gamepad input was scripted",
+    "Wingmate shields can trigger near the crystal vault",
+    "Long frame issue remains open",
+    "No final performance qualification"
+  ]
+}
