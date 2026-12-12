@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { CollisionSurfaceSpan } from '../worldTypes';
 import { ImportedSemantics } from './importedSemantics';
 import type { DrivenMesh, ImportedMotion } from './importedMotion';
 import { applyImportedVariant, type VariantLayout } from './worldVariantLayout';
@@ -10,6 +11,7 @@ export interface AnalyzedWorldScene {
   root: THREE.Group;
   surfaces: THREE.BufferGeometry | null;
   obstacles: THREE.BufferGeometry | null;
+  surfaceSpans?: {SURFACE: CollisionSurfaceSpan[]; OBSTACLE: CollisionSurfaceSpan[]};
   bounds: THREE.Box3;
   nodes: number;
   triangles: number;
@@ -37,6 +39,7 @@ const inferRole = (object: THREE.Object3D): WorldRole => {
 export const analyzeWorldScene = (
   scene: THREE.Group, options: WorldImportOptions, motion?: ImportedMotion,
   variant?: { fingerprint: string; seed: number },
+  authoredFrame = false,
 ): AnalyzedWorldScene => {
   validateWorldOptions(options);
   const root = new THREE.Group();
@@ -130,7 +133,7 @@ export const analyzeWorldScene = (
     validateBounds();
   }
   const center = sourceBounds.getCenter(new THREE.Vector3());
-  root.position.set(-center.x, -sourceBounds.min.y, -center.z);
+  if (!authoredFrame) root.position.set(-center.x, -sourceBounds.min.y, -center.z);
   root.updateMatrixWorld(true);
   const positions = {
     SURFACE: new Float32Array(colliderVertices.SURFACE * 3),
@@ -141,6 +144,8 @@ export const analyzeWorldScene = (
   const instanceMatrix = new THREE.Matrix4();
   const dynamic: DrivenMesh[] = [];
   const offsets = { SURFACE: 0, OBSTACLE: 0 };
+  const spans: NonNullable<AnalyzedWorldScene['surfaceSpans']> = { SURFACE: [], OBSTACLE: [] };
+  const ids = new Set<string>();
   for (const { mesh, id, role, moving, vertices: meshVertices } of meshes) {
     if (role === 'DECORATION') continue;
     const count = mesh.geometry.index?.count ?? mesh.geometry.getAttribute('position').count;
@@ -149,6 +154,15 @@ export const analyzeWorldScene = (
     mesh.castShadow = vertices < 450_000;
     const output = moving ? new Float32Array(meshVertices * 3) : positions[role];
     let offset = moving ? 0 : offsets[role];
+    if (authoredFrame) {
+      const surfaceId = mesh.userData.surfaceId;
+      if (moving || mesh instanceof THREE.SkinnedMesh || mesh.morphTargetInfluences?.length ||
+        !['SURFACE','OBSTACLE'].includes(mesh.userData.skimmerRole) || typeof surfaceId !== 'string'
+        || !/^[a-zA-Z0-9][a-zA-Z0-9_./:-]{0,127}$/.test(surfaceId) || ids.has(surfaceId))
+        throw Error('Unresolved static collider identity');
+      ids.add(surfaceId);
+      spans[role].push({ first: offset / 3, end: offset / 3 + meshVertices, id: surfaceId });
+    }
     for (let instance = 0; instance < instances; instance++) {
       if (moving) transform.identity();
       else transform.copy(mesh.matrixWorld);
@@ -201,7 +215,7 @@ export const analyzeWorldScene = (
   }
   return { root, surfaces: collisionGeometry(positions.SURFACE), obstacles: collisionGeometry(positions.OBSTACLE),
     bounds: sourceBounds.translate(root.position), nodes, triangles: vertices / 3, materials: materials.size, textures: textures.size,
-    meshRoles, dynamic, routeHints, authoredSpawn, collisionTriangles: solidTriangles, ...(layout ? { variant: layout } : {}),
+    meshRoles, dynamic, routeHints, authoredSpawn, collisionTriangles: solidTriangles, ...(authoredFrame ? {surfaceSpans: spans} : {}), ...(layout ? { variant: layout } : {}),
     semantics: new ImportedSemantics(scene, new Map(solidMeshes.map(s => [s.mesh, s.localBounds])), !!layout && layout.layout === 'grouped') };
 };
 

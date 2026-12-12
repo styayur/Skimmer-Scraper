@@ -27,7 +27,8 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         locale: 'zh-CN',
         launchOptions: {
-          args: ['--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'],
+          args: [process.env.SKIMMER_D3D11 === '1' ? '--use-angle=d3d11' : '--use-angle=swiftshader',
+            '--enable-webgl', '--ignore-gpu-blocklist'],
         },
       },
     },

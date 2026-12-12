@@ -1,11 +1,11 @@
 {
   "name": "skimmer-scraper",
-  "version": "0.13.0",
-  "description": "A close-surface 3D flight challenge through a sakura-dusk megacity.",
+  "version": "0.14.0-alpha.1",
+  "description": "Skimmer-Scraper — Colorful Worlds Alpha. High-speed surface flight through procedural cities and canyons.",
   "scripts": {
     "test": "vitest run",
     "dev": "vite --host 127.0.0.1",
-    "build": "npm run licenses:check && tsc -p tsconfig.json --noEmit && vite build",
+    "build": "npm run licenses:check && node scripts/verify-hybrid-package.mjs && tsc -p tsconfig.json --noEmit && vite build",
     "licenses:check": "node scripts/dependency-notices.mjs --check",
     "licenses:update": "node scripts/dependency-notices.mjs",
     "preview": "vite preview --host 127.0.0.1",
@@ -46,8 +46,10 @@
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "5.3.0",
     "@fontsource-variable/syne": "5.3.0",
+    "@sparkjsdev/spark": "2.4.0",
     "jielliuq": "file:vendor/jielliuq-0.5.0.tgz",
     "jielliuq-aperture": "file:vendor/jielliuq-0.4.0.tgz",
+    "jielliuq-continuity": "file:vendor/jielliuq-0.6.0-alpha.1.tgz",
     "three": "0.187.0",
     "three-mesh-bvh": "0.10.0"
   },
@@ -56,6 +58,7 @@
     "@tauri-apps/cli": "2.12.6",
     "@types/node": "26.6.11",
     "@types/three": "0.187.0",
+    "ajv": "8.20.0",
     "fake-indexeddb": "6.2.8",
     "typescript": "7.0.2",
     "vite": "8.4.0",
