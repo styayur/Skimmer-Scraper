@@ -2,7 +2,9 @@ import { test, expect, type Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 
 
-const hash = 'e461b282bcc1512f34135140ddf92998e271f20869c4252258c1dbbfb3ac17f9';
+import pin from '../../src/world/hybrid/pin.json' with {type:'json'};
+import city from '../../public/worlds/metropolis/manifest.json' with {type:'json'};
+const hash = pin.manifestSha256;
 async function waitDistrict(page: Page) {
   await page.waitForFunction(id => window.__SKIMMER_SCRAPER__?.snapshot().localWorld?.manifest.id === id, hash, {timeout:60000});
 }
@@ -65,7 +67,7 @@ test('a fixed camera sees the district art and sorted skyline samples', async ({
   await page.waitForFunction(() => window.__SKIMMER_SCRAPER__!.snapshot().mode === 'running');
   const camera = await page.evaluate(async () => {
     const g=window.__SKIMMER_SCRAPER__!; g.pause();
-    return (await g.setPose({x:215,y:137,z:242},{yaw:.65,pitch:-.14})).cameraPosition;
+    return (await g.setPose({x:220,y:150,z:290},{yaw:.655,pitch:-.097})).cameraPosition;
   });
   await page.waitForTimeout(300);
   await page.screenshot({path:info.outputPath('district-mesh.png')});
@@ -75,7 +77,7 @@ test('a fixed camera sees the district art and sorted skyline samples', async ({
   const result = await page.evaluate(() => ({camera:window.__SKIMMER_SCRAPER__!.snapshot().cameraPosition,
     draws:(window as unknown as DrawWindow).__districtDraws, skyline:window.__SKIMMER_SCRAPER__!.snapshot().render.skyline}));
   expect(result.camera).toEqual(camera);
-  expect(result.draws.maxInstances).toBe(4760);
+  expect(result.draws.maxInstances).toBe(city.assets.find(a=>a.role==='splat')!.byteLength/32);
   await page.screenshot({path:info.outputPath('district-hybrid.png')});
   const exterior=await page.evaluate(async () => {
     const g=window.__SKIMMER_SCRAPER__!;
@@ -88,7 +90,7 @@ test('a fixed camera sees the district art and sorted skyline samples', async ({
   await writeFile(info.outputPath('same-camera.json'),JSON.stringify({...result,exterior},null,2));
 });
 
-test('leaving an occupied district cancels a delayed visual request before a procedural Sky Inversion', async ({page},info) => {
+test('crossing the district sky cancels its delayed skyline and admits the next procedural world', async ({page},info) => {
   test.setTimeout(150000);
   let unblock!: () => void;
   const held = new Promise<void>(r => {unblock=r;});
@@ -103,17 +105,14 @@ test('leaving an occupied district cancels a delayed visual request before a pro
     await page.keyboard.press('Space');
     const capture = await page.evaluate(() => window.__SKIMMER_SCRAPER__!.advance(.8));
     expect(capture.glide.phase).toBe('GLIDING');
-    await page.keyboard.press('g');
-    await page.locator('#local-world-builtin').click();
-    await page.waitForFunction(() => window.__SKIMMER_SCRAPER__!.snapshot().localWorld === null);
-    unblock();
-    await page.locator('#start-button').click();
     const after = await page.evaluate(async () => {
       const g=window.__SKIMMER_SCRAPER__!;
       g.pause(); await g.setPose({x:0,y:519,z:120},{pitch:1.15}); g.resume();
       await g.advance(.7);g.skipJourney();return g.advance(3);
     });
+    unblock();
     expect(after.journey.worldIndex).toBe(1);
+    expect(after.localWorld).toBeNull();
     expect(after.motion.engine).toBe('legacy');
     expect(after.render.skyline?.state).toBe('off');
     expect(after.worldReleases.every(r=>r.bvhAfter===0 && r.rootChildrenAfter===0)).toBe(true);

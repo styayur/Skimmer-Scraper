@@ -637,7 +637,9 @@ const releaseActiveWorld = (): void => {
 };
 
 const loadJourneyWorld = async (index:number, token:number): Promise<boolean> => {
+  const leavingDistrict = activeWorld instanceof ImportedWorldAdapter && !!activeWorld.district;
   releaseActiveWorld();
+  if (leavingDistrict) { worldPanel.setActive(null); districtOptions.hidden = true; }
   worldSettings=journeyWorld(baseWorldSettings,index);
   revisionHistory=worldSettings.mode==='ephemeral'?new ChunkRevisionHistory(DEFAULT_REVISION_HISTORY_SIZE):null;
   const next=createStreamer(worldSettings);activeWorld=next;
@@ -840,7 +842,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
       symbiosis.flightReport(3, 'island', 'notice');
     }
   }
-  if(activeWorld instanceof WorldStreamer && supportsSkyInversion(activeWorld.settings) && journey.observe(previousY,flightState,runRules,dt)){
+  if (canCrossSky() && journey.observe(previousY,flightState,runRules,dt)){
     pendingRadio=null;
     voiceRadio.reset();
     packageCaptureRequested = false;
@@ -1363,6 +1365,10 @@ const worldCatalog = new WorldCatalog(worldResources, id => worldPanel.inspectSa
 document.getElementById('library-panel')!.addEventListener('skimmer:open', refreshModelOptions);
 keyboard.onAction(actionRouter.route);
 
+function canCrossSky() {
+  return activeWorld instanceof WorldStreamer ? supportsSkyInversion(activeWorld.settings)
+    : !!activeWorld?.district;
+}
 const inputDeviceLabel = document.querySelector('#input-device')!;
 let displayedDevice = '';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1388,7 +1394,7 @@ const frame = (now: number): void => {
   updateMusicPanel();
   updateVoicePanel(voiceInFlight);
   updateModelStatus();
-  journeyHud.update(journey, mode === 'running' && activeWorld instanceof WorldStreamer);
+  journeyHud.update(journey, mode === 'running' && canCrossSky());
   const reducedRotation=preferences.visualStimulation==='reduced'||reducedMotion.matches;
   renderer?.setVisualStimulation(reducedRotation ? 'reduced' : 'standard');
   const inversion=journey.phase==='INVERSION'?Math.PI*journey.progress:journey.phase==='WORLD_SWAP'?Math.PI:journey.phase==='DIVE'?Math.PI*(1-journey.progress):0;

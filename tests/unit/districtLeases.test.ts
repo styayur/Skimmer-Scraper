@@ -5,7 +5,21 @@ import pin from '../../src/world/hybrid/pin.json';
 
 it('pins actual district support before acceptance and holds it through retirement until the swept handoff', async () => {
   const url = new URL('https://localhost/worlds/metropolis/manifest.json');
-  vi.stubGlobal('fetch', async (resource: URL) => new Response(await readFile('public' + resource.pathname)));
+  const fetchBlob = globalThis.fetch;
+  vi.stubGlobal('fetch', async (input: string | URL) => {
+    const resource = new URL(input);
+    if (resource.protocol === 'blob:') return fetchBlob(resource);
+    if (resource.origin !== url.origin) throw Error('Unexpected external district resource');
+    return new Response(await readFile('public' + resource.pathname));
+  });
+  // Node has Blob URLs but no browser image decoder. Only the texture bitmap is
+  // represented by dimensions here; both GLBs and their digests are the shipped data.
+  vi.stubGlobal('self', globalThis);
+  vi.stubGlobal('createImageBitmap', async (blob: Blob) => {
+    const bytes = Buffer.from(await blob.arrayBuffer());
+    expect(bytes.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
+    return {width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20), close() {}};
+  });
   try {
     const world = await importDistrict(url, pin.manifestSha256, 5, new AbortController().signal, () => {}, false);
     const district = world.district!;
