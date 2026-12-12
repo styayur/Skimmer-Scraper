@@ -61,6 +61,8 @@ jobs:
       - run: npm run desktop:build -- --ci
       - name: Exercise the current-user installer and installed WebView2 client
         shell: pwsh
+        env:
+          SKIMMER_QA_SHA: ${{ github.sha }}
         run: |
           $bundle = @(Get-ChildItem src-tauri/target/release/bundle/nsis/*.exe)
           if ($bundle.Count -ne 1) { throw 'Expected one NSIS installer' }

@@ -224,6 +224,8 @@ try {
       const { checkDesktopCatalog } = await import('./desktop-partner-check.mjs');
       await checkDesktopCatalog(page, output, runtime);
     }
+    const { checkDesktopDistrict } = await import('./desktop-district-check.mjs');
+    await checkDesktopDistrict(page, output, runtime);
   }
 } finally {
   await browser?.close().catch(() => {});

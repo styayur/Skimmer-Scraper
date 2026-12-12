@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0-alpha.1 · Colorful Worlds
+
+- Adds Verdant Abyss with the descending Riftline and the climbing Waterfall Veil routes. Bundles Kinetic Metropolis and the new canyon for offline play, with separate saved visual settings and shared stock controls.
+- Pins the finite hybrid-world packages and Jielliuq 0.6.0-alpha.1. CI reproduces both upstream inputs, replays motion, compares built bytes and [reviews the archived Phase 1 evidence](acceptance/colorful-history.md).
+- [Play guide and limitations · 游玩说明与限制](release-notes/v0.14.0-alpha.1.md). Long frame gaps remain unresolved.
+
 ## 0.11.0 · Kinetic City
 
 [联合验收、实飞记录与历史存档兼容性](acceptance/v011/README.md)

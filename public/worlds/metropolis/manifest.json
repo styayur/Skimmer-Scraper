@@ -1,0 +1,352 @@
+{
+  "format": "v2w-hybrid-world",
+  "version": 1,
+  "worldId": "kinetic-metropolis",
+  "worldVersion": "1.0.0",
+  "seed": 11,
+  "generator": {
+    "name": "V2Wpro",
+    "version": "0.7.0-dev.1"
+  },
+  "coordinateFrame": {
+    "units": "meters",
+    "up": "Y",
+    "handedness": "right"
+  },
+  "spawn": {
+    "position": [
+      0,
+      54,
+      215
+    ],
+    "toward": [
+      0,
+      54,
+      165
+    ]
+  },
+  "regions": [
+    {
+      "id": "vertical-core",
+      "bounds": {
+        "min": [
+          -780.8794987208062,
+          -24.742857142857144,
+          -775.2544359224123
+        ],
+        "max": [
+          777.7418258159539,
+          278.5,
+          781.52722260109
+        ]
+      },
+      "chunks": [
+        "vertical-core-base"
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "id": "vertical-core-base",
+      "regionId": "vertical-core",
+      "bounds": {
+        "min": [
+          -780.8794987208062,
+          -24.742857142857144,
+          -775.2544359224123
+        ],
+        "max": [
+          777.7418258159539,
+          278.5,
+          781.52722260109
+        ]
+      },
+      "assetIds": [
+        "city-mesh",
+        "city-collision",
+        "city-motion",
+        "city-semantics",
+        "city-structure",
+        "skyline"
+      ],
+      "lod": 0,
+      "geometricError": 0
+    }
+  ],
+  "assets": [
+    {
+      "id": "city-mesh",
+      "role": "mesh",
+      "uri": "assets/154e8eb87ce71bc94f09a24d9222bfa5f879cb6612425653ed2373b284f550e8.glb",
+      "sha256": "154e8eb87ce71bc94f09a24d9222bfa5f879cb6612425653ed2373b284f550e8",
+      "byteLength": 2337704,
+      "mimeType": "model/gltf-binary",
+      "required": true,
+      "bounds": {
+        "min": [
+          -171.10000610351562,
+          0,
+          -270.75457763671875
+        ],
+        "max": [
+          168.10000610351562,
+          278.5,
+          255
+        ]
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "source": "V2Wpro/src/{metropolis,district-art}.js@sha256:eaea492d1508cc87a3e121fae4e489edd82a730fcc5da68af5fa1406aee4674a",
+      "license": "MIT",
+      "dependencies": [],
+      "lod": 0,
+      "geometricError": 0
+    },
+    {
+      "id": "city-collision",
+      "role": "collision",
+      "uri": "assets/1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5.glb",
+      "sha256": "1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5",
+      "byteLength": 177624,
+      "mimeType": "model/gltf-binary",
+      "required": true,
+      "bounds": {
+        "min": [
+          -171,
+          0,
+          -270.7545166015625
+        ],
+        "max": [
+          168,
+          278.5,
+          255
+        ]
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "source": "V2Wpro/src/{metropolis,district-art}.js@sha256:eaea492d1508cc87a3e121fae4e489edd82a730fcc5da68af5fa1406aee4674a",
+      "license": "MIT",
+      "dependencies": [],
+      "lod": 0,
+      "geometricError": 0
+    },
+    {
+      "id": "city-motion",
+      "role": "motion",
+      "uri": "assets/e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7.json",
+      "sha256": "e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7",
+      "byteLength": 12525,
+      "mimeType": "application/json",
+      "required": true,
+      "bounds": {
+        "min": [
+          -171,
+          0,
+          -270.7545166015625
+        ],
+        "max": [
+          168,
+          278.5,
+          255
+        ]
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "source": "V2Wpro/src/{metropolis,district-art}.js@sha256:eaea492d1508cc87a3e121fae4e489edd82a730fcc5da68af5fa1406aee4674a",
+      "license": "MIT",
+      "dependencies": [
+        "city-collision"
+      ],
+      "lod": 0,
+      "geometricError": 0
+    },
+    {
+      "id": "city-semantics",
+      "role": "semantic",
+      "uri": "assets/ce07c198ce264aa74da625ec2bcf12bf30770ef120d6c10156ac344fdcca3ea1.json",
+      "sha256": "ce07c198ce264aa74da625ec2bcf12bf30770ef120d6c10156ac344fdcca3ea1",
+      "byteLength": 639,
+      "mimeType": "application/json",
+      "required": true,
+      "bounds": {
+        "min": [
+          -171,
+          0,
+          -270.7545166015625
+        ],
+        "max": [
+          168,
+          278.5,
+          255
+        ]
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "source": "V2Wpro/src/{metropolis,district-art}.js@sha256:eaea492d1508cc87a3e121fae4e489edd82a730fcc5da68af5fa1406aee4674a",
+      "license": "MIT",
+      "dependencies": [
+        "city-collision"
+      ],
+      "lod": 0,
+      "geometricError": 0
+    },
+    {
+      "id": "city-structure",
+      "role": "structure",
+      "uri": "assets/4c09df066b5dfe2138d15137cc910cdc0d5cedafb1fcc85f1050964e00f6df51.json",
+      "sha256": "4c09df066b5dfe2138d15137cc910cdc0d5cedafb1fcc85f1050964e00f6df51",
+      "byteLength": 715,
+      "mimeType": "application/json",
+      "required": true,
+      "bounds": {
+        "min": [
+          -171,
+          0,
+          -270.7545166015625
+        ],
+        "max": [
+          168,
+          278.5,
+          255
+        ]
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "source": "V2Wpro/src/{metropolis,district-art}.js@sha256:eaea492d1508cc87a3e121fae4e489edd82a730fcc5da68af5fa1406aee4674a",
+      "license": "MIT",
+      "dependencies": [],
+      "lod": 0,
+      "geometricError": 0
+    },
+    {
+      "id": "skyline",
+      "role": "splat",
+      "uri": "assets/63f6e194d020351b3048ab56c865221a63fdfb87f41fc4ce344f1a9ed11b6a64.splat",
+      "sha256": "63f6e194d020351b3048ab56c865221a63fdfb87f41fc4ce344f1a9ed11b6a64",
+      "byteLength": 224960,
+      "mimeType": "application/octet-stream",
+      "required": false,
+      "bounds": {
+        "min": [
+          -780.8794987208062,
+          -24.742857142857144,
+          -775.2544359224123
+        ],
+        "max": [
+          777.7418258159539,
+          272,
+          781.52722260109
+        ]
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "source": "V2Wpro/src/{metropolis,district-art}.js@sha256:eaea492d1508cc87a3e121fae4e489edd82a730fcc5da68af5fa1406aee4674a",
+      "license": "MIT",
+      "dependencies": [],
+      "lod": 0,
+      "geometricError": 0
+    }
+  ],
+  "motion": {
+    "profile": "stock",
+    "required": [
+      "static-surface"
+    ]
+  }
+}

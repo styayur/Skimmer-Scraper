@@ -225,10 +225,12 @@ export class WorldImportPanel {
     get<HTMLInputElement>('collision').checked = world?.isCollisionVisible() ?? false;
     get('motion-controls').hidden = !world || !(world.manifest.animations.length || world.manifest.meshRoles.some(mesh => mesh.motion));
     get<HTMLInputElement>('motion-running').checked = world?.isMotionRunning() ?? false;
-    this.seedForm.toggleAttribute('data-imported', !!world);
+    const district = world?.district;
+    get('new-variant').parentElement!.hidden = !!district;
+    this.seedForm.toggleAttribute('data-imported', !!world && !district);
     this.seedForm.querySelector<HTMLButtonElement>('[type=submit]')!.textContent = world ? t('worldImportPanel.applySeed') : t('ui.generateAndReload');
     this.seedForm.querySelector<HTMLElement>('[data-help-section]')!.dataset.helpSection = world ? 'guide-variants' : 'guide-world';
-    if (world) this.seedInput.value = this.activeSeed ?? '';
+    if (world) this.seedInput.value = district ? String(district.manifest.seed) : this.activeSeed ?? '';
     this.rememberVisit();
   }
 

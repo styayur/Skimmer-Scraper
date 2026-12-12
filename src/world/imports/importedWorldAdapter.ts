@@ -1,6 +1,9 @@
 import * as THREE from 'three';
 import { ChunkedWorldAdapter as PackageAdapter } from 'jielliuq/three';
 import { ChunkedWorldAdapter as ApertureAdapter } from 'jielliuq-aperture/three';
+import { ChunkedWorldAdapter as ContinuityAdapter } from 'jielliuq-continuity/three';
+import type { SurfaceLease } from 'jielliuq-continuity';
+import type { GlideState } from '../../flight/surfaceGlide';
 import { forwardFromAttitude, type Vec3 } from '../../core/math';
 import { ChunkedWorldAdapter } from '../chunkedWorldAdapter';
 import { fingerprintValues, seededRandom } from '../deterministic';
@@ -13,13 +16,16 @@ import type { ImportedMotion } from './importedMotion';
 import { disposeWorldScenes, type AnalyzedWorldScene } from './sceneAnalyzer';
 import type { WorldManifest } from './worldManifest';
 import { motionCompatibility } from './motionCompatibility';
+import type { DistrictAssets } from '../hybrid/importDistrict';
 
 export class ImportedWorldAdapter implements RenderableWorld, SurfaceProvider {
   public readonly kind = 'imported';
   public readonly settings;
   public readonly root: THREE.Group;
   public readonly motionCompatibility;
-  private readonly adapter: ChunkedWorldAdapter | PackageAdapter | ApertureAdapter;
+  private readonly adapter: ChunkedWorldAdapter | PackageAdapter | ApertureAdapter | ContinuityAdapter;
+  private trajectoryLease?: SurfaceLease;
+  private readonly districtSurfaces?: Set<string>;
   private readonly surfaces = new UnifiedSurfaceQuery({
     queryNearest: (position, range) => this.adapter.queryNearest(position, range),
     queryProximity: (position, range) => this.adapter.queryNearest(position, range, this.surfaceId),
@@ -37,19 +43,22 @@ export class ImportedWorldAdapter implements RenderableWorld, SurfaceProvider {
     private readonly sourceScenes: readonly THREE.Group[],
     private readonly motion?: ImportedMotion,
     forceLegacy = false,
+    public readonly district?: DistrictAssets,
   ) {
-    this.motionCompatibility = motionCompatibility(manifest, forceLegacy);
+    this.motionCompatibility = district?.motion ?? motionCompatibility(manifest, forceLegacy);
     this.adapter = this.motionCompatibility.engine === 'legacy' ? new ChunkedWorldAdapter()
-      : this.motionCompatibility.engine === 'jielliuq/0.4.0' ? new ApertureAdapter() : new PackageAdapter();
-    this.settings = resolveWorldSettings({ seed: String(Number.parseInt(manifest.id.slice(0, 8), 16)) });
+      : district ? new ContinuityAdapter() : this.motionCompatibility.engine === 'jielliuq/0.4.0' ? new ApertureAdapter() : new PackageAdapter();
+    this.settings = resolveWorldSettings({ seed: String(district?.manifest.seed ?? Number.parseInt(manifest.id.slice(0, 8), 16)) });
     const origin = { x: 0, y: 0, z: 0 };
-    this.surfaceId = `local-${manifest.id}-surface`;
-    for (const [geometry, id] of [
-      [scene.surfaces, this.surfaceId],
-      [scene.obstacles, `local-${manifest.id}-obstacle`],
+    const physicalId = district?.collision.sha256 ?? manifest.id;
+    this.surfaceId = `local-${physicalId}-surface`;
+    if (district) this.districtSurfaces = new Set(scene.surfaceSpans!.SURFACE.map(span => span.id));
+    for (const [geometry, id, surfaceSpans] of [
+      [scene.surfaces, this.surfaceId, scene.surfaceSpans?.SURFACE],
+      [scene.obstacles, `local-${physicalId}-obstacle`, scene.surfaceSpans?.OBSTACLE],
     ] as const) {
       if (!geometry) continue;
-      this.adapter.addChunk({ id, chunkX: 0, chunkZ: 0, origin, bounds: geometry.boundingBox!, geometry });
+      this.adapter.addChunk({ id, chunkX: 0, chunkZ: 0, origin, bounds: geometry.boundingBox!, geometry, surfaceSpans });
     }
     motion?.attach(this.surfaces.dynamic, scene.dynamic, this.collisionView);
     for (const [geometry, color] of [[scene.surfaces, 0x62ffd6], [scene.obstacles, 0xffa178]] as const) {
@@ -65,6 +74,29 @@ export class ImportedWorldAdapter implements RenderableWorld, SurfaceProvider {
     group.add(scene.root, this.collisionView);
     this.root = group;
     this.setCollisionVisible(false);
+    if (district) district.leases.publish(district.manifest.chunks[0].id,district.collision.sha256,
+      () => this.releaseResources(),district.leases.worldEpoch);
+  }
+
+  /** Hold support throughout capture, contact, reacquisition and the swept handoff. */
+  public retainMotion(state: GlideState): boolean {
+    if (!this.district) return true;
+    if (this.disposed) return false;
+    if (state.phase === 'FLIGHT' || state.phase === 'ARMED') return true;
+    const surface = state.trajectory?.surfaceId ?? state.logicalSurfaceId ?? state.surfaceId;
+    // A release or recovery step can carry forward the previous accepted surface.
+    if (this.trajectoryLease?.valid() && (!surface || this.trajectoryLease.identity.surfaceId === surface)) return true;
+    if (!surface || !this.districtSurfaces?.has(surface)) return false;
+    const next = this.district.leases.acquire(this.district.manifest.chunks[0].id, surface);
+    if (!next) return false;
+    this.trajectoryLease?.release();
+    this.trajectoryLease = next;
+    return true;
+  }
+
+  public releaseTrajectory(): void {
+    this.trajectoryLease?.release();
+    this.trajectoryLease = undefined;
   }
 
   public setCollisionVisible(visible: boolean): void {
@@ -85,19 +117,30 @@ export class ImportedWorldAdapter implements RenderableWorld, SurfaceProvider {
   public getRenderOrigin(): Vec3 { return { x: 0, y: 0, z: 0 }; }
   public getLocalPosition(position: Vec3): Vec3 { return { ...position }; }
   public isCollisionCovered(position: Vec3): boolean {
+    // A fully installed finite file contains its entire physical world, including
+    // empty exterior space. Retiring its last owner removes that proof of coverage.
     return !this.disposed && Number.isFinite(position.x + position.y + position.z);
   }
   public isCompanionCovered(position: Vec3): boolean { return this.isCollisionCovered(position); }
   public semanticCandidates(position: Vec3) { return this.scene.semantics?.near(position) ?? []; }
   public getAdapterStats() { return this.adapter.getStats(); }
-  public queryNearest(position: Vec3, maxDistance: number) { return this.surfaces.queryNearest(position, maxDistance); }
-  public queryGlide(position: Vec3, range: number) { return this.surfaces.queryGlide(position,range); }
+  public queryNearest(position: Vec3, maxDistance: number) { return this.isGlideVolumeCovered(position,maxDistance) ? this.surfaces.queryNearest(position, maxDistance) : null; }
+  public queryGlide(position: Vec3, range: number) { return this.queryGlideAhead(position, range, 0); }
   public queryGlideAhead(position: Vec3, range: number, seconds: number, includeObstacles = false) {
-    return this.surfaces.queryGlideAhead(position, range, seconds, includeObstacles);
+    if (!this.isGlideVolumeCovered(position,range) || !Number.isFinite(seconds)) return null;
+    const hit = this.surfaces.queryGlideAhead(position, range, seconds, includeObstacles);
+    if (!this.district || !hit) return hit;
+    // The BVH batches several surfaces. Publish the contacted face's stable ID
+    // to both trajectory planners and contact following, including first capture.
+    const id = hit.contact?.logicalSurfaceId;
+    return id && this.districtSurfaces?.has(id) ? {...hit, surfaceId:id} : null;
   }
-  public isGlideVolumeCovered(center: Vec3) { return this.isCollisionCovered(center); }
+  public isGlideVolumeCovered(center: Vec3, radius = 0) {
+    return Number.isFinite(radius) && radius >= 0 && this.isCollisionCovered(center);
+  }
   public glideChordClear(from: Vec3, to: Vec3, radius: number, start: number, end: number) {
-    if (this.adapter instanceof PackageAdapter || this.adapter instanceof ApertureAdapter) {
+    if (!this.isGlideVolumeCovered(from,radius) || !this.isGlideVolumeCovered(to,radius) || !Number.isFinite(start) || !Number.isFinite(end)) return false;
+    if (this.adapter instanceof PackageAdapter || this.adapter instanceof ApertureAdapter || this.adapter instanceof ContinuityAdapter) {
       return !this.adapter.sweepSphere(from, to, radius);
     }
     return this.surfaces.glideChordClear(from, to, radius, start, end);
@@ -140,9 +183,15 @@ export class ImportedWorldAdapter implements RenderableWorld, SurfaceProvider {
   }
 
   public dispose(): void {
-    this.scene.semantics?.dispose();
     if (this.disposed) return;
     this.disposed = true;
+    this.releaseTrajectory();
+    if (this.district) this.district.leases.reset(this.district.leases.worldEpoch + 1);
+    else this.releaseResources();
+  }
+  private releaseResources(): void {
+    this.disposed = true;
+    this.scene.semantics?.dispose();
     this.adapter.dispose();
     const moving = this.surfaces.dynamic.count;
     this.motion?.dispose();
@@ -154,12 +203,14 @@ export class ImportedWorldAdapter implements RenderableWorld, SurfaceProvider {
   private chooseSpawn(): SpawnState {
     const { options } = this.manifest;
     const yaw = THREE.MathUtils.degToRad(options.spawnYaw);
-    const pitch = 0;
+    const entry = this.district?.manifest.spawn;
+    const aim = entry && new THREE.Vector3().fromArray(entry.toward).sub(new THREE.Vector3().fromArray(entry.position));
+    const pitch = aim ? Math.atan2(aim.y, Math.hypot(aim.x,aim.z)) : 0;
     const speed = 66;
     const direction = forwardFromAttitude({ yaw, pitch, roll: 0 });
     const safe = (position: Vec3, corridor = 22, heading = direction) => {
       for (let distance = 0; distance <= corridor; distance += 2) {
-        const point = { x: position.x + distance * heading.x, y: position.y, z: position.z + distance * heading.z };
+        const point = { x: position.x + distance * heading.x, y: position.y + distance * heading.y, z: position.z + distance * heading.z };
         if (this.queryNearest(point, 6.5)) return false;
       }
       return true;
@@ -181,11 +232,11 @@ export class ImportedWorldAdapter implements RenderableWorld, SurfaceProvider {
       return { position: { ...options.spawn }, yaw, pitch, speed };
     }
 
-    const entry = this.scene.authoredSpawn;
-    if (entry && !options.spawnYaw && this.scene.bounds.distanceToPoint(entry.position) <= 120) {
-      const {x,y,z} = entry.position;
-      const heading = forwardFromAttitude({yaw:entry.yaw,pitch,roll:0});
-      if (safe({x,y,z}, 60, heading)) return {position:{x,y,z},yaw:entry.yaw,pitch,speed};
+    const authored = this.scene.authoredSpawn;
+    if (authored && !options.spawnYaw && this.scene.bounds.distanceToPoint(authored.position) <= 120) {
+      const {x,y,z} = authored.position;
+      const heading = forwardFromAttitude({yaw:authored.yaw,pitch,roll:0});
+      if (safe({x,y,z}, 60, heading)) return {position:{x,y,z},yaw:authored.yaw,pitch,speed};
     }
     const { max } = this.scene.bounds;
     const edge = Math.abs(direction.x) * max.x + Math.abs(direction.z) * max.z;
