@@ -126,7 +126,7 @@ export class GameRenderer {
       antialias: true,
       powerPreference: 'high-performance',
       stencil: false,
-      depth: true,
+      depth: false, // Scene depth lives on the composer's offscreen render target.
     });
     if (!context) throw new WebGL2UnavailableError();
     const debug = context.getExtension('WEBGL_debug_renderer_info');
@@ -139,6 +139,7 @@ export class GameRenderer {
       canvas,
       context,
       antialias: true,
+      depth: false,
       powerPreference: 'high-performance',
     });
     this.skyline = new DistrictSkyline(this.renderer);
