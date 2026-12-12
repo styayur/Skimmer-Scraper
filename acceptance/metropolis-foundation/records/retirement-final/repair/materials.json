@@ -1,0 +1,476 @@
+{
+  "options": {
+    "url": "http://127.0.0.1:4173",
+    "output": "acceptance/retirement/materials.json",
+    "cycles": 5,
+    "requirePlateau": true,
+    "requireZero": true
+  },
+  "browser": "159.0.8154.6",
+  "samples": [
+    {
+      "phase": "on",
+      "cycle": 1,
+      "documentId": 1797056505231,
+      "world": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+      "drawnAccumulatorIds": [
+        85
+      ],
+      "disposedAccumulatorIds": [],
+      "skyline": "visible",
+      "draws": {
+        "calls": 2,
+        "maxInstances": 7030,
+        "queries": 1,
+        "samplesPassed": true
+      },
+      "sampledUtc": "2026-12-12T06:22:08.333Z",
+      "source": "observed-bundled-prototype",
+      "rawCount": 4,
+      "accumulatorCount": 1,
+      "accumulatorMaterialIds": [
+        85
+      ]
+    },
+    {
+      "phase": "off",
+      "cycle": 1,
+      "documentId": 1797056505231,
+      "world": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+      "drawnAccumulatorIds": [
+        85
+      ],
+      "disposedAccumulatorIds": [
+        85
+      ],
+      "skyline": "off",
+      "draws": {
+        "calls": 27,
+        "maxInstances": 7030,
+        "queries": 1,
+        "samplesPassed": true
+      },
+      "sampledUtc": "2026-12-12T06:22:19.506Z",
+      "source": "observed-bundled-prototype",
+      "rawCount": 3,
+      "accumulatorCount": 0,
+      "accumulatorMaterialIds": []
+    },
+    {
+      "phase": "on",
+      "cycle": 2,
+      "documentId": 1797056505231,
+      "world": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+      "drawnAccumulatorIds": [
+        85,
+        87
+      ],
+      "disposedAccumulatorIds": [
+        85
+      ],
+      "skyline": "visible",
+      "draws": {
+        "calls": 28,
+        "maxInstances": 7030,
+        "queries": 1,
+        "samplesPassed": true
+      },
+      "sampledUtc": "2026-12-12T06:22:33.530Z",
+      "source": "observed-bundled-prototype",
+      "rawCount": 4,
+      "accumulatorCount": 1,
+      "accumulatorMaterialIds": [
+        87
+      ]
+    },
+    {
+      "phase": "off",
+      "cycle": 2,
+      "documentId": 1797056505231,
+      "world": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+      "drawnAccumulatorIds": [
+        85,
+        87
+      ],
+      "disposedAccumulatorIds": [
+        85,
+        87
+      ],
+      "skyline": "off",
+      "draws": {
+        "calls": 53,
+        "maxInstances": 7030,
+        "queries": 1,
+        "samplesPassed": true
+      },
+      "sampledUtc": "2026-12-12T06:22:44.614Z",
+      "source": "observed-bundled-prototype",
+      "rawCount": 3,
+      "accumulatorCount": 0,
+      "accumulatorMaterialIds": []
+    },
+    {
+      "phase": "on",
+      "cycle": 3,
+      "documentId": 1797056505231,
+      "world": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+      "drawnAccumulatorIds": [
+        85,
+        87,
+        89
+      ],
+      "disposedAccumulatorIds": [
+        85,
+        87
+      ],
+      "skyline": "visible",
+      "draws": {
+        "calls": 54,
+        "maxInstances": 7030,
+        "queries": 1,
+        "samplesPassed": true
+      },
+      "sampledUtc": "2026-12-12T06:22:58.687Z",
+      "source": "observed-bundled-prototype",
+      "rawCount": 4,
+      "accumulatorCount": 1,
+      "accumulatorMaterialIds": [
+        89
+      ]
+    },
+    {
+      "phase": "off",
+      "cycle": 3,
+      "documentId": 1797056505231,
+      "world": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+      "drawnAccumulatorIds": [
+        85,
+        87,
+        89
+      ],
+      "disposedAccumulatorIds": [
+        85,
+        87,
+        89
+      ],
+      "skyline": "off",
+      "draws": {
+        "calls": 79,
+        "maxInstances": 7030,
+        "queries": 1,
+        "samplesPassed": true
+      },
+      "sampledUtc": "2026-12-12T06:23:09.842Z",
+      "source": "observed-bundled-prototype",
+      "rawCount": 3,
+      "accumulatorCount": 0,
+      "accumulatorMaterialIds": []
+    },
+    {
+      "phase": "on",
+      "cycle": 4,
+      "documentId": 1797056505231,
+      "world": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+      "drawnAccumulatorIds": [
+        85,
+        87,
+        89,
+        91
+      ],
+      "disposedAccumulatorIds": [
+        85,
+        87,
+        89
+      ],
+      "skyline": "visible",
+      "draws": {
+        "calls": 80,
+        "maxInstances": 7030,
+        "queries": 1,
+        "samplesPassed": true
+      },
+      "sampledUtc": "2026-12-12T06:23:23.903Z",
+      "source": "observed-bundled-prototype",
+      "rawCount": 4,
+      "accumulatorCount": 1,
+      "accumulatorMaterialIds": [
+        91
+      ]
+    },
+    {
+      "phase": "off",
+      "cycle": 4,
+      "documentId": 1797056505231,
+      "world": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+      "drawnAccumulatorIds": [
+        85,
+        87,
+        89,
+        91
+      ],
+      "disposedAccumulatorIds": [
+        85,
+        87,
+        89,
+        91
+      ],
+      "skyline": "off",
+      "draws": {
+        "calls": 105,
+        "maxInstances": 7030,
+        "queries": 1,
+        "samplesPassed": true
+      },
+      "sampledUtc": "2026-12-12T06:23:35.005Z",
+      "source": "observed-bundled-prototype",
+      "rawCount": 3,
+      "accumulatorCount": 0,
+      "accumulatorMaterialIds": []
+    },
+    {
+      "phase": "on",
+      "cycle": 5,
+      "documentId": 1797056505231,
+      "world": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+      "drawnAccumulatorIds": [
+        85,
+        87,
+        89,
+        91,
+        93
+      ],
+      "disposedAccumulatorIds": [
+        85,
+        87,
+        89,
+        91
+      ],
+      "skyline": "visible",
+      "draws": {
+        "calls": 106,
+        "maxInstances": 7030,
+        "queries": 1,
+        "samplesPassed": true
+      },
+      "sampledUtc": "2026-12-12T06:23:49.088Z",
+      "source": "observed-bundled-prototype",
+      "rawCount": 4,
+      "accumulatorCount": 1,
+      "accumulatorMaterialIds": [
+        93
+      ]
+    },
+    {
+      "phase": "off",
+      "cycle": 5,
+      "documentId": 1797056505231,
+      "world": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+      "drawnAccumulatorIds": [
+        85,
+        87,
+        89,
+        91,
+        93
+      ],
+      "disposedAccumulatorIds": [
+        85,
+        87,
+        89,
+        91,
+        93
+      ],
+      "skyline": "off",
+      "draws": {
+        "calls": 131,
+        "maxInstances": 7030,
+        "queries": 1,
+        "samplesPassed": true
+      },
+      "sampledUtc": "2026-12-12T06:24:00.211Z",
+      "source": "observed-bundled-prototype",
+      "rawCount": 3,
+      "accumulatorCount": 0,
+      "accumulatorMaterialIds": []
+    },
+    {
+      "phase": "before-destroy",
+      "cycle": 6,
+      "documentId": 1797056505231,
+      "world": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+      "drawnAccumulatorIds": [
+        85,
+        87,
+        89,
+        91,
+        93,
+        95
+      ],
+      "disposedAccumulatorIds": [
+        85,
+        87,
+        89,
+        91,
+        93
+      ],
+      "skyline": "visible",
+      "draws": {
+        "calls": 132,
+        "maxInstances": 7030,
+        "queries": 1,
+        "samplesPassed": true
+      },
+      "sampledUtc": "2026-12-12T06:24:14.347Z",
+      "source": "observed-bundled-prototype",
+      "rawCount": 4,
+      "accumulatorCount": 1,
+      "accumulatorMaterialIds": [
+        95
+      ]
+    },
+    {
+      "phase": "destroyed",
+      "cycle": 6,
+      "documentId": 1797056505231,
+      "world": null,
+      "drawnAccumulatorIds": [
+        85,
+        87,
+        89,
+        91,
+        93,
+        95
+      ],
+      "disposedAccumulatorIds": [
+        85,
+        87,
+        89,
+        91,
+        93,
+        95
+      ],
+      "skyline": "off",
+      "draws": {
+        "calls": 165,
+        "maxInstances": 7030,
+        "queries": 1,
+        "samplesPassed": true
+      },
+      "sampledUtc": "2026-12-12T06:24:33.679Z",
+      "source": "observed-bundled-prototype",
+      "rawCount": 3,
+      "accumulatorCount": 0,
+      "accumulatorMaterialIds": []
+    },
+    {
+      "phase": "reentered",
+      "cycle": 7,
+      "documentId": 1797056505231,
+      "world": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+      "drawnAccumulatorIds": [
+        85,
+        87,
+        89,
+        91,
+        93,
+        95,
+        146
+      ],
+      "disposedAccumulatorIds": [
+        85,
+        87,
+        89,
+        91,
+        93,
+        95
+      ],
+      "skyline": "visible",
+      "draws": {
+        "calls": 172,
+        "maxInstances": 7030,
+        "queries": 1,
+        "samplesPassed": true
+      },
+      "sampledUtc": "2026-12-12T06:25:31.406Z",
+      "source": "observed-bundled-prototype",
+      "rawCount": 4,
+      "accumulatorCount": 1,
+      "accumulatorMaterialIds": [
+        146
+      ]
+    },
+    {
+      "phase": "reentered-off",
+      "cycle": 7,
+      "documentId": 1797056505231,
+      "world": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+      "drawnAccumulatorIds": [
+        85,
+        87,
+        89,
+        91,
+        93,
+        95,
+        146
+      ],
+      "disposedAccumulatorIds": [
+        85,
+        87,
+        89,
+        91,
+        93,
+        95,
+        146
+      ],
+      "skyline": "off",
+      "draws": {
+        "calls": 197,
+        "maxInstances": 7030,
+        "queries": 1,
+        "samplesPassed": true
+      },
+      "sampledUtc": "2026-12-12T06:25:42.543Z",
+      "source": "observed-bundled-prototype",
+      "rawCount": 3,
+      "accumulatorCount": 0,
+      "accumulatorMaterialIds": []
+    }
+  ],
+  "errors": [],
+  "scope": "Live main-realm JavaScript objects of the bundled prototype at two explicit GCs. Counts omit native/GPU allocations; object retention alone does not identify a retaining owner.",
+  "build": {
+    "version": "0.13.0",
+    "sourceCommit": "b4a8406215aeb7ee331589bc241f96620b0374b2",
+    "sourceCommitTime": "2026-12-12T14:06:56+08:00",
+    "dirty": false,
+    "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/b4a8406215aeb7ee331589bc241f96620b0374b2",
+    "toolchain": {
+      "node": "v26.14.0",
+      "platform": "linux",
+      "architecture": "x64"
+    }
+  },
+  "manifest": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+  "strongRetainersAtDestroy": {
+    "scope": "One rooted route per direct strong owner without passing through the material. WeakMap values require separate rooted paths to the key and backing table. A null rootPath is inconclusive.",
+    "unconditionalNodes": 271512,
+    "reachableIncludingGuardedWeakMaps": 281337,
+    "expiredBeforeSnapshot": [],
+    "materials": []
+  },
+  "retirement": {
+    "warmCount": 0,
+    "offCounts": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lastOffGrowth": 0,
+    "retainedFromFirstOn": [],
+    "plateau": true,
+    "zeroAtEveryRetirement": true,
+    "missingDisposals": []
+  },
+  "status": "completed"
+}

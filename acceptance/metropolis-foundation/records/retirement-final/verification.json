@@ -1,0 +1,179 @@
+{
+  "run": "https://github.com/styayur/Skimmer-Scraper/actions/runs/48939924454",
+  "harnessSha": "9214d261f0dc27b1f35d82ed423aa1e1676e02bb",
+  "conclusion": "success",
+  "artifacts": [
+    {
+      "sourceCommit": "9d86d1d3e64ab4e7b7a924698eef638638eebc02",
+      "artifactId": 16603055681,
+      "archiveSha256": "sha256:2defb62f9ea94c98c5530192450b4313003ce1fb65b6542d40ef714b39e47007",
+      "filesVerified": 1,
+      "sampleSha256": "5eb3015617d4f0dad64ee85a3e3e8ee8fc4187ea902b19e0d66125879cbe8a93",
+      "offCounts": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "afterDestroy": 6,
+      "afterReenteredOff": 7,
+      "drawnIds": [
+        84,
+        86,
+        88,
+        90,
+        92,
+        94,
+        145
+      ],
+      "disposedIds": [],
+      "missingDisposalsAtAnyRetirement": [
+        {
+          "phase": "off",
+          "cycle": 1,
+          "ids": [
+            84
+          ]
+        },
+        {
+          "phase": "off",
+          "cycle": 2,
+          "ids": [
+            84,
+            86
+          ]
+        },
+        {
+          "phase": "off",
+          "cycle": 3,
+          "ids": [
+            84,
+            86,
+            88
+          ]
+        },
+        {
+          "phase": "off",
+          "cycle": 4,
+          "ids": [
+            84,
+            86,
+            88,
+            90
+          ]
+        },
+        {
+          "phase": "off",
+          "cycle": 5,
+          "ids": [
+            84,
+            86,
+            88,
+            90,
+            92
+          ]
+        },
+        {
+          "phase": "destroyed",
+          "cycle": 6,
+          "ids": [
+            84,
+            86,
+            88,
+            90,
+            92,
+            94
+          ]
+        },
+        {
+          "phase": "reentered-off",
+          "cycle": 7,
+          "ids": [
+            84,
+            86,
+            88,
+            90,
+            92,
+            94,
+            145
+          ]
+        }
+      ],
+      "zeroAtEveryRetirement": false
+    },
+    {
+      "sourceCommit": "f32e53aebb114af88dc335ecba4b5f20a8fa1ef5",
+      "artifactId": 16601799595,
+      "archiveSha256": "sha256:90dad0203485d3fcda01afb9d7059c3d17169469c3f1d580413307db7ec714ee",
+      "filesVerified": 1,
+      "sampleSha256": "8886d9c153b7d8180d9ed07e9803e643313de490279743f48b397c18cf57b8c3",
+      "offCounts": [
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "afterDestroy": 2,
+      "afterReenteredOff": 2,
+      "drawnIds": [
+        85,
+        87,
+        89,
+        91,
+        93,
+        95,
+        146
+      ],
+      "disposedIds": [
+        85,
+        87,
+        89,
+        91,
+        93,
+        95,
+        146
+      ],
+      "missingDisposalsAtAnyRetirement": [],
+      "zeroAtEveryRetirement": false
+    },
+    {
+      "sourceCommit": "b4a8406215aeb7ee331589bc241f96620b0374b2",
+      "artifactId": 16603230839,
+      "archiveSha256": "sha256:584110079dfb7ed96c47a2acd177db142153a2b13e4ce6370d322ea647e1c519",
+      "filesVerified": 9,
+      "sampleSha256": "42c5a7ac10ab21728ccd088800988ae82df4cf75cbf4c23068595ed02a8f5675",
+      "offCounts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "afterDestroy": 0,
+      "afterReenteredOff": 0,
+      "drawnIds": [
+        85,
+        87,
+        89,
+        91,
+        93,
+        95,
+        146
+      ],
+      "disposedIds": [
+        85,
+        87,
+        89,
+        91,
+        93,
+        95,
+        146
+      ],
+      "missingDisposalsAtAnyRetirement": [],
+      "zeroAtEveryRetirement": true
+    }
+  ],
+  "method": "Authenticated workflow metadata and archive digests; source/version and sample assertions independently checked against each archived JSON."
+}

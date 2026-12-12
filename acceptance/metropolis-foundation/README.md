@@ -29,17 +29,18 @@ For Windows use the x64 NSIS artifact from the recorded Windows desktop workflow
 
 ## Reproduce Web, desktop and device measurements
 
-Run the commands below from this directory with a clean game checkout and an authenticated GitHub CLI for Actions artifacts. Install Python, the project's Node version, Chrome, Playwright's project dependencies, WebView2 and 7-Zip. Set the path variables to the local files or checkouts. The GPU harness requires a foreground Windows desktop and an actual Radeon 780M. Keep the foreground available until all cases finish.
+Run the commands below from this directory with a clean game checkout and an authenticated GitHub CLI for Actions artifacts. Install Python, the project's Node version, Chrome, Playwright's project dependencies, WebView2 and 7-Zip. Set the path variables to the local files or checkouts. Use `$Dist` for b4a8406, `$PreRepairDist` for 9d86d1d, `$ScopedExperimentDist` for 0682ed8 and `$StableDist` for the v0.13.0 release. The GPU harness requires a foreground Windows desktop and an actual Radeon 780M. Keep the foreground available until all cases finish.
 
 ```powershell
 python archive-web.py $Dist $NewZip $Source
 python run-panel.py --repo $Game --stable $StableDist --candidate $PreRepairDist --output $Evidence
 python repeat-panel.py --repo $Game --stable $StableDist --candidate $PreRepairDist --output $Evidence
 python quiet-panel.py --repo $Game --stable $StableDist --candidate $PreRepairDist --experiment $ScopedExperimentDist --output $Evidence
-node same-window.mjs --repo $Game --stable $StableDist --candidate $Dist --output $Evidence
-python verify_windows.py 48937738863 f32e53aebb114af88dc335ecba4b5f20a8fa1ef5
-./extract_verified_client.ps1 -EvidenceDirectory ./evidence/windows-48937738863
-node measure-flight.mjs --repo $Game --dist $Dist --sha $Source --exe $VerifiedClient --exeSha $ClientHash --query 'district=vertical-core&visual=hybrid' --city --seconds 60 --output $NewNativeEvidence
+python qualify-build.py --repo $Game --stable $StableDist --dist $Dist --series quad --output $Evidence
+node measure-flight.mjs --repo $Game --dist $Dist --sha $Source --query 'district=vertical-core&visual=hybrid' --city --seconds 300 --cadence --output $NewEnduranceEvidence
+python verify_windows.py 48939830036 b4a8406215aeb7ee331589bc241f96620b0374b2
+./extract_verified_client.ps1 -EvidenceDirectory ./evidence/windows-48939830036
+python qualify-build.py --repo $Game --dist $Dist --windows ./evidence/windows-48939830036 --series quad --output $Evidence
 ```
 
 Use unique output directories to retain every attempt. Run `python verify-panel.py hardware` to verify every stored file digest and independently reconstruct the FPS and frame percentiles from the compressed samples. The [measurement plan](PERFORMANCE_BASELINE.md) defines the thresholds and procedure for reverse-order comparisons. Prior CIM-based Windows memory samples remain in the archive. New captures use PSAPI process working sets and PDH per-GPU-process dedicated/shared gauges. Set `METROPOLIS_PYTHON` to a Python executable to select the interpreter for those counters.

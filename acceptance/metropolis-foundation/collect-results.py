@@ -32,7 +32,7 @@ def collect(source, target, names):
                 continue
             data = file.read_bytes()
             entry = file.name
-            if entry in ("samples.json","result.json","skyline-cycles.json"):
+            if entry in ("samples.json","result.json","skyline-cycles.json","cpuprofile.json"):
                 entry += ".gz"
                 (dest / entry).write_bytes(gzip.compress(data, mtime=0))
             elif file.suffix == ".png" and not name.startswith("final-"):

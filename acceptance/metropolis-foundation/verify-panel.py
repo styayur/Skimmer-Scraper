@@ -41,7 +41,8 @@ def inspect(folder):
     pairs = [(prefix + "stable-" + theme, prefix + "candidate-" + theme)
              for theme in ("sakura", "dragonspine", "worldforge") for prefix in ("final-", "final-repeat-")]
     pairs += [(f"final-quiet-sakura-stable-{suffix}", f"final-quiet-sakura-candidate-{suffix}") for suffix in ("a","b")]
-    pairs += [(f"final-window-{theme}-{stable}-stable", f"final-window-{theme}-{new}-candidate")
+    pairs += [(f"{prefix}-{theme}-{stable}-stable", f"{prefix}-{theme}-{new}-candidate")
+              for prefix in ("final-window", "final-quad-window")
               for theme,stable,new in (("sakura",1,2),("sakura",4,3),("dragonspine",1,2),("worldforge",2,1))]
     for reference, candidate in pairs:
         if reference not in cases or candidate not in cases:

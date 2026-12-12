@@ -17,6 +17,7 @@ function commandLineOptions() {
   city: { type: 'boolean' }, seconds: { type: 'string', default: '60' },
   cycles: { type: 'string', default: '0' },
   exe: { type: 'string' }, exeSha: { type: 'string' }, materials: { type: 'boolean' },
+  cadence: { type: 'boolean' },
   chrome: { type: 'string', default: 'C:/Program Files/Google/Chrome/Application/chrome.exe' },
   } }).values;
 }
@@ -36,6 +37,25 @@ export async function measureFlight(values, sharedWindow) {
   const { prepareFlight } = await import(pathToFileURL(path.resolve(repo, 'scripts/qualification/flight.mjs')));
   const exec = promisify(execFile);
   let browser, server, app, origin, context, page, pageErrorHandler, heapProbe;
+  let metricsSession;
+  async function cadenceControl() {
+    await page.goto('about:blank');
+    await page.bringToFront();
+    return page.evaluate(() => new Promise((resolve,reject) => {
+      const frames=[];
+      let first, last;
+      const tick = now => {
+        if (document.hidden || !document.hasFocus()) { reject(new Error('Cadence control lost focus')); return; }
+        document.body.style.backgroundColor = frames.length % 2 ? '#333' : '#444';
+        first ??= now;
+        if (last !== undefined) frames.push(now-last);
+        last=now;
+        if (now-first >= 8000) resolve({frames,viewport:[innerWidth,innerHeight],dpr:devicePixelRatio});
+        else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }));
+  }
   try {
     const build = JSON.parse(await readFile(path.join(dist, 'build-info.json'), 'utf8'));
     assert.equal(build.sourceCommit, sha);
@@ -91,6 +111,11 @@ export async function measureFlight(values, sharedWindow) {
     });
     pageErrorHandler = err => report.consoleErrors.push(String(err));
     page.on('pageerror', pageErrorHandler);
+    if (values.cadence) {
+      await save('cadence-before.json',await cadenceControl());
+      metricsSession=await context.newCDPSession(page);
+      await metricsSession.send('Performance.enable');
+    }
     if (values.materials) {
       heapProbe = await import('./skyline-heap.mjs');
       await page.addInitScript(heapProbe.observeRawPrototype);
@@ -156,6 +181,7 @@ export async function measureFlight(values, sharedWindow) {
       assert(report.start.render.skyline);
     }
     await page.waitForTimeout(3000);
+    if (metricsSession) report.performanceCountersBefore=await metricsSession.send('Performance.getMetrics');
     const run = await page.evaluate(async ({ms, district}) => {
       const game = window.__SKIMMER_SCRAPER__, frames = [], samples = [];
       const begin = performance.now();
@@ -196,6 +222,7 @@ export async function measureFlight(values, sharedWindow) {
         requestAnimationFrame(tick);
       });
     }, {ms:seconds * 1000,district:!!values.city});
+    if (metricsSession) report.performanceCountersAfter=await metricsSession.send('Performance.getMetrics');
     await save('samples.json', run);
     const sorted = [...run.frames].sort((a,b) => a-b);
     const quantile = p => sorted[Math.ceil(p * sorted.length) - 1];
@@ -275,6 +302,34 @@ export async function measureFlight(values, sharedWindow) {
       const cooled = lifecycle.filter(r=>!r.enabled && r.cycle > 1);
       assert(cooled.at(-1).geometries <= cooled[0].geometries && cooled.at(-1).textures <= cooled[0].textures,
         'WebGL resources increased across repeated identical skyline release cycles');
+    }
+    if (metricsSession) {
+      await save('cadence-after.json',await cadenceControl());
+      if (values.city) {
+        // Enable the game's own fixed-step counters only in a separate untimed navigation.
+        const profileDir=path.join(output,'profile-setup');
+        await mkdir(profileDir);
+        await page.goto(origin+'/?'+values.query+'&profile=flight');
+        await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__?.snapshot().render.skyline?.state==='visible');
+        await prepareFlight(page,profileDir,'metropolis');
+        await page.waitForTimeout(3000);
+        await page.evaluate(async () => {
+          const game=window.__SKIMMER_SCRAPER__;
+          if (!game.pause()) throw Error('Cannot place CPU profiling flight');
+          await game.setPose({x:0,y:54,z:215},{pitch:0,roll:0,yaw:0});
+          if (!game.resume()) throw Error('Cannot resume profiling flight');
+        });
+        const timings=()=>page.evaluate(()=>window.__SKIMMER_SCRAPER__.snapshot().cpuTimings);
+        const countersBefore=await timings();
+        await metricsSession.send('Profiler.enable');
+        await metricsSession.send('Profiler.start');
+        await delay(3000);
+        const {profile}=await metricsSession.send('Profiler.stop');
+        await save('cpuprofile.json',profile);
+        await save('profile-fixed-step.json',{before:countersBefore,after:await timings()});
+        await metricsSession.send('Profiler.disable');
+      }
+      await metricsSession.detach();
     }
     assert.deepEqual(report.consoleErrors, []);
     report.status = 'MEASURED';

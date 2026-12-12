@@ -6,7 +6,32 @@
 | --- | --- | --- |
 | V2Wpro | `272c0135d6fef314148c9458b402e142e03061e7` | [架构 #12](https://github.com/styayur/V2Wpro/pull/12) · [实现 #13](https://github.com/styayur/V2Wpro/pull/13) |
 | Jielliuq | `5f3c9907f49e8ce5cf72939ef79b9955b11d6ff5` | [架构 #5](https://github.com/styayur/Jielliuq/pull/5) · [实现 #6](https://github.com/styayur/Jielliuq/pull/6) |
-| Skimmer-Scraper | 城区实现 `9d86d1d3e64ab4e7b7a924698eef638638eebc02`，材质回收修订 `f32e53aebb114af88dc335ecba4b5f20a8fa1ef5` | [架构 #112](https://github.com/styayur/Skimmer-Scraper/pull/112) · [实现 #114](https://github.com/styayur/Skimmer-Scraper/pull/114) · [联合验收 #115](https://github.com/styayur/Skimmer-Scraper/pull/115) |
+| Skimmer-Scraper | 最终设备候选 `b4a8406215aeb7ee331589bc241f96620b0374b2`。前次对照为 `9d86d1d` 和 `f32e53a`。 | [架构 #112](https://github.com/styayur/Skimmer-Scraper/pull/112) · [实现 #114](https://github.com/styayur/Skimmer-Scraper/pull/114) · [联合验收 #115](https://github.com/styayur/Skimmer-Scraper/pull/115) |
+
+## 当前可运行构建
+
+最终 Web 包 `Metropolis-Phase1-Web-b4a8406.zip` 共 7,061,863 字节，SHA-256 为 `019006ea742a5832e05613a1978f5740594893b6f6e65f3b0f7fbae9ed664f6b`。117 个文件与实际运行目录逐字节一致，Manifest 和六个资源与生产端和宿主的 Git 原件相同。游戏中打开世界库，选择 **Kinetic Metropolis · Vertical Core** 并进入自由飞行。Web 包也可解压后在该目录运行 `python -m http.server 8765 --bind 127.0.0.1`，通过下方入口直接进入。 [Hybrid 入口](http://127.0.0.1:8765/?district=vertical-core&visual=hybrid) · [Mesh-only 入口](http://127.0.0.1:8765/?district=vertical-core&visual=mesh)
+
+最终修订清理了 Three r187 对 Spark 计算材质的两条历史引用。直接堆取证把初版的线性增长定位在 Three 的材质缓存；先前修订 `f32e53a` 清除了缓存，但全屏计算通道在两个渲染深度各保留一个对象。候选 `b4a8406` 进一步清除属于该通道、该材质的已退役绘制项。 [三份构建的真实浏览器对照](https://github.com/styayur/Skimmer-Scraper/actions/runs/48939924454)
+
+在物理 780M 的 Chrome 中，最终候选在绘制远景时有 1 个目标计算材质，连续六个关闭检查点均为 0。另做 50 次普通视觉开关，关闭后的几何和纹理均为 32/25；第 2、24、50 次的浏览器工作集为 1,915、1,987、1,801 MiB，GPU 专用内存为 300、235、233 MiB，共享内存为 1,112、1,034、948 MiB。自然空闲 60 秒后工作集回落至 1,298 MiB，无单调增长。换回内置世界时两个 BVH 与场景根子对象均归零。
+
+独立 Chromium 的三份纯构建在同一页面内执行开关、销毁世界、重新入城和再次关闭。最终提交的五个关闭检查点、销毁和重进后的关闭检查点均为零，实际提交过绘制的七个材质 ID 全部收到释放通知。早期两份构建在重进后分别留下七个和两个。最终候选的完整城区浏览器用例也已通过。 [逐版本 CI、绘制和堆证据](https://github.com/styayur/Skimmer-Scraper/actions/runs/48939924454)
+
+最终候选的 60 秒 Web 航路测得 Mesh-only 52.06 FPS，p50/p95/p99 为 18.50/22.60/23.10 毫秒；Hybrid 53.64 FPS，18.20/22.40/22.90 毫秒。两种模式的 p95 均低于 33.33 毫秒上限，平均帧率均低于 55 FPS，Web 性能门槛仍未通过。
+
+Chrome 159.0.8154.58 的 300 秒 Hybrid 复测得到 **53.86 FPS，p95 22.50 毫秒**（15,884 个间隔）。相同窗口在加载游戏前及退出游戏后，各用八秒仅更新空白页背景，分别为 52.30 和 56.80 FPS。游戏 GPU 计时的中位数为 6.07 毫秒、p95 为 7.82 毫秒；300.25 秒内主线程任务用时 65.96 秒，其中脚本用时 34.80 秒。另一次短时剖析中，373 次固定物理步合计 44.4 毫秒。空白对照本身跨越门槛，当前证据无法把剩余差额归因于某一个游戏子系统。保留显示设置、画质与原门槛，暂停扩大城区。
+
+同机换用项目锁定的 Chromium 159.0.8154.6 真机渲染，再运行 60 秒，得到 53.79 FPS、p95 22.50 毫秒。该窗口的前后空白对照为 51.73、48.33 FPS。两种浏览器均识别 Radeon 780M 和 1920 × 1080 绘制缓冲。设备显示模式为 120 Hz，系统电源方案为平衡。
+
+| 同一前台标签页的旧世界对照 | 稳定版 → 最终候选 FPS | 稳定版 → 最终候选 p95，毫秒 | 相对门槛 |
+| --- | ---: | ---: | --- |
+| Sakura，稳定版先运行 | 50.47 → 51.53 | 23.00 → 22.70 | 通过 |
+| Sakura，候选先运行 | 50.47 → 51.35 | 22.70 → 22.80 | 通过 |
+| Dragonspine | 54.85 → 55.06 | 22.10 → 22.10 | 通过 |
+| WorldForge | 55.47 → 54.99 | 22.00 → 22.20 | 通过 |
+
+逐帧数据、同机位画面、独立字节核验和完整审计均已纳入联合验收分支。 [Hybrid 实际游戏截图](https://github.com/styayur/Skimmer-Scraper/blob/codex/metropolis-phase1-qualification/acceptance/metropolis-foundation/hardware/final-quad-web-hybrid/district-overview.png) · [Mesh-only 截图](https://github.com/styayur/Skimmer-Scraper/blob/codex/metropolis-phase1-qualification/acceptance/metropolis-foundation/hardware/final-quad-web-mesh/district-overview.png) · [设备证据索引](https://github.com/styayur/Skimmer-Scraper/blob/codex/metropolis-phase1-qualification/acceptance/metropolis-foundation/hardware/index.json) · [最终跨仓库字节比对](https://github.com/styayur/Skimmer-Scraper/blob/codex/metropolis-phase1-qualification/acceptance/metropolis-foundation/records/exchange-b4a8406.json)
 
 ## 城区与资产
 
@@ -43,7 +68,7 @@
 
 ## 复现与边界
 
-### Radeon 780M 对照
+### 历次 Radeon 780M 对照
 
 Web 游戏使用 1920 × 1080、DPR 1、High、原装飞机、三台伴机及默认音乐，Chromium 通过 ANGLE D3D11 报告 AMD Radeon 780M。每个航段均由正式游戏运行。城区计时在真实入口与高层廊桥间轮换，单独排除了 QA 重定位帧。下表的 p95、p99 均为毫秒。
 
@@ -66,6 +91,8 @@ Hybrid 复测同时采集系统整体使用率，68 次采样平均 99.997%。�
 修订 `f32e53a` 的物理 Radeon 780M Web 实测为 Mesh-only 66.56 FPS、p50/p95/p99 15.00/15.20/15.40 毫秒，Hybrid 60.73 FPS、16.50/16.80/16.80 毫秒。修订包完成 50 次视觉开关，关闭时几何/纹理计数为 32/25，布局指纹保持 227248598，碰撞为 9,772 三角形。第 2 次和第 50 次的工作集为 1,854 和 1,825 MiB；自然空闲一分钟后为 1,355 MiB。卸载城区使两个 BVH、场景根子对象归零。本项覆盖有限时长及明确的加载/卸载序列。
 
 在物理设备上启用材质取证，使用同一份 Chrome CDP 脚本显式回收并检查实际 Three 类实例。原版六个关闭检查点仍有 1/2/3/4/5/6 个计算材质。修订版为 1/2/2/2/2/2；首次材质始终存在，另一个随每次加载替换。取证运行自身的 30 秒计时为原版 53.84、修订版 53.23 FPS，均低于 55 FPS，p95 分别为 22.40、22.60 毫秒。实际帧、调试设置和去重后的材质 ID 均已保留。
+
+对 `f32e53a` 另做一次 300 秒普通 Hybrid 航路，平均 53.64 FPS、p95 22.50 毫秒，平均 FPS 低于门槛。该轮 1 Hz GPU 计时采样的中位数为 6.12 毫秒，p95 为 7.72 毫秒。
 
 旧世界另在同一前台 Chrome 窗口、同一标签页依次运行稳定版与修订版。每次导航前后隔离来源与存储，核对各自入口 JS、GPU、种子和画质。Sakura 的两组稳定版 → 修订版分别为 74.64 → 74.64 和 74.64 → 74.62 FPS，四次 p95 均为 13.70 毫秒。Dragonspine 为 74.64 → 103.56 FPS、p95 13.70 → 13.60 毫秒。WorldForge 为 116.13 → 116.69 FPS、p95 均为 8.50 毫秒。三项均满足平均 FPS 回退不超过 5%、p95 增幅不超过 10% 的门槛。单独启动浏览器时的顺序差异、超限和原始分布继续保留；这些实测不能推断其他设备的吞吐上限。
 
