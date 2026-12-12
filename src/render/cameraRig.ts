@@ -151,13 +151,15 @@ export class FlightCameraRig {
     this.camera.updateProjectionMatrix();
   }
 
-  public updateAttract(time: number, center: Vec3): void {
-    const x = center.x + 42 + Math.sin(time * 0.00013) * 12;
+  public updateAttract(time: number, center: Vec3, narrow = false): void {
+    // Keep the camera over the entrance shelf and frame the fork beside the title.
+    const x = center.x + (narrow ? -9 : 42) + Math.sin(time * 0.00013) * (narrow ? 5 : 12);
     const y = center.y + 22 + Math.sin(time * 0.00021) * 2.5;
     const z = center.z + 58 + Math.cos(time * 0.00011) * 10;
     this.camera.position.set(x, y, z);
     this.camera.up.set(0, 1, 0);
-    this.camera.lookAt(center.x - 8, center.y + 52, center.z - 220);
+    if (narrow) this.camera.lookAt(center.x - 87 * Math.min(1, this.camera.aspect / (16 / 9)), center.y - 15, center.z - 190);
+    else this.camera.lookAt(center.x - 8, center.y + 52, center.z - 220);
     this.currentFov = damp(this.currentFov, 56, 2.5, 0.016);
     this.camera.fov = this.currentFov;
     this.camera.updateProjectionMatrix();

@@ -1,0 +1,21 @@
+{
+  "stage": "single-district development",
+  "attempts": [
+    {
+      "result": "FAILED",
+      "check": "Windows unit suite, historical Continuum manifest hash",
+      "expected": "67994fbc81f9e9520d4e75f2f65f920276b9b45589b38e199ed7f0f6a5070f51",
+      "observed": "bfb9f4188047cc3e6786cb2e28aad1c130e04bbe75a61d7bc99e08174c329dd3",
+      "cause": "Git auto-converted the immutable checked-in LF manifest to CRLF on checkout.",
+      "correction": "Pin the historical file's checkout bytes with eol=lf. Its original Git blob and published digest are unchanged.",
+      "rerun": "376 passed, one historical skip"
+    },
+    {
+      "result": "FAILED",
+      "check": "World replacement during delayed skyline fetch",
+      "cause": "The test attempted to close an already closed world panel after switching to the procedural city.",
+      "correction": "Use the title screen shown by the normal world-switch path.",
+      "rerun": "Cancelled pending visual page, released resident geometry, completed a procedural Sky Inversion."
+    }
+  ]
+}

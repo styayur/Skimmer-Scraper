@@ -40,9 +40,11 @@ export const nativePacksAvailable = () => !!host();
 
 function compareVersion(a: string, b: string): number {
   const numeric = /^(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/;
-  if (!numeric.test(a) || !numeric.test(b)) throw Error('无效的客户端版本范围。');
+  // Schema 2 bounds are stable releases. An alpha client precedes the matching stable version.
+  const core = a.replace(/-alpha\.[1-9]\d{0,5}$/, '');
+  if (!numeric.test(core) || !numeric.test(b)) throw Error('无效的客户端版本范围。');
   const right = b.split('.').map(Number);
-  return a.split('.').map((n, i) => Number(n) - right[i]!).find(delta => delta !== 0) ?? 0;
+  return core.split('.').map((n, i) => Number(n) - right[i]!).find(delta => delta !== 0) ?? (core === a ? 0 : -1);
 }
 
 export function validatePack(input: unknown, version = clientVersion): WorldPack {
