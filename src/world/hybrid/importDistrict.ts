@@ -6,14 +6,17 @@ import { analyzeWorldScene, disposeWorldScenes, type AnalyzedWorldScene } from '
 import type { ConfigureWorldTextures } from '../imports/worldCodecs';
 import { inspectWorldGlb } from '../imports/worldGlbPreflight';
 import { ImportedWorldAdapter } from '../imports/importedWorldAdapter';
+import { districts, type District } from './districts';
 import { fetchBytes, loadAsset, point, readDistrictManifest, sha256, type Asset, type DistrictManifest } from './package';
 
 // Reviewed client records are copied alongside replay evidence. The manifest cannot grant permission.
 import reviewed from './qualification.json';
-const qualifications: readonly MotionQualification[] = [reviewed as MotionQualification];
+import verdant from './verdant-qualification.json';
+const qualifications: readonly MotionQualification[] = [reviewed, verdant] as MotionQualification[];
 export const districtEngine = 'jielliuq/' + MOTION_CAPABILITIES.version;
 
 export interface DistrictAssets {
+  entry: District;
   manifest: DistrictManifest;
   collision: Asset;
   base: URL;
@@ -26,6 +29,8 @@ export async function importDistrict(url: URL, expectedManifest: string, epoch: 
   const raw = await fetchBytes(url, 128*1024, signal);
   if (await sha256(raw) !== expectedManifest) throw Error('District manifest identity mismatch');
   const manifest = readDistrictManifest(raw);
+  const entry = districts.find(d => d.hash === expectedManifest && d.id === manifest.worldId);
+  if (!entry) throw Error('Unrecognized world identity');
   const resources = new Map<Asset['role'], ArrayBuffer>();
   for (const descriptor of manifest.assets.filter(a => a.required))
     resources.set(descriptor.role, await loadAsset(url, descriptor, signal));
@@ -39,9 +44,9 @@ export async function importDistrict(url: URL, expectedManifest: string, epoch: 
   };
   const routes = decode('motion','v2w-static-routes').routes;
   const anchors = decode('semantic','v2w-city-semantics').anchors;
-  const districts = decode('structure','v2w-urban-structure').districts;
+  const regions = decode('structure','v2w-urban-structure').districts;
   if (!Array.isArray(routes) || !routes.length || routes.length > 64 || !Array.isArray(anchors) || anchors.length > 256 ||
-    !Array.isArray(districts) || districts.length !== 1) throw Error('Invalid district resources');
+    !Array.isArray(regions) || regions.length !== 1) throw Error('Invalid district resources');
   const direction = new Vector3().fromArray(manifest.spawn.toward).sub(new Vector3().fromArray(manifest.spawn.position));
   const [x,y,z] = manifest.spawn.position;
   const options = {...defaultWorldImportOptions, spawn:{x,y,z}, spawnYaw: Math.atan2(-direction.x,-direction.z)*180/Math.PI};
@@ -79,10 +84,10 @@ export async function importDistrict(url: URL, expectedManifest: string, epoch: 
     const decision = negotiateMotionCapabilities({identity,geometry:'finite-static', coordinates:'RH-Y-up-meters',
       profile:manifest.motion.profile,required:manifest.motion.required,bodyRadius:3.2,fixedHz:120},qualifications);
     signal.throwIfAborted();
-    const district: DistrictAssets = { manifest, collision, identity, base: url, leases:new SurfaceLeasePool(epoch),
+    const district: DistrictAssets = { entry, manifest, collision, identity, base: url, leases:new SurfaceLeasePool(epoch),
       motion:{engine:decision.supported && !forceLegacy ? districtEngine : 'legacy',reason:forceLegacy?'requested':decision.reason}};
     const size = scene.bounds.getSize(new Vector3());
-    world = new ImportedWorldAdapter({id:expectedManifest,name:'Vertical Core',options,
+    world = new ImportedWorldAdapter({id:expectedManifest,name:entry.title,options,
       bounds:{x:size.x,y:size.y,z:size.z},bytes:manifest.assets.filter(a=>a.required).reduce((n,a)=>n+a.byteLength,0),
       nodes:scene.nodes,materials:scene.materials,textures:scene.textures,texturePixels:meshInfo.texturePixels,
       triangles:scene.triangles,collisionTriangles:scene.collisionTriangles,meshRoles:scene.meshRoles,animations:[]},scene,owned,undefined,forceLegacy,district);

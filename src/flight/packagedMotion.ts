@@ -2,7 +2,7 @@ import * as surfaceFlow from 'jielliuq';
 import * as aperture from 'jielliuq-aperture';
 import * as continuity from 'jielliuq-continuity';
 
-export const continuityEngine = 'jielliuq/0.6.0-dev.1' as const;
+export const continuityEngine = 'jielliuq/0.6.0-alpha.1' as const;
 
 export function packagedMotion(engine: string) {
   if (engine === continuityEngine) return continuity;

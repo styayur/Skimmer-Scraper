@@ -1,7 +1,7 @@
 import { t } from './i18n';
 import { packagedMotion, inspectActiveMotion, continuityEngine } from './flight/packagedMotion';
 import { importDistrict } from './world/hybrid/importDistrict';
-import districtPin from './world/hybrid/pin.json';
+import { clearDistrict, hybridEnabled, saveDistrict, startingDistrict, type District } from './world/hybrid/districts';
 import { surfaceFlowCue, surfaceSupported } from './game/surfaceFlowFeedback';
 import { localizeDiagnostic } from './i18n/diagnostics';
 import { bindPackPanel } from './ui/WorldPackPanel';
@@ -51,7 +51,7 @@ import { bindDesktopSettings } from './ui/DesktopSettings';
 import type { CameraMode, VisualStimulation } from './config/experience';
 import { EXPERIENCE_CONFIG } from './config/experience';
 import { FixedStepRunner } from './core/fixedStep';
-import { FLIGHT, createFlightState, stepFlight, type FlightState } from './flight/flightModel';
+import { FLIGHT, createFlightState, stepFlight, type FlightInput, type FlightState } from './flight/flightModel';
 import { streamingForecast } from './flight/streamingForecast';
 import {
   KeyboardInputSource,
@@ -178,6 +178,12 @@ interface DebugSnapshot {
   chunkStates: ReturnType<WorldStreamer['getChunkStates']>;
 }
 
+interface DebugStep {
+  holdPosition?: boolean;
+  // A replay supplies stock, already-shaped input. Requests use the player's action router.
+  input?: FlightInput & {surface?: string};
+}
+
 interface SkimmerDebugBridge {
   skipJourney():void;
   glideSurface(position: Vec3, range?: number): SurfaceQuery | null;
@@ -190,7 +196,7 @@ interface SkimmerDebugBridge {
   toggleCamera(): CameraMode;
   setCameraMode(mode: CameraMode): CameraMode;
   snapshot(): DebugSnapshot;
-  start(): void;
+  start(): Promise<void>;
   retry(): void;
   title(): void;
   pause(): boolean;
@@ -201,7 +207,7 @@ interface SkimmerDebugBridge {
   ): Promise<DebugSnapshot>;
   advance(
     seconds: number,
-    options?: { holdPosition?: boolean },
+    options?: DebugStep,
   ): Promise<DebugSnapshot>;
 }
 
@@ -639,7 +645,7 @@ const releaseActiveWorld = (): void => {
 const loadJourneyWorld = async (index:number, token:number): Promise<boolean> => {
   const leavingDistrict = activeWorld instanceof ImportedWorldAdapter && !!activeWorld.district;
   releaseActiveWorld();
-  if (leavingDistrict) { worldPanel.setActive(null); districtOptions.hidden = true; }
+  if (leavingDistrict) { worldPanel.setActive(null); showDistrict(); }
   worldSettings=journeyWorld(baseWorldSettings,index);
   revisionHistory=worldSettings.mode==='ephemeral'?new ChunkRevisionHistory(DEFAULT_REVISION_HISTORY_SIZE):null;
   const next=createStreamer(worldSettings);activeWorld=next;
@@ -738,7 +744,7 @@ const simulateJourneyStep = (dt: number): boolean => {
   return true;
 };
 
-const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosition: boolean = false): boolean => {
+const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosition: boolean = false, replay?: FlightInput): boolean => {
   if (mode !== 'running' || !flightState || !activeWorld) return false;
   if(journey.active)return simulateJourneyStep(dt);
   if (!activeWorld.isCollisionCovered(flightState.position)) {
@@ -748,7 +754,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     return false;
   }
 
-  const keys = inputSource.sample(flightState.elapsed);
+  const keys = replay ?? inputSource.sample(flightState.elapsed);
   const keyboardActive = keys.boost || Math.abs(keys.pitch) + Math.abs(keys.roll) + Math.abs(keys.yaw) > 0;
   const input = debugInputEnabled ? keys : keyboardActive ? shapeInput(keys, controls) : gamepad.sample(controls);
   const engine = flightEngine();
@@ -1113,7 +1119,7 @@ const debugSnapshot = (): DebugSnapshot => {
 
 const debugAdvance = async (
   seconds: number,
-  options: { holdPosition?: boolean } = {},
+  options: DebugStep = {},
 ): Promise<DebugSnapshot> => {
   if (!flightState || mode !== 'running' || !activeWorld) return debugSnapshot();
   if (debugAdvancing) return debugSnapshot();
@@ -1121,6 +1127,18 @@ const debugAdvance = async (
   const generation=runGeneration;
   try {
     const targetSteps = Math.min(7200, Math.max(0, Math.floor(seconds / FLIGHT.fixedDt)));
+    const command = debugInputEnabled && targetSteps > 0 ? options.input : undefined;
+    let replay: FlightInput | undefined;
+    if (command) {
+      const { pitch, yaw, roll, boost, surface } = command;
+      if (![pitch,yaw,roll].every(v => Number.isFinite(v) && Math.abs(v) <= 1) || typeof boost !== 'boolean')
+        throw new Error('Invalid scripted flight input');
+      replay = { pitch, yaw, roll, boost };
+      if (surface === 'capture' || surface === 'release') {
+        if (flightEngine() === 'legacy' || (surface === 'capture') === packageCaptureRequested || !actionRouter.route('glide'))
+          throw new Error('Rejected scripted surface request');
+      }
+    }
     let simulatedSteps = 0;
     while (simulatedSteps < targetSteps && mode === 'running' && generation===runGeneration) {
       if(pendingWorldSwap){await pendingWorldSwap;await delay(0);continue;}
@@ -1129,7 +1147,7 @@ const debugAdvance = async (
         if (!covered || mode !== 'running') break;
         await delay(0);
       }
-      if (!simulateFixedStep(FLIGHT.fixedDt, options.holdPosition === true)) {
+      if (!simulateFixedStep(FLIGHT.fixedDt, options.holdPosition === true, replay)) {
         if (mode !== 'running' || runRules.status === 'failed') break;
         const target = neededCoverage ?? flightState;
         const covered = await waitForCollisionCoverage(target.position, target.velocity);
@@ -1295,15 +1313,16 @@ const activateWorld = (world: ImportedWorldAdapter | WorldStreamer, history: Chu
   activeWorld = world;
   worldSettings = world.settings;
   revisionHistory = history;
+  const district = world instanceof ImportedWorldAdapter ? world.district : undefined;
+  showDistrict(district?.entry);
+  if (district) renderer.setSkylineEnabled(skylineToggle.checked);
   renderer.setWorld(world, 0);
   resetFlightState();
   ui.setWorldSettings(baseWorldSettings);
   worldPanel.setActive(world instanceof ImportedWorldAdapter ? world : null, source);
-  const district = world instanceof ImportedWorldAdapter && world.district;
-  districtOptions.hidden = !district;
-  if (district) document.getElementById('local-world-name')!.textContent = t('metropolis.name');
-  if (!district) { try { localStorage.removeItem(districtVisit); } catch {} }
-  worldCatalog.visit(district ? 'district:vertical-core' : world instanceof ImportedWorldAdapter ? 'local:' + world.manifest.id : 'builtin:' + (world.settings.theme ?? 'city'));
+  if (district) document.getElementById('local-world-name')!.textContent = t(district.entry.name);
+  else { try { clearDistrict(localStorage); } catch {} }
+  worldCatalog.visit(district ? 'district:' + district.entry.key : world instanceof ImportedWorldAdapter ? 'local:' + world.manifest.id : 'builtin:' + (world.settings.theme ?? 'city'));
   ui.finishLoading();
   ui.showTitle();
 };
@@ -1336,32 +1355,48 @@ const worldPanel = new WorldImportPanel(worldResources, {
     }
   },
 });
-const districtHash = districtPin.manifestSha256;
-const districtVisit = 'skimmer-scraper.metropolis.v1';
 const districtOptions = document.querySelector<HTMLElement>('#metropolis-options')!;
 const skylineToggle = document.querySelector<HTMLInputElement>('#metropolis-skyline')!;
-skylineToggle.checked = new URLSearchParams(location.search).get('visual') !== 'mesh';
 let districtLoad: AbortController | undefined;
 let districtEpoch = 0;
-document.getElementById('world-panel')!.addEventListener('skimmer:close', () => districtLoad?.abort());
-async function openDistrict() {
+function showDistrict(entry?: District) {
+  districtOptions.hidden = !entry;
+  document.getElementById('title-world-name')!.textContent = entry ? t(entry.name) : t('ui.worldLibrary');
+  document.getElementById('title-screen')!.dataset.district = entry?.key ?? '';
+  if (entry) {
+    try { skylineToggle.checked = hybridEnabled(entry, params, localStorage); }
+    catch { skylineToggle.checked = params.get('visual') !== 'mesh'; }
+  }
+}
+async function openDistrict(entry: District) {
   if (!renderer) throw Error('Renderer unavailable');
   districtLoad?.abort();
   const request = districtLoad = new AbortController();
-  const url = new URL('worlds/metropolis/manifest.json', document.baseURI);
-  const world = await importDistrict(url, districtHash, ++districtEpoch, request.signal,
-    loader => renderer!.configureWorldTextures(loader), new URLSearchParams(location.search).get('motion') === 'legacy');
-  if (request.signal.aborted) { world.dispose(); return; }
-  districtLoad = undefined;
-  activateWorld(world, null);
+  const url = new URL('worlds/' + entry.folder + '/manifest.json', document.baseURI);
+  try {
+    const world = await importDistrict(url, entry.hash, ++districtEpoch, request.signal,
+      loader => renderer!.configureWorldTextures(loader), params.get('motion') === 'legacy');
+    if (request.signal.aborted || request !== districtLoad) { world.dispose(); return; }
+    districtLoad = undefined;
+    activateWorld(world, null);
+  } finally {
+    if (districtLoad === request) districtLoad = undefined;
+  }
 }
-skylineToggle.addEventListener('change', () => renderer?.setSkylineEnabled(skylineToggle.checked));
-document.getElementById('metropolis-save')!.addEventListener('click', () => {
+function rememberDistrict(explicit: boolean) {
   if (!(activeWorld instanceof ImportedWorldAdapter) || !activeWorld.district) return;
-  try { localStorage.setItem(districtVisit, activeWorld.manifest.id); ui.showToast(t('metropolis.saved')); }
-  catch { ui.showToast(t('worldImportPanel.sessionOnly'), true); }
+  try {
+    saveDistrict(localStorage, activeWorld.manifest.id, skylineToggle.checked, explicit);
+    if (explicit) ui.showToast(t('metropolis.saved'));
+  } catch { ui.showToast(t('worldImportPanel.sessionOnly'), true); }
+}
+skylineToggle.addEventListener('change', () => {
+  renderer?.setSkylineEnabled(skylineToggle.checked);
+  rememberDistrict(false);
 });
-const worldCatalog = new WorldCatalog(worldResources, id => worldPanel.inspectSaved(id), inspectWorldPack, openDistrict);
+document.getElementById('metropolis-save')!.addEventListener('click', () => rememberDistrict(true));
+const worldCatalog = new WorldCatalog(worldResources, id => worldPanel.inspectSaved(id), inspectWorldPack, openDistrict,
+  () => districtLoad?.abort());
 document.getElementById('library-panel')!.addEventListener('skimmer:open', refreshModelOptions);
 keyboard.onAction(actionRouter.route);
 
@@ -1517,12 +1552,11 @@ const boot = async (): Promise<void> => {
     saveRules(selectedRules);
     saveCompanions(companionSettings);
   }
-  const params = new URLSearchParams(location.search);
-  renderer.setSkylineEnabled(skylineToggle.checked);
-  let savedDistrict: string | null = null;
-  try { savedDistrict = localStorage.getItem(districtVisit); } catch {}
-  if (params.get('district') === 'vertical-core' || (!params.has('theme') && !params.has('catalog') && savedDistrict === districtHash)) {
-    try { await openDistrict(); } catch { ui.showToast(t('metropolis.failed'), true); }
+  let entry: District | undefined;
+  try { entry = startingDistrict(params, localStorage); } catch {}
+  if (entry) {
+    ui.setLoadingCopy(t('district.loading', {world: t(entry.name)}));
+    try { await openDistrict(entry); } catch { ui.showToast(t('metropolis.failed'), true); }
   } else await worldPanel.restoreVisit();
   if (activeWorld instanceof WorldStreamer) worldCatalog.visit('builtin:' + (worldSettings.theme ?? 'city'));
   best = loadBest(runScoreContext(selectedRules));

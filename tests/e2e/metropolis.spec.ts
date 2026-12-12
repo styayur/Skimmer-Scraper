@@ -30,7 +30,7 @@ test('the built-in district flies offline with the same physics and saved layout
   const capture = await page.evaluate(() => window.__SKIMMER_SCRAPER__!.advance(.8));
   await page.keyboard.press('Space');
   const release = await page.evaluate(() => window.__SKIMMER_SCRAPER__!.advance(1));
-  expect(capture.motion.engine).toBe('jielliuq/0.6.0-dev.1');
+  expect(capture.motion.engine).toBe('jielliuq/0.6.0-alpha.1');
   expect(capture.glide.phase).toBe('GLIDING'); expect(release.glide.phase).toBe('FLIGHT');
   expect(capture.shieldImpacts).toBe(0);
   expect(release.shieldImpacts).toBe(0);

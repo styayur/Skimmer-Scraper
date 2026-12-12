@@ -82,6 +82,8 @@ export class GameRenderer {
   private readonly bloomPass: UnrealBloomPass;
   private readonly cameraRig: FlightCameraRig;
   private readonly atmosphere: SkyAtmosphere;
+  private readonly hemisphere = new THREE.HemisphereLight(0xffd5bd, 0x5c5365, 1.65);
+  private readonly sun = new THREE.DirectionalLight(0xffd3ac, 3.4);
   private readonly mirrorSky = new MirrorSky();
   private readonly petals: PetalField;
   private readonly speedRibbons: SpeedRibbons;
@@ -157,9 +159,8 @@ export class GameRenderer {
     this.atmosphere.setMirrorGround(this.mirrorSky.ground);
     this.scene.add(this.atmosphere.group, this.mirrorSky.group);
 
-    const hemisphere = new THREE.HemisphereLight(0xffd5bd, 0x5c5365, 1.65);
-    this.scene.add(hemisphere);
-    const sun = new THREE.DirectionalLight(0xffd3ac, 3.4);
+    this.scene.add(this.hemisphere);
+    const sun = this.sun;
     sun.position.copy(this.atmosphere.sunDirection).multiplyScalar(480);
     sun.castShadow = true;
     sun.shadow.camera.layers.enable(CITY_SHADOW_LAYER);
@@ -192,13 +193,13 @@ export class GameRenderer {
 
     this.petals = createPetalField();
     this.scene.add(this.petals.points);
-    this.applyRealmAtmosphere(world);
 
     this.composer = new EffectComposer(this.renderer);
     this.composer.addPass(new RenderPass(this.scene, this.camera));
     this.bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.36, 0.31, 0.86);
     this.composer.addPass(this.bloomPass);
     this.composer.addPass(new ScreenOutputPass());
+    this.applyRealmAtmosphere(world);
 
     this.resizeObserver = new ResizeObserver(() => this.resize());
     this.resizeObserver.observe(canvas);
@@ -284,8 +285,18 @@ export class GameRenderer {
   private applyRealmAtmosphere(world: RenderableWorld): void {
     const dragon = world.settings.theme === 'dragonspine';
     const forge = world.settings.theme === 'worldforge';
-    this.petals.points.visible = !dragon && !forge;
-    this.mirrorSky.group.visible = !dragon && !forge;
+    const abyss = (world as RenderableWorld & {district?: DistrictAssets}).district?.entry.key === 'verdant-abyss';
+    this.petals.points.visible = !dragon && !forge && !abyss;
+    this.mirrorSky.group.visible = !dragon && !forge && !abyss;
+    this.sun.color.setHex(abyss ? 0xffefd2 : 0xffd3ac);
+    this.hemisphere.color.setHex(abyss ? 0xdaffff : 0xffd5bd);
+    this.hemisphere.groundColor.setHex(abyss ? 0x584579 : 0x5c5365);
+    this.bloomPass.strength = abyss ? .085 : .36;
+    if (abyss) {
+      this.atmosphere.palette(0x1c2d69, 0x69c9db, 0xffd69e);
+      this.atmosphere.setMirrorGround(null);
+      this.scene.fog = new THREE.FogExp2(0x92cbd0, .00082);
+    }
     if (forge) {
       this.atmosphere.palette(0x28334d, 0x8ea8a4, 0xefbd96);
       this.atmosphere.setMirrorGround(null);

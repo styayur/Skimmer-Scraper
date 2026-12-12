@@ -2,9 +2,13 @@ import {readFile} from 'node:fs/promises';
 import {expect, it, vi} from 'vitest';
 import {importDistrict} from '../../src/world/hybrid/importDistrict';
 import pin from '../../src/world/hybrid/pin.json';
+import canyon from '../../src/world/hybrid/verdant-pin.json';
 
-it('pins actual district support before acceptance and holds it through retirement until the swept handoff', async () => {
-  const url = new URL('https://localhost/worlds/metropolis/manifest.json');
+it.each([
+  ['metropolis', pin.manifestSha256, 'arrival-deck'],
+  ['verdant-abyss', canyon.manifestSha256, 'rift-shelf'],
+])('pins %s support before acceptance and holds it through retirement until the swept handoff', async (folder, digest, expected) => {
+  const url = new URL('https://localhost/worlds/' + folder + '/manifest.json');
   const fetchBlob = globalThis.fetch;
   vi.stubGlobal('fetch', async (input: string | URL) => {
     const resource = new URL(input);
@@ -21,12 +25,13 @@ it('pins actual district support before acceptance and holds it through retireme
     return {width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20), close() {}};
   });
   try {
-    const world = await importDistrict(url, pin.manifestSha256, 5, new AbortController().signal, () => {}, false);
+    const world = await importDistrict(url, digest, 5, new AbortController().signal, () => {}, false);
     const district = world.district!;
+    expect(district.motion.engine).toBe('jielliuq/0.6.0-alpha.1');
     const {position} = world.getSpawn();
     const hit = world.queryGlide(position, 30)!;
     const surface = hit.surfaceId;
-    expect(surface).toBe('arrival-deck');
+    expect(surface).toBe(expected);
     expect(hit.contact!.logicalSurfaceId).toBe(surface);
     expect(world.retainMotion({phase:'ATTACHING',time:0,surfaceId:'unknown-surface'})).toBe(false);
     const acquire = vi.spyOn(district.leases, 'acquire');

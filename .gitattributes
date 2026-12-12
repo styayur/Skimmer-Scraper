@@ -11,4 +11,8 @@ acceptance/release-audio/**/*.json -text whitespace=cr-at-eol
 acceptance/release-audio/**/*.jsonl -text whitespace=cr-at-eol
 acceptance/aperture/** -text -whitespace
 public/worlds/metropolis/** -text -whitespace
+public/worlds/verdant-abyss/** -text -whitespace
+public/contracts/hybrid-world-1.schema.json -text
+src/world/hybrid/*qualification.json -text
+tests/fixtures/verdant-schedules.json -text -whitespace
 public/contracts/continuum.manifest.json text eol=lf
