@@ -67,8 +67,8 @@ def verify():
         check(shot["manifestSha256"] == manifest and shot["engine"] == identity["engine"]
               and shot["spawn"] == identity["spawn"] and shot["collisionTriangles"] == identity["triangles"]
               and shot["draws"]["samplesPassed"] == (mode == "hybrid"), "WebView2 modes")
-    for case in ("web-mesh-retry", "web-hybrid", "material-probe", "direct-endurance",
-                 "native-mesh", "native-hybrid"):
+    for case in ("web-mesh-retry", "web-hybrid", "material-probe", "direct-endurance", "direct-full",
+                 "direct-activation", "native-mesh", "native-hybrid"):
         folder = hw / ("final-focus-" + case)
         raw = read(folder / "result.json.gz")
         check(raw["status"] == "MEASURED" and raw["sha"] == source, case)
@@ -79,6 +79,17 @@ def verify():
             check(sample["worldFingerprint"] == identity["fingerprint"]
                   and sample["collisionTriangles"] == identity["triangles"]
                   and sample["hybrid"]["count"] == count, case + " sample")
+    window = read(records / "focus-foreground.json")
+    check(len(window) == 343 and all(w["visible"] and not w["minimized"]
+          and not w["foregroundProcess"] for w in window), "Passive Windows foreground observation")
+    attempt = read(records / "focus-activation.json")
+    check(len(attempt) == 343 and all(w["visible"] and not w["minimized"] and w["foregroundKnown"]
+          and not w["foregroundProcess"] and w["activationResult"] is False for w in attempt),
+          "Windows activation result")
+    first = read(hw / "final-focus-direct-endurance/samples.json.gz")
+    repeat = read(hw / "final-focus-direct-full/samples.json.gz")
+    check(sum(t >= 500 for t in first["frames"]) == 46 and len(repeat["callbacks"]) == 33707,
+          "Retained long frames and complete repeat")
     hybrid = hw / "final-focus-web-hybrid"
     cycles = read(hybrid / "skyline-cycles.json.gz")
     check(len(cycles) == 100 and all(r["cycle"] == i // 2 + 1 and r["enabled"] == (i % 2 == 0)
