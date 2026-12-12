@@ -25,6 +25,94 @@ permissions:
   contents: read
 
 jobs:
+  retirement-comparison:
+    name: Spark retirement evidence (${{ matrix.sample }})
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/codex/metropolis-spark-retirement-qa'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - sample: control
+            source: 9d86d1d3e64ab4e7b7a924698eef638638eebc02
+          - sample: repair
+            source: f32e53aebb114af88dc335ecba4b5f20a8fa1ef5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage the instrument and select the exact application source
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          SOURCE_SHA: ${{ matrix.source }}
+        run: |
+          test "$GITHUB_SHA" = "$EXPECTED_SHA"
+          cp scripts/qualification/skyline-materials.mjs "$RUNNER_TEMP/"
+          git fetch --no-tags --depth=1 origin "$SOURCE_SHA"
+          git checkout --detach "$SOURCE_SHA"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26.14.0
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Verify the clean build before adding the test instrument
+        env:
+          SOURCE_SHA: ${{ matrix.source }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const info = JSON.parse(readFileSync('dist/build-info.json'));
+          assert.equal(info.sourceCommit, process.env.SOURCE_SHA);
+          assert.equal(info.toolchain.node, 'v26.14.0');
+          assert.equal(info.dirty, false);
+          JS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: skyline-retirement-web-${{ matrix.source }}
+          path: dist/
+          if-no-files-found: error
+          include-hidden-files: true
+      - run: npx playwright install --with-deps chromium
+      - name: Measure generated shader materials through the game interface
+        env:
+          SAMPLE: ${{ matrix.sample }}
+          REQUIRE_PLATEAU: ${{ matrix.sample == 'repair' }}
+        run: |
+          cp "$RUNNER_TEMP/skyline-materials.mjs" scripts/qualification/skyline-materials.mjs
+          mkdir -p acceptance/retirement
+          node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4173 --strictPort > "$RUNNER_TEMP/preview.log" 2>&1 &
+          PREVIEW_PID=$!
+          trap 'kill "$PREVIEW_PID" || true' EXIT
+          curl --silent --fail --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:4173/ --output /dev/null
+          node scripts/qualification/skyline-materials.mjs --url http://127.0.0.1:4173 --output acceptance/retirement/materials.json --cycles 5
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const { retirement } = JSON.parse(readFileSync('acceptance/retirement/materials.json'));
+          if (process.env.SAMPLE === 'control') {
+            assert(retirement.lastOffGrowth > 0, 'Frozen control must reproduce retained material growth');
+          } else {
+            assert(retirement.plateau);
+            assert.equal(retirement.retainedFromFirstOn.length, 0);
+          }
+          JS
+      - name: Exercise the complete repaired district
+        if: matrix.sample == 'repair'
+        run: npx playwright test tests/e2e/metropolis.spec.ts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: skyline-retirement-observations-${{ matrix.source }}
+          path: |
+            acceptance/retirement/
+            test-results/
+            playwright-report/
+          if-no-files-found: error
+
   installer-lifecycle:
     if: github.event_name == 'workflow_dispatch' && inputs.installer_lifecycle
     permissions:
@@ -36,7 +124,7 @@ jobs:
       windows_build_run: ${{ inputs.windows_build_run }}
 
   windows:
-    if: github.event_name != 'workflow_dispatch' || !inputs.installer_lifecycle
+    if: github.event_name != 'workflow_dispatch' || (!inputs.installer_lifecycle && github.ref != 'refs/heads/codex/metropolis-spark-retirement-qa')
     runs-on: windows-2022
     timeout-minutes: 60
     steps:
