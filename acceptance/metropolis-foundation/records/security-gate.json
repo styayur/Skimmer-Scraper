@@ -1,0 +1,137 @@
+[
+  {
+    "label": "historical-main",
+    "run": "48811753910",
+    "cargoReport": "2f82180c289161fb87c3853ef37e0c2d75e633230ebacf9f34a888822b294f2e",
+    "npmReport": "aab65841c08a6ad1dedd651ba6ed053a14f8d051880be1e3d2299101481d206b",
+    "database": "9af89d8dc6de67777f9d58b78106c8add835ea2b",
+    "cargoCount": 3,
+    "findings": [
+      {
+        "advisory": "RUSTSEC-2026-0650",
+        "crate": "serde_json",
+        "version": "1.0.154",
+        "patched": [
+          ">=1.0.157"
+        ]
+      },
+      {
+        "advisory": "RUSTSEC-2026-0649",
+        "crate": "serde_json",
+        "version": "1.0.154",
+        "patched": [
+          ">=1.0.157"
+        ]
+      },
+      {
+        "advisory": "RUSTSEC-2026-0659",
+        "crate": "serde_json",
+        "version": "1.0.154",
+        "patched": [
+          ">=1.0.156"
+        ]
+      }
+    ],
+    "warnings": [
+      {
+        "type": "unmaintained",
+        "id": "RUSTSEC-2026-0543",
+        "name": "chrono",
+        "version": "0.4.45"
+      },
+      {
+        "type": "unmaintained",
+        "id": "RUSTSEC-2024-0370",
+        "name": "proc-macro-error",
+        "version": "1.0.4"
+      },
+      {
+        "type": "yanked",
+        "id": null,
+        "name": "pin-project-lite",
+        "version": "0.2.18"
+      },
+      {
+        "type": "yanked",
+        "id": null,
+        "name": "serde",
+        "version": "1.0.229"
+      },
+      {
+        "type": "yanked",
+        "id": null,
+        "name": "serde_core",
+        "version": "1.0.229"
+      },
+      {
+        "type": "yanked",
+        "id": null,
+        "name": "serde_derive",
+        "version": "1.0.229"
+      }
+    ],
+    "npmCounts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  {
+    "label": "patch-pr",
+    "run": "48930972977",
+    "cargoReport": "6c90c16a3a17b11df6c7a024ea85a56a8415ae618b73323287d0a10d250d861f",
+    "npmReport": "aab65841c08a6ad1dedd651ba6ed053a14f8d051880be1e3d2299101481d206b",
+    "database": "9af89d8dc6de67777f9d58b78106c8add835ea2b",
+    "cargoCount": 0,
+    "findings": [],
+    "warnings": [
+      {
+        "type": "unmaintained",
+        "id": "RUSTSEC-2026-0543",
+        "name": "chrono",
+        "version": "0.4.45"
+      },
+      {
+        "type": "unmaintained",
+        "id": "RUSTSEC-2024-0370",
+        "name": "proc-macro-error",
+        "version": "1.0.4"
+      },
+      {
+        "type": "yanked",
+        "id": null,
+        "name": "pin-project-lite",
+        "version": "0.2.18"
+      },
+      {
+        "type": "yanked",
+        "id": null,
+        "name": "serde",
+        "version": "1.0.229"
+      },
+      {
+        "type": "yanked",
+        "id": null,
+        "name": "serde_core",
+        "version": "1.0.229"
+      },
+      {
+        "type": "yanked",
+        "id": null,
+        "name": "serde_derive",
+        "version": "1.0.229"
+      }
+    ],
+    "npmCounts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  }
+]

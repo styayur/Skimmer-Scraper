@@ -1,0 +1,84 @@
+{
+  "id": 150516589231,
+  "run_id": 48938213506,
+  "workflow_name": "Linux GLib verification",
+  "head_branch": "main",
+  "run_url": "https://api.github.com/repos/styayur/Skimmer-Scraper/actions/runs/48938213506",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOVm7gEM8AAAAjC3zirw",
+  "head_sha": "4e75a6c5872194c1b4a11f8309c9dd31f2c38f5c",
+  "url": "https://api.github.com/repos/styayur/Skimmer-Scraper/actions/jobs/150516589231",
+  "html_url": "https://github.com/styayur/Skimmer-Scraper/actions/runs/48938213506/job/150516589231",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-12T05:48:54Z",
+  "started_at": "2026-12-12T05:51:18Z",
+  "completed_at": "2026-12-12T05:51:44Z",
+  "name": "Cargo and npm lockfile audits",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-12T05:51:18Z",
+      "completed_at": "2026-12-12T05:51:21Z"
+    },
+    {
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-12T05:51:21Z",
+      "completed_at": "2026-12-12T05:51:32Z"
+    },
+    {
+      "name": "Scan all Cargo.lock dependencies",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-12T05:51:32Z",
+      "completed_at": "2026-12-12T05:51:37Z"
+    },
+    {
+      "name": "Scan npm production and development dependencies",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-12T05:51:37Z",
+      "completed_at": "2026-12-12T05:51:42Z"
+    },
+    {
+      "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-12T05:51:42Z",
+      "completed_at": "2026-12-12T05:51:42Z"
+    },
+    {
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10,
+      "started_at": "2026-12-12T05:51:42Z",
+      "completed_at": "2026-12-12T05:51:43Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11,
+      "started_at": "2026-12-12T05:51:43Z",
+      "completed_at": "2026-12-12T05:51:43Z"
+    }
+  ],
+  "check_run_url": "https://api.github.com/repos/styayur/Skimmer-Scraper/check-runs/150516589231",
+  "labels": [
+    "ubuntu-24.04"
+  ],
+  "runner_id": 1000023921,
+  "runner_name": "GitHub Actions 1000023921",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions"
+}

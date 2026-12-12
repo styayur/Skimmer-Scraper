@@ -1,0 +1,67 @@
+{
+  "kind": "producer-geometry-qualification",
+  "integrity": {
+    "worldId": "kinetic-metropolis",
+    "seed": 11,
+    "verified": [
+      "city-mesh",
+      "city-collision",
+      "city-motion",
+      "city-semantics",
+      "city-structure",
+      "skyline"
+    ],
+    "omitted": [],
+    "observedBinding": {
+      "worldId": "kinetic-metropolis",
+      "worldVersion": "1.0.0",
+      "seed": 11,
+      "collisionSha256": "1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5",
+      "motionSha256": "e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7",
+      "transformSha256": "ccc7977ae7987f37c2235e57c320a5142d6b58413825b6457a4a1c9fe469ac1c",
+      "spawnSha256": "b2e1558da45d8db70af25fb0ef8d35f97d21c816c1a1e46a83411f3d1180444c"
+    },
+    "triangles": {
+      "mesh": 31316,
+      "collision": 9772
+    },
+    "provenance": "declared",
+    "surfaceCount": 72,
+    "routeCount": 5
+  },
+  "spawnClearanceM": 10,
+  "minimumHullClearanceM": 3.2,
+  "measurements": [
+    {
+      "id": "arrival-deck-flight",
+      "chords": 32,
+      "minimumClearanceM": 5.999473304542078,
+      "worstChord": 31
+    },
+    {
+      "id": "east-gallery-flight",
+      "chords": 16,
+      "minimumClearanceM": 6,
+      "worstChord": 0
+    },
+    {
+      "id": "copper-ribbon-flight",
+      "chords": 154,
+      "minimumClearanceM": 5.827048106091867,
+      "worstChord": 152
+    },
+    {
+      "id": "north-belvedere-flight",
+      "chords": 8,
+      "minimumClearanceM": 6,
+      "worstChord": 0
+    },
+    {
+      "id": "spire-helix-flight",
+      "chords": 131,
+      "minimumClearanceM": 5.909882732975203,
+      "worstChord": 124
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,143 @@
+{
+  "source": "eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+  "runUrl": "https://github.com/styayur/Skimmer-Scraper/actions/runs/48945892465",
+  "workflowResult": "success",
+  "artifactId": 16604728323,
+  "artifactDigest": "sha256:e1d07b0d42d5b811503e53bf7c9c30122fbb6f27dd8a97433f8c74c78f467e3e",
+  "installer": "src-tauri/target/release/bundle/nsis/Skimmer-Scraper_0.13.0_x64-setup.exe",
+  "installerSha256": "7685ddd43ea08fd571091bfa37a19ac4d23588c4982cd367025e6f6357c937b1",
+  "installedClientSha256": "33fe8e0dbe408a2473e5b2d3258beeaeba52aceb9130cf546c9f98a5e1882f04",
+  "district": {
+    "runtime": {
+      "origin": "http://tauri.localhost",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "app": {
+        "version": "0.13.0",
+        "sourceCommit": "eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+        "sourceCommitTime": "2026-12-12T15:14:25+08:00",
+        "dirty": false,
+        "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+        "toolchain": {
+          "node": "v24.23.0",
+          "platform": "win32",
+          "architecture": "x64"
+        }
+      },
+      "wasm": true,
+      "webgpu": false,
+      "localRadio": true
+    },
+    "modes": {
+      "mesh": {
+        "manifestSha256": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+        "spawn": {
+          "x": 0,
+          "y": 54,
+          "z": 215
+        },
+        "collisionTriangles": 9772,
+        "engine": "jielliuq/0.6.0-dev.1",
+        "skyline": {
+          "state": "off",
+          "count": 0,
+          "decodeMs": 0,
+          "offset": null
+        },
+        "draws": {
+          "calls": 0,
+          "maxInstances": 0,
+          "queries": 0,
+          "samplesPassed": false
+        },
+        "seconds": 0.5000000000000007,
+        "companions": 3,
+        "shieldImpacts": 0
+      },
+      "hybrid": {
+        "manifestSha256": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+        "spawn": {
+          "x": 0,
+          "y": 54,
+          "z": 215
+        },
+        "collisionTriangles": 9772,
+        "engine": "jielliuq/0.6.0-dev.1",
+        "skyline": {
+          "state": "visible",
+          "count": 7030,
+          "decodeMs": 1631.2000000000698,
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "draws": {
+          "calls": 2,
+          "maxInstances": 7030,
+          "queries": 1,
+          "samplesPassed": true
+        },
+        "seconds": 0.8999999999999992,
+        "companions": 3,
+        "shieldImpacts": 0
+      }
+    },
+    "external": [],
+    "errors": [],
+    "qualification": "installed WebView2 automated runtime"
+  },
+  "pinnedSourceAssets": [
+    {
+      "id": "city-mesh",
+      "role": "mesh",
+      "byteLength": 2337704,
+      "sha256": "154e8eb87ce71bc94f09a24d9222bfa5f879cb6612425653ed2373b284f550e8"
+    },
+    {
+      "id": "city-collision",
+      "role": "collision",
+      "byteLength": 177624,
+      "sha256": "1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5"
+    },
+    {
+      "id": "city-motion",
+      "role": "motion",
+      "byteLength": 12525,
+      "sha256": "e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7"
+    },
+    {
+      "id": "city-semantics",
+      "role": "semantic",
+      "byteLength": 639,
+      "sha256": "ce07c198ce264aa74da625ec2bcf12bf30770ef120d6c10156ac344fdcca3ea1"
+    },
+    {
+      "id": "city-structure",
+      "role": "structure",
+      "byteLength": 715,
+      "sha256": "4c09df066b5dfe2138d15137cc910cdc0d5cedafb1fcc85f1050964e00f6df51"
+    },
+    {
+      "id": "skyline",
+      "role": "splat",
+      "byteLength": 224960,
+      "sha256": "63f6e194d020351b3048ab56c865221a63fdfb87f41fc4ce344f1a9ed11b6a64"
+    }
+  ],
+  "screenshotSizePixels": {
+    "mesh": [
+      1028,
+      720
+    ],
+    "hybrid": [
+      1028,
+      720
+    ]
+  },
+  "acceptance": "installed automated WebView2 runtime",
+  "hardwarePerf": "NOT_EXECUTED",
+  "physicalController": "NOT_EXECUTED",
+  "humanFlight": "NOT_EXECUTED"
+}
