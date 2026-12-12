@@ -36,8 +36,10 @@ jobs:
         include:
           - sample: control
             source: 9d86d1d3e64ab4e7b7a924698eef638638eebc02
-          - sample: repair
+          - sample: material-only
             source: f32e53aebb114af88dc335ecba4b5f20a8fa1ef5
+          - sample: repair
+            source: b4a8406215aeb7ee331589bc241f96620b0374b2
     permissions:
       contents: read
     steps:
@@ -82,6 +84,7 @@ jobs:
         env:
           SAMPLE: ${{ matrix.sample }}
           REQUIRE_PLATEAU: ${{ matrix.sample == 'repair' }}
+          REQUIRE_ZERO: ${{ matrix.sample == 'repair' }}
         run: |
           cp "$RUNNER_TEMP/skyline-materials.mjs" scripts/qualification/skyline-materials.mjs
           mkdir -p acceptance/retirement
@@ -96,6 +99,9 @@ jobs:
           const { retirement } = JSON.parse(readFileSync('acceptance/retirement/materials.json'));
           if (process.env.SAMPLE === 'control') {
             assert(retirement.lastOffGrowth > 0, 'Frozen control must reproduce retained material growth');
+          } else if (process.env.SAMPLE === 'material-only') {
+            assert.equal(retirement.offCounts.at(-1), 2);
+            assert(retirement.retainedFromFirstOn.length > 0);
           } else {
             assert(retirement.plateau);
             assert.equal(retirement.retainedFromFirstOn.length, 0);

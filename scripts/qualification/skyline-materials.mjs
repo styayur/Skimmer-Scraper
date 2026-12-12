@@ -1,5 +1,6 @@
 // node scripts/qualification/skyline-materials.mjs --url http://localhost:4173 --output materials.json
-// REQUIRE_PLATEAU=false records a diagnostic baseline. The default requires a plateau.
+// REQUIRE_PLATEAU=false records a diagnostic baseline. REQUIRE_ZERO=true requires
+// disposal notifications for every submitted accumulator and zero survivors at each retirement.
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {appendFileSync} from 'node:fs';
@@ -11,22 +12,29 @@ import {parseArgs} from 'node:util';
 import {observeSplatDraws} from '../desktop-district-check.mjs';
 
 // Installed only by the evidence client. Observe the bundled class at an actual render.
-// The only retained reference is its prototype. Restore the renderer method immediately.
-export function observeRawPrototype() {
+// The lightweight probe restores the method after finding the class. Only the
+// dedicated regression also tracks integer IDs of actual submitted/disposed materials.
+export function observeRawPrototype(trackDraws = false) {
   const key = Symbol.for('skimmer.qa.rawShaderPrototype');
   const events = globalThis.__THREE_DEVTOOLS__ ??= new EventTarget();
+  const history = trackDraws === true ? {drawn:new Set(),disposed:[]} : undefined;
+  if (history) globalThis[Symbol.for('skimmer.qa.accumulatorHistory')] = history;
+  const disposed = event => history.disposed.push(event.target.id);
   function observe({detail: renderer}) {
     if (!renderer?.isWebGLRenderer || renderer.domElement?.id !== 'game-canvas') return;
     events.removeEventListener('observe', observe);
     const original = renderer.renderBufferDirect;
     renderer.renderBufferDirect = function (...args) {
       const material = args[3];
-      if (material?.isRawShaderMaterial && material.type === 'RawShaderMaterial' &&
-          material.fragmentShader?.includes('void produceSplat(int _index)')) {
-        globalThis[key] = Object.getPrototypeOf(material);
-        this.renderBufferDirect = original;
-      }
-      return original.apply(this, args);
+      if (!material?.isRawShaderMaterial || material.type !== 'RawShaderMaterial' || material.glslVersion !== '300 es' ||
+          !material.fragmentShader?.includes('void produceSplat(int _index)') || !material.fragmentShader.includes('out vec4 target3;') ||
+          !['targetLayer','targetBase','targetCount'].every(k => Object.hasOwn(material.uniforms,k))) return original.apply(this,args);
+      globalThis[key] ??= Object.getPrototypeOf(material);
+      if (!history) this.renderBufferDirect = original;
+      else if (!history.drawn.has(material.id)) material.addEventListener('dispose',disposed);
+      const value = original.apply(this,args);
+      history?.drawn.add(material.id);
+      return value;
     };
   }
   events.addEventListener('observe', observe);
@@ -89,8 +97,20 @@ function retentionGraph({snapshot:{meta},nodes,edges,strings}) {
   const edgeType = e => edgeTypes[edges[e + ef.type]];
   const edgeName = e => ['element','hidden'].includes(edgeType(e)) ? String(edges[e + ef.name_or_index]) : strings[edges[e + ef.name_or_index]];
   const target = e => edges[e + ef.to_node] / ns;
-  const strong = e => edgeType(e) !== 'weak' && !(edgeType(e) === 'internal' && /part of key.*value pair in WeakMap/i.test(edgeName(e)));
+  const strong = e => edgeType(e) !== 'weak' &&
+    !(edgeType(e) === 'internal' && edgeName(e).includes('pair in WeakMap (table @'));
+  const heapOffsets = new Map(), weakEntries = new Map();
+  for (const label of strings) {
+    if (!label.includes('pair in WeakMap (table @')) continue;
+    const m = label.match(/part of key \(.*? @(\d+)\) -> value \(.*? @(\d+)\) pair in WeakMap \(table @(\d+)\)$/);
+    if (!m) continue;
+    const [key,value,table] = m.slice(1).map(Number);
+    weakEntries.set(key+'/'+value+'/'+table,{key,value,table});
+    for (const heapId of [key,value,table]) heapOffsets.set(heapId,-1);
+  }
   for (let n=0; n<count; n++) {
+    const heapId = nodes[n*ns + nf.id];
+    if (heapOffsets.has(heapId)) heapOffsets.set(heapId,n);
     start[n+1] = start[n] + es*nodes[n*ns + nf.edge_count];
     if (kind(n) !== 'object') continue;
     let rawFlag=false, rawType=false, shader=false;
@@ -106,7 +126,7 @@ function retentionGraph({snapshot:{meta},nodes,edges,strings}) {
   const parents = new Int32Array(count).fill(-1), via = new Uint32Array(count), queue = new Uint32Array(count);
   parents[0] = 0;
   let read=0, write=1;
-  while (read < write) {
+  function walkStrong() { while (read < write) {
     const n = queue[read++];
     for (let e=start[n]; e<start[n+1]; e+=es) {
       const next = target(e);
@@ -115,7 +135,23 @@ function retentionGraph({snapshot:{meta},nodes,edges,strings}) {
       via[next] = e;
       queue[write++] = next;
     }
-  }
+  } }
+  walkStrong();
+  const unconditionalEnd = write;
+  const conditionallyReached = new Map();
+  // V8 supplies both table and key for a live ephemeron. Only admit the value
+  // after both predecessors already have a path from roots; iterate to convergence.
+  do {
+    for (const {key,value,table} of weakEntries.values()) {
+      const k=heapOffsets.get(key), v=heapOffsets.get(value), t=heapOffsets.get(table);
+      if (Math.min(k,v,t)<0 || parents[v]>=0 || parents[k]<0 || parents[t]<0) continue;
+      parents[v]=t;
+      conditionallyReached.set(v,k);
+      queue[write++]=v;
+    }
+    if (read === write) break;
+    walkStrong();
+  } while (true);
   function describe(n) {
     const properties = [];
     let threeType;
@@ -129,25 +165,55 @@ function retentionGraph({snapshot:{meta},nodes,edges,strings}) {
   }
   function retainers(chosen) {
     const owners = new Map(chosen.map(w => [w.node,[]]));
+    function pathFromRoot(end, forbidden, proofs) {
+      let current=end;
+      const route=[];
+      while (current>0 && current!==forbidden && parents[current]>=0) {
+        route.push(current);
+        current=parents[current];
+      }
+      if (current!==0) return null;
+      const hops=[];
+      for (const n of route.reverse()) {
+        if (!conditionallyReached.has(n)) {
+          hops.push({edge:edgeName(via[n]),edgeType:edgeType(via[n]),...describe(n)});
+          continue;
+        }
+        const key=conditionallyReached.get(n), keyId=nodes[key*ns+nf.id];
+        if (!proofs.has(keyId)) {
+          const keyPath=pathFromRoot(key,forbidden,proofs);
+          if (!keyPath) return null;
+          proofs.set(keyId,keyPath);
+        }
+        hops.push({edge:'WeakMap value',edgeType:'ephemeron',requiredLiveKey:keyId,...describe(n)});
+      }
+      return hops;
+    }
     for (let n=0; n<count; n++) {
       for (let e=start[n]; e<start[n+1]; e+=es) {
         const id = target(e);
-        if (!owners.has(id) || !strong(e) || parents[n] < 0) continue;
-        const route = [];
-        let current = n;
-        while (current > 0 && current !== id) {
-          route.push({node:current,via:via[current]});
-          current = parents[current];
-        }
-        if (current !== 0) continue;
-        route.reverse();
-        const hops = route.map(hop => ({edge:edgeName(hop.via),edgeType:edgeType(hop.via),...describe(hop.node)}));
-        owners.get(id).push({materialEdge:edgeName(e),materialEdgeType:edgeType(e),rootPath:hops});
+        if (!owners.has(id) || !strong(e)) continue;
+        const supportingKeys = new Map();
+        const hops = pathFromRoot(n,id,supportingKeys);
+        owners.get(id).push({materialEdge:edgeName(e),materialEdgeType:edgeType(e),owner:describe(n),
+          rootPath:hops,supportingKeyPaths:Object.fromEntries(supportingKeys)});
       }
+    }
+    for (const {key,value,table} of weakEntries.values()) {
+      const v=heapOffsets.get(value);
+      if (!owners.has(v)) continue;
+      const t=heapOffsets.get(table), k=heapOffsets.get(key);
+      if (Math.min(t,k)<0) continue;
+      const supportingKeys=new Map();
+      const tablePath=pathFromRoot(t,v,supportingKeys), keyPath=pathFromRoot(k,v,supportingKeys);
+      if (!tablePath || !keyPath) continue;
+      supportingKeys.set(key,keyPath);
+      owners.get(v).push({materialEdge:'WeakMap value',materialEdgeType:'ephemeron',owner:describe(t),
+        rootPath:tablePath,requiredLiveKey:key,supportingKeyPaths:Object.fromEntries(supportingKeys)});
     }
     return chosen.map(w => ({materialId:w.materialId,heapId:w.id,paths:owners.get(w.node)}));
   }
-  return {witnesses,retainers};
+  return {witnesses,retainers,unconditionallyReachableNodes:unconditionalEnd,reachableNodes:write};
 }
 
 // Resolve material IDs after the snapshot. No CDP handle to an instance or array
@@ -180,7 +246,8 @@ export async function traceRetainers(page, ids) {
       } finally { if (handle) await cdp.send('Runtime.releaseObject',{objectId:handle}); }
     }
     const found = graph.retainers(selected);
-    return {scope:'One shortest root route per direct strong owner reachable without traversing the material. Weak and explanatory WeakMap ephemeron edges excluded; absence of such a route is inconclusive.',
+    return {scope:'One rooted route per direct strong owner without passing through the material. WeakMap values require separate rooted paths to the key and backing table. A null rootPath is inconclusive.',
+      unconditionalNodes:graph.unconditionallyReachableNodes, reachableIncludingGuardedWeakMaps:graph.reachableNodes,
       expiredBeforeSnapshot:ids.filter(id => !selected.some(w => w.materialId === id)),materials:found};
   } finally {
     try { await cdp.send('Runtime.releaseObjectGroup',{objectGroup:group}); }
@@ -189,7 +256,7 @@ export async function traceRetainers(page, ids) {
 }
 
 async function exercise(page, options, report) {
-  await page.addInitScript(observeRawPrototype);
+  await page.addInitScript(observeRawPrototype,true);
   await page.addInitScript(observeSplatDraws);
   const url = new URL(options.url);
   url.searchParams.set('district','vertical-core');
@@ -223,14 +290,17 @@ async function exercise(page, options, report) {
   async function sample(phase, cycle) {
     const snapshot = await page.evaluate(() => {
       const s = window.__SKIMMER_SCRAPER__.snapshot();
+      const history = globalThis[Symbol.for('skimmer.qa.accumulatorHistory')];
       return {documentId:performance.timeOrigin, world:s.localWorld?.manifest.id ?? null,
+        drawnAccumulatorIds:[...history.drawn],disposedAccumulatorIds:[...history.disposed],
         skyline:s.render.skyline?.state, draws:{...window.__districtDraws}};
     });
     assert.equal(snapshot.documentId, documentId);
     if (phase !== 'destroyed') assert.equal(snapshot.world, manifest);
     const row = {phase,cycle,...snapshot,...await sampleMaterials(page)};
     report.samples.push(row);
-    if (row.skyline === 'visible') assert(row.accumulatorCount > 0, 'Rendered skyline lacked an identifiable compute material');
+    if (row.skyline === 'visible') assert(row.accumulatorMaterialIds.some(id => row.drawnAccumulatorIds.includes(id)),
+      'Rendered skyline lacked a live, submitted accumulator compute material');
     return row;
   }
   for (let cycle=1; cycle<=options.cycles; cycle++) {
@@ -263,13 +333,21 @@ async function exercise(page, options, report) {
   const off = report.samples.filter(row => row.phase === 'off');
   const warm = off[0];
   const cooled = [...off.slice(1), reenteredOff, report.samples.find(row => row.phase === 'destroyed')];
+  const retirements = report.samples.filter(row => ['off','destroyed','reentered-off'].includes(row.phase));
   report.retirement = {
     warmCount:warm.accumulatorCount,
     offCounts:off.map(row => row.accumulatorCount),
     lastOffGrowth:reenteredOff.accumulatorCount - warm.accumulatorCount,
     retainedFromFirstOn:report.samples[0].accumulatorMaterialIds.filter(id => reenteredOff.accumulatorMaterialIds.includes(id)),
     plateau:cooled.every(row => row.accumulatorCount <= warm.accumulatorCount),
+    zeroAtEveryRetirement:retirements.every(row => row.accumulatorCount === 0),
+    missingDisposals:retirements.map(row => ({phase:row.phase,cycle:row.cycle,
+      ids:row.drawnAccumulatorIds.filter(id => !row.disposedAccumulatorIds.includes(id))})).filter(row => row.ids.length),
   };
+  if (options.requireZero) {
+    assert(report.retirement.zeroAtEveryRetirement,'A submitted district compute material survived retirement');
+    assert.deepEqual(report.retirement.missingDisposals,[],'A submitted compute material lacked a dispose notification');
+  }
   if (options.requirePlateau) assert(report.retirement.plateau,'Spark compute materials exceeded first retired-cycle count');
 }
 
@@ -278,7 +356,8 @@ async function main() {
     url:{type:'string'}, output:{type:'string'}, cycles:{type:'string',default:'5'}, chrome:{type:'string'},
   }});
   assert(values.url && values.output, 'Supply --url and --output');
-  const options = {...values, cycles:Number(values.cycles), requirePlateau:process.env.REQUIRE_PLATEAU !== 'false'};
+  const options = {...values, cycles:Number(values.cycles), requirePlateau:process.env.REQUIRE_PLATEAU !== 'false',
+    requireZero:process.env.REQUIRE_ZERO === 'true'};
   assert(Number.isInteger(options.cycles) && options.cycles >= 3 && options.cycles <= 50);
   const {chromium} = await import('@playwright/test');
   const browser = await chromium.launch({executablePath:values.chrome, args:['--enable-unsafe-swiftshader']});
