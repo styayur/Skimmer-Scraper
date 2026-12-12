@@ -40,7 +40,7 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (was v4)
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # originally v4, v4.4.0
         with:
           persist-credentials: false
       - name: Verify requested source
@@ -49,7 +49,7 @@ jobs:
           EXPECTED_SHA: ${{ inputs.expected_sha }}
         run: |
           if ($env:GITHUB_SHA -cne $env:EXPECTED_SHA) { throw 'Source SHA differs from expected_sha' }
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0 (was v4)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # originally v4, v4.4.0
         with:
           node-version: 24
           cache: npm
@@ -74,7 +74,7 @@ jobs:
           Get-FileHash -Algorithm SHA256 $bundle[0].FullName,$client |
             Select-Object @{Name='File';Expression={Split-Path $_.Path -Leaf}},Hash |
             ConvertTo-Json | Set-Content acceptance/installed-smoke/hashes.json
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (was v4)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # originally v4, v4.6.2
         with:
           name: windows-x64-${{ github.sha }}
           path: |
