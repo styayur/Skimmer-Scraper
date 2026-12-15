@@ -1135,7 +1135,12 @@ const debugAdvance = async (
         throw new Error('Invalid scripted flight input');
       replay = { pitch, yaw, roll, boost };
       if (surface === 'capture' || surface === 'release') {
-        if (flightEngine() === 'legacy' || (surface === 'capture') === packageCaptureRequested || !actionRouter.route('glide'))
+        const labLegacy = import.meta.env.DEV && activeWorld instanceof ImportedWorldAdapter &&
+          activeWorld.district?.entry.key === 'experiment';
+        const reject = flightEngine() === 'legacy'
+          ? !labLegacy || (surface === 'capture') !== (glide.phase === 'FLIGHT')
+          : (surface === 'capture') === packageCaptureRequested;
+        if (reject || !actionRouter.route('glide'))
           throw new Error('Rejected scripted surface request');
       }
     }
@@ -1315,14 +1320,14 @@ const activateWorld = (world: ImportedWorldAdapter | WorldStreamer, history: Chu
   revisionHistory = history;
   const district = world instanceof ImportedWorldAdapter ? world.district : undefined;
   showDistrict(district?.entry);
-  if (district) renderer.setSkylineEnabled(skylineToggle.checked);
+  if (district) renderer.setSkylineEnabled(district.entry.key !== 'experiment' && skylineToggle.checked);
   renderer.setWorld(world, 0);
   resetFlightState();
   ui.setWorldSettings(baseWorldSettings);
   worldPanel.setActive(world instanceof ImportedWorldAdapter ? world : null, source);
-  if (district) document.getElementById('local-world-name')!.textContent = t(district.entry.name);
+  if (district) document.getElementById('local-world-name')!.textContent = district.entry.key === 'experiment' ? district.entry.title : t(district.entry.name);
   else { try { clearDistrict(localStorage); } catch {} }
-  worldCatalog.visit(district ? 'district:' + district.entry.key : world instanceof ImportedWorldAdapter ? 'local:' + world.manifest.id : 'builtin:' + (world.settings.theme ?? 'city'));
+  if (district?.entry.key !== 'experiment') worldCatalog.visit(district ? 'district:' + district.entry.key : world instanceof ImportedWorldAdapter ? 'local:' + world.manifest.id : 'builtin:' + (world.settings.theme ?? 'city'));
   ui.finishLoading();
   ui.showTitle();
 };
@@ -1359,7 +1364,15 @@ const districtOptions = document.querySelector<HTMLElement>('#metropolis-options
 const skylineToggle = document.querySelector<HTMLInputElement>('#metropolis-skyline')!;
 let districtLoad: AbortController | undefined;
 let districtEpoch = 0;
-function showDistrict(entry?: District) {
+let labStatus: ((title?:string)=>void) | undefined;
+function showDistrict(entry?: District | import('./world/hybrid/labPackage').LabEntry) {
+  labStatus?.(entry?.key === 'experiment' ? entry.title : undefined);
+  if (entry?.key === 'experiment') {
+    districtOptions.hidden = true;
+    document.getElementById('title-world-name')!.textContent = entry.title;
+    document.getElementById('title-screen')!.dataset.district = entry.key;
+    return;
+  }
   districtOptions.hidden = !entry;
   document.getElementById('title-world-name')!.textContent = entry ? t(entry.name) : t('ui.worldLibrary');
   document.getElementById('title-screen')!.dataset.district = entry?.key ?? '';
@@ -1551,6 +1564,24 @@ const boot = async (): Promise<void> => {
   if (!setup.returning) {
     saveRules(selectedRules);
     saveCompanions(companionSettings);
+  }
+  if (import.meta.env.DEV && params.has('lab')) {
+    const {bindLabImport} = await import('./ui/LabImport');
+    const {readLabFolder} = await import('./world/hybrid/labPackage');
+    labStatus = bindLabImport(async files => {
+      districtLoad?.abort();
+      const request = districtLoad = new AbortController();
+      const transition = worldTransition;
+      try {
+        const source = await readLabFolder(files);
+        request.signal.throwIfAborted();
+        const next = await importDistrict(new URL(document.baseURI),source.entry.hash,++districtEpoch,request.signal,
+          loader => renderer!.configureWorldTextures(loader),true,source);
+        if (request.signal.aborted || transition !== worldTransition) { next.dispose(); return; }
+        activateWorld(next,null);
+      } finally { if (districtLoad === request) districtLoad = undefined; }
+    });
+    labStatus();
   }
   let entry: District | undefined;
   try { entry = startingDistrict(params, localStorage); } catch {}

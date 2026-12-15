@@ -231,7 +231,7 @@ export class WorldImportPanel {
     this.seedForm.querySelector<HTMLButtonElement>('[type=submit]')!.textContent = world ? t('worldImportPanel.applySeed') : t('ui.generateAndReload');
     this.seedForm.querySelector<HTMLElement>('[data-help-section]')!.dataset.helpSection = world ? 'guide-variants' : 'guide-world';
     if (world) this.seedInput.value = district ? String(district.manifest.seed) : this.activeSeed ?? '';
-    this.rememberVisit();
+    if (district?.entry.key !== 'experiment') this.rememberVisit();
   }
 
   public async inspectSaved(id: string): Promise<void> {

@@ -301,6 +301,18 @@ export class GameRenderer {
     this.hemisphere.color.setHex(abyss ? 0xdaffff : 0xffd5bd);
     this.hemisphere.groundColor.setHex(abyss ? 0x584579 : 0x5c5365);
     this.bloomPass.strength = abyss ? .085 : .36;
+    const experiment = (world as RenderableWorld & {district?: DistrictAssets}).district;
+    if (import.meta.env.DEV && experiment?.entry.key === 'experiment') {
+      const cave = experiment.manifest.worldId === 'luminous-subterra';
+      const sky = experiment.manifest.worldId === 'celestial-archipelago';
+      this.atmosphere.palette(...(cave ? [0x060c27,0x153556,0x259399] : sky ?
+        [0x304786,0x73bddb,0xffdac0] : [0x181937,0x4d578d,0xfdbb96]) as [number,number,number]);
+      this.scene.fog = new THREE.FogExp2(cave ? 0x143750 : sky ? 0x94cee4 : 0x746396, cave ? .0027 : .00072);
+      this.bloomPass.strength = .09;
+      this.mirrorSky.group.visible = this.petals.points.visible = false;
+      this.sun.color.setHex(cave ? 0x819ad5 : 0xffe4da);
+      this.hemisphere.color.setHex(cave ? 0x77b9d4 : 0xb9edff);
+    }
     if (abyss) {
       this.atmosphere.palette(0x1c2d69, 0x69c9db, 0xffd69e);
       this.atmosphere.setMirrorGround(null);

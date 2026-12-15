@@ -6,6 +6,7 @@ import { analyzeWorldScene, disposeWorldScenes, type AnalyzedWorldScene } from '
 import type { ConfigureWorldTextures } from '../imports/worldCodecs';
 import { inspectWorldGlb } from '../imports/worldGlbPreflight';
 import { ImportedWorldAdapter } from '../imports/importedWorldAdapter';
+import { matchesLabBounds, type LabEntry, type readLabFolder } from './labPackage';
 import { districts, type District } from './districts';
 import { fetchBytes, loadAsset, point, readDistrictManifest, sha256, type Asset, type DistrictManifest } from './package';
 
@@ -16,7 +17,7 @@ const qualifications: readonly MotionQualification[] = [reviewed, verdant] as Mo
 export const districtEngine = 'jielliuq/' + MOTION_CAPABILITIES.version;
 
 export interface DistrictAssets {
-  entry: District;
+  entry: District | LabEntry;
   manifest: DistrictManifest;
   collision: Asset;
   base: URL;
@@ -25,15 +26,17 @@ export interface DistrictAssets {
   motion: {engine: string; reason: string};
 }
 export async function importDistrict(url: URL, expectedManifest: string, epoch: number,
-  signal: AbortSignal, configure: ConfigureWorldTextures, forceLegacy: boolean) {
-  const raw = await fetchBytes(url, 128*1024, signal);
+  signal: AbortSignal, configure: ConfigureWorldTextures, forceLegacy: boolean,
+  local?: Awaited<ReturnType<typeof readLabFolder>>) {
+  const lab = import.meta.env.DEV ? local : undefined;
+  const raw = lab?.raw ?? await fetchBytes(url, 128*1024, signal);
   if (await sha256(raw) !== expectedManifest) throw Error('District manifest identity mismatch');
   const manifest = readDistrictManifest(raw);
-  const entry = districts.find(d => d.hash === expectedManifest && d.id === manifest.worldId);
-  if (!entry) throw Error('Unrecognized world identity');
+  const entry = lab?.entry ?? districts.find(d => d.hash === expectedManifest && d.id === manifest.worldId);
+  if (!entry || entry.hash !== expectedManifest || entry.id !== manifest.worldId) throw Error('Unrecognized world identity');
   const resources = new Map<Asset['role'], ArrayBuffer>();
   for (const descriptor of manifest.assets.filter(a => a.required))
-    resources.set(descriptor.role, await loadAsset(url, descriptor, signal));
+    resources.set(descriptor.role, lab ? await lab.asset(descriptor,signal) : await loadAsset(url, descriptor, signal));
   const collision = manifest.assets.find(a => a.role === 'collision')!;
   const collisionData = resources.get('collision')!, meshData = resources.get('mesh')!, motionData = resources.get('motion')!;
   const collisionInfo = inspectWorldGlb(collisionData), meshInfo = inspectWorldGlb(meshData);
@@ -61,7 +64,8 @@ export async function importDistrict(url: URL, expectedManifest: string, epoch: 
     if (solids.animations.length) throw Error('Animated collision is unsupported');
     scene = analyzeWorldScene(solids.scene, options, undefined, undefined, true);
     const min = scene.bounds.min.toArray(), max = scene.bounds.max.toArray();
-    if (min.some((n,i) => Math.abs(n-collision.bounds.min[i]) > 0.0001) ||
+    if (lab ? (!matchesLabBounds(min,collision.bounds.min,'min') || !matchesLabBounds(max,collision.bounds.max,'max'))
+      : min.some((n,i) => Math.abs(n-collision.bounds.min[i]) > 0.0001) ||
       max.some((n,i) => Math.abs(n-collision.bounds.max[i]) > 0.0001))
       throw Error('Decoded collision bounds differ from the declared finite geometry');
     const surfaces = new Set(scene.surfaceSpans!.SURFACE.map(span => span.id));
@@ -85,12 +89,12 @@ export async function importDistrict(url: URL, expectedManifest: string, epoch: 
       profile:manifest.motion.profile,required:manifest.motion.required,bodyRadius:3.2,fixedHz:120},qualifications);
     signal.throwIfAborted();
     const district: DistrictAssets = { entry, manifest, collision, identity, base: url, leases:new SurfaceLeasePool(epoch),
-      motion:{engine:decision.supported && !forceLegacy ? districtEngine : 'legacy',reason:forceLegacy?'requested':decision.reason}};
+      motion:lab ? {engine:'legacy',reason:'experimental-unqualified'} : {engine:decision.supported && !forceLegacy ? districtEngine : 'legacy',reason:forceLegacy?'requested':decision.reason}};
     const size = scene.bounds.getSize(new Vector3());
     world = new ImportedWorldAdapter({id:expectedManifest,name:entry.title,options,
       bounds:{x:size.x,y:size.y,z:size.z},bytes:manifest.assets.filter(a=>a.required).reduce((n,a)=>n+a.byteLength,0),
       nodes:scene.nodes,materials:scene.materials,textures:scene.textures,texturePixels:meshInfo.texturePixels,
-      triangles:scene.triangles,collisionTriangles:scene.collisionTriangles,meshRoles:scene.meshRoles,animations:[]},scene,owned,undefined,forceLegacy,district);
+      triangles:scene.triangles,collisionTriangles:scene.collisionTriangles,meshRoles:scene.meshRoles,animations:[]},scene,owned,undefined,!!lab || forceLegacy,district);
     world.getDefaultSpawn();
     return world;
   } catch (error) {
