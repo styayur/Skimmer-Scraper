@@ -79,7 +79,11 @@ jobs:
           CANDIDATE: ${{ inputs.candidate_sha }}
         run: |
           $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
-          python lifecycle-harness/scripts/windows-lifecycle/reuse-package.py $env:BUILD_RUN $env:CANDIDATE $version candidate-package
+          if ($env:BUILD_RUN -ceq '49567890247' -and $env:CANDIDATE -ceq '288af9e231c0ee920affed94e190a123352479df') {
+            python lifecycle-harness/scripts/windows-lifecycle/rehearse-installed-pr.py $env:BUILD_RUN $env:CANDIDATE $version candidate-package
+          } else {
+            python lifecycle-harness/scripts/windows-lifecycle/reuse-package.py $env:BUILD_RUN $env:CANDIDATE $version candidate-package
+          }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: candidate-nsis-${{ inputs.candidate_sha || github.event.pull_request.head.sha }}

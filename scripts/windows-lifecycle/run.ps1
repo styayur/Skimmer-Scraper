@@ -38,10 +38,10 @@ if ($CandidateSha) {
     $target = (Get-Content package.json -Raw | ConvertFrom-Json).version
     # Independent preview rehearsal only. Never issue a stable lifecycle receipt.
     $preview = $target -ceq '0.14.0-rc.1' -and
-        $CandidateSha -ceq '29cc15aa3cadc651045c025214e22b9a654a07c3' -and
-        $candidate.buildRun -eq '49560289919' -and
-        $candidate.installerSha256 -ceq 'd918183db8fa20638a768431782a60d10843db1b15a9e83431e13b8a19a77538' -and
-        $candidate.exeSha256 -ceq '27fb5c9df67e11037cdc03a3919c970f1a488de71d6ac974a7b2a5ce7596f164'
+        $CandidateSha -ceq '288af9e231c0ee920affed94e190a123352479df' -and
+        $candidate.buildRun -eq '49567890247' -and
+        $candidate.installerSha256 -ceq '2f20e54f17990b68e57e3e01bce74e2ed6a8a0287cac656cddce414488a3de20' -and
+        $candidate.exeSha256 -ceq '1782aeee67e19ffaa74763809081b19f26e51ccf7dcca83935a5591a6d74d71f'
     if ($candidate.source -cne $CandidateSha -or $candidate.version -cne $target -or
         (!$preview -and $target -cnotmatch '^\d+\.\d+\.\d+$') -or $releases.ContainsKey($target)) {
         throw 'Candidate build artifact identity mismatch'
