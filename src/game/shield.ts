@@ -41,7 +41,8 @@ export const flightWouldCollide = (previous: FlightState, next: FlightState, wor
 
 /** Sweep the same aircraft envelope for moving and stationary surfaces. */
 export const resolveShield = (previous: FlightState, next: FlightState, world: SurfaceProvider): ShieldResult => {
-  const { contact, samples } = sweepFlight(previous.position, next.position, world, COLLISION_RADIUS + 0.06);
+  const shieldRadius = COLLISION_RADIUS + 0.06;
+  const { contact, samples } = sweepFlight(previous.position, next.position, world, shieldRadius);
   if (!contact) return { flight: next, impact: false, samples };
   const { hit, safe, position, objectVelocity } = contact;
   const exterior = objectVelocity === still ? safe : position;
@@ -63,8 +64,16 @@ export const resolveShield = (previous: FlightState, next: FlightState, world: S
       yaw: Math.atan2(-bounced.x, -bounced.z), roll: next.attitude.roll * 0.5 } };
   const correction = world.queryNearest(flight.position, COLLISION_RADIUS + 0.1);
   const previousSafe = world.queryNearest(safe, COLLISION_RADIUS + 0.1);
-  if (correction && correction.distance <= COLLISION_RADIUS && (!previousSafe || previousSafe.distance > COLLISION_RADIUS)) {
+  if (correction && correction.distance <= shieldRadius && (!previousSafe || previousSafe.distance > shieldRadius)) {
+    // In a concave seam the first push-out can enter another face's shield
+    // margin. Retreat along the already swept, unobstructed incoming segment.
     flight.position = { ...safe };
+    const length = distance(next.position,safe);
+    if (objectVelocity === still && length > 1e-8) {
+      const v = flight.velocity = { x:(safe.x-next.position.x)*speed/length,
+        y:(safe.y-next.position.y)*speed/length, z:(safe.z-next.position.z)*speed/length };
+      flight.attitude = { pitch:Math.asin(Math.max(-1,Math.min(1,v.y/speed))),yaw:Math.atan2(-v.x,-v.z),roll:0 };
+    }
   }
   return { flight, impact: true, samples };
 };

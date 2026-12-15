@@ -2,7 +2,7 @@
 
 ## Morphogenesis
 
-* [V2W Stream 0.7.0-rc.1](https://github.com/styayur/V2Wpro/tree/ad18c262da1e3978ffaadecbee1600179aee8756/stream) is distributed under MIT. The original notice is included in the vendored package and dependency inventory.
+* [V2W Stream 0.7.0-rc.1](https://github.com/styayur/V2Wpro/tree/06d0d7fc0456430221e4fe9a60dc3a9c5a8f00a0/stream) is distributed under MIT. The original notice is included in the vendored package and dependency inventory.
 * [Jielliuq 0.6.0-rc.1](https://github.com/styayur/Jielliuq/tree/bd5e2acda08452c635a0095d88233fcc51474dc2) is distributed under AGPL-3.0-only. The repository-owned [oblique S-curve fixture](https://github.com/styayur/Jielliuq/blob/bd5e2acda08452c635a0095d88233fcc51474dc2/acceptance/confluence/issue96.glb) is used only for regression tests.
 
 Candidate static distributions include the complete project AGPL license,

@@ -9,6 +9,19 @@ const wall: SurfaceProvider = { queryNearest: (p, radius) => Math.abs(p.x) <= ra
   ? { distance: Math.abs(p.x), point: { x: 0, y: p.y, z: p.z }, chunkId: 'wall', surfaceId: 'thin' } : null };
 
 describe('flight controls and shield', () => {
+  it('keeps the full shield margin when a push-out touches a second face', () => {
+    const gap: SurfaceProvider = {queryNearest: (p,r) => {
+      const x = p.x > 3.33 ? 6.66 : 0;
+      const d=Math.abs(p.x-x);
+      return d>r ? null : {distance:d, point:{...p,x},chunkId:'corner',surfaceId:String(x)};
+    }};
+    const start=createFlightState({position:{x:3.3,y:20,z:0},speed:66,yaw:Math.PI/2});
+    const result=resolveShield(start,{...start,position:{x:3.15,y:20,z:-.4}},gap);
+    expect(result.impact).toBe(true);
+    expect(gap.queryNearest(result.flight.position,5)!.distance).toBeGreaterThan(3.26);
+    expect(result.flight.velocity.z).toBeGreaterThan(0);
+  });
+
   it('sends bounded distinct Surface Flow pulses and tolerates rejected haptics', async () => {
     const playEffect = vi.fn().mockResolvedValue('complete');
     const pad = { connected: true, index: 0, id: 'test actuator', mapping: 'standard', axes: [], buttons: [],

@@ -187,6 +187,8 @@ export const zh = {
   "ui.cancelImport": "取消导入",
   "ui.cancelInstallation": "取消安装",
   "ui.chase": "追尾",
+  "ui.panorama": "全景",
+  "ui.wing": "翼侧",
   "ui.chaseView": "追尾",
   "ui.checkForUpdates": "检查更新",
   "ui.chooseLibraryFolder": "选择资源库目录",

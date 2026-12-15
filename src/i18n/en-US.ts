@@ -185,6 +185,8 @@ export const en = {
   "ui.cancelImport": "Cancel import",
   "ui.cancelInstallation": "Cancel installation",
   "ui.chase": "Chase",
+  "ui.panorama": "Panorama",
+  "ui.wing": "Wing",
   "ui.chaseView": "Chase view",
   "ui.checkForUpdates": "Check for updates",
   "ui.chooseLibraryFolder": "Choose library folder",

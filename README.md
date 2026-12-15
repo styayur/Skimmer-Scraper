@@ -2,9 +2,9 @@
 
 ## Morphogenesis 0.14.0-rc.1
 
-Press G, choose Celestial Archipelago, Silk Expanse or Luminous Subterra and select Generate and reload. Use Space or LB to attach or depart. Press C for the four views. Try seed 16838 and then 80190 or 507816. Each world streams in both horizontal axes. Flying across a ridge or through a shaft can reveal a second level. Repeating a seed and coordinate reproduces the terrain.
+Press G, choose Celestial Archipelago, Silk Expanse or Luminous Subterra and select Generate and reload. Use Space or LB to attach or depart. Press F to select chase, cockpit, panorama or wing view. C switches between the chosen external view and cockpit. Try seed 16838 and then 80190 or 507816. Each world streams in both horizontal axes. Flying across a ridge or through a shaft can reveal a second level. Repeating a seed and coordinate reproduces the terrain.
 
-The game bundles [V2W Stream 0.7.0-rc.1](https://github.com/styayur/V2Wpro/tree/ad18c262da1e3978ffaadecbee1600179aee8756/stream) and [Jielliuq 0.6.0-rc.1](https://github.com/styayur/Jielliuq/tree/bd5e2acda08452c635a0095d88233fcc51474dc2). Existing authenticated districts retain their original asset and solver pins. The Lab stays development-only. This candidate is under joint flight acceptance.
+The game bundles [V2W Stream 0.7.0-rc.1](https://github.com/styayur/V2Wpro/tree/06d0d7fc0456430221e4fe9a60dc3a9c5a8f00a0/stream) and [Jielliuq 0.6.0-rc.1](https://github.com/styayur/Jielliuq/tree/bd5e2acda08452c635a0095d88233fcc51474dc2). Existing authenticated districts retain their original asset and solver pins. The Lab stays development-only. This candidate is under joint flight acceptance.
 
 [简体中文](README.zh-CN.md) · [Play online](https://styayur.github.io/Skimmer-Scraper/) · [Windows downloads](https://github.com/styayur/Skimmer-Scraper/releases/latest)
 

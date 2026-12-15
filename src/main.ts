@@ -429,7 +429,9 @@ const persistPreferences = (next: Partial<GamePreferences>): void => {
 };
 const hudSettings = new HudSettings(preferences.hud, hud => persistPreferences({ hud }));
 
+let exteriorView: CameraMode = preferences.cameraMode === 'cockpit' ? 'chase' : preferences.cameraMode;
 const applyCameraMode = (view: CameraMode): CameraMode => {
+  if (view !== 'cockpit') exteriorView = view;
   persistPreferences({ cameraMode: view });
   if (!cockpitPreview) renderer?.setCameraMode(view, mode !== 'running');
   ui.setCameraMode(view);
@@ -437,7 +439,7 @@ const applyCameraMode = (view: CameraMode): CameraMode => {
 };
 
 const toggleCameraMode = (): CameraMode => {
-  return applyCameraMode(preferences.cameraMode === 'chase' ? 'cockpit' : 'chase');
+  return applyCameraMode(preferences.cameraMode === 'cockpit' ? exteriorView : 'cockpit');
 };
 
 const toggleVisualStimulation = (): boolean => {

@@ -1,9 +1,10 @@
 import { describe,expect,it } from 'vitest';
-import { writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { Mesh } from 'three';
 import { advanceStreamMotion, createFlightState, freeGlide, requestSurface, SOURCE, VERSION } from 'jielliuq-morph';
-import { themes, type Theme } from 'v2w-stream';
+import { recipe, themes, type Theme } from 'v2w-stream';
 import { DEFAULT_CONTROLS } from '../../src/flight/controlSettings';
 import { worldSettingsFromSearch,buildWorldShareUrl } from '../../src/world/worldConfig';
 import { WorldStreamer } from '../../src/world/worldStreamer';
@@ -48,6 +49,14 @@ const spec = (seed:number,theme:Theme,world:WorldStreamer) => {
 };
 
 describe('Morphogenesis static tile contract',()=>{
+  it('verifies the exact separately packed stream and motion dependencies',()=>{
+    const sha=(file:string)=>createHash('sha256').update(readFileSync('vendor/'+file)).digest('hex');
+    expect(recipe).toBe('v2w-stream/1');
+    expect(VERSION).toBe('0.6.0-rc.1');
+    expect(SOURCE).toBe('48d3a7c32430becba52173e4f27e15e3e5f3ee686e1736e1976b433553f27953');
+    expect(sha('jielliuq-0.6.0-rc.1.tgz')).toBe('bbdaa73c77a456d3e3fba8cbce2ed4224ac1a9527ddd92692851096323391116');
+    expect(sha('v2w-stream-0.7.0-rc.1.tgz')).toBe('982f2cc4c73816012f27f0eaff1cb9099f876176574bddfe3b496a3bb6ea87b8');
+  });
   it('shares a vertex stream across rendering and collision, with distinct score and URL identities',()=>{
     const scores=new Set();
     for(const theme of themes) {
@@ -88,9 +97,9 @@ describe('Morphogenesis static tile contract',()=>{
     expect(world.getAdapterStats().bvhCount).toBe(0);
   });
   it('flies the paired speed, profile and lateral probes through the packaged stream kernel',async()=>{
-    const seeds=output ? [...new Set([16838,80190,507816,721629,72271,278165,32676,642439,927523,1022551,
+    const seeds=output ? [...new Set([16838,80190,507816,721629,72271,278165,32676,642439,927523,1022551,1093822,1236364,
       ...Array.from({length:Number(process.env.MORPH_COUNT??10)},(_,i)=>1000+7919*i),
-      ...Array.from({length:10},(_,i)=>290000047+105943*i)])] : [16838,927523,1022551];
+      ...Array.from({length:10},(_,i)=>290000047+105943*i)])] : [16838,927523,1022551,1093822,1236364];
     const rows=[];
     for(const theme of themes) for(const seed of seeds) {
       const world=new WorldStreamer(settings(theme,seed));

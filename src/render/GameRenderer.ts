@@ -172,7 +172,10 @@ export class GameRenderer {
     sun.position.copy(this.atmosphere.sunDirection).multiplyScalar(480);
     sun.castShadow = true;
     sun.shadow.camera.layers.enable(CITY_SHADOW_LAYER);
-    sun.shadow.mapSize.set(1536, 1536);
+    // A CPU rasterizer pays for shadow resolution even when the colour
+    // buffer is capped. Keep the pass, scale its own depth target too.
+    const shadowSize = this.softwareRasterizer ? 512 : 1536;
+    sun.shadow.mapSize.set(shadowSize, shadowSize);
     sun.shadow.camera.near = 30;
     sun.shadow.camera.far = 1000;
     sun.shadow.camera.left = -330;

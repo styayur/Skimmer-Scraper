@@ -20,9 +20,17 @@ for(const id of ['celestial-archipelago','silk-expanse','luminous-subterra']) {
     expect(skim.shieldImpacts).toBe(0);
     const cameras=new Set([skim.cameraMode]);
     await page.keyboard.press('Space');
-    for(let n=0;n<4;n++){
-      await page.keyboard.press('c');
-      cameras.add((await advance(.25)).cameraMode);
+    await page.keyboard.press('c');
+    cameras.add((await advance(.25)).cameraMode);
+    await page.keyboard.press('c');
+    for(const view of ['panorama','wing'] as const){
+      await page.keyboard.press('f');
+      await page.locator('#camera-mode').selectOption(view);
+      await page.keyboard.press('Escape');
+      await page.evaluate(()=>{const g=window.__SKIMMER_SCRAPER__!;if(g.snapshot().mode==='paused')g.resume()});
+      const state=await advance(.25);
+      expect(state.cameraMode).toBe(view);
+      cameras.add(state.cameraMode);
     }
     expect(cameras.size).toBe(4);
     const result=await advance(.5);

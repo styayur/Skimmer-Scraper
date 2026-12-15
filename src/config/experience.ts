@@ -14,6 +14,8 @@ export const EXPERIENCE_CONFIG = {
   },
   camera: {
     transitionLambda: 7.5,
+    panorama: { minFov: 67, maxFov: 82, speedGain: 9, boostGain: 3, distance: 23, distanceSpeedGain: 3.7, height: 8.5 },
+    wing: { minFov: 69, maxFov: 83, speedGain: 9, boostGain: 4, distance: 9.5, distanceSpeedGain: 2, height: 2.1 },
     chase: {
       minFov: 62,
       maxFov: 78,
@@ -42,5 +44,5 @@ export const EXPERIENCE_CONFIG = {
 } as const;
 
 export type VisualStimulation = 'standard' | 'reduced';
-export type CameraMode = 'chase' | 'cockpit';
+export type CameraMode = 'chase' | 'cockpit' | 'panorama' | 'wing';
 

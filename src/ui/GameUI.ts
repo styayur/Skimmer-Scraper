@@ -139,7 +139,7 @@ export class GameUI {
       this.setVisualStimulation(reduced);
     });
     this.cameraSelect.addEventListener('change', () => hooks.onCameraSelect(
-      this.cameraSelect.value === 'cockpit' ? 'cockpit' : 'chase',
+      this.cameraSelect.value as CameraMode,
     ));
     required<HTMLButtonElement>('record-hint-close').addEventListener('click', () => {
       hooks.onRecordingHintDismiss();
@@ -283,9 +283,9 @@ export class GameUI {
 
   public setCameraMode(mode: CameraMode): void {
     const cockpit = mode === 'cockpit';
-    const label = cockpit ? t('ui.cockpit') : t('ui.chase');
+    const label = t(`ui.${mode}`);
     this.cameraButton.innerHTML = `${t('gameUI.viewLabel', { label })} <kbd>C</kbd>`;
-    this.hudView.textContent = cockpit ? t('gameUI.cockpitView') : t('ui.chaseView');
+    this.hudView.textContent = cockpit ? t('gameUI.cockpitView') : mode==='chase' ? t('ui.chaseView') : label;
     this.cameraSelect.value = mode;
     this.cockpitFrame.hidden = !cockpit;
     document.getElementById('app')?.classList.toggle('is-cockpit', cockpit);

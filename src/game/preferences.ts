@@ -35,7 +35,8 @@ export const loadPreferences = (storage: Storage = window.localStorage): GamePre
     if (!raw) return { ...DEFAULT_PREFERENCES };
     const parsed = JSON.parse(raw) as Partial<Omit<GamePreferences, 'cameraMode'>> & { cameraMode?: string };
     const preferences: GamePreferences = {
-      cameraMode: parsed.cameraMode === 'cockpit' || parsed.cameraMode === 'nose' ? 'cockpit' : 'chase',
+      cameraMode: parsed.cameraMode === 'panorama' || parsed.cameraMode === 'wing' ? parsed.cameraMode :
+        parsed.cameraMode === 'cockpit' || parsed.cameraMode === 'nose' ? 'cockpit' : 'chase',
       visualStimulation: parsed.visualStimulation === 'reduced' ? 'reduced' : 'standard',
       recordingHintDismissed: parsed.recordingHintDismissed === true,
       hud: readHudPreferences(parsed.hud),

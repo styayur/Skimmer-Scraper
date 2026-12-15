@@ -29,6 +29,7 @@ export const chapters = {
   ],
   'guide-view': [
     "Chase and cockpit views",
+    "Press F to pick a view. Panorama frames upper passages and both flanks. Wing looks forward from the right side for close passes. Use C or the controller view button to switch between your external view and the cockpit.",
     "Chase follows behind the aircraft, keeping the airframe and nearby wingmates in view. Try it while learning the streets and formations. Cockpit looks forward from inside the aircraft and helps you line up windows and bridges.",
     "Press C or gamepad Y, or choose a view in flight settings. The change is immediate. If the model blocks your view, open Cockpit position to preview and adjust its anchor.",
   ],

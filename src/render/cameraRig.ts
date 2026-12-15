@@ -66,7 +66,7 @@ export class FlightCameraRig {
   public setMode(mode: CameraMode, immediate = false): void {
     this.mode = mode;
     if (immediate) {
-      this.modeBlend = mode === 'chase' ? 0 : 1;
+      this.modeBlend = mode === 'cockpit' ? 1 : 0;
       this.initialized = false;
     }
   }
@@ -76,7 +76,7 @@ export class FlightCameraRig {
   }
 
   public toggleMode(): CameraMode {
-    this.setMode(this.mode === 'chase' ? 'cockpit' : 'chase');
+    this.setMode(this.mode === 'cockpit' ? 'chase' : 'cockpit');
     return this.mode;
   }
 
@@ -88,7 +88,7 @@ export class FlightCameraRig {
     this.previewAngle = 0;
     this.flowBlend = 0;
     this.updateTargets(state);
-    this.modeBlend = this.mode === 'chase' ? 0 : 1;
+    this.modeBlend = this.mode === 'cockpit' ? 1 : 0;
     const blend = this.smoothBlend();
     this.smoothedChasePosition.copy(this.desiredChasePosition);
     this.smoothedChaseLook.copy(this.desiredChaseLook);
@@ -110,7 +110,7 @@ export class FlightCameraRig {
     this.flowBlend = damp(this.flowBlend, flow ? 1 : 0, 8, Math.max(0, dt));
     if (flow) this.flowNormal.set(flow.normal.x, flow.normal.y, flow.normal.z).normalize();
     this.updateTargets(state);
-    const targetBlend = this.mode === 'chase' ? 0 : 1;
+    const targetBlend = this.mode === 'cockpit' ? 1 : 0;
     this.modeBlend = damp(this.modeBlend, targetBlend, EXPERIENCE_CONFIG.camera.transitionLambda, Math.max(0, dt));
     const blend = this.smoothBlend();
 
@@ -192,7 +192,7 @@ export class FlightCameraRig {
     const forward = forwardFromAttitude(state.attitude);
     this.forward.set(forward.x, forward.y, forward.z);
     const speedRatio = Math.max(0, state.speed - 60) / 45;
-    const chase = EXPERIENCE_CONFIG.camera.chase;
+    const chase = EXPERIENCE_CONFIG.camera[this.mode==='cockpit'?'chase':this.mode];
     const cockpit = EXPERIENCE_CONFIG.camera.cockpit;
     this.aircraftEuler.set(state.attitude.pitch, state.attitude.yaw, state.attitude.roll, 'YXZ');
     this.aircraftQuaternion.setFromEuler(this.aircraftEuler);
@@ -201,7 +201,8 @@ export class FlightCameraRig {
     this.desiredChasePosition
       .set(state.position.x, state.position.y, state.position.z)
       .addScaledVector(this.forward, -(chase.distance + speedRatio * chase.distanceSpeedGain))
-      .addScaledVector(this.orientedUp, chase.height);
+      .addScaledVector(this.orientedUp, chase.height)
+      .addScaledVector(this.orientedRight, this.mode==='wing' ? 5.4 : 0);
     this.desiredChaseLook
       .set(state.position.x, state.position.y, state.position.z)
       .addScaledVector(this.lookForward.copy(this.forward).applyAxisAngle(this.flowNormal, this.previewAngle), 15 + this.flowBlend * clamp((this.speed - 40) * .12, 0, 9))
@@ -220,7 +221,7 @@ export class FlightCameraRig {
 
   private targetFov(): number {
     const blend = this.smoothBlend();
-    const chaseFov = targetFovForMode('chase', this.speed, this.boosting, this.comfortMode);
+    const chaseFov = targetFovForMode(this.mode==='cockpit'?'chase':this.mode, this.speed, this.boosting, this.comfortMode);
     const cockpitFov = targetFovForMode('cockpit', this.speed, this.boosting, this.comfortMode);
     return chaseFov + (cockpitFov - chaseFov) * blend;
   }
