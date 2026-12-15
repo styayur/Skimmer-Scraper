@@ -88,9 +88,9 @@ describe('Morphogenesis static tile contract',()=>{
     expect(world.getAdapterStats().bvhCount).toBe(0);
   });
   it('flies the paired speed, profile and lateral probes through the packaged stream kernel',async()=>{
-    const seeds=output ? [...new Set([16838,80190,507816,721629,72271,278165,32676,642439,
+    const seeds=output ? [...new Set([16838,80190,507816,721629,72271,278165,32676,642439,927523,1022551,
       ...Array.from({length:Number(process.env.MORPH_COUNT??10)},(_,i)=>1000+7919*i),
-      ...Array.from({length:10},(_,i)=>290000047+105943*i)])] : [16838];
+      ...Array.from({length:10},(_,i)=>290000047+105943*i)])] : [16838,927523,1022551];
     const rows=[];
     for(const theme of themes) for(const seed of seeds) {
       const world=new WorldStreamer(settings(theme,seed));

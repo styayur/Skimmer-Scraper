@@ -7,7 +7,9 @@ for(const id of ['celestial-archipelago','silk-expanse','luminous-subterra']) {
     page.on('pageerror',e=>errors.push(e.message));
     await page.route(/^https?:\/\/(?!127\.0\.0\.1:)/,r=>{errors.push(r.request().url());return r.abort()});
     await page.setViewportSize({width:960,height:540});
-    await page.goto('/?theme='+id+'&gen=4&seed=80190&debug=1&manualClock');
+    await page.goto('/?theme='+id+'&gen=4&seed=80190');
+    await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__?.snapshot().ready);
+    await page.locator('#start-button').click();
     await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__?.snapshot().mode==='running',null,{timeout:60_000});
     const advance=(t:number)=>page.evaluate(t=>window.__SKIMMER_SCRAPER__!.advance(t),t);
     await page.keyboard.press('Space');

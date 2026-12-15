@@ -54,13 +54,70 @@ async function traverse(page,run,duration) {
       return {tick:Math.round(s.runTime*120),p:s.position,velocity:s.velocity,v:s.speed,phase:s.glide.phase,
         d:s.surfaceDistance,impacts:s.shieldImpacts,buffering:s.buffering,origin:s.renderOrigin,stream:s.streaming,
         heap:performance.memory?.usedJSHeapSize,render:s.render,input,
-        focus:s.chunkStates.filter(c=>c.state==='active').map(c=>[c.key,c.fingerprint,c.layout]),
+        focus:s.chunkStates.filter(c=>c.state==='ACTIVE').map(c=>[c.key,c.fingerprint,c.layout]),
         wings:s.companions.map(w=>[w.decisions,w.impacts,w.deployed,!w.uncovered])};
     },{input,amount:Math.min(3,duration-second)});
     run.trace.push(row);
     if(second%30===0)console.log(run.id,second,row.p,row.stream.loadedChunks,row.impacts);
     if(second%60===0)await page.screenshot({path:join(out,run.id+'-at-'+(second+3)+'.jpg'),quality:91});
   }
+  await revisit(page,run,home);
+}
+
+// Bounded feedback pilot for the comparative long-flight test. Uses normal
+// pitch and yaw controls. Queries the same loaded solids visible to the host.
+async function steer(page,run,duration,goal) {
+  const home=await page.evaluate(()=>window.__SKIMMER_SCRAPER__.snapshot().chunkStates.filter(c=>c.fingerprint!=null));
+  for(let second=0;second<duration;second+=5) {
+    const rows=await page.evaluate(async ({second,goal})=>{
+      const g=window.__SKIMMER_SCRAPER__,rows=[];
+      const clip=(x,lim=1)=>Math.max(-lim,Math.min(lim,x));
+      const wrap=t=>Math.atan2(Math.sin(t),Math.cos(t));
+      let s=g.snapshot();
+      for(let i=0;i<15;i++){
+        const t=second+i/3,p=s.position,a=s.attitude;
+        const center=110+220*Math.round((p.x-110)/220);
+        const course=t<3?0:goal===0?clip((p.x-center)/105,.44):goal;
+        const level=139+8*Math.sin(t*.25);
+        let best=-Infinity,chosen={yaw:0,pitch:0};
+        const desiredPitch=clip((level-p.y)/110,.36);
+        const turn=clip(wrap(course-a.yaw),.21);
+        const climb=clip(desiredPitch-a.pitch,.32);
+        for(const dx of [0,-.15,.15])for(const dy of [0,-.18,.18,-.34,.34]){
+          const dYaw=clip(turn+dx,.21),dPitch=clip(climb+dy,.34);
+          const yaw=a.yaw+dYaw,pitch=a.pitch+dPitch;
+          let cost=1.7*Math.abs(wrap(course-yaw))+2.6*Math.abs(desiredPitch-pitch)+.4*(Math.abs(dYaw)+Math.abs(dPitch));
+          let closest=36;
+          for(let d=9;d<=144;d+=9){
+            const f=Math.min(1,d/(.49*s.speed));
+            const u=a.yaw+dYaw*f,v=a.pitch+dPitch*f;
+            const q={x:p.x-d*Math.sin(u)*Math.cos(v),y:p.y+d*Math.sin(v),z:p.z-d*Math.cos(u)*Math.cos(v)};
+            const h=g.surface(q,36)?.distance??36;
+            closest=Math.min(closest,h);
+            cost+=Math.max(0,19-h)**2*.004*(1-d/172);
+          }
+          const score=-cost-.42*Math.max(0,10-closest);
+          if(score>best){best=score;chosen={yaw:clip(dYaw*4.5),pitch:clip(dPitch*2.2)}}
+        }
+        const input={...chosen,boost:t%60>=12&&t%60<36,roll:0,surface:t===0?'capture':t===2?'release':'none'};
+        s=await g.advance(1/3,{input});
+        if(s.mode!=='running')throw Error('flight stopped');
+        rows.push({tick:Math.round(s.runTime*120),p:s.position,v:s.speed,phase:s.glide.phase,d:s.surfaceDistance,
+          impacts:s.shieldImpacts,buffering:s.buffering,origin:s.renderOrigin,stream:i%3===2?s.streaming:undefined,
+          heap:performance.memory?.usedJSHeapSize,render:i%3===2?s.render:undefined,input,
+          focus:i===14?s.chunkStates.filter(c=>c.state==='ACTIVE').map(c=>[c.key,c.fingerprint,c.layout]):undefined,
+          wings:s.companions.map(w=>[w.decisions,w.impacts,w.deployed,!w.uncovered])});
+      }
+      return rows;
+    },{second,goal});
+    run.trace.push(...rows);
+    if(second%30===0){const last=rows.at(-1);console.log(run.id,second,last.p,last.impacts,last.wings.map(w=>w[1]));
+      await page.screenshot({path:join(out,run.id+'-at-'+(second+5)+'.jpg'),quality:91});}
+  }
+  await revisit(page,run,home);
+}
+
+async function revisit(page,run,home) {
   // Isolate the explicit revisit from every piloted sample above.
   run.revisit=await page.evaluate(async ({p,home})=>{
     const g=window.__SKIMMER_SCRAPER__;
@@ -84,6 +141,7 @@ const browser=await chromium.launch(software ? {args:['--use-angle=swiftshader',
   {channel:'chrome',args:['--enable-gpu','--use-angle=d3d11','--ignore-gpu-blocklist']});
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
 const report={source:git('rev-parse','HEAD'),dirty:!!git('status','--porcelain'),browser:browser.version(),
+  build:process.env.DIST?JSON.parse(await readFile('dist/build-info.json','utf8')):undefined,
   method:'headless Chromium, real game, scripted fixed steps, no timing claim',human:null,errors:[],runs:[]};
 const save=()=>writeFile(join(out,'flight.json'),JSON.stringify(report,null,2));
 try {
@@ -113,6 +171,7 @@ try {
     const shot=async n=>page.screenshot({path:join(out,id+'-'+n+'.jpg'),quality:92});
     await shot('start');
     if(process.env.VIDEO) await recordVideo(page,id,run,out);
+    else if(process.env.STEER) await steer(page,run,Number(process.env.STEER),Number(process.env.HEADING??0));
     else if(process.env.TRAVERSE) await traverse(page,run,Number(process.env.TRAVERSE));
     else for(let j=0;j<4;j++) {
       const rows=await page.evaluate(async ({j,assist})=>{

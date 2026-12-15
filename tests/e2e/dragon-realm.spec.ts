@@ -9,9 +9,9 @@ test('opens Dragonspine from the world menu, streams local tiles and restores th
   );
   await page.keyboard.press('g');
   const choices = page.locator('#world-theme option');
-  await expect(choices).toHaveCount(4);
+  await expect(choices).toHaveCount(7);
   expect(await choices.evaluateAll(options => options.map(option => option.getAttribute('value'))))
-    .toEqual(['city', 'kinetic-city', 'dragonspine', 'worldforge']);
+    .toEqual(['city', 'celestial-archipelago', 'silk-expanse', 'luminous-subterra', 'kinetic-city', 'dragonspine', 'worldforge']);
   await expect(page.locator('#world-theme option[value="dragonspine"]')).toHaveText(/Dragonspine/);
   await expect(page.locator('#world-theme option[value="kinetic-city"]')).toHaveText(/Kinetic City/);
   await page.locator('#world-theme').selectOption('dragonspine');

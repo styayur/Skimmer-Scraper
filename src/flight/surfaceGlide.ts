@@ -85,9 +85,9 @@ function advanceRelease(state: GlideState, previous: FlightState, free: FlightSt
   const difference = new Vector3(0, 0, -free.speed).applyQuaternion(current).sub(velocity);
   const aligned = difference.length() <= releaseAcceleration * dt;
   velocity.add(difference.clampLength(0, releaseAcceleration * dt));
-  // A lost edge can hand back control as soon as the real pilot velocity and
-  // attitude match. Keep the full planned handoff for commanded departures.
-  const clearRecovery = state.phase === 'RECOVERY' && state.time > 0 && ctx &&
+  // Check a full planning interval of recovery before allowing an aligned
+  // pilot to resume. Commanded departures keep their full planned handoff.
+  const clearRecovery = state.phase === 'RECOVERY' && state.time >= 1 / glideTuning.planningHz && ctx &&
     current.angleTo(pilot) <= .01 && velocity.distanceTo(free.velocity) <= releaseAcceleration * dt &&
     clearChord(ctx, vector(previous.position), vector(previous.position).addScaledVector(velocity, dt),
       0, dt, releaseAcceleration) && clearCoast(free,ctx);
