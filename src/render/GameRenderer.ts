@@ -300,6 +300,21 @@ export class GameRenderer {
     const abyss = (world as RenderableWorld & {district?: DistrictAssets}).district?.entry.key === 'verdant-abyss';
     const core = (world as RenderableWorld & {district?: DistrictAssets}).district?.entry.key === 'vertical-core';
     const kinetic = world.settings.theme === 'kinetic-city';
+    // Keep roughly two seconds of close structural shadows in the dense city.
+    // Its tower batches span entire chunks, so an oversized projection also
+    // draws many casters behind the camera. Preserve full depth for tall roofs.
+    const nearCity = !world.kind && !world.settings.theme && world.settings.preset === 'city';
+    const radius = nearCity ? 156 : 330;
+    const shadow = this.sun.shadow;
+    const size = this.softwareRasterizer ? 512 : nearCity ? 1024 : 1536;
+    if (shadow.mapSize.x !== size) {
+      shadow.dispose();
+      shadow.map = null;
+      shadow.mapPass = null;
+      shadow.mapSize.set(size, size);
+    }
+    Object.assign(shadow.camera, {left:-radius, right:radius, top:radius, bottom:-radius});
+    shadow.camera.updateProjectionMatrix();
     this.relief.set(core ? 'arcology' : abyss ? 'abyss' : dragon ? 'estuary' : forge ? 'forge' :
       kinetic ? 'arcology' : world.settings.theme === 'celestial-archipelago' ? 'islands' :
       !world.kind && !world.settings.theme ? 'sakura' : undefined, world.settings.seed);
@@ -525,7 +540,7 @@ export class GameRenderer {
     this.atmosphere.follow(this.camera);
     // Move the orthographic shadow volume with the flight camera. Quantise to
     // texel-sized increments to avoid shimmering after an origin change.
-    const spacing = 660 / this.sun.shadow.mapSize.width;
+    const spacing = 2 * this.sun.shadow.camera.right / this.sun.shadow.mapSize.width;
     this.sun.target.position.copy(this.camera.position).divideScalar(spacing).round().multiplyScalar(spacing);
     this.sun.position.copy(this.sun.target.position).addScaledVector(this.atmosphere.sunDirection,480);
     this.mirrorSky.follow(this.camera);
