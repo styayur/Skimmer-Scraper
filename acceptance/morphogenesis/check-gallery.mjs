@@ -31,7 +31,7 @@ try{
  const mobile=await page.evaluate(()=>[document.documentElement.scrollWidth,window.innerWidth]);
  await writeFile('../gallery-check.json',JSON.stringify({...result,mobile,errors},null,2));
  console.log(result.videos.length,result.images.length,mobile,errors);
- assert.equal(result.videos.length,13);assert.equal(result.images.length,98);
+ assert.equal(result.videos.length,13);assert.equal(result.images.length,116);
  assert(result.videos.every(([,w,h,s])=>w===1152&&h===648&&s>=5.95));
  assert.equal(mobile[0],mobile[1]);assert.deepEqual(errors,[]);
 }finally{await browser.close()}

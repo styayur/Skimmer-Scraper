@@ -55,5 +55,3 @@ if (!$found) { throw 'No directly launched QA Chrome window found' }
 ConvertTo-Json -InputObject $data -Depth 3 | Set-Content -LiteralPath $OutputFile -Encoding utf8
 $data | ForEach-Object { [pscustomobject]$_ } |
     Group-Object activationResult, foregroundProcess, foregroundWindow, visible, minimized | Select-Object Count, Name
-
-

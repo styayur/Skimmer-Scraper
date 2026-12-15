@@ -66,7 +66,7 @@ def record(name, folder='hardware'):
     r = read(f'{folder}/{name}/result.json.gz')
     sample = read(f'{folder}/{name}/samples.json.gz')
     require(r['status'] == 'MEASURED' and not r['consoleErrors'] and not r['externalRequests'], name)
-    expected = stable if name.endswith('-stable') else (previous if folder in ('previous','attempts/previous') else ('288af9e231c0ee920affed94e190a123352479df' if folder == 'attempts/pr' or (folder == 'attempts/repeat' and name.startswith('wv2-')) else game))
+    expected = stable if name.endswith('-stable') else (previous if folder in ('previous','attempts/previous') else ('288af9e231c0ee920affed94e190a123352479df' if folder in ('attempts/pr','attempts/native') or (folder == 'attempts/repeat' and name.startswith('wv2-')) else game))
     identity = r['identity']
     require(identity['build']['sourceCommit'] == expected == r['sha'] and not identity['build']['dirty'], name+' provenance')
     require('780M' in identity['gpu'] and identity['dpr'] == 1 and all(s['glBuffer'] == [1920,1080] for s in sample['samples']), name)

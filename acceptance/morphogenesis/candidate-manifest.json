@@ -1,0 +1,97 @@
+{
+  "product": "Skimmer-Scraper",
+  "codename": "Morphogenesis",
+  "status": "candidate only",
+  "stable": false,
+  "published": false,
+  "sources": {
+    "status": "release-candidate",
+    "skimmer": {
+      "version": "0.14.0-rc.1",
+      "commit": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "webSha256": "2646cb349574ff828050e1101d3f6afde588ddbf3898f010c04db796066e26d4",
+      "webFiles": 126
+    },
+    "stream": {
+      "version": "0.7.0-rc.1",
+      "commit": "06d0d7fc0456430221e4fe9a60dc3a9c5a8f00a0",
+      "sha256": "982f2cc4c73816012f27f0eaff1cb9099f876176574bddfe3b496a3bb6ea87b8",
+      "contract": "v2w-stream/1",
+      "tileMeters": 220
+    },
+    "motion": {
+      "version": "0.6.0-rc.1",
+      "commit": "bd5e2acda08452c635a0095d88233fcc51474dc2",
+      "sha256": "bbdaa73c77a456d3e3fba8cbce2ed4224ac1a9527ddd92692851096323391116",
+      "tickHz": 120,
+      "bodyRadius": 3.2
+    },
+    "manualPilot": null,
+    "physicalGamepad": null
+  },
+  "windows": {
+    "head": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+    "prMerge": "288af9e231c0ee920affed94e190a123352479df",
+    "tree": "a845d204a66a4fbdef52c41dd6cbb60ccc3f2ff5",
+    "run": "49567890247",
+    "installer": "2f20e54f17990b68e57e3e01bce74e2ed6a8a0287cac656cddce414488a3de20",
+    "exe": "1782aeee67e19ffaa74763809081b19f26e51ccf7dcca83935a5591a6d74d71f"
+  },
+  "assets": [
+    {
+      "name": "jielliuq-0.6.0-rc.1.tgz",
+      "bytes": 95266,
+      "sha256": "bbdaa73c77a456d3e3fba8cbce2ed4224ac1a9527ddd92692851096323391116"
+    },
+    {
+      "name": "jielliuq-v0.6.0-rc.1-source.zip",
+      "bytes": 1772213,
+      "sha256": "61913775f460344b76fa599cc56f7b4b25f1454e6e7f4336ed962e66ebffc889"
+    },
+    {
+      "name": "Morphogenesis-web-offline.zip",
+      "bytes": 11374425,
+      "sha256": "f8a572edbfe0fd3ae4cecfb4785c06231a3540c84f49b70355552ea96d65fcc6"
+    },
+    {
+      "name": "skimmer-scraper-v0.14.0-rc.1-source.zip",
+      "bytes": 184566250,
+      "sha256": "427ba618b4afc8e680b7357d4cefcdea5524412b1682e454d581ee4558e1097c"
+    },
+    {
+      "name": "skimmer-scraper-v0.14.0-rc.1-static.zip",
+      "bytes": 10510414,
+      "sha256": "2646cb349574ff828050e1101d3f6afde588ddbf3898f010c04db796066e26d4"
+    },
+    {
+      "name": "Skimmer-Scraper_0.14.0-rc.1_x64-setup.exe",
+      "bytes": 12482043,
+      "sha256": "2f20e54f17990b68e57e3e01bce74e2ed6a8a0287cac656cddce414488a3de20"
+    },
+    {
+      "name": "v2w-stream-0.7.0-rc.1.tgz",
+      "bytes": 11698,
+      "sha256": "982f2cc4c73816012f27f0eaff1cb9099f876176574bddfe3b496a3bb6ea87b8"
+    },
+    {
+      "name": "v2wpro-v0.7.0-rc.1-source.zip",
+      "bytes": 30695365,
+      "sha256": "e38a0acbd797094743336a120720c235952b53334ad601e73cb7544850465dba"
+    }
+  ],
+  "manualFlight": null,
+  "physicalGamepad": null,
+  "repoChecks": {
+    "V2Wpro": 49559528785,
+    "Jielliuq": 49555440749,
+    "Skimmer": 49567890192,
+    "windowsPR": 49567890247,
+    "previewLifecycle": 49576324344,
+    "failedWindowsDispatch": 49567746696
+  },
+  "notes": [
+    "The Windows PR merge tree matches the web commit. Embedded build identities differ.",
+    "The numeric Stable lifecycle gate was not run on a Stable version.",
+    "Some measured flights lack uninterrupted OS foreground evidence. See device-attempts.json."
+  ]
+}

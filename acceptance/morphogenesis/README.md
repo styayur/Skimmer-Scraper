@@ -2,6 +2,8 @@
 
 These records cover the [playable game candidate](https://github.com/styayur/Skimmer-Scraper/tree/c6a0d70b62e172e5d0e41104fd00014853b23d2c), [V2Wpro](https://github.com/styayur/V2Wpro/tree/06d0d7fc0456430221e4fe9a60dc3a9c5a8f00a0) and [Jielliuq](https://github.com/styayur/Jielliuq/tree/bd5e2acda08452c635a0095d88233fcc51474dc2). This branch holds measurements and a rehearsal harness. The code under test lives on the three PR branches. No release or waiver is issued by this archive.
 
+[中文联合验收记录](REPORT.zh-CN.md) · [Windows rehearsal](https://github.com/styayur/Skimmer-Scraper/actions/runs/49576324344) · [Game CI](https://github.com/styayur/Skimmer-Scraper/actions/runs/49567890192)
+
 ## How to audit
 
 Run `python verify.py` in this directory. The script uses the Python standard library and reads the compressed original logs directly. It checks the sample identities, regenerations, raw callback timing and threshold arithmetic. It reports unavailable foreground observations. The timing of the superseded candidate is intentionally retained, including one failed pair. A successful integrity check alone cannot certify any build.

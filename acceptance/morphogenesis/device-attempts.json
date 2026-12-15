@@ -55,6 +55,62 @@
       "longGaps": 0,
       "seconds": 60,
       "placements": 0
+    },
+    "repeat": {
+      "build": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "status": "MEASURED",
+      "engine": "159.0.8154.58",
+      "os": {
+        "n": 69,
+        "owned": 69,
+        "unknown": 0
+      },
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 7085,
+      "meanFps": 118.0697553114725,
+      "p50Ms": 8.30000000000291,
+      "p95Ms": 8.5,
+      "p99Ms": 16.600000000000364,
+      "lastAircraftHits": 1,
+      "wingHits": 0,
+      "memoryMiB": [
+        342.06,
+        386.44,
+        1454.3
+      ],
+      "rawMaxMs": 33.29999999999927,
+      "over50": 0,
+      "longGaps": 0,
+      "seconds": 60,
+      "placements": 0
+    },
+    "native": {
+      "build": "288af9e231c0ee920affed94e190a123352479df",
+      "status": "MEASURED",
+      "engine": "158.0.4370.61",
+      "os": {
+        "n": 71,
+        "owned": 0,
+        "unknown": 0
+      },
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 6499,
+      "meanFps": 108.30421168232321,
+      "p50Ms": 8.30000000000291,
+      "p95Ms": 16.69999999999709,
+      "p99Ms": 16.799999999999272,
+      "lastAircraftHits": 1,
+      "wingHits": 0,
+      "memoryMiB": [
+        166.38,
+        450.95,
+        1233.36
+      ],
+      "rawMaxMs": 50.0,
+      "over50": 0,
+      "longGaps": 0,
+      "seconds": 60,
+      "placements": 0
     }
   },
   "core-hybrid": {
@@ -197,6 +253,213 @@
           "elapsedMs": 407.5
         }
       }
+    },
+    "repeat": {
+      "build": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "status": "MEASURED",
+      "engine": "159.0.8154.58",
+      "os": {
+        "n": 315,
+        "owned": 286,
+        "unknown": 26
+      },
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 25730,
+      "meanFps": 86.72348689760797,
+      "p50Ms": 8.400000000001455,
+      "p95Ms": 24.899999999999636,
+      "p99Ms": 25,
+      "lastAircraftHits": 0,
+      "wingHits": 66,
+      "memoryMiB": [
+        354.27,
+        485.94,
+        1446.68
+      ],
+      "rawMaxMs": 183.5,
+      "over50": 2,
+      "longGaps": 0,
+      "seconds": 300,
+      "placements": 136,
+      "lifecycle": {
+        "cycles": 12,
+        "released": {
+          "seed": 11,
+          "bvhBefore": 2,
+          "bvhAfter": 0,
+          "dynamicBvhBefore": 0,
+          "dynamicBvhAfter": 0,
+          "rootChildrenAfter": 0,
+          "disposedGeometryCount": 84
+        },
+        "memoryAfterRetirement": {
+          "capturedUtc": "2026-12-15T15:22:22.865376+00:00",
+          "gpuPid": 25224,
+          "workingSets": {
+            "624": 70184960,
+            "8492": 33558528,
+            "10492": 43180032,
+            "12476": 71389184,
+            "24152": 26632192,
+            "25224": 1730523136,
+            "25588": 21569536,
+            "27196": 273006592,
+            "28028": 158457856
+          },
+          "summedWorkingSetBytes": 2428502016,
+          "gpuProcessDedicatedBytes": 381222912,
+          "gpuProcessSharedBytes": 954236928,
+          "browserProcessCount": 9,
+          "gpuCounterInstances": 1,
+          "gpuInstances": {
+            "gpuProcessDedicatedBytes": {
+              "pid_25224_luid_0x00000000_0x0000FBCB_phys_0": 381222912
+            },
+            "gpuProcessSharedBytes": {
+              "pid_25224_luid_0x00000000_0x0000FBCB_phys_0": 954236928
+            }
+          },
+          "errors": [],
+          "elapsedMs": 405.3
+        }
+      }
+    },
+    "retry": {
+      "build": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "status": "MEASURED",
+      "engine": "159.0.8154.58",
+      "os": {
+        "n": 315,
+        "owned": 0,
+        "unknown": 136
+      },
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 22739,
+      "meanFps": 76.76394353112111,
+      "p50Ms": 15.299999999988358,
+      "p95Ms": 24.80000000000291,
+      "p99Ms": 25,
+      "lastAircraftHits": 0,
+      "wingHits": 62,
+      "memoryMiB": [
+        225.21,
+        595.94,
+        1469.16
+      ],
+      "rawMaxMs": 181.69999999998254,
+      "over50": 1,
+      "longGaps": 0,
+      "seconds": 300,
+      "placements": 136,
+      "lifecycle": {
+        "cycles": 12,
+        "released": {
+          "seed": 11,
+          "bvhBefore": 2,
+          "bvhAfter": 0,
+          "dynamicBvhBefore": 0,
+          "dynamicBvhAfter": 0,
+          "rootChildrenAfter": 0,
+          "disposedGeometryCount": 84
+        },
+        "memoryAfterRetirement": {
+          "capturedUtc": "2026-12-15T15:34:04.504799+00:00",
+          "gpuPid": 7912,
+          "workingSets": {
+            "7912": 1752797184,
+            "9604": 35651584,
+            "10064": 43290624,
+            "14952": 155738112,
+            "15864": 265072640,
+            "21832": 26644480,
+            "24776": 21491712,
+            "25300": 68935680,
+            "28116": 56684544
+          },
+          "summedWorkingSetBytes": 2426306560,
+          "gpuProcessDedicatedBytes": 226156544,
+          "gpuProcessSharedBytes": 1114341376,
+          "browserProcessCount": 9,
+          "gpuCounterInstances": 1,
+          "gpuInstances": {
+            "gpuProcessDedicatedBytes": {
+              "pid_7912_luid_0x00000000_0x0000FBCB_phys_0": 226156544
+            },
+            "gpuProcessSharedBytes": {
+              "pid_7912_luid_0x00000000_0x0000FBCB_phys_0": 1114341376
+            }
+          },
+          "errors": [],
+          "elapsedMs": 487.3
+        }
+      }
+    },
+    "native": {
+      "build": "288af9e231c0ee920affed94e190a123352479df",
+      "status": "MEASURED",
+      "engine": "158.0.4370.61",
+      "os": {
+        "n": 318,
+        "owned": 0,
+        "unknown": 1
+      },
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 24130,
+      "meanFps": 81.39512526517507,
+      "p50Ms": 8.5,
+      "p95Ms": 16.89999999999418,
+      "p99Ms": 24.900000000023283,
+      "lastAircraftHits": 0,
+      "wingHits": 68,
+      "memoryMiB": [
+        284.09,
+        342.45,
+        1057.19
+      ],
+      "rawMaxMs": 165.10000000000582,
+      "over50": 1,
+      "longGaps": 0,
+      "seconds": 300,
+      "placements": 136,
+      "lifecycle": {
+        "cycles": 12,
+        "released": {
+          "seed": 11,
+          "bvhBefore": 2,
+          "bvhAfter": 0,
+          "dynamicBvhBefore": 0,
+          "dynamicBvhAfter": 0,
+          "rootChildrenAfter": 0,
+          "disposedGeometryCount": 84
+        },
+        "memoryAfterRetirement": {
+          "capturedUtc": "2026-12-15T15:41:54.623736+00:00",
+          "gpuPid": 4608,
+          "workingSets": {
+            "2180": 47468544,
+            "4608": 1306693632,
+            "23704": 280641536,
+            "26356": 32530432,
+            "26532": 24363008,
+            "27068": 156053504
+          },
+          "summedWorkingSetBytes": 1847750656,
+          "gpuProcessDedicatedBytes": 410652672,
+          "gpuProcessSharedBytes": 837869568,
+          "browserProcessCount": 6,
+          "gpuCounterInstances": 1,
+          "gpuInstances": {
+            "gpuProcessDedicatedBytes": {
+              "pid_4608_luid_0x00000000_0x0000FBCB_phys_0": 410652672
+            },
+            "gpuProcessSharedBytes": {
+              "pid_4608_luid_0x00000000_0x0000FBCB_phys_0": 837869568
+            }
+          },
+          "errors": [],
+          "elapsedMs": 425.4
+        }
+      }
     }
   },
   "core-mesh": {
@@ -313,6 +576,90 @@
       "longGaps": 0,
       "seconds": 60,
       "placements": 0
+    },
+    "repeat": {
+      "build": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "status": "MEASURED",
+      "engine": "159.0.8154.58",
+      "os": {
+        "n": 69,
+        "owned": 46,
+        "unknown": 0
+      },
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 6282,
+      "meanFps": 104.67348271771152,
+      "p50Ms": 8.39999999999418,
+      "p95Ms": 16.69999999999709,
+      "p99Ms": 16.80000000000291,
+      "lastAircraftHits": 9,
+      "wingHits": 2,
+      "memoryMiB": [
+        332.25,
+        546.07,
+        1639.03
+      ],
+      "rawMaxMs": 41.799999999995634,
+      "over50": 0,
+      "longGaps": 0,
+      "seconds": 60,
+      "placements": 0
+    },
+    "retry": {
+      "build": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "status": "MEASURED",
+      "engine": "159.0.8154.58",
+      "os": {
+        "n": 69,
+        "owned": 0,
+        "unknown": 69
+      },
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 4068,
+      "meanFps": 67.79853103182765,
+      "p50Ms": 16,
+      "p95Ms": 16.900000000001455,
+      "p99Ms": 17.200000000004366,
+      "lastAircraftHits": 9,
+      "wingHits": 2,
+      "memoryMiB": [
+        406.12,
+        476.19,
+        1469.26
+      ],
+      "rawMaxMs": 22.0,
+      "over50": 0,
+      "longGaps": 0,
+      "seconds": 60,
+      "placements": 0
+    },
+    "native": {
+      "build": "288af9e231c0ee920affed94e190a123352479df",
+      "status": "MEASURED",
+      "engine": "158.0.4370.61",
+      "os": {
+        "n": 71,
+        "owned": 0,
+        "unknown": 0
+      },
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 5636,
+      "meanFps": 93.9355251622538,
+      "p50Ms": 8.399999999999636,
+      "p95Ms": 16.700000000004366,
+      "p99Ms": 16.80000000000291,
+      "lastAircraftHits": 9,
+      "wingHits": 2,
+      "memoryMiB": [
+        251.29,
+        376.43,
+        1426.03
+      ],
+      "rawMaxMs": 91.60000000000582,
+      "over50": 2,
+      "longGaps": 0,
+      "seconds": 60,
+      "placements": 0
     }
   },
   "silk-expanse": {
@@ -368,6 +715,90 @@
       ],
       "rawMaxMs": 166.59999999999854,
       "over50": 6,
+      "longGaps": 0,
+      "seconds": 60,
+      "placements": 0
+    },
+    "repeat": {
+      "build": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "status": "MEASURED",
+      "engine": "159.0.8154.58",
+      "os": {
+        "n": 69,
+        "owned": 64,
+        "unknown": 0
+      },
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 7030,
+      "meanFps": 117.15338928254796,
+      "p50Ms": 8.30000000000291,
+      "p95Ms": 8.5,
+      "p99Ms": 16.69999999999709,
+      "lastAircraftHits": 1,
+      "wingHits": 0,
+      "memoryMiB": [
+        346.38,
+        405.44,
+        1396.73
+      ],
+      "rawMaxMs": 47.0,
+      "over50": 0,
+      "longGaps": 0,
+      "seconds": 60,
+      "placements": 0
+    },
+    "retry": {
+      "build": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "status": "MEASURED",
+      "engine": "159.0.8154.58",
+      "os": {
+        "n": 69,
+        "owned": 0,
+        "unknown": 69
+      },
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 4038,
+      "meanFps": 67.30022433408111,
+      "p50Ms": 16.099999999998545,
+      "p95Ms": 17,
+      "p99Ms": 17.299999999999272,
+      "lastAircraftHits": 1,
+      "wingHits": 0,
+      "memoryMiB": [
+        305.57,
+        426.94,
+        1298.74
+      ],
+      "rawMaxMs": 21.5,
+      "over50": 0,
+      "longGaps": 0,
+      "seconds": 60,
+      "placements": 0
+    },
+    "native": {
+      "build": "288af9e231c0ee920affed94e190a123352479df",
+      "status": "MEASURED",
+      "engine": "158.0.4370.61",
+      "os": {
+        "n": 71,
+        "owned": 0,
+        "unknown": 0
+      },
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 6868,
+      "meanFps": 114.45312304710609,
+      "p50Ms": 8.30000000000291,
+      "p95Ms": 8.600000000000364,
+      "p99Ms": 16.700000000000728,
+      "lastAircraftHits": 1,
+      "wingHits": 0,
+      "memoryMiB": [
+        183.39,
+        439.95,
+        1258.32
+      ],
+      "rawMaxMs": 41.70000000000073,
+      "over50": 0,
       "longGaps": 0,
       "seconds": 60,
       "placements": 0
