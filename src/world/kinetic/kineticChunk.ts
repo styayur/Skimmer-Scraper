@@ -3,6 +3,7 @@ import { ArchitectureLibrary, towerModel } from '../architectureLibrary';
 import { hashNumbers } from '../deterministic';
 import type { WorldMaterialKey } from '../materials';
 import { packGeometry, unpackGeometry } from '../packedGeometry';
+import { surfaceDetail } from '../surfaceDetail';
 import { CHUNK_SIZE, type WorldSettings } from '../worldConfig';
 import type { CollisionSurfaceSpan, GeneratedChunk, TopologyHint } from '../worldTypes';
 import { boundarySocket, kineticLayout, KINETIC_WORLD_ID } from './recipe';
@@ -50,7 +51,7 @@ export class KineticChunkGenerator {
   private disposed = false;
   private readonly architecture = new ArchitectureLibrary();
   private readonly material = new MeshStandardMaterial({ vertexColors: true, side: DoubleSide, flatShading: true, roughness: 0.78 });
-  constructor(private readonly settings: WorldSettings) {}
+  constructor(private readonly settings: WorldSettings) {surfaceDetail(this.material,'kinetic');}
 
   async prepare(cx: number, cz: number, revision: number) {
     const modules = await kineticLibrary();

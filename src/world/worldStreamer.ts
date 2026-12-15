@@ -5,6 +5,7 @@ import { RealmHorizon } from './realmHorizon';
 import { RealmDetail } from './realmDetail';
 import { PassageChunkSource } from './procedural/passageChunkSource';
 import { PASSAGE_GRAMMAR_VERSION } from './procedural/passageGrammar';
+import { isStreamTheme, recipe, streamSpawn } from 'v2w-stream';
 import { kineticSpawn, KINETIC_RECIPE, KINETIC_CATALOG_SHA256 } from './kinetic/recipe';
 import * as THREE from 'three';
 import { CHUNK_SIZE, DENSE_GENERATOR_VERSION, type WorldSettings } from './worldConfig';
@@ -243,7 +244,7 @@ export class WorldStreamer implements RenderableWorld {
     this.source = options.source ?? (settings.generatedPassages && this.architecture instanceof ProceduralArchitecture
       ? new PassageChunkSource(baseSource(), settings.seed, this.architecture.ceiling) : baseSource());
     const ground = terrainHeightAt(SPAWN_X, SPAWN_Z, settings);
-    this.defaultSpawn = settings.theme === 'kinetic-city' ? kineticSpawn(settings.seed) : {
+    this.defaultSpawn = isStreamTheme(settings.theme) ? streamSpawn(settings.theme, settings.seed) : settings.theme === 'kinetic-city' ? kineticSpawn(settings.seed) : {
       position: { x: SPAWN_X, y: ground + 24, z: SPAWN_Z },
       yaw: 0,
       pitch: -0.015,
@@ -259,7 +260,7 @@ export class WorldStreamer implements RenderableWorld {
       settings.config.streetSpacing,
       settings.config.islandFrequency,
       settings.config.terrainAmplitude,
-      ...(settings.theme === 'kinetic-city' ? [KINETIC_RECIPE, KINETIC_CATALOG_SHA256] :
+      ...(isStreamTheme(settings.theme) ? [recipe, settings.theme] : settings.theme === 'kinetic-city' ? [KINETIC_RECIPE, KINETIC_CATALOG_SHA256] :
         settings.theme === 'worldforge' ? ['worldforge-1'] : settings.theme === 'dragonspine' ? ['ascendant-2'] : []),
       ...(settings.dragonSpans ? ['canyon-span-1', KINETIC_CATALOG_SHA256] : []),
       ...(settings.generatedPassages ? ['generated-passage', PASSAGE_GRAMMAR_VERSION] : []),
@@ -420,7 +421,7 @@ export class WorldStreamer implements RenderableWorld {
   public semanticCandidates(position: Vec3) {
     const found = [];
     const reach = 160;
-    if ((this.settings.theme === 'kinetic-city' || this.settings.dragonSpans) && Number.isFinite(position.x) && Number.isFinite(position.z)) {
+    if ((isStreamTheme(this.settings.theme) || this.settings.theme === 'kinetic-city' || this.settings.dragonSpans) && Number.isFinite(position.x) && Number.isFinite(position.z)) {
       for (let x = Math.floor((position.x-reach)/CHUNK_SIZE); x <= Math.floor((position.x+reach)/CHUNK_SIZE); x++) {
         for (let z = Math.floor((position.z-reach)/CHUNK_SIZE); z <= Math.floor((position.z+reach)/CHUNK_SIZE); z++) {
           const owner = this.chunks.get(chunkKey(x,z));

@@ -1,3 +1,5 @@
+import { isStreamTheme } from 'v2w-stream';
+import { MorphChunkGenerator, type MorphPacket } from './morphChunk';
 import { ForgeChunkGenerator, type ForgePacket } from './procedural/forgeChunk';
 import { KineticChunkGenerator, type KineticPacket } from './kinetic/kineticChunk';
 import { MeshBVH, type SerializedBVH } from 'three-mesh-bvh';
@@ -8,15 +10,16 @@ import type { WorldSettings } from './worldConfig';
 import { collisionBvhOptions } from './chunkedWorldAdapter';
 
 export interface CityWorkerResult {
-  packet: CityChunkPacket | ForgePacket | KineticPacket;
+  packet: CityChunkPacket | ForgePacket | KineticPacket | MorphPacket;
   collisionTree: SerializedBVH;
   workerBuildMs: number;
 }
 
-let generator: CityGeometryGenerator | ForgeChunkGenerator | KineticChunkGenerator;
+let generator: CityGeometryGenerator | ForgeChunkGenerator | KineticChunkGenerator | MorphChunkGenerator;
 async function generate(data: WorldSettings | ChunkSourceRequest) {
   if ('generatorVersion' in data) {
-    generator = data.theme === 'kinetic-city' ? new KineticChunkGenerator(data) :
+    generator = isStreamTheme(data.theme) ? new MorphChunkGenerator(data) :
+      data.theme === 'kinetic-city' ? new KineticChunkGenerator(data) :
       data.theme === 'worldforge' ? new ForgeChunkGenerator(data) : new CityGeometryGenerator(data);
     self.postMessage('ready');
     return;
@@ -28,7 +31,7 @@ async function generate(data: WorldSettings | ChunkSourceRequest) {
   const buffers = new Set<ArrayBuffer>(collisionTree.roots);
   if (collisionTree.index) buffers.add(collisionTree.index.buffer as ArrayBuffer);
   const geometryPackets = 'kinetic' in packet ? [packet.collision, packet.render, packet.road, packet.distantRoad]
-    : 'forge' in packet ? [packet.collision, packet.render]
+    : ('forge' in packet || 'morph' in packet) ? [packet.collision, packet.render]
     : [packet.collision, packet.shadow, ...packet.surfaces.map(([, surface]) => surface)];
   for (const geometry of geometryPackets) {
     if (geometry?.index) buffers.add(geometry.index.buffer as ArrayBuffer);

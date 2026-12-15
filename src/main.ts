@@ -1,5 +1,7 @@
 import { t } from './i18n';
-import { packagedMotion, inspectActiveMotion, continuityEngine } from './flight/packagedMotion';
+import { isStreamTheme } from 'v2w-stream';
+import { advanceStreamMotion } from 'jielliuq-morph';
+import { packagedMotion, inspectActiveMotion, continuityEngine, streamEngine } from './flight/packagedMotion';
 import { importDistrict } from './world/hybrid/importDistrict';
 import { clearDistrict, hybridEnabled, saveDistrict, startingDistrict, type District } from './world/hybrid/districts';
 import { surfaceFlowCue, surfaceSupported } from './game/surfaceFlowFeedback';
@@ -230,6 +232,8 @@ let shieldGlow = 0;
 let shieldImpacts = 0;
 let shieldCooldown = 0;
 const debugInputEnabled = params.has('debug');
+// Fixed-step recordings render every frame but take time exclusively from advance().
+const manualClock = debugInputEnabled && params.has('manualClock');
 const autoStart = params.get('autostart') === '1';
 const baseWorldSettings = worldSettingsFromSearch(window.location.search);
 let worldSettings = journeyWorld(baseWorldSettings,0);
@@ -257,6 +261,7 @@ const bufferEvents = new BufferingEvents();
 let glide = freeGlide();
 let feedbackGlide = glide;
 function flightEngine(): string {
+  if (activeWorld instanceof WorldStreamer && isStreamTheme(activeWorld.settings.theme)) return streamEngine;
   if (!(activeWorld instanceof ImportedWorldAdapter)) return 'legacy';
   if (activeWorld.district && (controls.profile !== DEFAULT_CONTROLS.profile ||
     controls.autoCoordinate !== DEFAULT_CONTROLS.autoCoordinate || controls.levelAssist !== DEFAULT_CONTROLS.levelAssist)) return 'legacy';
@@ -481,7 +486,7 @@ const applyWorldSettings = (
     seed: seedValue, preset: baseWorldSettings.preset, mode: worldMode,
     generatorVersion: upgrade || passages || theme !== 'city' ? GENERATOR_VERSION : baseWorldSettings.generatorVersion,
   });
-  if (theme === 'dragonspine' || theme === 'worldforge' || theme === 'kinetic-city') next.theme = theme;
+  if (theme === 'dragonspine' || theme === 'worldforge' || theme === 'kinetic-city' || isStreamTheme(theme)) next.theme = theme;
   if (theme === 'dragonspine' && (baseWorldSettings.theme !== theme || baseWorldSettings.dragonSpans)) {
     next.dragonSpans = true;
   }
@@ -761,7 +766,16 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
   if (document.documentElement.dataset.motionEngine !== engine) document.documentElement.dataset.motionEngine = engine;
   const context = { world: activeWorld, worldUp: activeWorld.root.up, bodyRadius: COLLISION_RADIUS, input, settings: controls };
   let free, candidate;
-  if (engine !== 'legacy') {
+  if (engine === streamEngine) {
+    const result = advanceStreamMotion(flightState, glide, input, context, holdPosition);
+    if (result.status === 'uncovered') {
+      neededCoverage = flightState;
+      syncWorldStreaming(flightState);
+      setBuffering(true);
+      return false;
+    }
+    ({free, candidate} = result);
+  } else if (engine !== 'legacy') {
     ({ free, candidate } = packagedMotion(engine).advanceMotion(flightState, glide, input, context, dt, holdPosition));
   } else {
     free = stepFlight(flightState, input, dt, controls);
@@ -817,7 +831,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
       (candidate.state.phase === 'ATTACHING' || candidate.state.phase === 'GLIDING')) {
     symbiosis.flightReport(1, 'glide', 'notice');
   }
-  if ((engine === 'jielliuq/0.5.0' || engine === continuityEngine) && shieldGlow === 0) {
+  if ((engine === 'jielliuq/0.5.0' || engine === continuityEngine || engine === streamEngine) && shieldGlow === 0) {
     const cue = surfaceFlowCue(feedbackGlide, candidate.state);
     if (cue) {
       audio.surface(cue);
@@ -1138,7 +1152,7 @@ const debugAdvance = async (
         const labLegacy = import.meta.env.DEV && activeWorld instanceof ImportedWorldAdapter &&
           activeWorld.district?.entry.key === 'experiment';
         const reject = flightEngine() === 'legacy'
-          ? !labLegacy || (surface === 'capture') !== (glide.phase === 'FLIGHT')
+          ? !(labLegacy || activeWorld instanceof WorldStreamer) || (surface === 'capture') !== (glide.phase === 'FLIGHT')
           : (surface === 'capture') === packageCaptureRequested;
         if (reject || !actionRouter.route('glide'))
           throw new Error('Rejected scripted surface request');
@@ -1472,7 +1486,7 @@ const frame = (now: number): void => {
     const preparingWorld = streamPreparationCount > 0;
     if (!preparingWorld && (mode !== 'running' || debugAdvancing)) syncWorldStreaming(flightState);
     if (mode === 'running') {
-      if (debugAdvancing) {
+      if (debugAdvancing || manualClock) {
         stepRunner.reset();
       } else if (preparingWorld || (activeWorld instanceof WorldStreamer && !activeWorld.isCollisionCovered(flightState.position))) {
         if (!preparingWorld) syncWorldStreaming(flightState);
@@ -1488,10 +1502,10 @@ const frame = (now: number): void => {
       const gliding = glide.phase === 'GLIDING' || glide.phase === 'ATTACHING' || glide.phase === 'TRANSFER' || glide.phase === 'REDIRECT';
       const motion = inspectActiveMotion(flightEngine(),
         glide, flightState.speed);
-      const flow = (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine) && surfaceSupported(glide) && glide.normal
+      const flow = (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine || motion.engine === streamEngine) && surfaceSupported(glide) && glide.normal
         ? { normal: glide.normal, turnRateRadps: motion.turnRateRadps } : undefined;
       audio.update(flightState.speed, flightState.boosting, proximityFeedback.intensity, gliding,
-        flow && (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine) ? motion.normalAccelerationMps2 / 230 : undefined);
+        flow && (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine || motion.engine === streamEngine) ? motion.normalAccelerationMps2 / 230 : undefined);
       if (!pendingWorldSwap) renderer.renderFlight(
         toRenderFlightState(flightState),
         delta,

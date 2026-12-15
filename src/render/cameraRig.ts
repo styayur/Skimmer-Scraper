@@ -204,7 +204,7 @@ export class FlightCameraRig {
       .addScaledVector(this.orientedUp, chase.height);
     this.desiredChaseLook
       .set(state.position.x, state.position.y, state.position.z)
-      .addScaledVector(this.lookForward.copy(this.forward).applyAxisAngle(this.flowNormal, this.previewAngle), 15)
+      .addScaledVector(this.lookForward.copy(this.forward).applyAxisAngle(this.flowNormal, this.previewAngle), 15 + this.flowBlend * clamp((this.speed - 40) * .12, 0, 9))
       .addScaledVector(this.orientedUp, 2.2);
     this.cockpitPosition
       .set(state.position.x, state.position.y, state.position.z)

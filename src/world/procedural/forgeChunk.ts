@@ -1,5 +1,6 @@
 import { BufferGeometry, Color, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial } from 'three';
 import { packGeometry, unpackGeometry } from '../packedGeometry';
+import { surfaceDetail } from '../surfaceDetail';
 import { CHUNK_SIZE, type WorldSettings } from '../worldConfig';
 import { hashNumbers } from '../deterministic';
 import { mulberry32 } from '../rng';
@@ -10,11 +11,11 @@ import profile from './forge-profile.json';
 const outerRadiusRatio = Math.max(...profile.radii.map(section => section[1]!)) / 7;
 
 type Point = [number, number, number];
-const palette = [0x465a62,0x668789,0x9aa68d,0xc69767,0x495265,0x847877].map(hex=>new Color(hex));
+const palette = [0x644d54,0x967c68,0xe3b77e,0xf1a14d,0x464264,0x86645a].map(hex=>new Color(hex));
 export class ForgeChunkGenerator {
   private readonly material = new MeshStandardMaterial({vertexColors:true,side:DoubleSide,roughness:.88,flatShading:true});
   private readonly plan;
-  constructor(private readonly settings: WorldSettings) { this.plan = forgeLanes(settings.seed); }
+  constructor(private readonly settings: WorldSettings) { this.plan = forgeLanes(settings.seed); surfaceDetail(this.material,'forge'); }
 
   prepare(cx:number, cz:number, revision:number, distant = false) {
     const ox = cx*CHUNK_SIZE, oz = cz*CHUNK_SIZE;

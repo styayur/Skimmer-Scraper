@@ -59,6 +59,12 @@ button { color: inherit; }
     linear-gradient(90deg, rgba(15, 8, 20, 0.9) 0%, rgba(15, 8, 20, 0.48) 38%, transparent 67%);
 }
 
+/* Reserve the asymmetric reading scrim for title copy. The pilot needs both flanks. */
+#app:has(#title-screen[hidden]):has(#fail-screen[hidden]) .scene-treatment,
+#app.is-cockpit-preview .scene-treatment {
+  background: radial-gradient(ellipse at 50% 45%, transparent 57%, rgba(10, 9, 24, .15));
+}
+
 .scene-treatment::before {
   content: "";
   position: absolute;

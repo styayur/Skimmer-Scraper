@@ -1,4 +1,5 @@
-import { Group, Mesh, Vector3 } from 'three';
+import { surfaceDetail } from '../surfaceDetail';
+import { Group, Mesh, MeshStandardMaterial, Vector3 } from 'three';
 import { MOTION_CAPABILITIES, negotiateMotionCapabilities, observeStaticIdentity, SurfaceLeasePool,
   type MotionQualification, type PhysicalIdentity } from 'jielliuq-continuity';
 import { defaultWorldImportOptions } from '../imports/worldManifest';
@@ -81,7 +82,17 @@ export async function importDistrict(url: URL, expectedManifest: string, epoch: 
     scene.root = skins.scene;
     scene.triangles = 0;
     skins.scene.traverseVisible(node => {
-      if (node instanceof Mesh) scene!.triangles += (node.geometry.index?.count ?? node.geometry.attributes.position.count) / 3;
+      if (!(node instanceof Mesh)) return;
+      scene!.triangles += (node.geometry.index?.count ?? node.geometry.attributes.position.count) / 3;
+      if (lab || !(node.material instanceof MeshStandardMaterial)) return;
+      // Only the two digest-verified district skins use these authored material roles.
+      const role = node.material.name;
+      node.receiveShadow = !node.material.transparent;
+      node.castShadow = node.receiveShadow && !['river','shelf','lantern'].includes(role);
+      if (role === 'limestone') surfaceDetail(node.material,'limestone');
+      if (role === 'glass' || role === 'glass-bays') surfaceDetail(node.material,'bay');
+      if (role === 'shelf' || role === 'river') surfaceDetail(node.material,'river');
+      if (role === 'strata' || role === 'deep') surfaceDetail(node.material,'strata');
     });
     const identity = await observeStaticIdentity({...manifest, transform:collision.transform,
       collisionBytes:new Uint8Array(collisionData), motionBytes:new Uint8Array(motionData)});

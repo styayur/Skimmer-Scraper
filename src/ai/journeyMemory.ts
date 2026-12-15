@@ -4,7 +4,7 @@ export const JOURNEY_KEY = 'skimmer.journey-memory.v1';
 const day = 86_400_000;
 const maxEntries = 128;
 const maxCharacters = 64 * 1024;
-const realms = ['city', 'dragonspine', 'worldforge', 'kinetic-city', 'imported'] as const;
+const realms = ['city', 'dragonspine', 'worldforge', 'kinetic-city', 'celestial-archipelago', 'silk-expanse', 'luminous-subterra', 'imported'] as const;
 export type JourneyRealm = (typeof realms)[number];
 export interface HistoricalWorld { realm: JourneyRealm; seed: number; fingerprint: number }
 

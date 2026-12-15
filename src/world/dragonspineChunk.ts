@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { surfaceDetail } from './surfaceDetail';
 import { dragonspineFloor, valleyAxis, VALLEY_SPACING } from './dragonspineTerrain';
 import { fingerprintValues } from './deterministic';
 import { CHUNK_SIZE, type WorldSettings } from './worldConfig';
@@ -7,7 +8,7 @@ import type { TopologyHint } from './worldTypes';
 import { appendSweep, asVec, MeshBuffer, smooth, stationPoint, type KineticModule, type Placement } from './kinetic/sweep';
 
 import { islandFaces, islandsAround, type Vertex, type Face } from './dragonspineIslands';
-const moss=0x678573, basalt=0x465763, cut=0x826e63, gold=0xc1aa76;
+const moss=0x498977, basalt=0x355768, cut=0x887161, gold=0xc89d63;
 
 function clipped(vertices: Vertex[], axis: 0 | 2, boundary: number, sign: number): Vertex[] {
   const result: Vertex[]=[];
@@ -92,7 +93,7 @@ export class DragonspineChunkGenerator {
   private readonly material=new T.MeshStandardMaterial({vertexColors:true,flatShading:true,side:T.DoubleSide,roughness:.9});
   private readonly vaults=new Map<string,Face[]>();
   private readonly islandCollision=new Map<string,Face[]>();
-  constructor(private readonly settings: WorldSettings) {}
+  constructor(private readonly settings: WorldSettings) {surfaceDetail(this.material,'dragon');}
   generate(cx: number,cz: number,revision: number, module?: KineticModule): GeneratedChunk {
     const seed=this.settings.seed, ox=cx*CHUNK_SIZE, oz=cz*CHUNK_SIZE;
     const positions: number[]=[], colors: number[]=[];

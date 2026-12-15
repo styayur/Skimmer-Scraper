@@ -1,5 +1,11 @@
 # Skimmer-Scraper
 
+## Morphogenesis 0.14.0-rc.1
+
+Press G, choose Celestial Archipelago, Silk Expanse or Luminous Subterra and select Generate and reload. Use Space or LB to attach or depart. Press C for the four views. Try seed 16838 and then 80190 or 507816. Each world streams in both horizontal axes. Flying across a ridge or through a shaft can reveal a second level. Repeating a seed and coordinate reproduces the terrain.
+
+The game bundles [V2W Stream 0.7.0-rc.1](https://github.com/styayur/V2Wpro/tree/047c67a89fedb73562a4d4e0d5e96ac66abe095d/stream) and [Jielliuq 0.6.0-rc.1](https://github.com/styayur/Jielliuq/tree/bd5e2acda08452c635a0095d88233fcc51474dc2). Existing authenticated districts retain their original asset and solver pins. The Lab stays development-only. This candidate is under joint flight acceptance.
+
 [简体中文](README.zh-CN.md) · [Play online](https://styayur.github.io/Skimmer-Scraper/) · [Windows downloads](https://github.com/styayur/Skimmer-Scraper/releases/latest)
 
 ## Colorful Worlds Alpha

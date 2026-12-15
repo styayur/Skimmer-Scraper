@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { SkyRelief } from './skyRelief';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
@@ -74,6 +75,7 @@ export class GameRenderer {
   public readonly scene = new THREE.Scene();
 
   private readonly renderer: THREE.WebGLRenderer;
+  private readonly relief = new SkyRelief();
   private readonly skyline: DistrictSkyline;
   private narrowEntrance = false;
   private skylineEnabled = true;
@@ -163,7 +165,7 @@ export class GameRenderer {
     this.atmosphere = createSkyAtmosphere();
     if (!world.kind && supportsSkyInversion(world.settings)) this.mirrorSky.setWorld(world.settings, 0x21152e, 0x9f4f66);
     this.atmosphere.setMirrorGround(this.mirrorSky.ground);
-    this.scene.add(this.atmosphere.group, this.mirrorSky.group);
+    this.scene.add(this.atmosphere.group, this.mirrorSky.group, this.relief.mesh);
 
     this.scene.add(this.hemisphere);
     const sun = this.sun;
@@ -177,8 +179,9 @@ export class GameRenderer {
     sun.shadow.camera.right = 330;
     sun.shadow.camera.top = 330;
     sun.shadow.camera.bottom = -330;
-    sun.shadow.bias = -0.0002;
-    this.scene.add(sun);
+    sun.shadow.bias = -0.00032;
+    sun.shadow.normalBias = .62;
+    this.scene.add(sun, sun.target);
     const rim = new THREE.DirectionalLight(0x53e5cf, 1.25);
     rim.position.set(250, 110, -500);
     this.scene.add(rim);
@@ -292,6 +295,11 @@ export class GameRenderer {
     const dragon = world.settings.theme === 'dragonspine';
     const forge = world.settings.theme === 'worldforge';
     const abyss = (world as RenderableWorld & {district?: DistrictAssets}).district?.entry.key === 'verdant-abyss';
+    const core = (world as RenderableWorld & {district?: DistrictAssets}).district?.entry.key === 'vertical-core';
+    const kinetic = world.settings.theme === 'kinetic-city';
+    this.relief.set(core ? 'arcology' : abyss ? 'abyss' : dragon ? 'estuary' : forge ? 'forge' :
+      kinetic ? 'arcology' : world.settings.theme === 'celestial-archipelago' ? 'islands' :
+      !world.kind && !world.settings.theme ? 'sakura' : undefined, world.settings.seed);
     const changed = this.narrowEntrance !== abyss;
     this.narrowEntrance = abyss;
     if (changed && this.softwareRasterizer) this.resize();
@@ -313,20 +321,46 @@ export class GameRenderer {
       this.sun.color.setHex(cave ? 0x819ad5 : 0xffe4da);
       this.hemisphere.color.setHex(cave ? 0x77b9d4 : 0xb9edff);
     }
-    if (abyss) {
-      this.atmosphere.palette(0x1c2d69, 0x69c9db, 0xffd69e);
+    const theme = world.settings.theme;
+    const palettes = {
+      'celestial-archipelago': [0x183678, 0x66bcdd, 0xffe1b2, 0xaad8de, .00265, 0xffeed0, 0xbfefff, 0x826e96],
+      'silk-expanse': [0x130f3e, 0x544483, 0xffaf90, 0x69578c, .00265, 0xffddc9, 0xb0dfff, 0x905386],
+      'luminous-subterra': [0x050b22, 0x122641, 0x193853, 0x10233e, .0047, 0x97b2fa, 0x86ebff, 0x80598e],
+    } as const;
+    if (theme && Object.hasOwn(palettes,theme)) {
+      const [top,mid,horizon,fog,density,sun,sky,bounce] = palettes[theme as keyof typeof palettes];
+      this.atmosphere.palette(top,mid,horizon);
       this.atmosphere.setMirrorGround(null);
-      this.scene.fog = new THREE.FogExp2(0x92cbd0, .00082);
+      this.scene.fog = new THREE.FogExp2(fog,density);
+      this.petals.points.visible = this.mirrorSky.group.visible = false;
+      this.bloomPass.strength = .095;
+      this.sun.color.setHex(sun);
+      this.hemisphere.color.setHex(sky);
+      this.hemisphere.groundColor.setHex(bounce);
+    }
+    if (core || kinetic) {
+      this.atmosphere.palette(...(core ? [0x293655,0x8c7194,0xffd694] : [0x13203d,0x45798f,0xe7b996]) as [number,number,number]);
+      this.scene.fog = new THREE.FogExp2(core ? 0xc28a83 : 0x7799a2,core ? .00155 : .0019);
+      this.petals.points.visible = false;
+      this.bloomPass.strength = core ? .17 : .13;
+      this.sun.color.setHex(0xffddaa);
+      this.hemisphere.color.setHex(0xc7edff);
+      this.hemisphere.groundColor.setHex(core ? 0x8d636d : 0x607b87);
+    }
+    if (abyss) {
+      this.atmosphere.palette(0x182f60, 0x71c3ca, 0xffe3ac);
+      this.atmosphere.setMirrorGround(null);
+      this.scene.fog = new THREE.FogExp2(0x89cbcb, .00122);
     }
     if (forge) {
-      this.atmosphere.palette(0x28334d, 0x8ea8a4, 0xefbd96);
+      this.atmosphere.palette(0x282341, 0x987372, 0xffd9a5);
       this.atmosphere.setMirrorGround(null);
-      this.scene.fog = new THREE.FogExp2(0xa1adab, .0011);
+      this.scene.fog = new THREE.FogExp2(0xcc9982, .00184);
     }
     if (dragon) {
-      this.atmosphere.palette(0x183849, 0xa1b5a1, 0xffce8e);
+      this.atmosphere.palette(0x10334b, 0x91bfaf, 0xffda99);
       this.atmosphere.setMirrorGround(null);
-      this.scene.fog = new THREE.FogExp2(0xc0bd9f, .00075);
+      this.scene.fog = new THREE.FogExp2(0x9dbfb5, .00136);
     }
   }
   public setInversion(angle:number):void {this.inversion=angle;}
@@ -459,6 +493,7 @@ export class GameRenderer {
     this.shieldMesh.geometry.dispose(); this.shieldMesh.material.dispose();
     this.companions.dispose();
     this.relayLine.geometry.dispose();this.relayLine.material.dispose();
+    this.relief.dispose();
     this.atmosphere.dispose();
     this.mirrorSky.dispose();
     this.petals.dispose();
@@ -483,7 +518,13 @@ export class GameRenderer {
 
   private draw(now: number): void {
     if (this.skyline.status === 'visible') this.skyline.follow(this.camera.position);
+    this.relief.mesh.position.copy(this.camera.position);
     this.atmosphere.follow(this.camera);
+    // Move the orthographic shadow volume with the flight camera. Quantise to
+    // texel-sized increments to avoid shimmering after an origin change.
+    const spacing = 660 / this.sun.shadow.mapSize.width;
+    this.sun.target.position.copy(this.camera.position).divideScalar(spacing).round().multiplyScalar(spacing);
+    this.sun.position.copy(this.sun.target.position).addScaledVector(this.atmosphere.sunDirection,480);
     this.mirrorSky.follow(this.camera);
     const frameMs = now - this.lastFrameTime;
     const instantFps = 1000 / Math.max(1, frameMs);

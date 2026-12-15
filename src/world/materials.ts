@@ -136,12 +136,12 @@ export const createWorldMaterials = (paletteHue = 0, architecturalFacades = fals
   const ivoryMap = createFacadeTexture('#9c8274', '#e2c4ae', '#ffb58f');
   const byKey: Record<WorldMaterialKey, THREE.Material> = {
     shellCeladon: new THREE.MeshStandardMaterial({
-      color: 0x355b5b,
+      color: 0x41817c,
       roughness: 0.48,
       metalness: 0.46,
     }),
     shellPlum: new THREE.MeshStandardMaterial({
-      color: 0x3b253f,
+      color: 0x562f50,
       roughness: 0.58,
       metalness: 0.33,
     }),
@@ -170,7 +170,7 @@ export const createWorldMaterials = (paletteHue = 0, architecturalFacades = fals
       side: THREE.DoubleSide,
     }),
     bridge: new THREE.MeshStandardMaterial({
-      color: 0x594b5c,
+      color: 0x796271,
       roughness: 0.34,
       metalness: 0.62,
     }),

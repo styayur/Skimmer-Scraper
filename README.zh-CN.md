@@ -1,5 +1,11 @@
 # Skimmer-Scraper · 掠面飞行
 
+## Morphogenesis 0.14.0-rc.1 候选版
+
+按 G，在世界库选择天穹群岛、丝域或光脉地窟，再点生成并重载。空格或 LB 切换贴面，C 切换四种视角。可试种子 16838、80190、507816。沿两个水平轴离开主脊，探索高空岛台、回旋织带和地窟的上下层。重访同一种子和坐标时，地形保持一致。
+
+内置 V2W Stream 0.7.0-rc.1 与 Jielliuq 0.6.0-rc.1。动力都会和翠渊继续使用原有哈希锁定资产和已验证的运动包。实验室仍可用于研究。此版本正在进行联合验收。
+
 **Make the surface your escape route.** 在樱色巨城贴着屋顶和墙面飞行，带领三台伴机穿过世界翻转。在稳定世界中可用种子重飞同一条航线。[在线游玩](https://styayur.github.io/Skimmer-Scraper/) · [Windows 下载](https://github.com/styayur/Skimmer-Scraper/releases/latest) · [English](README.md)
 
 ## Colorful Worlds Alpha

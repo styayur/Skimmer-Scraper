@@ -54,7 +54,8 @@ function advanceRelease(state: GlideState, previous: FlightState, free: FlightSt
   const last = previous.attitude, next = free.attitude;
   const angles = new Euler(last.pitch, last.yaw, last.roll, 'YXZ');
   const current = new Quaternion().setFromEuler(angles);
-  const target = new Quaternion().setFromEuler(new Euler(next.pitch, next.yaw, next.roll, 'YXZ'));
+  const pilot = new Quaternion().setFromEuler(new Euler(next.pitch, next.yaw, next.roll, 'YXZ'));
+  const target = pilot.clone();
   // Preserve the tangential heading while turning outward. The default
   // reflection also protects vertical exits from free flight's pitch limit.
   if (ctx && state.normal) {
@@ -84,7 +85,13 @@ function advanceRelease(state: GlideState, previous: FlightState, free: FlightSt
   const difference = new Vector3(0, 0, -free.speed).applyQuaternion(current).sub(velocity);
   const aligned = difference.length() <= releaseAcceleration * dt;
   velocity.add(difference.clampLength(0, releaseAcceleration * dt));
-  const released = time >= handoffSeconds && aligned && current.angleTo(target) <= 0.01;
+  // A lost edge can hand back control as soon as the real pilot velocity and
+  // attitude match. Keep the full planned handoff for commanded departures.
+  const clearRecovery = state.phase === 'RECOVERY' && state.time > 0 && ctx &&
+    current.angleTo(pilot) <= .01 && velocity.distanceTo(free.velocity) <= releaseAcceleration * dt &&
+    clearChord(ctx, vector(previous.position), vector(previous.position).addScaledVector(velocity, dt),
+      0, dt, releaseAcceleration) && clearCoast(free,ctx);
+  const released = aligned && current.angleTo(target) <= .01 && (time >= handoffSeconds || clearRecovery);
   return {
     state: released ? ((state.deadline ?? 0) > free.elapsed ? { phase: 'ARMED' as const, time: 0, deadline: state.deadline } : freeGlide()) : { ...state, time },
     flight: { ...free, velocity, position: vector(previous.position).addScaledVector(velocity, dt),
