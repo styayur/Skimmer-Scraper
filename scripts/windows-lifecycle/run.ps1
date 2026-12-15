@@ -36,15 +36,21 @@ if ($CandidateSha) {
     $scope = 'candidate'
     $candidate = Get-Content candidate-package/identity.json -Raw | ConvertFrom-Json -AsHashtable
     $target = (Get-Content package.json -Raw | ConvertFrom-Json).version
+    # Independent preview rehearsal only. Never issue a stable lifecycle receipt.
+    $preview = $target -ceq '0.14.0-rc.1' -and
+        $CandidateSha -ceq '29cc15aa3cadc651045c025214e22b9a654a07c3' -and
+        $candidate.buildRun -eq '49560289919' -and
+        $candidate.installerSha256 -ceq 'd918183db8fa20638a768431782a60d10843db1b15a9e83431e13b8a19a77538' -and
+        $candidate.exeSha256 -ceq '27fb5c9df67e11037cdc03a3919c970f1a488de71d6ac974a7b2a5ce7596f164'
     if ($candidate.source -cne $CandidateSha -or $candidate.version -cne $target -or
-        $target -cnotmatch '^\d+\.\d+\.\d+$' -or $releases.ContainsKey($target)) {
+        (!$preview -and $target -cnotmatch '^\d+\.\d+\.\d+$') -or $releases.ContainsKey($target)) {
         throw 'Candidate build artifact identity mismatch'
     }
     $rollback = @($releases.Keys | Sort-Object { [version]$_ })[-1]
     $releases[$target] = $candidate
 }
 $receipt = [ordered]@{
-    scope = $scope; from = $From; target = $target; rollback = $rollback
+    scope = $(if ($preview) { 'preview-rehearsal-only' } else { $scope }); from = $From; target = $target; rollback = $rollback
     harness = (git rev-parse HEAD); run = $env:GITHUB_RUN_ID; attempt = $env:GITHUB_RUN_ATTEMPT
     image = $env:ImageVersion; sid = $sid; profile = $profileRoot; localAppData = $localData
     registry = $registration; installDirectory = $install; initialRegistrationAbsent = $true
