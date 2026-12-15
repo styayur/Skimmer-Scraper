@@ -1,0 +1,479 @@
+{
+  "device": {
+    "Name": "AMD Radeon 780M Graphics",
+    "DriverVersion": "32.0.32029.2010",
+    "CurrentHorizontalResolution": 2880,
+    "CurrentVerticalResolution": 1800,
+    "CurrentRefreshRate": 120
+  },
+  "runs": {
+    "core-hybrid": {
+      "sha": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "browser": "159.0.8154.58",
+      "query": "district=vertical-core&visual=hybrid",
+      "durationS": 300,
+      "frames": 24105,
+      "meanFps": 81.30607817323914,
+      "p50Ms": 10.60000000000582,
+      "p95Ms": 16.900000000023283,
+      "p99Ms": 24.800000000017462,
+      "rawCallbacks": 24377,
+      "rawMaxMs": 228.9,
+      "callbacksOver500Ms": 0,
+      "framesOver50Ms": 1,
+      "framesOver100Ms": 1,
+      "legResets": 136,
+      "measuredSeconds": 296.47229999999996,
+      "gpuMsMedian": 7.238160000000001,
+      "trianglesMedian": 150209.0,
+      "callsMedian": 98.0,
+      "streamPeak": null,
+      "retired": null,
+      "endHeight": 98,
+      "impacts": 0,
+      "wings": [
+        17,
+        21,
+        22
+      ],
+      "memoryBeforeMiB": {
+        "summedWorkingSetBytes": 1504.12,
+        "gpuProcessDedicatedBytes": 410.48,
+        "gpuProcessSharedBytes": 750.03
+      },
+      "memoryAfterMiB": {
+        "summedWorkingSetBytes": 1193.58,
+        "gpuProcessDedicatedBytes": 420.31,
+        "gpuProcessSharedBytes": 410.94
+      },
+      "lifecycle": {
+        "cycles": 12,
+        "released": {
+          "seed": 11,
+          "bvhBefore": 2,
+          "bvhAfter": 0,
+          "dynamicBvhBefore": 0,
+          "dynamicBvhAfter": 0,
+          "rootChildrenAfter": 0,
+          "disposedGeometryCount": 84
+        },
+        "memoryAfterRetirement": {
+          "capturedUtc": "2026-12-15T15:10:36.415787+00:00",
+          "gpuPid": 27592,
+          "workingSets": {
+            "5500": 268496896,
+            "7648": 43757568,
+            "24352": 22093824,
+            "26456": 33624064,
+            "26928": 158179328,
+            "26988": 27025408,
+            "27592": 1463078912,
+            "27656": 72142848,
+            "28072": 57532416
+          },
+          "summedWorkingSetBytes": 2145931264,
+          "gpuProcessDedicatedBytes": 470814720,
+          "gpuProcessSharedBytes": 850427904,
+          "browserProcessCount": 9,
+          "gpuCounterInstances": 1,
+          "gpuInstances": {
+            "gpuProcessDedicatedBytes": {
+              "pid_27592_luid_0x00000000_0x0000FBCB_phys_0": 470814720
+            },
+            "gpuProcessSharedBytes": {
+              "pid_27592_luid_0x00000000_0x0000FBCB_phys_0": 850427904
+            }
+          },
+          "errors": [],
+          "elapsedMs": 407.5
+        }
+      }
+    },
+    "core-mesh": {
+      "sha": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "browser": "159.0.8154.58",
+      "query": "district=vertical-core&visual=mesh",
+      "durationS": 60,
+      "frames": 5849,
+      "meanFps": 98.39314191894381,
+      "p50Ms": 10.099999999998545,
+      "p95Ms": 11.299999999999272,
+      "p99Ms": 12.200000000000728,
+      "rawCallbacks": 5905,
+      "rawMaxMs": 26.7,
+      "callbacksOver500Ms": 0,
+      "framesOver50Ms": 0,
+      "framesOver100Ms": 0,
+      "legResets": 28,
+      "measuredSeconds": 59.445200000000014,
+      "gpuMsMedian": 6.8200400000000005,
+      "trianglesMedian": 136148.0,
+      "callsMedian": 96.0,
+      "streamPeak": null,
+      "retired": null,
+      "endHeight": 54,
+      "impacts": 0,
+      "wings": [
+        4,
+        5,
+        3
+      ],
+      "memoryBeforeMiB": {
+        "summedWorkingSetBytes": 1538.12,
+        "gpuProcessDedicatedBytes": 348.5,
+        "gpuProcessSharedBytes": 818.03
+      },
+      "memoryAfterMiB": {
+        "summedWorkingSetBytes": 1346.66,
+        "gpuProcessDedicatedBytes": 340.78,
+        "gpuProcessSharedBytes": 524.19
+      }
+    },
+    "final-morph-dragonspine-1-stable": {
+      "sha": "a05b8f24cf75f668ab3f5bcc5d53cff20bbedd67",
+      "browser": "159.0.8154.58",
+      "query": "seed=334458&gen=4&theme=dragonspine",
+      "durationS": 45,
+      "frames": 5258,
+      "meanFps": 116.83483802442909,
+      "p50Ms": 8.399999999997817,
+      "p95Ms": 10,
+      "p99Ms": 11,
+      "rawCallbacks": 5258,
+      "rawMaxMs": 51.5,
+      "callbacksOver500Ms": 0,
+      "framesOver50Ms": 1,
+      "framesOver100Ms": 0,
+      "legResets": 0,
+      "measuredSeconds": 45.003699999999995,
+      "gpuMsMedian": 4.78628,
+      "trianglesMedian": 33762,
+      "callsMedian": 81,
+      "streamPeak": 36,
+      "retired": 105,
+      "endHeight": 1205.9000607113662,
+      "impacts": 2,
+      "wings": [
+        0,
+        0,
+        0
+      ],
+      "memoryBeforeMiB": {
+        "summedWorkingSetBytes": 1585.29,
+        "gpuProcessDedicatedBytes": 273.88,
+        "gpuProcessSharedBytes": 810.53
+      },
+      "memoryAfterMiB": {
+        "summedWorkingSetBytes": 1348.84,
+        "gpuProcessDedicatedBytes": 288.68,
+        "gpuProcessSharedBytes": 456.44
+      }
+    },
+    "final-morph-dragonspine-2-candidate": {
+      "sha": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "browser": "159.0.8154.58",
+      "query": "seed=334458&gen=4&theme=dragonspine",
+      "durationS": 45,
+      "frames": 5193,
+      "meanFps": 115.41102816491353,
+      "p50Ms": 8.399999999997817,
+      "p95Ms": 10.199999999998909,
+      "p99Ms": 16.900000000000546,
+      "rawCallbacks": 5193,
+      "rawMaxMs": 32.1,
+      "callbacksOver500Ms": 0,
+      "framesOver50Ms": 0,
+      "framesOver100Ms": 0,
+      "legResets": 0,
+      "measuredSeconds": 44.99570000000001,
+      "gpuMsMedian": 4.84008,
+      "trianglesMedian": 49570,
+      "callsMedian": 99,
+      "streamPeak": 36,
+      "retired": 95,
+      "endHeight": 1205.274785010091,
+      "impacts": 2,
+      "wings": [
+        0,
+        0,
+        0
+      ],
+      "memoryBeforeMiB": {
+        "summedWorkingSetBytes": 1968.13,
+        "gpuProcessDedicatedBytes": 327.68,
+        "gpuProcessSharedBytes": 829.03
+      },
+      "memoryAfterMiB": {
+        "summedWorkingSetBytes": 1434.52,
+        "gpuProcessDedicatedBytes": 291.18,
+        "gpuProcessSharedBytes": 434.44
+      }
+    },
+    "final-morph-worldforge-1-candidate": {
+      "sha": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "browser": "159.0.8154.58",
+      "query": "seed=334458&gen=4&theme=worldforge",
+      "durationS": 45,
+      "frames": 5298,
+      "meanFps": 117.71685297391697,
+      "p50Ms": 8.39999999999418,
+      "p95Ms": 9.399999999999636,
+      "p99Ms": 10.899999999999636,
+      "rawCallbacks": 5298,
+      "rawMaxMs": 19.7,
+      "callbacksOver500Ms": 0,
+      "framesOver50Ms": 0,
+      "framesOver100Ms": 0,
+      "legResets": 0,
+      "measuredSeconds": 45.0063,
+      "gpuMsMedian": 4.34396,
+      "trianglesMedian": 36580,
+      "callsMedian": 89,
+      "streamPeak": 36,
+      "retired": 101,
+      "endHeight": 983.3884355852614,
+      "impacts": 1,
+      "wings": [
+        0,
+        0,
+        0
+      ],
+      "memoryBeforeMiB": {
+        "summedWorkingSetBytes": 1998.89,
+        "gpuProcessDedicatedBytes": 309.56,
+        "gpuProcessSharedBytes": 798.28
+      },
+      "memoryAfterMiB": {
+        "summedWorkingSetBytes": 1461.54,
+        "gpuProcessDedicatedBytes": 292.61,
+        "gpuProcessSharedBytes": 414.94
+      }
+    },
+    "final-morph-worldforge-2-stable": {
+      "sha": "a05b8f24cf75f668ab3f5bcc5d53cff20bbedd67",
+      "browser": "159.0.8154.58",
+      "query": "seed=334458&gen=4&theme=worldforge",
+      "durationS": 45,
+      "frames": 5218,
+      "meanFps": 115.96560590806757,
+      "p50Ms": 8.399999999997817,
+      "p95Ms": 10.399999999999636,
+      "p99Ms": 12.800000000000182,
+      "rawCallbacks": 5218,
+      "rawMaxMs": 32.9,
+      "callbacksOver500Ms": 0,
+      "framesOver50Ms": 0,
+      "framesOver100Ms": 0,
+      "legResets": 0,
+      "measuredSeconds": 44.996100000000006,
+      "gpuMsMedian": 4.84216,
+      "trianglesMedian": 22780,
+      "callsMedian": 72,
+      "streamPeak": 36,
+      "retired": 101,
+      "endHeight": 983.0171289134076,
+      "impacts": 1,
+      "wings": [
+        0,
+        0,
+        0
+      ],
+      "memoryBeforeMiB": {
+        "summedWorkingSetBytes": 2004.15,
+        "gpuProcessDedicatedBytes": 392.52,
+        "gpuProcessSharedBytes": 795.53
+      },
+      "memoryAfterMiB": {
+        "summedWorkingSetBytes": 1453.2,
+        "gpuProcessDedicatedBytes": 372.79,
+        "gpuProcessSharedBytes": 377.44
+      }
+    },
+    "final-near-sakura-1-stable": {
+      "sha": "a05b8f24cf75f668ab3f5bcc5d53cff20bbedd67",
+      "browser": "159.0.8154.58",
+      "query": "seed=334458&gen=4",
+      "durationS": 60,
+      "frames": 6276,
+      "meanFps": 104.5884952655208,
+      "p50Ms": 8.800000000001091,
+      "p95Ms": 16.600000000000364,
+      "p99Ms": 16.799999999999272,
+      "rawCallbacks": 6276,
+      "rawMaxMs": 26.8,
+      "callbacksOver500Ms": 0,
+      "framesOver50Ms": 0,
+      "framesOver100Ms": 0,
+      "legResets": 0,
+      "measuredSeconds": 60.0066,
+      "gpuMsMedian": 6.01432,
+      "trianglesMedian": 303918.0,
+      "callsMedian": 429.5,
+      "streamPeak": 36,
+      "retired": 169,
+      "endHeight": 390,
+      "impacts": 0,
+      "wings": [
+        0,
+        0,
+        0
+      ],
+      "memoryBeforeMiB": {
+        "summedWorkingSetBytes": 1781.48,
+        "gpuProcessDedicatedBytes": 215.74,
+        "gpuProcessSharedBytes": 940.56
+      },
+      "memoryAfterMiB": {
+        "summedWorkingSetBytes": 1466.31,
+        "gpuProcessDedicatedBytes": 305.34,
+        "gpuProcessSharedBytes": 536.47
+      }
+    },
+    "final-near-sakura-2-candidate": {
+      "sha": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "browser": "159.0.8154.58",
+      "query": "seed=334458&gen=4",
+      "durationS": 60,
+      "frames": 6497,
+      "meanFps": 108.27737807753907,
+      "p50Ms": 8.599999999998545,
+      "p95Ms": 16.599999999998545,
+      "p99Ms": 16.799999999999272,
+      "rawCallbacks": 6497,
+      "rawMaxMs": 40.1,
+      "callbacksOver500Ms": 0,
+      "framesOver50Ms": 0,
+      "framesOver100Ms": 0,
+      "legResets": 0,
+      "measuredSeconds": 60.0033,
+      "gpuMsMedian": 5.92938,
+      "trianglesMedian": 409232.0,
+      "callsMedian": 450.0,
+      "streamPeak": 36,
+      "retired": 164,
+      "endHeight": 390,
+      "impacts": 0,
+      "wings": [
+        0,
+        0,
+        0
+      ],
+      "memoryBeforeMiB": {
+        "summedWorkingSetBytes": 1995.36,
+        "gpuProcessDedicatedBytes": 324.33,
+        "gpuProcessSharedBytes": 793.06
+      },
+      "memoryAfterMiB": {
+        "summedWorkingSetBytes": 1464.51,
+        "gpuProcessDedicatedBytes": 319.72,
+        "gpuProcessSharedBytes": 470.97
+      }
+    },
+    "final-near-sakura-3-candidate": {
+      "sha": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "browser": "159.0.8154.58",
+      "query": "seed=334458&gen=4",
+      "durationS": 60,
+      "frames": 6268,
+      "meanFps": 104.46980076068947,
+      "p50Ms": 9.19999999999709,
+      "p95Ms": 12.700000000004366,
+      "p99Ms": 16.799999999999272,
+      "rawCallbacks": 6268,
+      "rawMaxMs": 29.8,
+      "callbacksOver500Ms": 0,
+      "framesOver50Ms": 0,
+      "framesOver100Ms": 0,
+      "legResets": 0,
+      "measuredSeconds": 59.998200000000004,
+      "gpuMsMedian": 6.392580000000001,
+      "trianglesMedian": 408848.0,
+      "callsMedian": 450.0,
+      "streamPeak": 36,
+      "retired": 166,
+      "endHeight": 390,
+      "impacts": 0,
+      "wings": [
+        0,
+        0,
+        0
+      ],
+      "memoryBeforeMiB": {
+        "summedWorkingSetBytes": 2040.36,
+        "gpuProcessDedicatedBytes": 308.52,
+        "gpuProcessSharedBytes": 866.56
+      },
+      "memoryAfterMiB": {
+        "summedWorkingSetBytes": 1467.43,
+        "gpuProcessDedicatedBytes": 371.7,
+        "gpuProcessSharedBytes": 416.47
+      }
+    },
+    "final-near-sakura-4-stable": {
+      "sha": "a05b8f24cf75f668ab3f5bcc5d53cff20bbedd67",
+      "browser": "159.0.8154.58",
+      "query": "seed=334458&gen=4",
+      "durationS": 60,
+      "frames": 6438,
+      "meanFps": 107.28676796528428,
+      "p50Ms": 8.700000000004366,
+      "p95Ms": 16.5,
+      "p99Ms": 16.700000000004366,
+      "rawCallbacks": 6438,
+      "rawMaxMs": 27.7,
+      "callbacksOver500Ms": 0,
+      "framesOver50Ms": 0,
+      "framesOver100Ms": 0,
+      "legResets": 0,
+      "measuredSeconds": 60.007400000000004,
+      "gpuMsMedian": 5.92796,
+      "trianglesMedian": 304914.0,
+      "callsMedian": 423.0,
+      "streamPeak": 36,
+      "retired": 161,
+      "endHeight": 390,
+      "impacts": 0,
+      "wings": [
+        0,
+        0,
+        0
+      ],
+      "memoryBeforeMiB": {
+        "summedWorkingSetBytes": 2159.76,
+        "gpuProcessDedicatedBytes": 417.21,
+        "gpuProcessSharedBytes": 813.06
+      },
+      "memoryAfterMiB": {
+        "summedWorkingSetBytes": 1540.05,
+        "gpuProcessDedicatedBytes": 389.93,
+        "gpuProcessSharedBytes": 454.97
+      }
+    }
+  },
+  "foreground": {
+    "os-core-hybrid.json": {
+      "secondsSampled": 315,
+      "visibleForeground": 180,
+      "start": "2026-12-15T15:05:19.6768365+00:00",
+      "end": "2026-12-15T15:10:35.9805546+00:00"
+    },
+    "os-core-mesh.json": {
+      "secondsSampled": 70,
+      "visibleForeground": 70,
+      "start": "2026-12-15T15:04:06.5048915+00:00",
+      "end": "2026-12-15T15:05:16.0044386+00:00"
+    },
+    "os-other-worlds.json": {
+      "secondsSampled": 215,
+      "visibleForeground": 215,
+      "start": "2026-12-15T15:00:28.2314779+00:00",
+      "end": "2026-12-15T15:04:03.3144648+00:00"
+    },
+    "os-sakura.json": {
+      "secondsSampled": 274,
+      "visibleForeground": 274,
+      "start": "2026-12-15T14:44:10.8781735+00:00",
+      "end": "2026-12-15T14:48:45.7342594+00:00"
+    }
+  }
+}

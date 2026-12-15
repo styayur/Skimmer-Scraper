@@ -1,0 +1,1652 @@
+{
+  "build": {
+    "status": "release-candidate",
+    "skimmer": {
+      "version": "0.14.0-rc.1",
+      "commit": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "webSha256": "2646cb349574ff828050e1101d3f6afde588ddbf3898f010c04db796066e26d4",
+      "webFiles": 126
+    },
+    "stream": {
+      "version": "0.7.0-rc.1",
+      "commit": "06d0d7fc0456430221e4fe9a60dc3a9c5a8f00a0",
+      "sha256": "982f2cc4c73816012f27f0eaff1cb9099f876176574bddfe3b496a3bb6ea87b8",
+      "contract": "v2w-stream/1",
+      "tileMeters": 220
+    },
+    "motion": {
+      "version": "0.6.0-rc.1",
+      "commit": "bd5e2acda08452c635a0095d88233fcc51474dc2",
+      "sha256": "bbdaa73c77a456d3e3fba8cbce2ed4224ac1a9527ddd92692851096323391116",
+      "tickHz": 120,
+      "bodyRadius": 3.2
+    },
+    "manualPilot": null,
+    "physicalGamepad": null
+  },
+  "attempts": {
+    "1": {
+      "head": "b1cecaafcc6a51e8dc8b6abae982def9aa2ff608",
+      "source": "a0cc7cb5cdd101741da8ba2c084db264da899e4e8fca3382531933ba507e2833",
+      "samples": 750,
+      "misses": 135,
+      "blocked": 103
+    },
+    "2": {
+      "head": "b1cecaafcc6a51e8dc8b6abae982def9aa2ff608",
+      "source": "a0cc7cb5cdd101741da8ba2c084db264da899e4e8fca3382531933ba507e2833",
+      "samples": 540,
+      "misses": 103,
+      "blocked": 76
+    },
+    "3": {
+      "head": "b1cecaafcc6a51e8dc8b6abae982def9aa2ff608",
+      "source": "a0cc7cb5cdd101741da8ba2c084db264da899e4e8fca3382531933ba507e2833",
+      "samples": 750,
+      "misses": 4,
+      "blocked": 1
+    },
+    "4": {
+      "head": "b1cecaafcc6a51e8dc8b6abae982def9aa2ff608",
+      "source": "a0cc7cb5cdd101741da8ba2c084db264da899e4e8fca3382531933ba507e2833",
+      "samples": 3300,
+      "misses": 1,
+      "blocked": 1
+    },
+    "5": {
+      "head": "b1cecaafcc6a51e8dc8b6abae982def9aa2ff608",
+      "source": "a0cc7cb5cdd101741da8ba2c084db264da899e4e8fca3382531933ba507e2833",
+      "samples": 3300,
+      "misses": 0,
+      "blocked": 0
+    },
+    "6": {
+      "head": "c503d1ea719224ec6522c113998944c4588122b7",
+      "source": "48d3a7c32430becba52173e4f27e15e3e5f3ee686e1736e1976b433553f27953",
+      "samples": 4200,
+      "misses": 2,
+      "blocked": 2
+    },
+    "7": {
+      "head": "96e16e6c85296920bace8965f58d4fef12d91a67",
+      "source": "48d3a7c32430becba52173e4f27e15e3e5f3ee686e1736e1976b433553f27953",
+      "samples": 5100,
+      "misses": 4,
+      "blocked": 4
+    },
+    "8": {
+      "head": "29cc15aa3cadc651045c025214e22b9a654a07c3",
+      "source": "48d3a7c32430becba52173e4f27e15e3e5f3ee686e1736e1976b433553f27953",
+      "samples": 5100,
+      "misses": 0,
+      "blocked": 0
+    },
+    "9": {
+      "head": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "source": "48d3a7c32430becba52173e4f27e15e3e5f3ee686e1736e1976b433553f27953",
+      "samples": 4770,
+      "misses": 0,
+      "blocked": 0
+    },
+    "10": {
+      "head": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "source": "48d3a7c32430becba52173e4f27e15e3e5f3ee686e1736e1976b433553f27953",
+      "samples": 5100,
+      "misses": 0,
+      "blocked": 0
+    }
+  },
+  "profiles": {
+    "celestial-archipelago": {
+      "samples": 1700,
+      "side": 340,
+      "minSweptClearanceM": 2.389649244184887,
+      "maxReleaseTick": 244
+    },
+    "silk-expanse": {
+      "samples": 1700,
+      "side": 340,
+      "minSweptClearanceM": 2.375108731386292,
+      "maxReleaseTick": 279
+    },
+    "luminous-subterra": {
+      "samples": 1700,
+      "side": 340,
+      "minSweptClearanceM": 2.389649244184887,
+      "maxReleaseTick": 245
+    }
+  },
+  "flights": {
+    "gameplay6": {
+      "head": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "browser": "159.0.8154.58",
+      "graphics": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "runs": [
+        {
+          "world": "celestial-archipelago",
+          "seed": 16838,
+          "seconds": 6.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 0,
+          "wings": [
+            0,
+            0,
+            0
+          ],
+          "chordLengthM": 559.3900885566757,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": 66.54863537140241,
+            "y": 192.83871478498787,
+            "z": -351.55278038885217
+          }
+        },
+        {
+          "world": "silk-expanse",
+          "seed": 16838,
+          "seconds": 6.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 1,
+          "wings": [
+            0,
+            0,
+            0
+          ],
+          "chordLengthM": 547.7658479876173,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": 71.95461599064114,
+            "y": 160.32325911424144,
+            "z": -326.93585034359563
+          }
+        },
+        {
+          "world": "luminous-subterra",
+          "seed": 16838,
+          "seconds": 6.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 0,
+          "wings": [
+            0,
+            0,
+            0
+          ],
+          "chordLengthM": 559.3900885566757,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": 66.54863537140241,
+            "y": 192.83871478498787,
+            "z": -351.55278038885217
+          }
+        },
+        {
+          "world": "vertical-core",
+          "seed": null,
+          "seconds": 6.0,
+          "engine": "jielliuq/0.6.0-alpha.1",
+          "player": 3,
+          "wings": [
+            0,
+            0,
+            0
+          ],
+          "chordLengthM": 366.3908555226897,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": -2.612142654832774,
+            "y": 64.68442141148363,
+            "z": -121.33863357015653
+          }
+        },
+        {
+          "world": "verdant-abyss",
+          "seed": null,
+          "seconds": 6.0,
+          "engine": "jielliuq/0.6.0-alpha.1",
+          "player": 0,
+          "wings": [
+            0,
+            0,
+            0
+          ],
+          "chordLengthM": 408.88784006405456,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": -78.26895671086601,
+            "y": 124.3585240616128,
+            "z": 85.71783039964427
+          }
+        },
+        {
+          "world": "city",
+          "seed": 16838,
+          "seconds": 6.0,
+          "engine": "legacy",
+          "player": 0,
+          "wings": [
+            1,
+            0,
+            0
+          ],
+          "chordLengthM": 556.7736650331923,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": -39.00711935725006,
+            "y": 96.95805301877857,
+            "z": -422.6117164370533
+          }
+        },
+        {
+          "world": "kinetic-city",
+          "seed": 16838,
+          "seconds": 6.0,
+          "engine": "legacy",
+          "player": 0,
+          "wings": [
+            0,
+            0,
+            0
+          ],
+          "chordLengthM": 570.7436812378926,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": 61.63167866786954,
+            "y": 156.94018594916648,
+            "z": -118.22201781924535
+          }
+        },
+        {
+          "world": "dragonspine",
+          "seed": 16838,
+          "seconds": 6.0,
+          "engine": "legacy",
+          "player": 2,
+          "wings": [
+            1,
+            0,
+            0
+          ],
+          "chordLengthM": 505.8179424265448,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": 104.43111745011674,
+            "y": -129.96605988260285,
+            "z": -324.2963072888331
+          }
+        },
+        {
+          "world": "worldforge",
+          "seed": 16838,
+          "seconds": 6.0,
+          "engine": "legacy",
+          "player": 0,
+          "wings": [
+            0,
+            0,
+            0
+          ],
+          "chordLengthM": 556.7736650331923,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": -39.00711935725006,
+            "y": 105.66341431644926,
+            "z": -422.6117164370533
+          }
+        }
+      ]
+    },
+    "controlled6": {
+      "head": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "browser": "159.0.8154.58",
+      "graphics": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "runs": [
+        {
+          "world": "luminous-subterra",
+          "seed": 80190,
+          "seconds": 300.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 0,
+          "wings": [
+            0,
+            0,
+            0
+          ],
+          "chordLengthM": 24118.095388547135,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": 109.99999999999996,
+            "y": 135.25973500359297,
+            "z": -23911.396216598852
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 21.704200744628906,
+          "geometryHandlesPeak": 57,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            52.0,
+            53.0,
+            52.0
+          ],
+          "layouts": [
+            "dripstone-hall",
+            "geode-shaft",
+            "vault"
+          ],
+          "generated": 893,
+          "retired": 880,
+          "disposed": 1760,
+          "rebases": 2,
+          "workerP95": 3.799999952316284,
+          "activationP95": 8.699999988079071,
+          "bufferingSamples": 0,
+          "bvhPeak": 36
+        },
+        {
+          "world": "celestial-archipelago",
+          "seed": 80190,
+          "seconds": 300.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 0,
+          "wings": [
+            0,
+            0,
+            0
+          ],
+          "chordLengthM": 24118.005663792712,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": 109.99999999999932,
+            "y": 135.25973500359297,
+            "z": -23909.781576033394
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1",
+              "2:-1"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 20.92642593383789,
+          "geometryHandlesPeak": 58,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            53.0,
+            53.5,
+            54.0
+          ],
+          "layouts": [
+            "cloud-orchard",
+            "sun-reefs"
+          ],
+          "generated": 899,
+          "retired": 886,
+          "disposed": 1772,
+          "rebases": 2,
+          "workerP95": 3.5,
+          "activationP95": 8.199999988079071,
+          "bufferingSamples": 0,
+          "bvhPeak": 36
+        },
+        {
+          "world": "silk-expanse",
+          "seed": 80190,
+          "seconds": 300.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 0,
+          "wings": [
+            0,
+            0,
+            0
+          ],
+          "chordLengthM": 24115.59951223442,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": 110.00000000000003,
+            "y": 141.91115922826538,
+            "z": -23881.9838105604
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1",
+              "2:-1"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 22.562210083007812,
+          "geometryHandlesPeak": 57,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            52.0,
+            53.0,
+            52.0
+          ],
+          "layouts": [
+            "confluence-coil",
+            "confluence-fan",
+            "overpass-coil",
+            "overpass-fan"
+          ],
+          "generated": 882,
+          "retired": 879,
+          "disposed": 1758,
+          "rebases": 2,
+          "workerP95": 3.899999976158142,
+          "activationP95": 8.699999988079071,
+          "bufferingSamples": 0,
+          "bvhPeak": 36
+        }
+      ]
+    },
+    "east6": {
+      "head": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "browser": "159.0.8154.58",
+      "graphics": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "runs": [
+        {
+          "world": "luminous-subterra",
+          "seed": 507816,
+          "seconds": 120.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 2,
+          "wings": [
+            1,
+            1,
+            0
+          ],
+          "chordLengthM": 9572.622245021912,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": 9007.598592176148,
+            "y": 131.59399379732457,
+            "z": -2132.4711737278894
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 21.565040588378906,
+          "geometryHandlesPeak": 58,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            52.0,
+            53.0,
+            54.0
+          ],
+          "layouts": [
+            "dripstone-hall",
+            "geode-shaft",
+            "vault"
+          ],
+          "generated": 344,
+          "retired": 312,
+          "disposed": 624,
+          "rebases": 0,
+          "workerP95": 4,
+          "activationP95": 9.5,
+          "bufferingSamples": 0,
+          "bvhPeak": 36
+        },
+        {
+          "world": "celestial-archipelago",
+          "seed": 507816,
+          "seconds": 120.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 0,
+          "wings": [
+            4,
+            1,
+            0
+          ],
+          "chordLengthM": 9645.389952465948,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": 9272.924466984525,
+            "y": 131.59398798496602,
+            "z": -1969.0721151932628
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1",
+              "2:0"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 20.36587142944336,
+          "geometryHandlesPeak": 58,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            54.0,
+            56.0,
+            54.0
+          ],
+          "layouts": [
+            "cloud-orchard",
+            "sun-reefs"
+          ],
+          "generated": 330,
+          "retired": 303,
+          "disposed": 606,
+          "rebases": 0,
+          "workerP95": 3.699999988079071,
+          "activationP95": 8.300000011920929,
+          "bufferingSamples": 0,
+          "bvhPeak": 36
+        },
+        {
+          "world": "silk-expanse",
+          "seed": 507816,
+          "seconds": 120.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 0,
+          "wings": [
+            0,
+            0,
+            0
+          ],
+          "chordLengthM": 9646.201516263522,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": 9293.031349988263,
+            "y": 131.59399379868998,
+            "z": -1980.5558529071072
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1",
+              "2:0",
+              "2:1"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 22.769210815429688,
+          "geometryHandlesPeak": 57,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            52.0,
+            54.0,
+            53.0
+          ],
+          "layouts": [
+            "confluence-coil",
+            "confluence-fan",
+            "overpass-coil",
+            "overpass-fan"
+          ],
+          "generated": 327,
+          "retired": 303,
+          "disposed": 606,
+          "rebases": 0,
+          "workerP95": 3.899999976158142,
+          "activationP95": 8.399999976158142,
+          "bufferingSamples": 0,
+          "bvhPeak": 36
+        }
+      ]
+    },
+    "north6": {
+      "head": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+      "browser": "159.0.8154.58",
+      "graphics": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "runs": [
+        {
+          "world": "luminous-subterra",
+          "seed": 16838,
+          "seconds": 120.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 2,
+          "wings": [
+            2,
+            4,
+            0
+          ],
+          "chordLengthM": 9606.982764013846,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": -7189.258223909943,
+            "y": 131.59105954069332,
+            "z": 5430.957368365229
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 21.59113311767578,
+          "geometryHandlesPeak": 57,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            52.0,
+            53.0,
+            53.0
+          ],
+          "layouts": [
+            "dripstone-hall",
+            "geode-shaft",
+            "vault"
+          ],
+          "generated": 350,
+          "retired": 329,
+          "disposed": 658,
+          "rebases": 0,
+          "workerP95": 3.900000035762787,
+          "activationP95": 9.900000035762787,
+          "bufferingSamples": 0,
+          "bvhPeak": 36
+        },
+        {
+          "world": "celestial-archipelago",
+          "seed": 16838,
+          "seconds": 120.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 0,
+          "wings": [
+            2,
+            1,
+            1
+          ],
+          "chordLengthM": 9645.205722577724,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": -7293.05750406948,
+            "y": 131.5938057132405,
+            "z": 5348.795404761637
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1",
+              "-1:2",
+              "0:2"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 21.147994995117188,
+          "geometryHandlesPeak": 58,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            53.0,
+            55.0,
+            53.0
+          ],
+          "layouts": [
+            "cloud-orchard",
+            "sun-reefs"
+          ],
+          "generated": 345,
+          "retired": 322,
+          "disposed": 644,
+          "rebases": 0,
+          "workerP95": 3.800000011920929,
+          "activationP95": 8.100000023841858,
+          "bufferingSamples": 0,
+          "bvhPeak": 36
+        },
+        {
+          "world": "silk-expanse",
+          "seed": 16838,
+          "seconds": 120.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 0,
+          "wings": [
+            0,
+            0,
+            0
+          ],
+          "chordLengthM": 9645.443982554394,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": -7311.081065983917,
+            "y": 131.59400063684313,
+            "z": 5518.523949014758
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1",
+              "-1:2",
+              "0:2"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 22.769210815429688,
+          "geometryHandlesPeak": 57,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            52.0,
+            53.0,
+            54.0
+          ],
+          "layouts": [
+            "confluence-coil",
+            "confluence-fan",
+            "overpass-coil",
+            "overpass-fan"
+          ],
+          "generated": 337,
+          "retired": 316,
+          "disposed": 632,
+          "rebases": 0,
+          "workerP95": 4.099999964237213,
+          "activationP95": 8.800000011920929,
+          "bufferingSamples": 0,
+          "bvhPeak": 36
+        }
+      ]
+    },
+    "east": {
+      "head": "96e16e6c85296920bace8965f58d4fef12d91a67",
+      "browser": "159.0.8154.58",
+      "graphics": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "runs": [
+        {
+          "world": "celestial-archipelago",
+          "seed": 507816,
+          "seconds": 120.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 0,
+          "wings": [
+            4,
+            1,
+            0
+          ],
+          "chordLengthM": 9645.389952465948,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": 9272.924466984525,
+            "y": 131.59398798496602,
+            "z": -1969.0721151932628
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 19.323474884033203,
+          "geometryHandlesPeak": 58,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            49.5,
+            53.0,
+            53.0
+          ],
+          "layouts": [
+            "cloud-orchard",
+            "sun-reefs"
+          ],
+          "generated": 315,
+          "retired": 291,
+          "disposed": 582,
+          "rebases": 0,
+          "workerP95": 25.200000017881393,
+          "activationP95": 37,
+          "bufferingSamples": 0,
+          "bvhPeak": 36
+        },
+        {
+          "world": "silk-expanse",
+          "seed": 507816,
+          "seconds": 120.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 0,
+          "wings": [
+            0,
+            0,
+            0
+          ],
+          "chordLengthM": 9646.201516263522,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": 9293.031349988263,
+            "y": 131.59399379868998,
+            "z": -1980.5558529071072
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 22.562210083007812,
+          "geometryHandlesPeak": 57,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            51.0,
+            52.0,
+            50.0
+          ],
+          "layouts": [
+            "confluence-coil",
+            "confluence-fan",
+            "overpass-coil",
+            "overpass-fan"
+          ],
+          "generated": 299,
+          "retired": 282,
+          "disposed": 564,
+          "rebases": 0,
+          "workerP95": 36.599999994039536,
+          "activationP95": 53.79999998211861,
+          "bufferingSamples": 0,
+          "bvhPeak": 36
+        },
+        {
+          "world": "luminous-subterra",
+          "seed": 507816,
+          "seconds": 120.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 9,
+          "wings": [
+            24,
+            8452,
+            4
+          ],
+          "chordLengthM": 9336.685289535846,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": 7195.753840141497,
+            "y": 119.52622609380171,
+            "z": -1185.825869754047
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 21.7020263671875,
+          "geometryHandlesPeak": 58,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            52.0,
+            53.0,
+            49.0
+          ],
+          "layouts": [
+            "geode-shaft",
+            "vault"
+          ],
+          "generated": 378,
+          "retired": 370,
+          "disposed": 740,
+          "rebases": 0,
+          "workerP95": 18.69999998807907,
+          "activationP95": 37.80000001192093,
+          "bufferingSamples": 0,
+          "bvhPeak": 36
+        }
+      ]
+    },
+    "north": {
+      "head": "96e16e6c85296920bace8965f58d4fef12d91a67",
+      "browser": "159.0.8154.58",
+      "graphics": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "runs": [
+        {
+          "world": "luminous-subterra",
+          "seed": 16838,
+          "seconds": 120.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 13,
+          "wings": [
+            52,
+            18,
+            3
+          ],
+          "chordLengthM": 9264.115918957981,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": -5223.391811808027,
+            "y": 183.37590655966983,
+            "z": 4509.56900534599
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 21.739425659179688,
+          "geometryHandlesPeak": 58,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            52.0,
+            49.0,
+            46.0
+          ],
+          "layouts": [
+            "geode-shaft",
+            "vault"
+          ],
+          "generated": 371,
+          "retired": 369,
+          "disposed": 738,
+          "rebases": 0,
+          "workerP95": 19.599999994039536,
+          "activationP95": 35.30000001192093,
+          "bufferingSamples": 0,
+          "bvhPeak": 36
+        },
+        {
+          "world": "celestial-archipelago",
+          "seed": 16838,
+          "seconds": 120.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 0,
+          "wings": [
+            2,
+            1,
+            1
+          ],
+          "chordLengthM": 9645.205722577724,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": -7293.05750406948,
+            "y": 131.5938057132405,
+            "z": 5348.795404761637
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1",
+              "0:2"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 20.363479614257812,
+          "geometryHandlesPeak": 58,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            53.0,
+            53.0,
+            53.0
+          ],
+          "layouts": [
+            "cloud-orchard",
+            "sun-reefs"
+          ],
+          "generated": 326,
+          "retired": 303,
+          "disposed": 606,
+          "rebases": 0,
+          "workerP95": 15.900000005960464,
+          "activationP95": 30.5,
+          "bufferingSamples": 0,
+          "bvhPeak": 36
+        },
+        {
+          "world": "silk-expanse",
+          "seed": 16838,
+          "seconds": 120.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 0,
+          "wings": [
+            0,
+            0,
+            0
+          ],
+          "chordLengthM": 9645.443982554394,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": -7311.081065983917,
+            "y": 131.59400063684313,
+            "z": 5518.523949014758
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 22.769210815429688,
+          "geometryHandlesPeak": 57,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            52.0,
+            52.0,
+            52.0
+          ],
+          "layouts": [
+            "confluence-coil",
+            "confluence-fan",
+            "overpass-coil",
+            "overpass-fan"
+          ],
+          "generated": 317,
+          "retired": 296,
+          "disposed": 592,
+          "rebases": 0,
+          "workerP95": 26.5,
+          "activationP95": 43.19999998807907,
+          "bufferingSamples": 0,
+          "bvhPeak": 36
+        }
+      ]
+    },
+    "traverse-80190": {
+      "head": "c503d1ea719224ec6522c113998944c4588122b7",
+      "browser": "159.0.8154.58",
+      "graphics": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "runs": [
+        {
+          "world": "celestial-archipelago",
+          "seed": 80190,
+          "seconds": 300.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 1,
+          "wings": [
+            0,
+            0,
+            0
+          ],
+          "chordLengthM": 28963.738515849065,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": -5891.160853794877,
+            "y": -24979.15188839831,
+            "z": -1486.7325825750183
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 19.007537841796875,
+          "geometryHandlesPeak": 50,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            22,
+            22,
+            22.0
+          ],
+          "layouts": [],
+          "generated": 307,
+          "retired": 293,
+          "disposed": 586,
+          "rebases": 0,
+          "workerP95": 11.900000005960464,
+          "activationP95": 23.5,
+          "bufferingSamples": 0,
+          "bvhPeak": 36
+        },
+        {
+          "world": "silk-expanse",
+          "seed": 80190,
+          "seconds": 300.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 0,
+          "wings": [
+            0,
+            1,
+            0
+          ],
+          "chordLengthM": 28046.95937612732,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": 7728.86316022528,
+            "y": -10650.254479546496,
+            "z": 3724.492866272278
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 18.67529296875,
+          "geometryHandlesPeak": 50,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            29,
+            29,
+            21.0
+          ],
+          "layouts": [],
+          "generated": 448,
+          "retired": 417,
+          "disposed": 834,
+          "rebases": 0,
+          "workerP95": 12.5,
+          "activationP95": 23.599999994039536,
+          "bufferingSamples": 0,
+          "bvhPeak": 32
+        },
+        {
+          "world": "luminous-subterra",
+          "seed": 80190,
+          "seconds": 300.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 101,
+          "wings": [
+            16,
+            14,
+            6
+          ],
+          "chordLengthM": 20401.055361317114,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": -930.4314655153221,
+            "y": 108.08327986534117,
+            "z": -3419.8537805614733
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 19.852935791015625,
+          "geometryHandlesPeak": 54,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            43,
+            42,
+            42.0
+          ],
+          "layouts": [],
+          "generated": 406,
+          "retired": 393,
+          "disposed": 786,
+          "rebases": 0,
+          "workerP95": 10.699999988079071,
+          "activationP95": 31.80000001192093,
+          "bufferingSamples": 0,
+          "bvhPeak": 33
+        }
+      ]
+    },
+    "traverse-507816": {
+      "head": "c503d1ea719224ec6522c113998944c4588122b7",
+      "browser": "159.0.8154.58",
+      "graphics": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "runs": [
+        {
+          "world": "celestial-archipelago",
+          "seed": 507816,
+          "seconds": 300.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 4,
+          "wings": [
+            0,
+            0,
+            0
+          ],
+          "chordLengthM": 26344.962608008176,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": 12754.016634126216,
+            "y": 7229.243910480764,
+            "z": -7393.528955374215
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1",
+              "0:2"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 17.4298095703125,
+          "geometryHandlesPeak": 50,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            41,
+            23,
+            23.0
+          ],
+          "layouts": [],
+          "generated": 461,
+          "retired": 443,
+          "disposed": 886,
+          "rebases": 1,
+          "workerP95": 9.199999988079071,
+          "activationP95": 17.19999998807907,
+          "bufferingSamples": 0,
+          "bvhPeak": 36
+        },
+        {
+          "world": "silk-expanse",
+          "seed": 507816,
+          "seconds": 300.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 3,
+          "wings": [
+            0,
+            0,
+            0
+          ],
+          "chordLengthM": 26869.215303115594,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": 1792.32622812959,
+            "y": 3876.1691341950113,
+            "z": 4766.055741392481
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1",
+              "-2:0"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 17.985363006591797,
+          "geometryHandlesPeak": 49,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            38,
+            23,
+            22.0
+          ],
+          "layouts": [],
+          "generated": 474,
+          "retired": 453,
+          "disposed": 906,
+          "rebases": 0,
+          "workerP95": 19.099999994039536,
+          "activationP95": 27.19999998807907,
+          "bufferingSamples": 0,
+          "bvhPeak": 29
+        },
+        {
+          "world": "luminous-subterra",
+          "seed": 507816,
+          "seconds": 300.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 180,
+          "wings": [
+            33,
+            114,
+            141
+          ],
+          "chordLengthM": 15551.312641619303,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": 1825.5317073199456,
+            "y": 206.32838699286128,
+            "z": 313.87915633728653
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 19.22193145751953,
+          "geometryHandlesPeak": 53,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            43,
+            44,
+            43.0
+          ],
+          "layouts": [],
+          "generated": 367,
+          "retired": 372,
+          "disposed": 744,
+          "rebases": 0,
+          "workerP95": 12.099999994039536,
+          "activationP95": 37,
+          "bufferingSamples": 0,
+          "bvhPeak": 32
+        }
+      ]
+    },
+    "traverse-66791": {
+      "head": "c503d1ea719224ec6522c113998944c4588122b7",
+      "browser": "159.0.8154.58",
+      "graphics": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "runs": [
+        {
+          "world": "celestial-archipelago",
+          "seed": 66791,
+          "seconds": 300.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 2,
+          "wings": [
+            1,
+            0,
+            0
+          ],
+          "chordLengthM": 28610.17782228779,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": 1711.0942815057374,
+            "y": -21321.015922324088,
+            "z": 7806.424183644349
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 17.862510681152344,
+          "geometryHandlesPeak": 50,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            34,
+            23,
+            23.0
+          ],
+          "layouts": [],
+          "generated": 325,
+          "retired": 302,
+          "disposed": 604,
+          "rebases": 0,
+          "workerP95": 16.19999998807907,
+          "activationP95": 29,
+          "bufferingSamples": 0,
+          "bvhPeak": 36
+        },
+        {
+          "world": "silk-expanse",
+          "seed": 66791,
+          "seconds": 300.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 2,
+          "wings": [
+            1,
+            1,
+            1
+          ],
+          "chordLengthM": 27117.558166058232,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": -4658.949331982893,
+            "y": -633.124259265393,
+            "z": 7362.645915362418
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1",
+              "-1:2"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 17.571361541748047,
+          "geometryHandlesPeak": 49,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            33,
+            21,
+            33.0
+          ],
+          "layouts": [],
+          "generated": 479,
+          "retired": 460,
+          "disposed": 920,
+          "rebases": 0,
+          "workerP95": 13.400000005960464,
+          "activationP95": 25.599999994039536,
+          "bufferingSamples": 0,
+          "bvhPeak": 29
+        },
+        {
+          "world": "luminous-subterra",
+          "seed": 66791,
+          "seconds": 300.0,
+          "engine": "jielliuq/0.6.0-rc.1",
+          "player": 202,
+          "wings": [
+            44,
+            55,
+            89
+          ],
+          "chordLengthM": 14498.414686716898,
+          "uncoveredWingSamples": 0,
+          "final": {
+            "x": -177.3680387946,
+            "y": 35.59861155914818,
+            "z": -2642.9530472672473
+          },
+          "revisit": {
+            "checked": [
+              "0:0",
+              "0:-1",
+              "-1:0",
+              "1:0",
+              "0:1",
+              "-1:-1",
+              "1:-1",
+              "-1:1",
+              "1:1"
+            ],
+            "different": []
+          },
+          "loadedPeak": 41,
+          "estimatedGeometryPeakMiB": 18.82184600830078,
+          "geometryHandlesPeak": 52,
+          "textureHandlesPeak": 17,
+          "geometryHandlesByThird": [
+            42,
+            46,
+            44.0
+          ],
+          "layouts": [],
+          "generated": 333,
+          "retired": 348,
+          "disposed": 696,
+          "rebases": 0,
+          "workerP95": 11.700000017881393,
+          "activationP95": 36.30000001192093,
+          "bufferingSamples": 0,
+          "bvhPeak": 31
+        }
+      ]
+    }
+  },
+  "humanPilot": null,
+  "gamepad": "emulated only"
+}
