@@ -1,0 +1,45 @@
+{
+  "source": "d7ae1ddcd4424bc636b93318a03b7cb4566eb588",
+  "base": "381efff4433016ab32cd5ae98c5a44ecef70cd1f",
+  "node": "24.24.0",
+  "platform": "win32-x64",
+  "playwright": "1.65.1",
+  "chromium": "159.0.8154.6",
+  "webgl": "SwiftShader",
+  "typecheck": true,
+  "build": true,
+  "tests": {
+    "passed": 380,
+    "skipped": 1
+  },
+  "releaseScripts": {
+    "passed": 21
+  },
+  "frozenHistory": {
+    "verified": true,
+    "performance": "UNRESOLVED"
+  },
+  "firstE2E": {
+    "passed": 81,
+    "failed": 1,
+    "reason": "v03-release expected clean build provenance, worktree still dirty"
+  },
+  "cleanE2E": {
+    "passed": 82,
+    "failed": 0,
+    "dirty": false
+  },
+  "experimental": {
+    "scope": "Local DEV input trials, separate from distribution tests",
+    "packages": 16,
+    "flights": 49,
+    "playerChecksPassed": 44,
+    "wingImpacts": 7,
+    "worldReleases": 20,
+    "keyboardSmoke": true,
+    "motionQualified": false,
+    "hardwarePerformance": null,
+    "human": null
+  },
+  "remoteCI": null
+}

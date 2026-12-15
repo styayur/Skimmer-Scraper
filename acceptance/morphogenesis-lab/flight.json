@@ -1,0 +1,1460 @@
+{
+  "scope": "Chromium WebGL Legacy input smoke",
+  "human": null,
+  "hardwarePerformance": null,
+  "motionQualified": false,
+  "logs": [
+    {
+      "browser": "159.0.8154.6",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "sha256": "5a6beac537511c01e9a5065863ce7690ac4b0f5a12cb8705f57964caed1a9446"
+    },
+    {
+      "browser": "159.0.8154.6",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "sha256": "923106e40850154b592e7f91c398f2f2c6294286e9c251f764b92dd74db03242"
+    },
+    {
+      "browser": "159.0.8154.6",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "sha256": "892ccc5ae9073d3f676bfdef1bf64169f5b0fe7a5126c890f27fe6eb5b6fb244"
+    },
+    {
+      "browser": "159.0.8154.6",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "sha256": "cd2d7492ec09e91bc5288c27c40ff385142f0fe00f11a7f38af03aa2d44ed03d"
+    },
+    {
+      "browser": "159.0.8154.6",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "sha256": "8dfac4c0839c263935adb9d275e7ef1890d2111a9816e498a63bbf29b80bfcf8"
+    },
+    {
+      "browser": "159.0.8154.6",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "sha256": "a324148992aeaa6cb3012558d89010055742db6dea500fd7a05431298b30b448"
+    },
+    {
+      "browser": "159.0.8154.6",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "sha256": "0de779ef4dd9006de47cd80dd5a88d59eb86bb0d12be4a4146c21f61af6a3518"
+    }
+  ],
+  "packages": {
+    "bee32a4bc5df2cc657fafbb27bdd1c0e454c366654ba5b4034e7461b94d0141a": {
+      "worldId": "silk-expanse",
+      "seed": 72271,
+      "engine": "legacy",
+      "flights": [
+        {
+          "log": 0,
+          "kind": "glide",
+          "target": "ribbon-e0",
+          "ticks": 408,
+          "capture": 0,
+          "covered": true,
+          "player": false,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": null,
+          "glidingSamples": 0,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            74.1
+          ]
+        },
+        {
+          "log": 0,
+          "kind": "branch",
+          "target": "ribbon-e4",
+          "ticks": 408,
+          "capture": 0,
+          "covered": true,
+          "player": false,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": null,
+          "glidingSamples": 0,
+          "peakDistanceM": 16.87,
+          "speedMps": [
+            66,
+            74.62
+          ]
+        },
+        {
+          "log": 0,
+          "kind": "excursion",
+          "target": "ribbon-e0",
+          "ticks": 624,
+          "capture": 348,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 360,
+          "glidingSamples": 22,
+          "peakDistanceM": 30.02,
+          "speedMps": [
+            64.43,
+            68.23
+          ]
+        },
+        {
+          "log": 1,
+          "kind": "glide",
+          "target": "ribbon-e0",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 96,
+          "glidingSamples": 27,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            70.95
+          ]
+        },
+        {
+          "log": 1,
+          "kind": "branch",
+          "target": "ribbon-e4",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 120,
+          "glidingSamples": 25,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            70.95
+          ]
+        },
+        {
+          "log": 1,
+          "kind": "excursion",
+          "target": "ribbon-e0",
+          "ticks": 624,
+          "capture": 348,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 360,
+          "glidingSamples": 22,
+          "peakDistanceM": 30.02,
+          "speedMps": [
+            64.43,
+            68.23
+          ]
+        }
+      ],
+      "loads": [
+        {
+          "log": 0,
+          "ms": 3235,
+          "bvh": 22,
+          "after": 0,
+          "disposed": 295
+        },
+        {
+          "log": 0,
+          "ms": 667,
+          "bvh": 2,
+          "after": 0,
+          "disposed": 60
+        },
+        {
+          "log": 1,
+          "ms": 964,
+          "bvh": 2,
+          "after": 0,
+          "disposed": 50
+        }
+      ]
+    },
+    "8481d086c988ec1620d412b19f9fcaa4ab7fcdb1ac08c8bb99e0422b9de99184": {
+      "worldId": "silk-expanse",
+      "seed": 1000,
+      "engine": "legacy",
+      "flights": [
+        {
+          "log": 1,
+          "kind": "glide",
+          "target": "ribbon-e0",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 120,
+          "glidingSamples": 25,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            71.03
+          ]
+        },
+        {
+          "log": 1,
+          "kind": "branch",
+          "target": "ribbon-e3",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 96,
+          "glidingSamples": 27,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            71.03
+          ]
+        },
+        {
+          "log": 1,
+          "kind": "excursion",
+          "target": "ribbon-e0",
+          "ticks": 624,
+          "capture": 348,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 360,
+          "glidingSamples": 23,
+          "peakDistanceM": 30.03,
+          "speedMps": [
+            64.43,
+            68.26
+          ]
+        }
+      ],
+      "loads": [
+        {
+          "log": 1,
+          "ms": 3076,
+          "bvh": 18,
+          "after": 0,
+          "disposed": 241
+        },
+        {
+          "log": 1,
+          "ms": 1327,
+          "bvh": 2,
+          "after": 0,
+          "disposed": 137
+        }
+      ]
+    },
+    "ec4b026654650f9a0a800a783732a26be7d6117102e5d7b0b017f08e2906b030": {
+      "worldId": "silk-expanse",
+      "seed": 16838,
+      "engine": "legacy",
+      "flights": [
+        {
+          "log": 1,
+          "kind": "glide",
+          "target": "ribbon-e0",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 96,
+          "glidingSamples": 26,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            70.96
+          ]
+        },
+        {
+          "log": 1,
+          "kind": "branch",
+          "target": "ribbon-e6",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 108,
+          "glidingSamples": 26,
+          "peakDistanceM": 10,
+          "speedMps": [
+            64.48,
+            70.96
+          ]
+        },
+        {
+          "log": 1,
+          "kind": "excursion",
+          "target": "ribbon-e0",
+          "ticks": 624,
+          "capture": 348,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 408,
+          "glidingSamples": 19,
+          "peakDistanceM": 30.02,
+          "speedMps": [
+            64.43,
+            67.14
+          ]
+        }
+      ],
+      "loads": [
+        {
+          "log": 1,
+          "ms": 912,
+          "bvh": 2,
+          "after": 0,
+          "disposed": 55
+        }
+      ]
+    },
+    "6a785c0a29162731ba79909f41debf28f6a39d31fab28c4772c1752af11c896c": {
+      "worldId": "luminous-subterra",
+      "seed": 16838,
+      "engine": "legacy",
+      "flights": [
+        {
+          "log": 1,
+          "kind": "glide",
+          "target": "span-e0",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 96,
+          "glidingSamples": 27,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            70.98
+          ]
+        },
+        {
+          "log": 1,
+          "kind": "via-e1",
+          "target": "span-e1",
+          "ticks": 936,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            1,
+            1,
+            0
+          ],
+          "firstSample": 660,
+          "glidingSamples": 24,
+          "peakDistanceM": 10,
+          "speedMps": [
+            64.68,
+            70.98
+          ]
+        }
+      ],
+      "loads": [
+        {
+          "log": 1,
+          "ms": 736,
+          "bvh": 2,
+          "after": 0,
+          "disposed": 60
+        }
+      ]
+    },
+    "9764962078578515b7d8a3bb13dd645c0e4b7fa129dfcc9de7e984b1b0a1d6c9": {
+      "worldId": "celestial-archipelago",
+      "seed": 16838,
+      "engine": "legacy",
+      "flights": [
+        {
+          "log": 1,
+          "kind": "glide",
+          "target": "span-e0",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 96,
+          "glidingSamples": 27,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            71
+          ]
+        },
+        {
+          "log": 1,
+          "kind": "via-e1",
+          "target": "span-e1",
+          "ticks": 936,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 720,
+          "glidingSamples": 18,
+          "peakDistanceM": 10,
+          "speedMps": [
+            65.52,
+            71
+          ]
+        },
+        {
+          "log": 1,
+          "kind": "via-e2",
+          "target": "span-e2",
+          "ticks": 936,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 708,
+          "glidingSamples": 17,
+          "peakDistanceM": 10,
+          "speedMps": [
+            65.52,
+            71
+          ]
+        },
+        {
+          "log": 1,
+          "kind": "island",
+          "target": "mesa-8",
+          "ticks": 540,
+          "capture": 432,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 480,
+          "glidingSamples": 6,
+          "peakDistanceM": 48.07,
+          "speedMps": [
+            66,
+            74.32
+          ]
+        },
+        {
+          "log": 5,
+          "kind": "return",
+          "target": "port-120",
+          "ticks": 1008,
+          "capture": 432,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 840,
+          "glidingSamples": 9,
+          "peakDistanceM": 48.16,
+          "speedMps": [
+            66,
+            74.32
+          ]
+        }
+      ],
+      "loads": [
+        {
+          "log": 1,
+          "ms": 1162,
+          "bvh": 2,
+          "after": 0,
+          "disposed": 789
+        },
+        {
+          "log": 5,
+          "ms": 2922,
+          "bvh": 19,
+          "after": 0,
+          "disposed": 254
+        },
+        {
+          "log": 5,
+          "ms": 758,
+          "bvh": 2,
+          "after": 0,
+          "disposed": 137
+        }
+      ]
+    },
+    "2d1a9facaa7572c7aebbd77d222b5fd48f9517bc53890900e8143a9063dab8cd": {
+      "worldId": "celestial-archipelago",
+      "seed": 642439,
+      "engine": "legacy",
+      "flights": [
+        {
+          "log": 2,
+          "kind": "glide",
+          "target": "span-e0",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 96,
+          "glidingSamples": 27,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            71
+          ]
+        },
+        {
+          "log": 4,
+          "kind": "glide",
+          "target": "span-e0",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 96,
+          "glidingSamples": 27,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            71
+          ]
+        },
+        {
+          "log": 4,
+          "kind": "via-e1",
+          "target": "span-e1",
+          "ticks": 936,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 744,
+          "glidingSamples": 17,
+          "peakDistanceM": 10,
+          "speedMps": [
+            64.57,
+            71
+          ]
+        },
+        {
+          "log": 4,
+          "kind": "via-e2",
+          "target": "span-e2",
+          "ticks": 936,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 720,
+          "glidingSamples": 19,
+          "peakDistanceM": 10,
+          "speedMps": [
+            64.57,
+            71
+          ]
+        }
+      ],
+      "loads": [
+        {
+          "log": 2,
+          "ms": 3771,
+          "bvh": 20,
+          "after": 0,
+          "disposed": 267
+        },
+        {
+          "log": 2,
+          "ms": 826,
+          "bvh": 2,
+          "after": 0,
+          "disposed": 94
+        },
+        {
+          "log": 4,
+          "ms": 802,
+          "bvh": 2,
+          "after": 0,
+          "disposed": 65
+        }
+      ]
+    },
+    "ad901667348caaebe12973ff906cb33d01a697672306ef91969b0678ba724e72": {
+      "worldId": "luminous-subterra",
+      "seed": 32676,
+      "engine": "legacy",
+      "flights": [
+        {
+          "log": 2,
+          "kind": "glide",
+          "target": "span-e0",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            1,
+            0,
+            0
+          ],
+          "firstSample": 96,
+          "glidingSamples": 27,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            70.98
+          ]
+        }
+      ],
+      "loads": [
+        {
+          "log": 2,
+          "ms": 2253,
+          "bvh": 2,
+          "after": 0,
+          "disposed": 219
+        }
+      ]
+    },
+    "b977e9996a32c78107209dae3ec190cb62a342be0c8b75f18bdd2f8ba7a6eedf": {
+      "worldId": "silk-expanse",
+      "seed": 721629,
+      "engine": "legacy",
+      "flights": [
+        {
+          "log": 2,
+          "kind": "glide",
+          "target": "ribbon-e0",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 108,
+          "glidingSamples": 22,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            67.6
+          ]
+        },
+        {
+          "log": 2,
+          "kind": "branch",
+          "target": "ribbon-e6",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": false,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": null,
+          "glidingSamples": 0,
+          "peakDistanceM": 14.45,
+          "speedMps": [
+            66,
+            67.74
+          ]
+        },
+        {
+          "log": 3,
+          "kind": "glide",
+          "target": "ribbon-e0",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 108,
+          "glidingSamples": 22,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            67.6
+          ]
+        },
+        {
+          "log": 3,
+          "kind": "branch",
+          "target": "ribbon-e6",
+          "ticks": 408,
+          "capture": 240,
+          "covered": true,
+          "player": false,
+          "shield": 1,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 252,
+          "glidingSamples": 14,
+          "peakDistanceM": 10,
+          "speedMps": [
+            40.15,
+            66.34
+          ]
+        }
+      ],
+      "loads": [
+        {
+          "log": 2,
+          "ms": 1415,
+          "bvh": 2,
+          "after": 0,
+          "disposed": 990
+        },
+        {
+          "log": 3,
+          "ms": 3674,
+          "bvh": 21,
+          "after": 0,
+          "disposed": 281
+        },
+        {
+          "log": 3,
+          "ms": 1234,
+          "bvh": 2,
+          "after": 0,
+          "disposed": 94
+        }
+      ]
+    },
+    "5a4d09503ba3ab2488892a4b20d1aa0a9065cdb1e550a724d060c43ee7e6f19e": {
+      "worldId": "silk-expanse",
+      "seed": 206894,
+      "engine": "legacy",
+      "flights": [
+        {
+          "log": 2,
+          "kind": "glide",
+          "target": "ribbon-e0",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 96,
+          "glidingSamples": 27,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            70.96
+          ]
+        }
+      ],
+      "loads": [
+        {
+          "log": 2,
+          "ms": 1339,
+          "bvh": 2,
+          "after": 0,
+          "disposed": 94
+        }
+      ]
+    },
+    "37b9753143f1662b7221471c90ff259dd29ab4daaadc7e84367c43a2863cdc5f": {
+      "worldId": "celestial-archipelago",
+      "seed": 80190,
+      "engine": "legacy",
+      "flights": [
+        {
+          "log": 4,
+          "kind": "glide",
+          "target": "span-e0",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 96,
+          "glidingSamples": 27,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            71
+          ]
+        },
+        {
+          "log": 4,
+          "kind": "via-e1",
+          "target": "span-e1",
+          "ticks": 936,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 720,
+          "glidingSamples": 18,
+          "peakDistanceM": 10,
+          "speedMps": [
+            64.52,
+            71
+          ]
+        },
+        {
+          "log": 4,
+          "kind": "via-e2",
+          "target": "span-e2",
+          "ticks": 936,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 708,
+          "glidingSamples": 18,
+          "peakDistanceM": 10,
+          "speedMps": [
+            65.52,
+            71
+          ]
+        }
+      ],
+      "loads": [
+        {
+          "log": 4,
+          "ms": 3615,
+          "bvh": 18,
+          "after": 0,
+          "disposed": 241
+        },
+        {
+          "log": 4,
+          "ms": 769,
+          "bvh": 2,
+          "after": 0,
+          "disposed": 219
+        }
+      ]
+    },
+    "103e26ba1e3440d4feffea71079391c5401c33e4b5c50f70a931a7decf989fb9": {
+      "worldId": "silk-expanse",
+      "seed": 32676,
+      "engine": "legacy",
+      "flights": [
+        {
+          "log": 4,
+          "kind": "glide",
+          "target": "ribbon-e0",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 96,
+          "glidingSamples": 27,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            70.98
+          ]
+        },
+        {
+          "log": 4,
+          "kind": "via-e1",
+          "target": "ribbon-e1",
+          "ticks": 936,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 660,
+          "glidingSamples": 24,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            70.98
+          ]
+        }
+      ],
+      "loads": [
+        {
+          "log": 4,
+          "ms": 1252,
+          "bvh": 2,
+          "after": 0,
+          "disposed": 248
+        }
+      ]
+    },
+    "06e5cb14cfca9d8a052069882f69f8ef96167f6cd411f5c9c4721cd4a634d1ca": {
+      "worldId": "silk-expanse",
+      "seed": 278165,
+      "engine": "legacy",
+      "flights": [
+        {
+          "log": 6,
+          "kind": "glide",
+          "target": "ribbon-e0",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 96,
+          "glidingSamples": 27,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            71
+          ]
+        },
+        {
+          "log": 6,
+          "kind": "branch",
+          "target": "ribbon-e4",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": false,
+          "shield": 0,
+          "wingHits": [
+            1,
+            0,
+            0
+          ],
+          "firstSample": null,
+          "glidingSamples": 0,
+          "peakDistanceM": 10.15,
+          "speedMps": [
+            66,
+            71
+          ]
+        },
+        {
+          "log": 6,
+          "kind": "via-e1",
+          "target": "ribbon-e1",
+          "ticks": 936,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 624,
+          "glidingSamples": 24,
+          "peakDistanceM": 10,
+          "speedMps": [
+            65.67,
+            71
+          ]
+        }
+      ],
+      "loads": [
+        {
+          "log": 6,
+          "ms": 1791,
+          "bvh": 20,
+          "after": 0,
+          "disposed": 267
+        },
+        {
+          "log": 6,
+          "ms": 891,
+          "bvh": 2,
+          "after": 0,
+          "disposed": 201
+        }
+      ]
+    },
+    "50f5d3a88da8fc58014d0d2229a33490528fe4c62aa5b8ac37351c4927204e09": {
+      "worldId": "silk-expanse",
+      "seed": 507816,
+      "engine": "legacy",
+      "flights": [
+        {
+          "log": 6,
+          "kind": "glide",
+          "target": "ribbon-e0",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            1
+          ],
+          "firstSample": 96,
+          "glidingSamples": 27,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            71
+          ]
+        },
+        {
+          "log": 6,
+          "kind": "via-e1",
+          "target": "ribbon-e1",
+          "ticks": 936,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            1
+          ],
+          "firstSample": 720,
+          "glidingSamples": 16,
+          "peakDistanceM": 10,
+          "speedMps": [
+            64.52,
+            71
+          ]
+        },
+        {
+          "log": 6,
+          "kind": "via-e2",
+          "target": "ribbon-e2",
+          "ticks": 936,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            1
+          ],
+          "firstSample": 708,
+          "glidingSamples": 18,
+          "peakDistanceM": 10,
+          "speedMps": [
+            64.57,
+            71
+          ]
+        }
+      ],
+      "loads": [
+        {
+          "log": 6,
+          "ms": 675,
+          "bvh": 2,
+          "after": 0,
+          "disposed": 44
+        }
+      ]
+    },
+    "4f51288646f42b3ed504d9a0042b63d2e61e4ea28bc17f91fbaece47237b9d18": {
+      "worldId": "silk-expanse",
+      "seed": 650358,
+      "engine": "legacy",
+      "flights": [
+        {
+          "log": 6,
+          "kind": "glide",
+          "target": "ribbon-e0",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 96,
+          "glidingSamples": 27,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            70.95
+          ]
+        },
+        {
+          "log": 6,
+          "kind": "branch",
+          "target": "ribbon-e2",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 120,
+          "glidingSamples": 25,
+          "peakDistanceM": 10,
+          "speedMps": [
+            65.14,
+            70.95
+          ]
+        },
+        {
+          "log": 6,
+          "kind": "via-e1",
+          "target": "ribbon-e1",
+          "ticks": 936,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 684,
+          "glidingSamples": 20,
+          "peakDistanceM": 10,
+          "speedMps": [
+            65.54,
+            70.95
+          ]
+        }
+      ],
+      "loads": [
+        {
+          "log": 6,
+          "ms": 837,
+          "bvh": 2,
+          "after": 0,
+          "disposed": 83
+        }
+      ]
+    },
+    "75b811aaacc508baa07b1edacbf508dec32ac57e8f1556c045cc4be3d8cffa7e": {
+      "worldId": "celestial-archipelago",
+      "seed": 507816,
+      "engine": "legacy",
+      "flights": [
+        {
+          "log": 6,
+          "kind": "glide",
+          "target": "span-e0",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 96,
+          "glidingSamples": 27,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            71
+          ]
+        },
+        {
+          "log": 6,
+          "kind": "via-e1",
+          "target": "span-e1",
+          "ticks": 936,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 732,
+          "glidingSamples": 16,
+          "peakDistanceM": 10,
+          "speedMps": [
+            64.52,
+            71
+          ]
+        },
+        {
+          "log": 6,
+          "kind": "via-e2",
+          "target": "span-e2",
+          "ticks": 936,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 744,
+          "glidingSamples": 17,
+          "peakDistanceM": 10,
+          "speedMps": [
+            64.57,
+            71
+          ]
+        }
+      ],
+      "loads": [
+        {
+          "log": 6,
+          "ms": 1257,
+          "bvh": 2,
+          "after": 0,
+          "disposed": 60
+        }
+      ]
+    },
+    "55d53b3662748c8d001d238b665e45cc8b2d2839ec9f2dfc441ced699a69a736": {
+      "worldId": "celestial-archipelago",
+      "seed": 72271,
+      "engine": "legacy",
+      "flights": [
+        {
+          "log": 6,
+          "kind": "glide",
+          "target": "span-e0",
+          "ticks": 408,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 96,
+          "glidingSamples": 27,
+          "peakDistanceM": 10,
+          "speedMps": [
+            66,
+            71
+          ]
+        },
+        {
+          "log": 6,
+          "kind": "via-e1",
+          "target": "span-e1",
+          "ticks": 936,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 708,
+          "glidingSamples": 17,
+          "peakDistanceM": 10,
+          "speedMps": [
+            64.52,
+            71
+          ]
+        },
+        {
+          "log": 6,
+          "kind": "via-e2",
+          "target": "span-e2",
+          "ticks": 936,
+          "capture": 60,
+          "covered": true,
+          "player": true,
+          "shield": 0,
+          "wingHits": [
+            0,
+            0,
+            0
+          ],
+          "firstSample": 708,
+          "glidingSamples": 16,
+          "peakDistanceM": 10,
+          "speedMps": [
+            64.52,
+            71
+          ]
+        }
+      ],
+      "loads": [
+        {
+          "log": 6,
+          "ms": 986,
+          "bvh": 2,
+          "after": 0,
+          "disposed": 276
+        }
+      ]
+    }
+  },
+  "flights": 49,
+  "playerChecks": 44,
+  "wingImpacts": 7,
+  "releases": 20
+}
