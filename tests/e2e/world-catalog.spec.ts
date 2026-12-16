@@ -30,8 +30,10 @@ test('world catalog preserves favorites, visits and local import management acro
   await page.reload();
   await page.waitForFunction(() => window.__SKIMMER_SCRAPER__?.snapshot().ready);
   await page.keyboard.press('g');
-  await expect(catalog.locator('button').first()).toHaveAttribute('data-world-id','builtin:city');
+  // IndexedDB adds saved worlds after the initial built-in gallery is painted.
   await expect(catalog.locator('[aria-pressed=true]')).toHaveAttribute('data-world-id','local:'+id);
+  await expect(catalog.locator('button').first()).toHaveAttribute('data-world-id','local:'+id);
+  await expect(catalog.locator('button').nth(1)).toHaveAttribute('data-world-id','builtin:city');
   await page.screenshot({path:info.outputPath('world-library.png')});
   await catalog.locator('[data-world-id="builtin:city"]').click();
   await expect(page.locator('#world-panel')).toBeHidden();
