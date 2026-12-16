@@ -1,0 +1,113 @@
+{
+  "runtime": {
+    "origin": "http://tauri.localhost",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "app": {
+      "version": "0.14.0-rc.3",
+      "sourceCommit": "60bb8a0366fa4685911db4e665a35b777b5b5797",
+      "sourceCommitTime": "2026-12-16T16:37:23+08:00",
+      "dirty": false,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/60bb8a0366fa4685911db4e665a35b777b5b5797",
+      "toolchain": {
+        "node": "v24.23.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "wasm": true,
+    "webgpu": false,
+    "localRadio": true
+  },
+  "modes": {
+    "mesh": {
+      "manifestSha256": "d8f856ceb458d6477a8a0aa9e33c248ca9c5829c2fd51233f39f01424b02320d",
+      "spawn": {
+        "x": 0,
+        "y": 152,
+        "z": 480
+      },
+      "collisionTriangles": 38084,
+      "engine": "jielliuq/0.6.0-alpha.1",
+      "skyline": {
+        "state": "off",
+        "count": 0,
+        "decodeMs": 0,
+        "offset": null
+      },
+      "draws": {
+        "calls": 0,
+        "maxInstances": 0,
+        "queries": 0,
+        "samplesPassed": false
+      },
+      "seconds": 0.5000000000000007,
+      "companions": 3,
+      "shieldImpacts": 0,
+      "title": {
+        "buffer": [
+          573,
+          401
+        ],
+        "viewport": [
+          1028,
+          720
+        ],
+        "lost": false,
+        "hidden": false,
+        "phase": "title",
+        "buttonWidth": 216
+      },
+      "clickMs": 2389,
+      "loadMs": 5819
+    },
+    "hybrid": {
+      "manifestSha256": "d8f856ceb458d6477a8a0aa9e33c248ca9c5829c2fd51233f39f01424b02320d",
+      "spawn": {
+        "x": 0,
+        "y": 152,
+        "z": 480
+      },
+      "collisionTriangles": 38084,
+      "engine": "jielliuq/0.6.0-alpha.1",
+      "skyline": {
+        "state": "visible",
+        "count": 3086,
+        "decodeMs": 28.699999999953434,
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "draws": {
+        "calls": 8,
+        "maxInstances": 3086,
+        "queries": 1,
+        "samplesPassed": true
+      },
+      "seconds": 0.7083333333333333,
+      "companions": 3,
+      "shieldImpacts": 0,
+      "title": {
+        "buffer": [
+          573,
+          401
+        ],
+        "viewport": [
+          1028,
+          720
+        ],
+        "lost": false,
+        "hidden": false,
+        "phase": "title",
+        "buttonWidth": 216
+      },
+      "clickMs": 6511,
+      "loadMs": 5419
+    }
+  },
+  "external": [],
+  "errors": [],
+  "qualification": "installed WebView2 automated runtime"
+}
