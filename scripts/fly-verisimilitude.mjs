@@ -57,7 +57,7 @@ try {
         const t=s.runTime,now=performance.now()-begin;
         if(now>90000)return reject(Error('flight stalled'));
         if(s.mode==='title'&&!frames.length)return requestAnimationFrame(frame);
-        let pitch=0,glide=false,boost=false;
+        let pitch=0,yaw=0,glide=false,boost=false;
         const {y,z}=s.position;
         if(world==='luminous-subterra'){
           if(stage===0&&y>416)stage=1;
@@ -73,16 +73,20 @@ try {
             // Launch off the descending bed before the next rise, then
             // pass under the span and level out in the gorge.
             if(t>3.18&&t<3.48)glide=true;
-            if(t>3.24)pitch=axis(((t<4.65 ? .24 : 0)-s.attitude.pitch)*4);
+            if(t>3.24){
+              pitch=axis(((t<4.65 ? .18 : 0)-s.attitude.pitch)*4);
+              yaw=axis((.22+s.attitude.yaw)*7);
+            }
           }
         }
         pad.axes[1]=pitch;
+        pad.axes[2]=yaw;
         for(const [i,v] of [[4,glide],[7,boost]]){pad.buttons[i].pressed=v;pad.buttons[i].value=Number(v);}
         const finished=s.mode!=='running'||s.shieldImpacts||t>=(world==='luminous-subterra'?20:6.4);
         if(t-last>.048||finished){
           last=t;
           frames.push({ms:Math.round(now),t,p:s.position,angle:s.attitude.pitch,phase:s.glide.phase,world:s.theme,
-            stage,input:[pitch,glide,boost],distance:s.surfaceDistance,shield:s.shieldImpacts,mode:s.mode});
+            stage,input:{pitch,yaw,glide,boost},distance:s.surfaceDistance,shield:s.shieldImpacts,mode:s.mode});
         }
         if(finished)return done(frames);
         requestAnimationFrame(frame);
