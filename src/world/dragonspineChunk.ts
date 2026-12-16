@@ -65,7 +65,7 @@ function canyonSpan(seed: number, ox: number, oz: number, module: KineticModule)
   const place: Placement = ([u, v, w], t) => [x + w, v + left + (right - left) * smooth(t), z - u];
   const clippedMesh = (visible: boolean) => {
     const buffer = new MeshBuffer(visible);
-    appendSweep(buffer, module, place);
+    appendSweep(buffer, module, place, true);
     const triangles: Vertex[][] = [];
     for (let i = 0; i < buffer.indices.length; i += 3) {
       let polygon = buffer.indices.slice(i, i + 3).map(index => {

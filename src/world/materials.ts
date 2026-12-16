@@ -23,35 +23,42 @@ const createGroundTexture = (): THREE.CanvasTexture => {
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas 2D is unavailable.');
 
-  ctx.fillStyle = '#413f53';
-  ctx.fillRect(0, 0, 512, 512);
-  ctx.strokeStyle = 'rgba(104, 221, 205, 0.13)';
-  ctx.lineWidth = 1;
-  for (let i = 0; i <= 512; i += 32) {
-    ctx.beginPath();
-    ctx.moveTo(i, 0);
-    ctx.lineTo(i, 512);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(0, i);
-    ctx.lineTo(512, i);
-    ctx.stroke();
+  // One repeat per street cell. The roads meet on both axes at the
+  // corner of each tile. The tram reservation carries the raised piers.
+  const slab=(x:number,y:number,w:number,h:number,c:string)=>{
+    ctx.fillStyle=c;
+    ctx.fillRect(x,y,w,h);
+  };
+  slab(0,0,512,512,'#827879');
+  for(let i=0;i<=512;i+=32){
+    slab(i,0,1,512,'#71696c');
+    slab(0,i,512,1,'#71696c');
   }
-
-  ctx.strokeStyle = 'rgba(255, 181, 143, 0.2)';
-  ctx.lineWidth = 3;
-  for (let i = 64; i < 512; i += 128) {
-    ctx.beginPath();
-    ctx.arc(256, 256, i, 0, Math.PI * 2);
-    ctx.stroke();
+  for(const x of [65,276])for(const y of [65,276]){
+    slab(x,y,171,171,'#736f71');
+    slab(x+4,y+4,163,163,'#908380');
+    slab(x+11,y+11,149,149,'#716e73');
   }
-
-  ctx.fillStyle = 'rgba(255, 93, 143, 0.08)';
-  for (let i = 0; i < 90; i += 1) {
-    const x = (i * 83) % 512;
-    const y = (i * 137) % 512;
-    ctx.fillRect(x, y, 18, 2);
+  ctx.save();
+  for(let i=0;i<4;i++){
+    ctx.translate(512,0);
+    ctx.rotate(Math.PI/2);
+    slab(0,0,512,55,'#aca195');
+    slab(0,0,512,48,'#565862');
+    slab(0,0,512,34,'#373943');
+    slab(55,31,402,1.5,'#dec8a5');
+    slab(58,0,396,1.4,'#ba9c6b');
+    for(let x=60;x<450;x+=35)slab(x,15,15,1.2,'#bcb9ab');
+    for(let y=3;y<30;y+=5)slab(48,y,9,2.5,'#bbb7b1');
+    slab(67,37,378,1.5,'#2c3841');
+    slab(67,44,378,1.5,'#2c3841');
+    for(const x of [128,384])slab(x-13,34,26,14,'#98795e');
   }
+  ctx.restore();
+  slab(0,0,34,34,'#383c44');
+  slab(478,0,34,34,'#383c44');
+  slab(0,478,34,34,'#383c44');
+  slab(478,478,34,34,'#383c44');
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
@@ -214,7 +221,8 @@ export const createWorldMaterials = (paletteHue = 0, architecturalFacades = fals
       side: THREE.DoubleSide,
     }),
     ground: new THREE.MeshStandardMaterial({
-      color: 0xc1c5d1,
+      side: THREE.DoubleSide,
+      color: 0xc8c2bc,
       map: groundMap,
       roughness: 0.82,
       metalness: 0.17,

@@ -9,6 +9,7 @@ import {
 
 export interface AnalyzedWorldScene {
   foundation?: import('three').BufferGeometry;
+  basin?: import('three').BufferGeometry;
   root: THREE.Group;
   surfaces: THREE.BufferGeometry | null;
   obstacles: THREE.BufferGeometry | null;

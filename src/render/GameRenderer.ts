@@ -1,3 +1,4 @@
+import { topology } from '../world/spatialTopology';
 import { Propulsion } from './propulsion';
 import * as THREE from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
@@ -23,7 +24,6 @@ import { createSpeedRibbons, type SpeedRibbons } from './speedRibbons';
 import { CompanionRenderer } from './companions';
 import type { AgentState } from '../companions/AgentController';
 import { journeyProfile } from '../world/journeyWorlds';
-import { SkyRelief } from './skyRelief';
 import { JourneyGate } from './journeyGate';
 import { CITY_SHADOW_LAYER, supportsSkyInversion } from '../world/worldConfig';
 import { GpuFrameTimer } from './gpuFrameTimer';
@@ -86,6 +86,13 @@ export class GameRenderer {
   private readonly cameraRig: FlightCameraRig;
   private readonly atmosphere: SkyAtmosphere;
   private readonly hemisphere = new THREE.HemisphereLight(0xffd5bd, 0x5c5365, 1.65);
+  private sampleSpace?:ReturnType<typeof topology>;
+  private readonly eyeDelta=new THREE.Vector3();
+  private readonly eyeSample=new THREE.Vector3();
+  private readonly cavernSky=new THREE.Color(0x95c6ed);
+  private readonly daySky=new THREE.Color(0xffebcd);
+  private readonly cavernSun=new THREE.Color(0x98c8ff);
+  private readonly daySun=new THREE.Color(0xffddad);
   private readonly sun = new THREE.DirectionalLight(0xffd3ac, 3.4);
   private readonly mirrorSky = new MirrorSky();
   private readonly petals: PetalField;
@@ -105,7 +112,7 @@ export class GameRenderer {
     new THREE.MeshBasicMaterial({ color: 0x53e5cf, wireframe: true, transparent: true, opacity: 0, depthWrite: false }));
   private externalAircraft: THREE.Object3D | null = null;
   private world: RenderableWorld | null;
-  private readonly relief = new SkyRelief();
+  private baseDensity=0;
   private readonly journeyGate = new JourneyGate();
   private inversion = 0;
   private readonly resizeObserver: ResizeObserver;
@@ -157,7 +164,7 @@ export class GameRenderer {
     this.scene.fog = new THREE.FogExp2(0x6f4152, world.settings.config.fogDensity);
     this.scene.background = new THREE.Color(0x241723);
     this.scene.add(world.root);
-    this.scene.add(this.journeyGate.group,this.relief.mesh);
+    this.scene.add(this.journeyGate.group);
     this.journeyGate.configure(world,!world.kind);
     this.scene.add(this.relayLine); this.relayLine.visible=false; this.relayLine.frustumCulled=false;
     const spawn = world.getSpawn();
@@ -306,6 +313,13 @@ export class GameRenderer {
     else this.skyline.release();
   }
   private applyRealmAtmosphere(world: RenderableWorld): void {
+    const district=(world as RenderableWorld & {district?:DistrictAssets}).district;
+    const id=district?.entry.key??world.settings.theme??'city';
+    this.sampleSpace=world.kind && !district ? undefined : topology(id,world.settings.seed);
+    this.sun.intensity=3.4;
+    this.hemisphere.intensity=1.65;
+    this.camera.far=3200;
+    this.camera.updateProjectionMatrix();
     const dragon = world.settings.theme === 'dragonspine';
     const forge = world.settings.theme === 'worldforge';
     const abyss = (world as RenderableWorld & {district?: DistrictAssets}).district?.entry.key === 'verdant-abyss';
@@ -320,12 +334,10 @@ export class GameRenderer {
     this.bloomPass.strength = abyss ? .085 : .19;
     const theme=world.settings.theme;
     this.atmosphere.setSilk(theme==='silk-expanse',0);
-    this.relief.set(abyss?'abyss':dragon?'estuary':forge?'forge':theme==='celestial-archipelago'?'islands':
-      theme==='kinetic-city' || world.kind ? 'arcology' : theme ? undefined : 'sakura', world.settings.seed);
     const palettes = {
       'celestial-archipelago': [0x183678, 0x66bcdd, 0xffe1b2, 0x9dccdf, .00095, 0xffeed0, 0xbfefff, 0x826e96],
       'silk-expanse': [0x130f3e, 0x544483, 0xffaf90, 0x65528c, .00105, 0xffddc9, 0xb0dfff, 0x905386],
-      'luminous-subterra': [0x050b22, 0x122641, 0x193853, 0x123154, .0019, 0x97b2fa, 0x96f4ff, 0x855f96],
+      'luminous-subterra': [0x234763, 0x98c5c4, 0xf2d7ac, 0x394761, .0011, 0x97b2fa, 0x96f4ff, 0x855f96],
     } as const;
     if (theme && Object.hasOwn(palettes,theme)) {
       const [top,mid,horizon,fog,density,sun,sky,bounce] = palettes[theme as keyof typeof palettes];
@@ -355,6 +367,11 @@ export class GameRenderer {
       this.atmosphere.setMirrorGround(null);
       this.scene.fog = new THREE.FogExp2(0xc0bd9f, .00075);
     }
+    if(id==='vertical-core'){
+      this.scene.fog=new THREE.FogExp2(0x9b8490,.00072);
+      this.hemisphere.groundColor.setHex(0xc7b8a9);
+    }
+    if(this.scene.fog instanceof THREE.FogExp2)this.baseDensity=this.scene.fog.density;
   }
   public crossing(state:FlightState,journey:import('../game/skyJourney').SkyJourney,now:number){
     this.journeyGate.update(state,journey.phase,journey.progress,now,this.visualScale);
@@ -399,6 +416,7 @@ export class GameRenderer {
     this.aircraftModelMount.visible = true;
     this.atmosphere.update(now);
     const spawn = this.world.getSpawn();
+    this.lightSpace(spawn.position);
     this.cameraRig.updateAttract(now, spawn.position, this.narrowEntrance);
     const bob = Math.sin(now * 0.0012) * 0.35;
     this.setAircraftTransform(
@@ -416,6 +434,57 @@ export class GameRenderer {
     this.draw(now);
   }
 
+  private lightSpace(p:Vec3){
+    if(!this.sampleSpace||!this.world)return;
+    const origin=this.world.getRenderOrigin?.();
+    const {exposure}=this.sampleSpace({x:p.x+(origin?.x??0),y:p.y,z:p.z+(origin?.z??0)});
+    const cave=this.world.settings.theme==='luminous-subterra';
+    this.sun.intensity=cave?1.15+2.35*exposure:2.95+.45*exposure;
+    this.hemisphere.intensity=cave?1.38+.42*exposure:1.55+.13*exposure;
+    if(cave){
+      this.hemisphere.color.lerpColors(this.cavernSky,this.daySky,exposure);
+      this.sun.color.lerpColors(this.cavernSun,this.daySun,exposure);
+      if(this.scene.fog instanceof THREE.FogExp2){
+        this.scene.fog.color.setHex(0x34425b).lerp(this.daySky,.72*exposure);
+        this.scene.fog.density=.0011-.00044*exposure;
+      }
+    }
+    // The optically dense layer follows the local relief, allowing
+    // high approaches to read the valleys and distant deck structure.
+    if(this.scene.fog instanceof THREE.FogExp2 && !cave && this.world.settings.theme!=='dragonspine'){
+      const climb=THREE.MathUtils.smoothstep(p.y,220,1400);
+      this.scene.fog.density=this.baseDensity*(1-.58*climb);
+    }
+    const far=Math.max(5200,Math.ceil(Math.abs(p.y)/500)*2500);
+    if(this.camera.far!==far){this.camera.far=far;this.camera.updateProjectionMatrix();}
+  }
+
+  // Retract only the view, along the aircraft-to-eye segment. Conservative
+  // distance steps also catch a thin soffit between two clear endpoints.
+  private clearChaseView(p:Vec3){
+    const world=this.world;
+    if(!world?.queryNearest||this.cameraRig.getMode()!=='chase')return;
+    const origin=world.getRenderOrigin?.();
+    const ray=this.eyeDelta.copy(this.camera.position).sub(p);
+    const length=ray.length();
+    if(length<.1)return;
+    ray.divideScalar(length);
+    let along=0;
+    for(let i=0;i<14;i++){
+      this.eyeSample.copy(p).addScaledVector(ray,along);
+      if(origin)this.eyeSample.add(origin);
+      const hit=world.queryNearest(this.eyeSample,length-along+.75);
+      if(!hit)return;
+      if(hit.distance<.78||i===13){
+        this.camera.position.copy(p).addScaledVector(ray,Math.max(0,along-.2));
+        if(along<4)this.aircraftModelMount.visible=false;
+        return;
+      }
+      along+=hit.distance-.72;
+      if(along>=length)return;
+    }
+  }
+
   public renderFlight(state: FlightState, dt: number, now: number, proximity = 0, gliding = false, flow?: import('./cameraRig').SurfaceFlowView): void {
     if (this.world?.settings.theme === 'dragonspine' && this.scene.fog instanceof THREE.FogExp2) {
       const altitude=state.position.y;
@@ -426,7 +495,9 @@ export class GameRenderer {
     }
     this.aircraftModelMount.visible = this.cameraRig.getMode() === 'chase' && this.cameraRig.getSnapshot().blend < 0.96;
     this.atmosphere.update(now);
+    this.lightSpace(state.position);
     this.cameraRig.update(dt, state, proximity, this.visualScale, flow);
+    this.clearChaseView(state.position);
     if(this.inversion)this.camera.rotateZ(this.inversion);
     this.setAircraftTransform(state.position, state.attitude, state.boosting);
     this.petals.update(dt, state.position);
@@ -499,7 +570,6 @@ export class GameRenderer {
     this.propulsion.dispose();
     this.speedRibbons.dispose();
     this.world?.dispose();
-    this.relief.dispose();
     this.journeyGate.dispose();
     this.renderer.dispose();
   }
@@ -515,7 +585,7 @@ export class GameRenderer {
 
   private draw(now: number): void {
     if (this.skyline.status === 'visible') this.skyline.follow(this.camera.position);
-    this.atmosphere.follow(this.camera);
+    this.atmosphere.follow(this.camera,this.scene.fog?.color);
     this.mirrorSky.follow(this.camera);
     const frameMs = now - this.lastFrameTime;
     const instantFps = 1000 / Math.max(1, frameMs);
@@ -523,7 +593,6 @@ export class GameRenderer {
     this.smoothedFps = this.smoothedFps * 0.94 + instantFps * 0.06;
     this.renderer.info.reset();
     const measuring = this.gpuTimer.begin(now);
-    this.relief.mesh.position.set(this.camera.position.x,0,this.camera.position.z);
     this.composer.render();
     if (measuring) this.gpuTimer.end();
     this.world?.observeRender?.(frameMs, this.gpuTimer.milliseconds, this.camera.getWorldDirection(this.viewDirection));

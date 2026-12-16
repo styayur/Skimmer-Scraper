@@ -116,6 +116,26 @@ export class KineticChunkGenerator {
         if (t === 0.5) hint('surface', feature + '.deck', place(stationPoint(row, 0, 0), row.t));
       }
     }
+    // Splayed bearings carry the two continuous approaches. Stay below
+    // the straight approach section, clear of the helix and its return.
+    for(const [socket,direction] of [[north,1],[south,-1]] as const){
+      const x=socket[0],z=socket[2]+direction*4;
+      const top=socket[1]-1.45;
+      const profile=(y:number,u:number,w:number,d:number):Point[]=>[
+        [x+u-w,y,z-d],[x+u+w,y,z-d],[x+u+w,y,z+d],[x+u-w,y,z+d],
+      ];
+      const offset=direction*11;
+      const rings=[profile(-.4,offset,3,3),profile(5,offset,2.3,2.2),
+        profile(top-12,offset,1.5,1.6),profile(top-3,offset*.5,8,2.1),profile(top,offset*.5,9,2.3)];
+      for(const target of [skyline,collision]){
+        quad(target,rings[0],facade.rock);
+        for(let k=1;k<rings.length;k++)for(let i=0;i<4;i++){
+          const j=(i+1)%4,a=rings[k-1],b=rings[k];
+          quad(target,[a[i],b[i],b[j],a[j]],k===4?facade.wood:facade.bridge);
+        }
+        quad(target,[...rings.at(-1)!].reverse(),facade.wood);
+      }
+    }
     const district = hashNumbers(seed, 0x44, Math.floor(cx / 4), Math.floor(cz / 4));
     const parcel = hashNumbers(seed, cx, cz, revision, district);
     let buildings = 0;

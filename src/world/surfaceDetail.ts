@@ -27,8 +27,11 @@ const patterns: Record<Surface,string> = {
     float amber = smoothstep(.65,1.45,diffuseColor.r) * (1.-smoothstep(.2,.6,diffuseColor.b));
     totalEmissiveRadiance += vec3(1.,.38,.07)*amber + vec3(.012,.018,.042)*smoothstep(80.,320.,p.y);
     diffuseColor.rgb *= .94 + .06*sin(fault*3.);
-    totalEmissiveRadiance += diffuseColor.rgb*(.18 + 1.2*bright)
-        + vec3(.035,.115,.16)*ore*closeDetail;`,
+    float cavern = 1.-smoothstep(252.,328.,p.y);
+    totalEmissiveRadiance += cavern*(diffuseColor.rgb*(.11 + .68*bright)
+        + vec3(.021,.073,.092)*ore*closeDetail);
+    float bedding=sin(.47*p.y+1.2*sin(.05711987*p.z)+.4*sin(.11423973*p.x));
+    diffuseColor.rgb *= 1.+(1.-cavern)*.13*bedding*closeDetail;`,
   'celestial-archipelago': `
     float marble = sin(p.x*.856798 + 3.*sin(p.z*.1428 + p.y*.13));
     float block = abs(fract(p.z/5.5)-.5);

@@ -1,3 +1,4 @@
+import { TouchFlight } from './ui/TouchFlight';
 import { isStreamTheme } from 'v2w-stream';
 import { enterFork, skyFork, routedWorld, type Destination } from './game/skyRoutes';
 import { t } from './i18n';
@@ -23,7 +24,7 @@ import { radioText } from './ai/radioDialogue';
 import '@fontsource-variable/syne';
 import '@fontsource-variable/ibm-plex-sans';
 import './styles.css';
-import './immersion.css';
+import './verisimilitude.css';
 import { version } from '../package.json';
 import { normalizeRules, saveRules, type RuleConfig } from './game/ruleConfig';
 import { RunSettingsPanel } from './ui/RunSettings';
@@ -377,6 +378,7 @@ const audio = new FlightAudio();
 const aircraftLibrary = new AircraftLibrary();
 const worldImporter = new WorldImporter(new URLSearchParams(location.search).get('motion') === 'legacy');
 const worldResources = createWorldLibrary();
+const touch = new TouchFlight();
 const keyboard = new KeyboardInputSource();
 keyboard.setEnabled(false);
 const scripted = new ScriptedInputSource(demoInput);
@@ -804,7 +806,10 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
 
   const keys = replay ?? inputSource.sample(flightState.elapsed);
   const keyboardActive = keys.boost || Math.abs(keys.pitch) + Math.abs(keys.roll) + Math.abs(keys.yaw) > 0;
-  const input = debugInputEnabled ? keys : keyboardActive ? shapeInput(keys, controls) : gamepad.sample(controls);
+  const pad=touch.sample();
+  const touching=pad.boost||pad.pitch||pad.roll||pad.yaw;
+  const input = debugInputEnabled || replay ? keys : keyboardActive ? shapeInput(keys,controls)
+    : touching ? shapeInput(pad,controls,true) : gamepad.sample(controls);
   const engine = flightEngine();
   if (document.documentElement.dataset.motionEngine !== engine) document.documentElement.dataset.motionEngine = engine;
   const context = { world: activeWorld, worldUp: activeWorld.root.up, bodyRadius: COLLISION_RADIUS, input, settings: controls, flow: activeWorld instanceof WorldStreamer };
@@ -929,6 +934,7 @@ const finishRun = (): void => {
   voiceRadio.reset();
   symbiosis.suspend();
   keyboard.setEnabled(false);
+  touch.reset();
   stepRunner.reset();
   audio.fail();
   const score = submitBest(runRules.elapsed, runScoreContext());
@@ -994,6 +1000,7 @@ const startRun = async (): Promise<void> => {
   releaseFlightPointer();
   symbiosis.suspend();
   keyboard.setEnabled(false);
+  touch.reset();
   stepRunner.reset();
   audio.stop();
   ui.showLoading(activeWorld instanceof ImportedWorldAdapter ? t('main.preparingLocalWorld') : t('main.preparingSpawnChunks'));
@@ -1041,6 +1048,7 @@ const debugPause = (): boolean => {
   pendingRadio = null;
   symbiosis.suspend();
   keyboard.setEnabled(false);
+  touch.reset();
   stepRunner.reset();
   audio.pause();
   return true;
@@ -1066,6 +1074,7 @@ const returnToTitle = async (): Promise<void> => {
   voiceRadio.reset();
   symbiosis.suspend();
   keyboard.setEnabled(false);
+  touch.reset();
   stepRunner.reset();
   audio.stop();
 
@@ -1366,6 +1375,7 @@ const activateWorld = (world: ImportedWorldAdapter | WorldStreamer, history: Chu
   releaseFlightPointer();
   voiceRadio.reset();
   keyboard.setEnabled(false);
+  touch.reset();
   stepRunner.reset();
   audio.stop();
   symbiosis.invalidate();
@@ -1408,7 +1418,6 @@ let districtLoad: AbortController | undefined;
 let districtEpoch = 0;
 function showDistrict(entry?: District) {
   districtOptions.hidden = !entry;
-  document.getElementById('title-world-name')!.textContent = entry ? t(entry.name) : t('ui.worldLibrary');
   document.getElementById('title-screen')!.dataset.district = entry?.key ?? '';
   if (entry) {
     try { skylineToggle.checked = hybridEnabled(entry, params, localStorage); }
@@ -1497,7 +1506,7 @@ const inputDeviceLabel = document.querySelector('#input-device')!;
 let displayedDevice = '';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const frame = (now: number): void => {
-  if (mode !== 'running') symbiosis.suspend();
+  if (mode !== 'running') {touch.reset();symbiosis.suspend();}
   else if (!debugAdvancing && !bufferEvents.active && !journey.active) {
     if (!pendingRadio) void symbiosis.request();
     else if (symbiosis.canSendDialogue()) {
