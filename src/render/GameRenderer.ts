@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { isStreamTheme } from 'v2w-stream';
 import { SkyRelief } from './skyRelief';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
@@ -347,9 +348,9 @@ export class GameRenderer {
     }
     const theme = world.settings.theme;
     const palettes = {
-      'celestial-archipelago': [0x183678, 0x66bcdd, 0xffe1b2, 0xaad8de, .00265, 0xffeed0, 0xbfefff, 0x826e96],
-      'silk-expanse': [0x130f3e, 0x544483, 0xffaf90, 0x69578c, .00265, 0xffddc9, 0xb0dfff, 0x905386],
-      'luminous-subterra': [0x050b22, 0x122641, 0x193853, 0x10233e, .0047, 0x97b2fa, 0x86ebff, 0x80598e],
+      'celestial-archipelago': [0x183678, 0x66bcdd, 0xffe1b2, 0x9dccdf, .00227, 0xffeed0, 0xbfefff, 0x826e96],
+      'silk-expanse': [0x130f3e, 0x544483, 0xffaf90, 0x65528c, .00236, 0xffddc9, 0xb0dfff, 0x905386],
+      'luminous-subterra': [0x050b22, 0x122641, 0x193853, 0x123154, .0041, 0x97b2fa, 0x96f4ff, 0x855f96],
     } as const;
     if (theme && Object.hasOwn(palettes,theme)) {
       const [top,mid,horizon,fog,density,sun,sky,bounce] = palettes[theme as keyof typeof palettes];
@@ -456,9 +457,16 @@ export class GameRenderer {
       this.scene.fog.color.lerpColors(this.canyonMist,this.cloudMist,low).lerp(this.upperMist,high);
       this.scene.fog.density=.00088-.00038*high+.00018*(1-low);
     }
-    this.aircraftModelMount.visible = this.cameraRig.getMode() === 'chase' && this.cameraRig.getSnapshot().blend < 0.96;
     this.atmosphere.update(now);
-    this.cameraRig.update(dt, state, proximity, this.visualScale, flow);
+    const world = this.world;
+    const origin = isStreamTheme(world?.settings.theme) ? world?.getRenderOrigin?.() : undefined;
+    const clearance = origin && world?.queryNearest ? (p:Vec3, reach:number) =>
+      world.queryNearest!({x:p.x+origin.x,y:p.y+origin.y,z:p.z+origin.z},reach)?.distance ?? reach : undefined;
+    this.cameraRig.update(dt, state, proximity, this.visualScale, flow, clearance);
+    const pilot = this.camera.position;
+    const p = state.position;
+    this.aircraftModelMount.visible = this.cameraRig.getSnapshot().blend < .96 &&
+      Math.hypot(pilot.x-p.x,pilot.y-p.y,pilot.z-p.z)>6;
     if(this.inversion)this.camera.rotateZ(this.inversion);
     this.setAircraftTransform(state.position, state.attitude, state.boosting);
     this.petals.update(dt, state.position);

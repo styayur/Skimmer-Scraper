@@ -48,7 +48,7 @@ export const chapters = {
   ],
   'guide-world': [
     "World generation, seeds and memory",
-    "Press G, pick a theme and select Generate and reload. Use Space or LB to skim a surface and press again to leave it. Drop from a bridge to a lower island in Celestial Archipelago, cross from blue to coral ribbons in Silk Expanse or follow paired light seams into a Luminous Subterra arch. Explore in any horizontal direction. All three keep their terrain on return visits with the same seed.",
+    "Press G, pick a theme and select Generate and reload. Press Space or LB near a surface. A short tone starts the search. Press again to leave. Jump the gold bridge tips or drop to the steps in Celestial Archipelago. Cross blue ribbons on coral ones and look for pale twists in Silk Expanse. In Luminous Subterra, cyan frames mark side windows and amber wells open upward. If you climb out of sight of the terrain, pitch down or use panorama.",
     "Press G to choose a world theme and enter a number or text seed, or generate a random seed. Copy seed saves the input to your clipboard. Select Generate and reload to apply it. WorldForge builds rock passages from the seed. The hangar includes the KITE-W wingsuit and KITE-S micro aircraft. Legacy links restore their seed, world mode and generator.",
     "Choose Stable world to repeat a route. In an Ephemeral world, parts of the city change after a chunk unloads completely. The page remembers the last 256 unloaded chunks. Reloading starts a fresh session.",
   ],

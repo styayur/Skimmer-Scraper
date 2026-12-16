@@ -59,6 +59,7 @@ export class FlightCameraRig {
   private anchor: Vec3 | null = null;
   private previewAngle = 0;
   private flowBlend = 0;
+  private boomFraction = 1;
 
   public constructor(public readonly camera: THREE.PerspectiveCamera) {}
   public setAnchor(anchor: Vec3 | null): void { this.anchor = anchor; this.initialized = false; }
@@ -85,6 +86,7 @@ export class FlightCameraRig {
   }
 
   public snapTo(state: Pick<FlightState, 'position' | 'attitude' | 'speed' | 'boosting' | 'elapsed'>): void {
+    this.boomFraction = 1;
     this.previewAngle = 0;
     this.flowBlend = 0;
     this.updateTargets(state);
@@ -103,7 +105,8 @@ export class FlightCameraRig {
     this.initialized = true;
   }
 
-  public update(dt: number, state: FlightState, proximity = 0, visualScale = 1, flow?: SurfaceFlowView): void {
+  public update(dt: number, state: FlightState, proximity = 0, visualScale = 1, flow?: SurfaceFlowView,
+    clearance?: (p: Vec3, reach: number) => number): void {
     if (!this.initialized) this.snapTo(state);
     const preview = flow && !this.comfortMode ? clamp(flow.turnRateRadps * 0.2, -0.12, 0.12) * clamp(visualScale, 0, 1) : 0;
     this.previewAngle = damp(this.previewAngle, preview, 5, Math.max(0, dt));
@@ -140,6 +143,7 @@ export class FlightCameraRig {
       }
     }
 
+    if (clearance && blend < .96) this.shortenBoom(state.position, dt, clearance);
     this.camera.lookAt(this.blendedLook);
     this.currentFov = damp(this.currentFov, this.targetFov(), 3.4, Math.max(0, dt));
     this.camera.fov = clamp(
@@ -149,6 +153,24 @@ export class FlightCameraRig {
     );
     this.currentFov = this.camera.fov;
     this.camera.updateProjectionMatrix();
+  }
+
+  /** Trace from the aircraft to the eye. Pull in immediately at rock or
+   * fabric, then ease back out without steering the aircraft. */
+  private shortenBoom(p: Vec3, dt: number, clearance: (p: Vec3, reach: number) => number): void {
+    const eye = this.camera.position;
+    const x = eye.x-p.x, y = eye.y-p.y, z = eye.z-p.z;
+    const length = Math.hypot(x,y,z);
+    if (length < .01) return;
+    let d = 0;
+    for (let i=0; i<12 && d<length; i++) {
+      const t = d/length;
+      const free = clearance({x:p.x+t*x,y:p.y+t*y,z:p.z+t*z},length-d+.6)-.6;
+      if (free < .05) break;
+      d += free;
+    }
+    this.boomFraction = Math.min(d/length, damp(this.boomFraction, 1, 5, Math.max(0,dt)));
+    eye.set(p.x+x*this.boomFraction,p.y+y*this.boomFraction,p.z+z*this.boomFraction);
   }
 
   public updateAttract(time: number, center: Vec3, narrow = false): void {
@@ -202,11 +224,12 @@ export class FlightCameraRig {
       .set(state.position.x, state.position.y, state.position.z)
       .addScaledVector(this.forward, -(chase.distance + speedRatio * chase.distanceSpeedGain))
       .addScaledVector(this.orientedUp, chase.height)
-      .addScaledVector(this.orientedRight, this.mode==='wing' ? 5.4 : 0);
+      .addScaledVector(this.orientedRight, this.mode==='wing' ? 10.5 : 0);
     this.desiredChaseLook
       .set(state.position.x, state.position.y, state.position.z)
       .addScaledVector(this.lookForward.copy(this.forward).applyAxisAngle(this.flowNormal, this.previewAngle), 15 + this.flowBlend * clamp((this.speed - 40) * .12, 0, 9))
-      .addScaledVector(this.orientedUp, 2.2);
+      .addScaledVector(this.orientedUp, this.mode==='panorama' ? -3.5 : this.mode==='wing' ? 1.4 : 1.6)
+      .addScaledVector(this.orientedRight, this.mode==='wing' ? -4 : 0);
     this.cockpitPosition
       .set(state.position.x, state.position.y, state.position.z)
       .addScaledVector(this.forward, this.anchor ? -this.anchor.z : cockpit.forwardOffset)

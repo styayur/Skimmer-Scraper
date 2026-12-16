@@ -5,20 +5,32 @@ const patterns: Record<Surface,string> = {
   'silk-expanse': `
     float fold = sin(p.x*.57119866 + sin(p.z*.11423973)*1.9 + .04*p.y);
     float weave = cos(p.x*5.7119866 + fold*2.)*(1.-smoothstep(.06,.32,fwidth(p.x)));
-    diffuseColor.rgb *= 1. + closeDetail*(fold*.078 + weave*.039);
+    // Coral wefts run across the blue warp. Short glints in the actual
+    // edging give speed and crossing direction without floating arrows.
+    float transverse = smoothstep(.1,.5,diffuseColor.r-diffuseColor.b);
+    float run = mix(p.z,p.x,transverse);
+    float seam = smoothstep(.74,1.4,max(diffuseColor.g,diffuseColor.r));
+    float stitches = smoothstep(.72,.95,cos(run*.57119866));
+    totalEmissiveRadiance += diffuseColor.rgb * seam * (.25 + .8*stitches*closeDetail);
+    diffuseColor.rgb *= 1. + closeDetail*(fold*.064 + weave*.034);
     totalEmissiveRadiance += .11*diffuseColor.rgb + .045*vec3(.6,.7,1.)*fold*fold;`,
   'luminous-subterra': `
     float fault = p.y*.7 + 2.5*sin(p.z*.11423973) + sin(p.x*.28559933);
     float ore = pow(max(0.,sin(fault)),12.);
     float bright = smoothstep(.45,1.25,max(diffuseColor.b,diffuseColor.g));
-    diffuseColor.rgb *= .91 + .09*sin(fault*3.);
+    float amber = smoothstep(.65,1.45,diffuseColor.r) * (1.-smoothstep(.2,.6,diffuseColor.b));
+    totalEmissiveRadiance += vec3(1.,.38,.07)*amber + vec3(.012,.018,.042)*smoothstep(80.,320.,p.y);
+    diffuseColor.rgb *= .94 + .06*sin(fault*3.);
     totalEmissiveRadiance += diffuseColor.rgb*(.18 + 1.2*bright)
         + vec3(.035,.115,.16)*ore*closeDetail;`,
   'celestial-archipelago': `
     float marble = sin(p.x*.856798 + 3.*sin(p.z*.1428 + p.y*.13));
     float block = abs(fract(p.z/5.5)-.5);
     float joint = 1.-smoothstep(.004,.008+fwidth(p.z)*.12,block);
-    diffuseColor.rgb *= 1.+closeDetail*(marble*.058-joint*.32);
+    float orchard = smoothstep(0.,.25,diffuseColor.g-diffuseColor.r);
+    float strata = .5 + .5*cos(p.y*.57 + marble*.38);
+    diffuseColor.rgb *= mix(vec3(.81,.85,1.08),vec3(1.12,1.04,.91),smoothstep(20.,265.,p.y));
+    diffuseColor.rgb *= 1.+closeDetail*(marble*.058-joint*.28+.09*strata*(1.-orchard));
     totalEmissiveRadiance += diffuseColor.rgb*.046;`,
   limestone: `
     vec2 tile = vec2(p.x / 3.2,p.z / 5.5);

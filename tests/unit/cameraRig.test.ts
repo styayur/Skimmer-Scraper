@@ -5,6 +5,18 @@ import { createFlightState } from '../../src/flight/flightModel';
 import { FlightCameraRig, targetFovForMode } from '../../src/render/cameraRig';
 
 describe('camera FOV configuration', () => {
+  it('keeps a panorama in front of a thin obstacle and restores distance gradually', () => {
+    const state = createFlightState({position:{x:0,y:60,z:0},yaw:0});
+    const rig = new FlightCameraRig(new PerspectiveCamera());
+    rig.setMode('panorama',true);
+    rig.update(1/60,state,0,0,undefined,p=>Math.abs(8-p.z));
+    const near = rig.getSnapshot().position.z;
+    expect(near).toBeLessThan(8);
+    expect(near).toBeGreaterThan(6);
+    rig.update(1/60,state,0,0,undefined,(_,reach)=>reach);
+    expect(rig.getSnapshot().position.z).toBeGreaterThan(near);
+    expect(rig.getSnapshot().position.z).toBeLessThan(12);
+  });
   it('keeps chase and cockpit FOV inside independent bounds', () => {
     for (const mode of ['chase', 'cockpit'] as const) {
       const settings = EXPERIENCE_CONFIG.camera[mode];
