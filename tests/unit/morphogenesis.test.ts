@@ -55,7 +55,7 @@ describe('Morphogenesis static tile contract',()=>{
     expect(VERSION).toBe('0.6.0-rc.1');
     expect(SOURCE).toBe('48d3a7c32430becba52173e4f27e15e3e5f3ee686e1736e1976b433553f27953');
     expect(sha('jielliuq-0.6.0-rc.1.tgz')).toBe('bbdaa73c77a456d3e3fba8cbce2ed4224ac1a9527ddd92692851096323391116');
-    expect(sha('v2w-stream-0.7.0-rc.2.tgz')).toBe('dacbd41e5c6d47067f8ad7aa53cdc7353d60600ae31c2702a9b07b8b13d7f293');
+    expect(sha('v2w-stream-0.7.0-rc.2.tgz')).toBe('d84cf84dbda38c47421d1cfdd733ae1e541227bf7827e1dc6bbe20487006dbe5');
   });
   it('shares a vertex stream across rendering and collision, with distinct score and URL identities',()=>{
     const scores=new Set();

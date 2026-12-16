@@ -4,7 +4,7 @@
 
 Press G, choose Celestial Archipelago, Silk Expanse or Luminous Subterra and select Generate and reload. Use Space or LB to attach or depart. Press F to select chase, cockpit, panorama or wing view. C switches between the chosen external view and cockpit. Try seed 16838 and then 80190 or 507816. Each world streams in both horizontal axes. Flying across a ridge or through a shaft can reveal a second level. Repeating a seed and coordinate reproduces the terrain.
 
-The game bundles [V2W Stream 0.7.0-rc.2](https://github.com/styayur/V2Wpro/tree/d06c8d11db20abdff0964d597c85e5ad2051cc21/stream) and [Jielliuq 0.6.0-rc.1](https://github.com/styayur/Jielliuq/tree/bd5e2acda08452c635a0095d88233fcc51474dc2). Existing authenticated districts retain their original asset and solver pins. The Lab stays development-only. This candidate is under joint flight acceptance.
+The game bundles [V2W Stream 0.7.0-rc.2](https://github.com/styayur/V2Wpro/tree/026a924bce9fa4560ad7454dbaa5f6091351c9d9/stream) and [Jielliuq 0.6.0-rc.1](https://github.com/styayur/Jielliuq/tree/bd5e2acda08452c635a0095d88233fcc51474dc2). Existing authenticated districts retain their original asset and solver pins. The Lab stays development-only. This candidate is under joint flight acceptance.
 
 [简体中文](README.zh-CN.md) · [Play online](https://styayur.github.io/Skimmer-Scraper/) · [Windows downloads](https://github.com/styayur/Skimmer-Scraper/releases/latest)
 
