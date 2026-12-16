@@ -36,7 +36,7 @@
   display:flex;align-items:center;min-height:44px;pointer-events:auto;gap:.65rem;
   text-decoration:none;font:540 .94rem var(--body);color:var(--paper);text-shadow:0 1px 5px #140f16;
 }
-.title-guide::before {content:"?";font:500 .8rem/1.21rem var(--body);width:1.21rem;text-align:center;border-radius:50%;border:1px solid #fff7}
+.title-guide::before {content:"?" / "";font:500 .8rem/1.21rem var(--body);width:1.21rem;text-align:center;border-radius:50%;border:1px solid #fff7}
 .title-guide:hover,.title-tools button:hover {color:var(--mint)}
 .title-tools {
   position:absolute; inset:auto var(--edge) max(env(safe-area-inset-bottom),4vh);

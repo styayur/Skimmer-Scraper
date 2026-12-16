@@ -175,5 +175,5 @@ The six parametric modules in `src/world/kinetic/kinetic-flight-modules.r2.json`
 
 The KITE-07, KITE-W and KITE-S airframes and propulsion shaders are original project work under AGPL-3.0-only. The parametric airframes live in `src/render/proceduralAircraft.ts`. Run `npm run aircraft:build` to export the two bundled GLBs. The gallery thumbnails are rendered from the game's own worlds and aircraft. To refresh them, run the Vite dev server on port 5188 and execute `node scripts/capture-immersion.mjs`. No external models or photographs were added.
 
-* [V2W Stream 0.7.0-rc.4](https://github.com/styayur/V2Wpro/tree/7b7ecfd781bb70c4c82dd846d4b1990c266fa30a/stream) is distributed under MIT. The original notice is included in the vendored package and dependency inventory.
+* [V2W Stream 0.7.0-rc.5](https://github.com/styayur/V2Wpro/tree/2c20e96a6cdd0297c5f495eb9811cc5a85060ebb/stream) is distributed under MIT. The original notice is included in the vendored package and dependency inventory.
 The three stream themes and surface shaders are adapted from Skimmer-Scraper commit 60bb8a0.

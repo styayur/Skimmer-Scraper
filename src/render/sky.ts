@@ -75,16 +75,13 @@ export const createSkyAtmosphere = (): SkyAtmosphere => {
         float sunCore = pow(max(dot(direction, uSunDirection), 0.0), 380.0);
         float sunGlow = pow(max(dot(direction, uSunDirection), 0.0), 18.0);
         vec3 haze = uSun * (sunGlow * 0.42 + sunCore * 2.8);
-        float cloudBand = sin(direction.x * 11.0 + direction.z * 7.0 + uTime * 0.012) *
-          sin(direction.z * 15.0 - direction.x * 4.0 - uTime * 0.008);
-        cloudBand = smoothstep(0.52, 0.86, cloudBand) * smoothstep(0.44, 0.76, height) * (1.0 - height * 0.7);
-        color += haze + vec3(cloudBand) * vec3(0.16, 0.075, 0.13);
+        color += haze;
         color = mix(color, uHorizon, (1.0 - horizonBand) * 0.1);
         if(uSilk){
           // A partial eclipse and luminous folds over the loom. Band phase
           // follows travel in metres, including floating-origin rebases.
           float az=atan(direction.x,-direction.z);
-          float phase=uCycle;
+          float phase=uCycle + uTime * .000018;
           float fold=.145+.064*sin(az*5.+phase)+.038*sin(az*13.-phase*.48);
           float y=direction.y-fold;
           float tint=.5+.5*cos(az*6.+phase);

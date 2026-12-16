@@ -1,0 +1,104 @@
+"""Join the clean Web artifact, installed Windows smoke and real-time flight captures."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import zipfile
+
+from release_identity import same_clean_source
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("staging", type=Path, help="contains web, windows, matrix and flights directories")
+parser.add_argument("--windows-run", type=int, required=True)
+parser.add_argument("--ci-run", type=int, required=True)
+args = parser.parse_args()
+src = Path(__file__).resolve().parents[1]
+root = args.staging.resolve()
+web, native = root / "web", root / "windows"
+out = root / "release"
+out.mkdir(exist_ok=True)
+
+
+def read(file):
+    return json.loads(file.read_bytes())
+
+
+def put(file, value):
+    file.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf8", newline="\n")
+
+
+def digest(file):
+    with file.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def check(ok, message):
+    if not ok:
+        raise SystemExit(message)
+
+
+site = read(web / "build-info.json")
+desktop = read(native / "dist/build-info.json")
+installed = native / "acceptance/installed-smoke"
+smoke = read(installed / "desktop-smoke.json")
+hashes = {i["File"]: i["Hash"].lower() for i in read(installed / "hashes.json")}
+installer, = native.rglob("*setup.exe")
+check(same_clean_source(site, desktop) and site["version"] == "0.16.0", "Unmatched builds")
+check(smoke["runtime"]["app"] == desktop and smoke["runtime"]["renderer"]
+      and smoke["flight"]["companions"] == 3 and smoke["escapePause"]
+      and smoke["fullscreenRoundTrip"] and not smoke["errors"], "Incomplete installed smoke")
+check(digest(installer) == hashes[installer.name]
+      and hashes["skimmer-scraper.exe"] == smoke["executableSha256"].lower(), "Installer mismatch")
+
+report = read(src / "acceptance/v0.16.0.json")
+check(report["version"] == site["version"] and len(report["worlds"]) == 9, "Wrong spatial report")
+report.update({key: site[key] for key in ("sourceCommit", "sourceCommitTime", "sourceUrl")})
+runs = "https://github.com/styayur/Skimmer-Scraper/actions/runs/"
+report.update(web=site, installed=smoke, installationScope="current-user", installerSha256=digest(installer),
+              ciRun=runs+str(args.ci_run), windowsRun=runs+str(args.windows_run), recordings={})
+
+subprocess.run([sys.executable, str(src / "scripts/package-release.py"), str(out),
+                "--full-source", "--dist", str(web)], cwd=src, check=True)
+manifest = read(out / "release-manifest.json")
+archive = out / "skimmer-scraper-v0.16.0-flight-evidence.zip"
+with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as evidence:
+    for name in ["build-info.json", "LICENSE", "CREDITS.md", "licenses/PROJECT-MIT-v0.2.0.txt"]:
+        evidence.write(web / name, name)
+    for name in ["scripts/fly-verisimilitude.mjs", "scripts/survey-verisimilitude.mjs", "docs/VERISIMILITUDE.md"]:
+        evidence.write(src / name, name)
+    for name in ["desktop-smoke.json", "hashes.json", "city-webview2.png"]:
+        evidence.write(installed / name, "installed/" + name)
+    for world in report["worlds"]:
+        flight = root / "flights" / world
+        trace = read(flight.with_suffix(".json"))
+        check(trace["before"]["build"] == site and trace["passed"] and trace["continuous"]
+              and trace["world"] == world and trace["sha256"] == digest(flight.with_suffix(".webm")),
+              "Invalid flight capture for " + world)
+        for suffix in [".webm", ".json"]:
+            evidence.write(flight.with_suffix(suffix), world + suffix)
+        report["recordings"][world] = dict(sha256=trace["sha256"], seconds=trace["trace"][-1]["t"],
+            initial=trace["before"]["p"], endpoint=trace["trace"][-1]["p"], renderer=trace["before"]["renderer"],
+            browser=trace["before"]["ua"], sustainedGlide=trace["gliding"], wells=trace["wells"],
+            debugInput=trace["before"]["debugInput"], impacts=max(s["shield"] for s in trace["trace"]))
+        evidence.write(root / "matrix" / (world + ".json"), "staged/" + world + ".json")
+        views = sorted((root / "matrix/views" / world).glob("*.jpg"))
+        check(len(views) == 7, "Incomplete views for " + world)
+        for view in views:
+            evidence.write(view, "staged/" + world + "/" + view.name)
+
+clip = root / "flights/luminous-subterra.webm"
+for f, kind in [(installer, "windows-nsis"), (archive, "flight-evidence"), (clip, "flight-video")]:
+    if f.parent != out:
+        shutil.copyfile(f, out / f.name)
+    manifest["assets"].append(dict(name=f.name, kind=kind, sha256=digest(f), bytes=f.stat().st_size))
+manifest["scope"] = "Static site, tracked source, unsigned Windows x64 installer and flight evidence."
+manifest["verification"] = dict(ci=report["ciRun"], windows=report["windowsRun"])
+put(out / "release-manifest.json", manifest)
+put(out / "v0.16.0.json", report)
+names = [i["name"] for i in manifest["assets"]] + ["release-manifest.json", "v0.16.0.json"]
+(out / "SHA256SUMS.txt").write_text("".join(digest(out / n)+"  "+n+"\n" for n in sorted(names)),
+                                     encoding="ascii", newline="\n")
+subprocess.run([sys.executable, str(src / "scripts/verify-release-package.py"), str(out)], check=True)

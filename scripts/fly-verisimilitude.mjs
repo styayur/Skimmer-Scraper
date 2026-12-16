@@ -69,15 +69,22 @@ try {
         }else{
           glide=t>.09&&t<.39;
           boost=world==='city'&&t>2.5&&t<4;
+          if(world==='dragonspine'){
+            // Launch off the descending bed before the next rise, then
+            // pass under the span and level out in the gorge.
+            if(t>3.18&&t<3.48)glide=true;
+            if(t>3.24)pitch=axis(((t<4.65 ? .24 : 0)-s.attitude.pitch)*4);
+          }
         }
         pad.axes[1]=pitch;
         for(const [i,v] of [[4,glide],[7,boost]]){pad.buttons[i].pressed=v;pad.buttons[i].value=Number(v);}
-        if(t-last>.048||s.shieldImpacts||s.mode!=='running'){
+        const finished=s.mode!=='running'||s.shieldImpacts||t>=(world==='luminous-subterra'?20:6.4);
+        if(t-last>.048||finished){
           last=t;
           frames.push({ms:Math.round(now),t,p:s.position,angle:s.attitude.pitch,phase:s.glide.phase,world:s.theme,
             stage,input:[pitch,glide,boost],distance:s.surfaceDistance,shield:s.shieldImpacts,mode:s.mode});
         }
-        if(s.mode!=='running'||s.shieldImpacts||t>(world==='luminous-subterra'?20:6.4))return done(frames);
+        if(finished)return done(frames);
         requestAnimationFrame(frame);
       };
       requestAnimationFrame(frame);
