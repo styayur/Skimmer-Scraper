@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.0 · Verisimilitude
+
+- Rebuilds the title, gallery, hangar, settings, pause menu and flight instruments around the live flight view. Adds independent touch controls.
+- Connects Luminous Subterra to its watershed through open sinkholes. Preserves terminal profiles at distance and gives each built-in district a continuous ground layer.
+- [Spatial tests and flight recordings](docs/VERISIMILITUDE.md) · [Release notes](release-notes/v0.16.0.md) · [v0.15.0 Immersion baseline](release-notes/v0.15.0.md)
+
 ## 0.14.0-alpha.1 · Colorful Worlds
 
 - Adds Verdant Abyss with the descending Riftline and the climbing Waterfall Veil routes. Bundles Kinetic Metropolis and the new canyon for offline play, with separate saved visual settings and shared stock controls.

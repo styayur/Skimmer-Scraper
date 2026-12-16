@@ -115,7 +115,7 @@ const createGroundTile = (
       const worldX = x0 + localX;
       const worldZ = z0 + localZ;
       positions.push(localX, terrainHeightAt(worldX, worldZ, settings), localZ);
-      uvs.push(worldX / 96, worldZ / 96);
+      uvs.push(worldX / settings.config.streetSpacing, worldZ / settings.config.streetSpacing);
     }
   }
   for (let iz = 0; iz < segments; iz += 1) {
@@ -199,7 +199,7 @@ export class CityGeometryGenerator {
 
     addPiece('ground', createGroundTile(this.settings, chunkX, chunkZ), matrixAt(0, 0, 0), true);
 
-    if (this.settings.config.terrainAmplitude <= 0.001) {
+    if (!authored && this.settings.config.terrainAmplitude <= 0.001) {
       const lineRandom = seededRandom(this.settings.seed, this.settings.generatorVersion, 'lane', chunkX, chunkZ);
       const x0 = chunkX * CHUNK_SIZE;
       const z0 = chunkZ * CHUNK_SIZE;
@@ -295,8 +295,7 @@ export class CityGeometryGenerator {
         const foot = baseY - Math.min(...groundValues) + 1.2;
         const plinth = height * (landmark ? 1.1 : 1) * .06;
         const w = width*scale, d = depth*scale;
-        if (this.settings.config.terrainAmplitude>0)
-          addBox('bridge',w,foot,d,localX,baseY-foot/2,localZ,turn);
+        addBox('bridge',w,foot+.28,d,localX,baseY-foot/2+.14,localZ,turn);
         for (const [h,taper] of [[.12,1.01],[.79,.99]]) {
           addBox(h<.5?'bridge':lotSignature%3?'teal':'rose',w*taper,.22,d*taper,localX,baseY+h*plinth,localZ,turn,false);
         }
@@ -411,6 +410,8 @@ export class CityGeometryGenerator {
             0, alongX ? 0 : Math.PI/2, 0, CHUNK_SIZE/80, 1.2, 1.25));
           const ground = supportBase ?? terrainHeightAt(alongX ? x0+center : lineWorld, alongX ? lineWorld : z0+center, this.settings);
           const h = y-ground;
+          // Cantilever at the upper tier bears on the column head. Its
+          // projecting end is flush with the soffit of the second deck.
           const sx = alongX ? center : localLine+offset, sz = alongX ? localLine+offset : center;
           addBox('bridge', 2.7, Math.min(5,h*.2), 2.7, sx, ground+Math.min(5,h*.2)/2, sz,0,false);
           addBox('teal',2.76,.19,2.76,sx,ground+Math.min(5,h*.2),sz,0,false);

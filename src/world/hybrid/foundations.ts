@@ -30,11 +30,27 @@ export function districtFoundations(source: T.Group) {
     block(x,z,-deck-.8,-17,w+1,d+1,0x43616a);
     block(x,z,-17,-24,w+5,d+5,0x695767);
   });
+  // Pick up the two long approach overhangs outside the gate footings.
+  if(source.getObjectByName('arrival-deck')){
+    for(const x of [-13,13]){
+      block(x,210,0,-24,7,35,0x485963);
+      block(x,210,38,0,4.6,16,0x657781);
+      block(x,210,41.3,38,7,42,0xc6a07e);
+    }
+  }
   // A terraced hull, visible from below as well as from the decks.
   for(const [y,bottom,w,d,tone] of [[-24,-30,390,474,0x657581],[-30,-33,382,466,0xcc9768],
-    [-33,-54,374,458,0x33465b],[-54,-61,346,440,0x706052],[-61,-77,310,420,0x434458]]) {
+    [-33,-54,374,458,0x33465b],[-54,-61,346,440,0x847766]]) {
     block(0,0,y,bottom,w,d,tone);
   }
+  // Twin keel girders land on opposite banks. Their inner faces leave
+  // the middle of the channel open, even at the upstream entrance.
+  for(const s of [-1,1]){
+    block(s*98,0,-61,-77,114,420,0x586674);
+    block(s*43,0,-61,-67,15,426,0xc29a63);
+    block(s*33,0,-61,-64,5,435,0xffdb92);
+  }
+  for(const z of [-194,0,194]) block(0,z,-61,-67,84,10,0x967f69);
   for(const x of [-1,1]) for(let i=-3;i<=3;i++)
     block(x*183,i*58,-33,-49,10,38,0x937256);
   const geometry=mergeGeometries(pieces);

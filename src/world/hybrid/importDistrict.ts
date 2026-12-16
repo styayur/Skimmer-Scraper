@@ -1,3 +1,4 @@
+import { districtBasin } from './basin';
 import { districtFoundations } from './foundations';
 import { Group, Mesh, Vector3 } from 'three';
 import { MOTION_CAPABILITIES, negotiateMotionCapabilities, observeStaticIdentity, SurfaceLeasePool,
@@ -75,6 +76,9 @@ export async function importDistrict(url: URL, expectedManifest: string, epoch: 
     signal.throwIfAborted();
     const skins = await parseWorldGlb(meshData, meshInfo.extensions, configure);
     owned.push(...skins.scenes);
+    const basin=districtBasin(entry.key,manifest.seed,solids.scene);
+    skins.scene.add(basin);
+    scene.basin=basin.geometry.clone();
     if (entry.key==='vertical-core') {
       const foundations=districtFoundations(solids.scene);
       skins.scene.add(foundations);

@@ -176,7 +176,7 @@ export class WorldStreamer implements RenderableWorld {
   private readonly detail?: RealmDetail;
   private readonly cityHorizon?: CityHorizon;
   private readonly forgeHorizon?: ForgeHorizon;
-  private readonly horizon?: RealmHorizon;
+  private readonly horizon: RealmHorizon;
   private readonly islands?: IslandHorizon;
   private readonly architecture: ProceduralArchitecture | CrownbackFlight | null;
   public readonly source: ChunkSource;
@@ -222,6 +222,8 @@ export class WorldStreamer implements RenderableWorld {
 
   public constructor(settings: WorldSettings, options: WorldStreamerOptions = {}) {
     this.settings = settings;
+    this.horizon = new RealmHorizon(settings);
+    this.root.add(this.horizon.group);
     if (!settings.theme || settings.theme === 'kinetic-city') {
       this.cityHorizon = new CityHorizon(settings);
       this.root.add(this.cityHorizon.group);
@@ -233,8 +235,7 @@ export class WorldStreamer implements RenderableWorld {
     if (settings.theme === 'dragonspine') {
       this.islands = new IslandHorizon(settings.seed);
       this.detail = new RealmDetail(settings.seed);
-      this.horizon = new RealmHorizon(settings.seed);
-      this.root.add(this.islands.group, this.horizon.group);
+      this.root.add(this.islands.group);
     }
     this.renderRadius = Math.max(1, Math.trunc(options.renderRadius ?? 2));
     this.collisionRadius = Math.max(1, Math.trunc(options.collisionRadius ?? 1));
@@ -269,7 +270,7 @@ export class WorldStreamer implements RenderableWorld {
       settings.config.streetSpacing,
       settings.config.islandFrequency,
       settings.config.terrainAmplitude,
-      ...(isStreamTheme(settings.theme) ? [recipe,settings.theme] : settings.theme === 'kinetic-city' ? [KINETIC_RECIPE, KINETIC_CATALOG_SHA256] :
+      ...(isStreamTheme(settings.theme) ? [recipe,settings.theme,'relief-2'] : settings.theme === 'kinetic-city' ? [KINETIC_RECIPE, KINETIC_CATALOG_SHA256] :
         settings.theme === 'worldforge' ? ['worldforge-1'] : settings.theme === 'dragonspine' ? ['ascendant-2'] : []),
       ...(settings.dragonSpans ? ['canyon-span-1', KINETIC_CATALOG_SHA256] : []),
       ...(settings.generatedPassages ? ['generated-passage', PASSAGE_GRAMMAR_VERSION] : []),
@@ -303,7 +304,7 @@ export class WorldStreamer implements RenderableWorld {
       this.synchronousBuildP95Ms ?? 0);
     this.cityHorizon?.cover(position, key=>this.chunks.get(key)?.state==='ACTIVE',this.previewRevision);
     this.forgeHorizon?.cover(position, key => this.chunks.get(key)?.state === 'ACTIVE', this.previewRevision);
-    this.horizon?.cover(position);
+    this.horizon.cover(position,key=>this.chunks.get(key)?.state==='ACTIVE'||!!this.forgeHorizon?.resident(key));
     this.islands?.cover(position);
     const now = performance.now();
     const centerX = Math.floor(position.x / CHUNK_SIZE);
@@ -769,6 +770,7 @@ export class WorldStreamer implements RenderableWorld {
         record.generated = generated;
         this.cityHorizon?.swap(record.key,true,record.revision);
         this.forgeHorizon?.swap(record.key,true);
+        this.horizon.swap(record.key,true);
         this.generatedTotal += 1;
         this.activationP95Ms = addTiming(this.activationTimes, performance.now() - started).p95;
         if (!this.disposed) {
@@ -827,6 +829,7 @@ export class WorldStreamer implements RenderableWorld {
         // tick, after the revision observer has advanced ephemeral history.
         this.cityHorizon?.swap(record.key,false,this.previewRevision(record.chunkX,record.chunkZ));
         this.forgeHorizon?.swap(record.key,false);
+        this.horizon.swap(record.key,!!this.forgeHorizon?.resident(record.key));
       }
     }
     record.state = 'DISPOSED';

@@ -1,6 +1,17 @@
 import type { en } from './en-US';
 
 export const zh = {
+  "touch.boost": "加速",
+  "touch.glide": "贴面",
+  "route.city": "穿街越桥 · 高空翻转",
+  "route.kinetic-city": "顺着螺旋高架换层",
+  "route.dragonspine": "沿峡谷穿越岩拱",
+  "route.worldforge": "贴着岩壁掠过鞍部",
+  "route.silk-expanse": "从经纬之间滚转折返",
+  "route.luminous-subterra": "穿出天井 · 俯冲回洞",
+  "route.celestial-archipelago": "从岛底升至日轮拱门",
+  "route.vertical-core": "从塔基下的潮道穿过",
+  "route.verdant-abyss": "沿瀑布飞出裂谷",
   "ui.celestial": "天穹群岛",
   "ui.silk": "丝域",
   "ui.subterra": "光脉地窟",
@@ -220,7 +231,7 @@ export const zh = {
   "ui.customAnchor": "自定义锚点",
   "ui.customRoundTrip": "自定义往返路径",
   "ui.decoration": "装饰",
-  "ui.description": "Skimmer-Scraper — Immersion。高速贴面飞越铜色高塔，在翠渊的瀑帘与石拱之间探索新航线。",
+  "ui.description": "Skimmer-Scraper — Verisimilitude。高速贴面飞越铜色高塔，在翠渊的瀑帘与石拱之间探索新航线。",
   "ui.dragonspine": "Dragonspine · 龙脊幻境",
   "ui.effectsStandard": "视觉 · 标准",
   "ui.enableHardwareAccelerationOrTryARecent": "请开启硬件加速，或使用最新版桌面 Chrome、Edge、Firefox 或 Safari。",

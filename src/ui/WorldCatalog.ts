@@ -13,7 +13,7 @@ type Theme = typeof generated[number][0];
 interface Entry {
   id:string;
   name:string;
-  preview:string;
+  preview:Theme|District['key']|'';
   open:(current:()=>boolean)=>void|Promise<void>;
 }
 const historyKey='skimmer-scraper.world-catalog.v1';
@@ -55,6 +55,9 @@ export class WorldCatalog {
   visit(id:string,name='',saved=false){
     this.previewPending=saved && id.startsWith('local:');
     this.active=id;
+    const label=generated.find(([theme])=>id==='builtin:'+theme)?.[1] ??
+      districts.find(item=>id==='district:'+item.key)?.name;
+    document.getElementById('title-world-name')!.textContent=label?t(label):name;
     if(id==='builtin:dragonspine' && nativePacksAvailable())try{
       const key=localStorage.getItem('skimmer-scraper.active-pack');
       if(key && new URLSearchParams(location.search).get('theme')==='dragonspine')
@@ -141,6 +144,11 @@ export class WorldCatalog {
       else if(entry.preview)image.src='./previews/'+entry.preview+'.jpg';
       else image.src='./previews/local.svg';
       card.append(image,name);
+      if(entry.preview&&!entry.id.startsWith('pack:')){
+        const route=document.createElement('small');
+        route.textContent=t(`route.${entry.preview}`);
+        card.append(route);
+      }
       card.onclick=async()=>{
         const request=++this.request;
         this.cancel();

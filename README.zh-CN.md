@@ -2,15 +2,15 @@
 
 **Make the surface your escape route.** 在樱色巨城贴着屋顶和墙面飞行，带领三台伴机穿过世界翻转。在稳定世界中可用种子重飞同一条航线。[在线游玩](https://styayur.github.io/Skimmer-Scraper/) · [Windows 下载](https://github.com/styayur/Skimmer-Scraper/releases/latest) · [English](README.md)
 
-## v0.15.0 · Immersion
+## v0.16.0 · Verisimilitude
 
-从樱色巨城起飞，按 **空格 / LB** 沿街谷贴飞，用转向引导路线，再按一次脱离。朝双色风帆爬升，左侧通往动能之城，右侧通往层岩回廊。绕过入口可继续留在原世界。
+[从光脉地窟起飞](https://styayur.github.io/Skimmer-Scraper/?theme=luminous-subterra&seed=334458&gen=4)，拉起机头穿出天井，越过分水岭，从第二口天井俯冲回到地下长廊。也可以沿垂直核心区双龙骨下方的潮道穿行，或在丝域的经纬之间滚转折返。
 
-**G** 用预览图选择世界，**U** 管理种子、本地 GLB、合作世界和资源包，**M** 查看三架新机体，**Shift / RT** 加速，**F** 调整飞行和舒适度。
+**G** 选择世界，**M** 进入机库，**F** 打开飞行设置，**U** 管理种子、本地 GLB 和资源包。**空格 / LB** 切换贴面，按住 **Shift / RT** 加速。触屏可同时转向和加速。
 
-[发布说明与已知问题](release-notes/v0.15.0.md) · [实机截图](evidence/immersion) · [早期 Colorful Worlds Alpha](release-notes/v0.14.0-alpha.1.md)
+[发布说明](release-notes/v0.16.0.md) · [连续起飞录像](https://github.com/styayur/Skimmer-Scraper/releases/download/v0.16.0/luminous-subterra.webm) · [空间验收](docs/VERISIMILITUDE.md) · [上一版 Immersion](release-notes/v0.15.0.md)
 
-![KITE-07 飞越高架](evidence/immersion/kite-07.jpg)
+![樱色巨城起飞画面](evidence/verisimilitude/title.jpg)
 
 ## 可飞行建筑
 

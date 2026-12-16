@@ -18,7 +18,7 @@ export class ForgeChunkGenerator {
   private readonly plan;
   constructor(private readonly settings: WorldSettings) { surfaceDetail(this.material,'forge');  this.plan = forgeLanes(settings.seed); }
 
-  prepare(cx:number, cz:number, revision:number, distant = false) {
+  prepare(cx:number, cz:number, revision:number, _distant = false) {
     const ox = cx*CHUNK_SIZE, oz = cz*CHUNK_SIZE;
     const seed = hashNumbers(this.settings.seed,cx,cz,revision,profile.schema);
     const random = mulberry32(seed);
@@ -55,7 +55,7 @@ export class ForgeChunkGenerator {
     }
     const vault = candidate && rise >= 32;
     if (vault) {
-      const sections=distant ? 6 : 12;
+      const sections=12;
       const ring=(i:number,j:number,outer:boolean):Point=>{
         const a=Math.PI*i/(profile.radii.length-1), t=j/sections;
         const radius=profile.radii[i]![outer?1:0]!/7;
@@ -74,7 +74,7 @@ export class ForgeChunkGenerator {
       }
       for(const i of [0,profile.radii.length-1])for(let j=0;j<sections;j++){
         const inner=ring(i,j,false),outer=ring(i,j,true),nextInner=ring(i,j+1,false),nextOuter=ring(i,j+1,true);
-        const foot=(p:Point):Point=>[p[0],Math.min(floor(p[0],p[2])-3,p[1]-2),p[2]];
+        const foot=(p:Point):Point=>[p[0],Math.min(floor(p[0],p[2])-12,p[1]-2),p[2]];
         quad(inner,foot(inner),foot(nextInner),nextInner,4);
         quad(outer,nextOuter,foot(nextOuter),foot(outer),0);
         quad(foot(inner),foot(outer),foot(nextOuter),foot(nextInner),4);

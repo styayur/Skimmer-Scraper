@@ -2,15 +2,15 @@
 
 [简体中文](README.zh-CN.md) · [Play online](https://styayur.github.io/Skimmer-Scraper/) · [Windows downloads](https://github.com/styayur/Skimmer-Scraper/releases/latest)
 
-## v0.15.0 · Immersion
+## v0.16.0 · Verisimilitude
 
-Take off in Sakura Megacity and tap **Space / LB** to catch the avenue. Bank toward the next surface and tap again to release. Climb through the left sail for Kinetic City or the right sail for WorldForge. Fly around them to stay in the current world.
+[Launch in Luminous Subterra](https://styayur.github.io/Skimmer-Scraper/?theme=luminous-subterra&seed=334458&gen=4). Pull up through the first skylight, level off above the ridge, then dive through a second opening into the underground gallery. Follow the river below Vertical Core or try a rolling return between the woven ribbons of Silk Expanse.
 
-**G** opens the world gallery. **U** manages seeds, GLBs, partner downloads and packs. **M** shows the three rebuilt airframes. **Shift / RT** engages boost. **F** opens flight and comfort settings.
+**G** opens the world gallery, **M** the hangar and **F** flight settings. Manage seeds, local GLBs and packs with **U**. Tap **Space / LB** for surface glide and hold **Shift / RT** to boost. Touch pilots can steer and boost simultaneously.
 
-[Release notes and known issues](release-notes/v0.15.0.md) · [Flight captures](evidence/immersion) · [Earlier Colorful Worlds Alpha](release-notes/v0.14.0-alpha.1.md)
+[Release notes](release-notes/v0.16.0.md) · [Uncut launch](https://github.com/styayur/Skimmer-Scraper/releases/download/v0.16.0/luminous-subterra.webm) · [Spatial verification](docs/VERISIMILITUDE.md) · [Immersion](release-notes/v0.15.0.md)
 
-![KITE-07 above the avenues](evidence/immersion/kite-07.jpg)
+![Launch above the avenues](evidence/verisimilitude/title.jpg)
 
 ## Kinetic City
 
