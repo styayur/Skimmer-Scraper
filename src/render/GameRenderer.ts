@@ -422,12 +422,15 @@ export class GameRenderer {
     this.cameraRig.shiftRenderOrigin(delta);
   }
 
-  public renderTitle(now: number): void {
+  public renderTitle(now: number, reading = false): void {
     if(!this.world){this.draw(now);return;}
     // On software WebGL the moving title can queue several canyon frames
     // before the first click. Keep the last complete image between changes
     // to the static district. The menu and flight loop still tick normally.
-    if(this.staticTitle && this.titleSkyline === this.skyline.status) return;
+    // Avoid queuing the attract animation behind settings or the guide.
+    // Invalidation still redraws changed previews, and closing resumes motion.
+    if ((this.staticTitle || (reading && this.softwareRasterizer)) &&
+        this.titleSkyline === this.skyline.status) return;
     this.titleSkyline = this.skyline.status;
     this.aircraftModelMount.visible = true;
     this.atmosphere.update(now);

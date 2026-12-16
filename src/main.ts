@@ -1524,7 +1524,8 @@ const frame = (now: number): void => {
       renderer.setShieldImpact(shieldGlow);
     } else if (mode === 'title' && !cockpitPreview) {
       if (motionPreview && activeWorld instanceof ImportedWorldAdapter) activeWorld.stepMotion(delta);
-      renderer.renderTitle(now);
+      const reading = overlays.current === 'rules' || overlays.current === 'help';
+      renderer.renderTitle(now, reading && !motionPreview);
     } else {
       renderer.renderFlight(toRenderFlightState(flightState), 0, now);
     }
