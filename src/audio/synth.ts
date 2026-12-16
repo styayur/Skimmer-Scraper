@@ -91,21 +91,22 @@ export class FlightAudio {
     this.surfaceFilter?.frequency.setTargetAtTime(180 + speedFactor * 260, now, 0.18);
   }
 
-  public surface(cue: SurfaceFlowCue): void {
+  public surface(cue: SurfaceFlowCue | 'seek'): void {
     if (!this.context || !this.master || !this.noiseBuffer || !this.started || this.paused) return;
     const now = this.context.currentTime;
     const source = this.context.createBufferSource();
     source.buffer = this.noiseBuffer;
     const filter = this.context.createBiquadFilter();
     filter.type = 'bandpass';
-    const releasing = cue === 'release';
-    filter.frequency.setValueAtTime(releasing ? 480 : 900, now);
-    filter.frequency.exponentialRampToValueAtTime(releasing ? 1600 : 260, now + 0.22);
+    const releasing = cue === 'release', seeking = cue === 'seek';
+    const length = seeking ? .08 : .24;
+    filter.frequency.setValueAtTime(seeking ? 1240 : releasing ? 480 : 900, now);
+    filter.frequency.exponentialRampToValueAtTime(seeking ? 1900 : releasing ? 1600 : 260, now + length - .02);
     filter.Q.value = 1.2;
     const gain = this.context.createGain();
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(cue === 'lost' ? 0.05 : 0.035, now + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+    gain.gain.linearRampToValueAtTime(seeking ? .015 : cue === 'lost' ? 0.05 : 0.035, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + length);
     source.connect(filter).connect(gain).connect(this.master);
     this.transients.add(source);
     source.onended = () => {

@@ -40,18 +40,24 @@ export const flightWouldCollide = (previous: FlightState, next: FlightState, wor
   !!sweepFlight(previous.position, next.position, world, COLLISION_RADIUS).contact;
 
 /** Sweep the same aircraft envelope for moving and stationary surfaces. */
-export const resolveShield = (previous: FlightState, next: FlightState, world: SurfaceProvider): ShieldResult => {
+export const resolveShield = (previous: FlightState, next: FlightState, world: SurfaceProvider,
+  cavern = false): ShieldResult => {
   const shieldRadius = COLLISION_RADIUS + 0.06;
   const { contact, samples } = sweepFlight(previous.position, next.position, world, shieldRadius);
   if (!contact) return { flight: next, impact: false, samples };
   const { hit, safe, position, objectVelocity } = contact;
-  const exterior = objectVelocity === still ? safe : position;
+  // A normal from the last clear point includes a backwards component on
+  // grazing hits. Use the centre at contact for the static cavern instead.
+  const exterior = objectVelocity === still && !cavern ? safe : position;
   let normal = { x: exterior.x - hit.point.x, y: exterior.y - hit.point.y, z: exterior.z - hit.point.z };
   const n = Math.hypot(normal.x, normal.y, normal.z);
   normal = n > 1e-6 ? { x: normal.x / n, y: normal.y / n, z: normal.z / n } : { x: 0, y: 1, z: 0 };
   const dot = (next.velocity.x - objectVelocity.x) * normal.x + (next.velocity.y - objectVelocity.y) * normal.y
     + (next.velocity.z - objectVelocity.z) * normal.z;
-  const impulse = Math.min(0, dot) * 1.65;
+  // Lose normal speed in the vault without reversing the tangent. Square
+  // impacts still rebound, and the same shield and swept body are tested.
+  const restitution = cavern && objectVelocity === still ? .23 : .65;
+  const impulse = Math.min(0, dot) * (1 + restitution);
   const bounced = { x: next.velocity.x - impulse * normal.x, y: next.velocity.y - impulse * normal.y, z: next.velocity.z - impulse * normal.z };
   const length = Math.hypot(bounced.x, bounced.y, bounced.z) || 1;
   const speed = Math.max(18, next.speed * 0.58);

@@ -7,6 +7,7 @@ import type { MotionSemanticCandidate } from '../world/motionSemantic';
 
 export type AgentTask = 'FORMATION_FOLLOW' | 'INDEPENDENT_FOLLOW' | 'LEAD' | 'REGROUP' | 'AVOID' | 'RECOVER' | 'SCOUT' | 'PROTECT' | 'RELAY' | 'HOLD';
 export interface CompanionWorld extends SurfaceProvider {
+  settings?: { theme?: string };
   semanticCandidates?(position: Vec3): readonly MotionSemanticCandidate[];
   routeHint?(position: Vec3, forward: Vec3): Vec3 | undefined;
   isCollisionCovered?(position: Vec3): boolean;
@@ -23,6 +24,8 @@ export interface AgentState {
   avoidance: Vec3;
   perceptionIn: number;
   avoidanceFor: number;
+  retreatFor?: number;
+  detour?: Vec3;
   impacts: number;
   decisions: number;
   uncovered: boolean;
@@ -87,6 +90,7 @@ export class CompanionTeam {
   public step(player: FlightState, world: CompanionWorld, dt: number): void {
     if (!(dt > 0) || !Number.isFinite(dt)) return;
     this.elapsed += dt;
+    const cavern = world.settings?.theme === 'luminous-subterra';
     // Decisions read the same team snapshot, avoiding iteration-order separation bias.
     const positions = this.agents.map(agent => ({ id: agent.id, position: { ...agent.flight.position }, velocity: { ...agent.flight.velocity } }));
     for (const agent of this.agents) {
@@ -107,7 +111,12 @@ export class CompanionTeam {
       agent.perceptionIn -= dt;
       agent.avoidanceFor = Math.max(0, agent.avoidanceFor - dt);
       const perceiveNow = agent.perceptionIn <= 0;
-      if (perceiveNow) { this.perceive(agent, player, world); agent.perceptionIn += 0.2; }
+      const retreat = (agent.retreatFor ?? 0) > 0;
+      if (retreat) agent.retreatFor = Math.max(0, agent.retreatFor! - dt);
+      if (perceiveNow && !retreat) {
+        this.perceive(agent, player, world);
+        agent.perceptionIn += cavern && agent.surfaceDistance !== null ? .1 : .2;
+      }
       const override = this.overrides.get(agent.id);
       if (override && override.expires <= this.elapsed) this.overrides.delete(agent.id);
       let task: AgentTask = this.settings.behavior === 'independent' ? 'INDEPENDENT_FOLLOW' : 'FORMATION_FOLLOW';
@@ -129,13 +138,15 @@ export class CompanionTeam {
           task = 'REGROUP'; target = add(player.position, scale(forwardFromAttitude(player.attitude), -18));
           const horizontalGap = Math.hypot(agent.flight.position.x - player.position.x, agent.flight.position.z - player.position.z);
           target.y = horizontalGap < 100 ? player.position.y + 18 : Math.max(player.position.y + 18, agent.flight.position.y);
-          if (horizontalGap > 220) target.y = Math.max(target.y, Math.min(320, agent.flight.position.y + 60));
+          if (cavern) target.y = player.position.y + 5;
+          else if (horizontalGap > 220) target.y = Math.max(target.y, Math.min(320, agent.flight.position.y + 60));
         }
         const goalHit = world.queryNearest(target, 9);
         if (goalHit && goalHit.distance < 8) {
           target = add(goalHit.point, scale(unit(sub(target, goalHit.point)), 13)); task = 'RECOVER';
         }
         agent.navigationTask = task;
+        if (cavern && !retreat) agent.detour = this.cavernTurn(agent, target, world);
       } else if ((!override || override.expires <= this.elapsed) &&
         ['FORMATION_FOLLOW', 'INDEPENDENT_FOLLOW'].includes(agent.navigationTask)) {
         target = this.formationTarget(player, agent.id);
@@ -149,6 +160,16 @@ export class CompanionTeam {
       const desired = add(scale(unit(toGoal), desiredSpeed * arrival), scale(player.velocity, 1 - arrival));
       let acceleration = scale(sub(desired, agent.flight.velocity), 2.8);
       acceleration = add(acceleration, scale(agent.avoidance, agent.avoidanceFor > 0 ? 105 : 0));
+      if (cavern && agent.detour) {
+        acceleration = scale(sub(agent.detour, agent.flight.velocity), 3.8);
+        this.task(agent, 'AVOID');
+      }
+      // Regrouping across a buttress can pull harder than avoidance. Give
+      // the wingmate time to back out before steering at the formation.
+      if (retreat) {
+        acceleration = scale(sub(scale(agent.avoidance, 36), agent.flight.velocity), 4);
+        this.task(agent, 'RECOVER');
+      }
       for (const other of positions) {
         if (other.id === agent.id || !this.agents.find(member => member.id === other.id)?.deployed) continue;
         const away = sub(agent.flight.position, other.position);
@@ -178,13 +199,67 @@ export class CompanionTeam {
           roll: clamp(turn * 3, -0.9, 0.9) },
         boosting: speed > 90 };
       if (!covered(world, next.position)) { this.task(agent, 'RECOVER'); continue; }
-      const contact = resolveShield(agent.flight, next, world);
+      const contact = resolveShield(agent.flight, next, world, cavern);
       agent.flight = contact.flight;
       if (contact.impact) {
         agent.impacts++; agent.avoidanceFor = 0.8; agent.perceptionIn = 0;
         agent.avoidance = unit(contact.flight.velocity); this.task(agent, 'RECOVER'); this.record(agent, 'impact');
+        if (cavern) {
+          agent.avoidance = this.escapeDirection(agent, world, unit(scale(velocity, -1)));
+          agent.retreatFor = .52;
+          agent.perceptionIn = .52;
+        }
       }
     }
+  }
+  private cavernTurn(agent: AgentState, target: Vec3, world: CompanionWorld): Vec3 | undefined {
+    const p = agent.flight.position, toward = unit(sub(target, p));
+    const ahead = unit(agent.flight.velocity);
+    const reach = clamp(12 + agent.flight.speed * .62, 22, 54);
+    const scan = (direction: Vec3) => {
+      let room = 0;
+      for (let d=6; d<=reach; d+=6) {
+        const hit = world.queryNearest(add(p, scale(direction, d)), 15);
+        if (hit && hit.distance < 6) break;
+        room += (hit?.distance ?? 15) / 15;
+      }
+      return room;
+    };
+    const steps = Math.floor(reach/6);
+    if (scan(ahead) >= steps*.78 && scan(toward) >= steps*.78) return;
+    // Aim beside a pillar rather than resuming a blocked line to the pilot
+    // after every recovery. Prefer progress and preserve the previous turn.
+    const prior = agent.detour ? unit(agent.detour) : ahead;
+    let best = -Infinity, velocity: Vec3 | undefined;
+    for (const axis of [{x:0,y:0,z:0},{x:1,y:0,z:0},{x:-1,y:0,z:0},
+      {x:0,y:1,z:0},{x:0,y:-1,z:0},{x:0,y:0,z:1},{x:0,y:0,z:-1}]) {
+      const direction = unit(add(toward, scale(axis, 1.65)));
+      const fraction = scan(direction) / steps;
+      const score = fraction * 3 + dot(direction, toward) + .45*dot(direction, prior);
+      if (score > best) {
+        best = score;
+        velocity = scale(direction, (26 + 44*fraction) * Math.min(1, fraction*2));
+      }
+    }
+    return velocity;
+  }
+  private escapeDirection(agent: AgentState, world: CompanionWorld, back: Vec3): Vec3 {
+    const origin = agent.flight.position;
+    let best = back, score = -Infinity;
+    // A finite set of short rays scored from the impact, never a pose change.
+    for (const direction of [back, agent.avoidance,
+      {x:1,y:0,z:0},{x:-1,y:0,z:0},{x:0,y:1,z:0},{x:0,y:-1,z:0},{x:0,y:0,z:1},{x:0,y:0,z:-1}]) {
+      let space = dot(direction, back);
+      for (const d of [2, 5, 9, 14, 20, 26]) {
+        const probe = add(origin, scale(direction, d));
+        if (!covered(world, probe)) break;
+        const clearance = world.queryNearest(probe, 14)?.distance ?? 14;
+        if (clearance < 4) break;
+        space += clearance;
+      }
+      if (space > score) { best = direction; score = space; }
+    }
+    return best;
   }
   private clearanceAcceleration(agent: AgentState, world: CompanionWorld, acceleration: Vec3, dt: number): Vec3 {
     const clearance = 6;

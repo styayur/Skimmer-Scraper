@@ -1,5 +1,20 @@
 import {expect,test} from '@playwright/test';
 
+test('a missed request in open sky leaves the next press available',async ({page})=>{
+  await page.goto('/?debug=1&manualClock&theme=celestial-archipelago&gen=4&seed=507816');
+  await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__?.snapshot().mode==='running');
+  const phases=await page.evaluate(async ()=>{
+    const game=window.__SKIMMER_SCRAPER__!;
+    const fly=(t:number,pitch=0,surface:'none'|'capture'='none')=>
+      game.advance(t,{input:{pitch,yaw:0,roll:0,boost:true,surface}});
+    await fly(1,1);
+    await fly(8);
+    return [(await fly(.1,0,'capture')).glide.phase,(await fly(4)).glide.phase,
+      (await fly(.1,0,'capture')).glide.phase];
+  });
+  expect(phases).toEqual(['ARMED','FLIGHT','ARMED']);
+});
+
 for(const id of ['celestial-archipelago','silk-expanse','luminous-subterra']) {
   test(id + ' flies offline on keyboard and supports four cameras', async ({page},info)=>{
     test.setTimeout(120_000);

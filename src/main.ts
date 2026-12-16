@@ -815,7 +815,8 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
   shieldCooldown = Math.max(0, shieldCooldown - dt);
   shieldGlow = Math.max(0, shieldGlow - dt * 3);
   if (runRules.config.shield) {
-    const contact = resolveShield(flightState, nextState, activeWorld);
+    const contact = resolveShield(flightState, nextState, activeWorld,
+      engine === streamEngine && activeWorld.settings.theme === 'luminous-subterra');
     nextState = contact.flight;
     if (contact.impact) {
       candidate.state = freeGlide();
@@ -841,6 +842,9 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     }
   }
   glide = candidate.state;
+  // The packaged request expires on a missed pass or an impact. The very
+  // next LB/Space must be a fresh search even without a manual release.
+  if (engine === streamEngine && glide.phase === 'FLIGHT') packageCaptureRequested = false;
   if (activeWorld instanceof ImportedWorldAdapter && activeWorld.district &&
     (glide.phase === 'FLIGHT' || glide.phase === 'ARMED')) activeWorld.releaseTrajectory();
   feedbackGlide = glide;
@@ -1288,6 +1292,7 @@ const actionRouter = new ActionRouter(overlays, {
     if (engine !== 'legacy') {
       packageCaptureRequested = !packageCaptureRequested;
       glide = packagedMotion(engine).requestSurface(glide, packageCaptureRequested ? 'capture' : 'release');
+      if (engine === streamEngine && glide.phase === 'ARMED') audio.surface('seek');
     } else glide = toggleGlide(glide);
     return true;
   },

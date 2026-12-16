@@ -9,6 +9,18 @@ const wall: SurfaceProvider = { queryNearest: (p, radius) => Math.abs(p.x) <= ra
   ? { distance: Math.abs(p.x), point: { x: 0, y: p.y, z: p.z }, chunkId: 'wall', surfaceId: 'thin' } : null };
 
 describe('flight controls and shield', () => {
+  it('keeps forward motion on a glancing cavern hit and still repels a square hit', () => {
+    const start = createFlightState({position:{x:3.45,y:20,z:0},speed:100,yaw:.4});
+    const next = {...start,position:{x:3.12,y:20,z:-.76}};
+    const impact = resolveShield(start,next,wall,true);
+    expect(impact.impact).toBe(true);
+    expect(impact.flight.position.x).toBeGreaterThan(3.26);
+    expect(impact.flight.velocity.z).toBeLessThan(-55);
+    expect(impact.flight.velocity.x).toBeGreaterThan(0);
+    expect(impact.flight.velocity.x).toBeLessThan(resolveShield(start,next,wall).flight.velocity.x);
+    const square = resolveShield(start,{...next,velocity:{x:-100,y:0,z:0}},wall,true);
+    expect(square.flight.velocity.x).toBeGreaterThan(0);
+  });
   it('keeps the full shield margin when a push-out touches a second face', () => {
     const gap: SurfaceProvider = {queryNearest: (p,r) => {
       const x = p.x > 3.33 ? 6.66 : 0;
