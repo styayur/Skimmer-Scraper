@@ -66,6 +66,11 @@ export class SkyRelief {
           : forge ? [[-480,1.5],[height*.42,1],[height*.53,.64],[height,.56],[height+8,.02]]
           : [[-480,1.7],[height*.32,1.12],[height*.71,.76],[height,.16],[height+8,.02]];
         const rings=profile.map(([y,w])=>ring(y,w));
+        const bottom=rings[0],top=rings.at(-1)!;
+        for(let j=1;j<n-1;j++){
+          facet(bottom[0],bottom[j+1],bottom[j],0,layer);
+          facet(top[0],top[j],top[j+1],.22,layer);
+        }
         for(let k=1;k<rings.length;k++) for(let j=0;j<n;j++){
           const a=rings[k-1],b=rings[k],l=(j+1)%n;
           const shade=Math.max(0,Math.cos(j*2*Math.PI/n+angle+.48))*.15+(city && k===4 ? .44 : .018*k);

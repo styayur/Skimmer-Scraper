@@ -226,7 +226,7 @@ export class WorldStreamer implements RenderableWorld {
       this.cityHorizon = new CityHorizon(settings);
       this.root.add(this.cityHorizon.group);
     }
-    if (settings.theme === 'worldforge') {
+    if (settings.theme === 'worldforge' || isStreamTheme(settings.theme)) {
       this.forgeHorizon = new ForgeHorizon(settings);
       this.root.add(this.forgeHorizon.group);
     }
@@ -731,11 +731,7 @@ export class WorldStreamer implements RenderableWorld {
         if (this.disposed || record.requestToken === 0 || record.state !== 'GENERATING') {
           this.disposeGenerated(generated);
           if (record.state === 'RETIRING') this.retiredTotal += 1;
-          if (!this.disposed) {
-      this.cityHorizon?.swap(record.key,false,this.previewRevision(record.chunkX,record.chunkZ));
-      this.forgeHorizon?.swap(record.key,false);
-    }
-    record.state = 'DISPOSED';
+          record.state = 'DISPOSED';
           this.chunks.delete(record.key);
           return;
         }
@@ -827,6 +823,10 @@ export class WorldStreamer implements RenderableWorld {
         } catch (error) {
           console.error('Chunk retirement observer failed', record.key, error);
         }
+        // The near cell is no longer drawn. Restore its outer owner in this
+        // tick, after the revision observer has advanced ephemeral history.
+        this.cityHorizon?.swap(record.key,false,this.previewRevision(record.chunkX,record.chunkZ));
+        this.forgeHorizon?.swap(record.key,false);
       }
     }
     record.state = 'DISPOSED';

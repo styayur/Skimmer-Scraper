@@ -10,7 +10,10 @@ export function skyFork(spawn:Vec3,settings:WorldSettings,district?:'vertical-co
   const z=spawn.z-420;
   const theme=district??settings.theme??'city';
   const x=theme==='dragonspine'?valleyAxis(z,settings.seed,0):spawn.x;
-  const y=district?spawn.y+154:theme==='silk-expanse'||theme==='celestial-archipelago'||theme==='luminous-subterra'?spawn.y+105:theme==='dragonspine'?126:theme==='worldforge'?218:theme==='kinetic-city'?292:367;
+  const cave=theme==='luminous-subterra';
+  const y=district ? spawn.y+154 : cave ? 145
+    : theme==='silk-expanse'||theme==='celestial-archipelago' ? spawn.y+105
+    : theme==='dragonspine'?126:theme==='worldforge'?218:theme==='kinetic-city'?292:367;
   const routes:Record<Destination,[Destination,Destination]>={
     city:['kinetic-city','worldforge'],
     'kinetic-city':['silk-expanse','dragonspine'],
@@ -22,7 +25,7 @@ export function skyFork(spawn:Vec3,settings:WorldSettings,district?:'vertical-co
     'vertical-core':['city','verdant-abyss'],
     'verdant-abyss':['worldforge','celestial-archipelago'],
   };
-  return {x,y,z,destinations:routes[theme]};
+  return {x,y,z,rx:cave?59:109,ry:cave?26:80,destinations:routes[theme]};
 }
 
 export function enterFork(from:Vec3,to:Vec3,fork:ReturnType<typeof skyFork>):Destination|undefined {
@@ -30,7 +33,7 @@ export function enterFork(from:Vec3,to:Vec3,fork:ReturnType<typeof skyFork>):Des
   const f=(from.z-fork.z)/(from.z-to.z);
   const dx=from.x+(to.x-from.x)*f-fork.x;
   const dy=from.y+(to.y-from.y)*f-fork.y;
-  if((dx/109)**2+(dy/80)**2>1)return;
+  if((dx/fork.rx)**2+(dy/fork.ry)**2>1)return;
   return fork.destinations[dx<0?0:1];
 }
 

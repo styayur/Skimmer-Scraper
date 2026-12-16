@@ -20,7 +20,9 @@
     "Images in evidence/immersion are screenshots across development iterations. The gallery, skyline and Vertical Core include earlier reference views. Poses were staged for chase, altitude and crossing comparisons.",
     "A long conservative collision chord rejected valid deck flight. After subdivision a second trial oversteered off the Kinetic deck. Continuity preference and limited steering restored capture.",
     "In the Dragonspine to WorldForge trial the existing impact counter was already one on approach. No trial added an impact during transfer.",
-    "The first uncommitted web build passed 81 of 82 tests. The provenance test correctly rejected dirty=true. Clean builds are checked separately."
+    "The first uncommitted web build passed 81 of 82 tests. The provenance test correctly rejected dirty=true. Clean builds are checked separately.",
+    "After incorporating three stream themes from draft 60bb8a0, both staged cave approaches intersected overhead rock at 214 m. A clearance sweep led to the lower 145 m opening. Replayed both with no shield impact.",
+    "Original eight-route trials predate the nine-world graph. Nine-world samples mix live render frames with 0.29 s fixed simulation batches after positioning the approach. The first two stages of a rapid transition may fall between samples."
   ],
   "flowSample": "Space key at takeoff. Twelve calls to game.advance(0.32) with live rendering between calls. Format is phase, rounded speed, planned turn rate or null, rounded proximity, shield impact count.",
   "flowFirst": [
@@ -1479,6 +1481,1587 @@
           "phase": "ASCENT",
           "theme": "kinetic-city",
           "y": 94,
+          "hits": 0
+        }
+      ]
+    }
+  ],
+  "nineWorldFlow": [
+    {
+      "theme": "silk-expanse",
+      "trace": [
+        [
+          "GLIDING",
+          70,
+          0,
+          7,
+          0
+        ],
+        [
+          "GLIDING",
+          69,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          68,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "theme": "luminous-subterra",
+      "trace": [
+        [
+          "GLIDING",
+          70,
+          0,
+          7,
+          0
+        ],
+        [
+          "GLIDING",
+          69,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          68,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "theme": "celestial-archipelago",
+      "trace": [
+        [
+          "GLIDING",
+          70,
+          0,
+          7,
+          0
+        ],
+        [
+          "GLIDING",
+          69,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          68,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "theme": "kinetic-city",
+      "trace": [
+        [
+          "ATTACHING",
+          78,
+          0,
+          7,
+          0
+        ],
+        [
+          "GLIDING",
+          76,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          73,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          70,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          69,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          68,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "theme": "dragonspine",
+      "trace": [
+        [
+          "REDIRECT",
+          65,
+          null,
+          18,
+          0
+        ],
+        [
+          "REDIRECT",
+          62,
+          null,
+          7,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "theme": "vertical-core",
+      "trace": [
+        [
+          "ATTACHING",
+          75,
+          null,
+          8,
+          0
+        ],
+        [
+          "GLIDING",
+          75,
+          null,
+          7,
+          0
+        ],
+        [
+          "GLIDING",
+          72,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          70,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          69,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          68,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          null,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "theme": "verdant-abyss",
+      "trace": [
+        [
+          "ATTACHING",
+          75,
+          null,
+          8,
+          0
+        ],
+        [
+          "GLIDING",
+          75,
+          null,
+          7,
+          0
+        ],
+        [
+          "GLIDING",
+          72,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          70,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          69,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          68,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          null,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "theme": "city",
+      "trace": [
+        [
+          "REDIRECT",
+          65,
+          null,
+          18,
+          0
+        ],
+        [
+          "REDIRECT",
+          62,
+          null,
+          7,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "theme": "worldforge",
+      "trace": [
+        [
+          "REDIRECT",
+          64,
+          null,
+          18,
+          0
+        ],
+        [
+          "REDIRECT",
+          62,
+          null,
+          7,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ]
+      ]
+    }
+  ],
+  "caveBefore": [
+    {
+      "source": "luminous-subterra",
+      "target": "verdant-abyss",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "luminous-subterra",
+          "y": 131,
+          "hits": 1
+        }
+      ]
+    },
+    {
+      "source": "luminous-subterra",
+      "target": "dragonspine",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "luminous-subterra",
+          "y": 212,
+          "hits": 1
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "silk-expanse",
+      "target": "luminous-subterra",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "silk-expanse",
+          "y": 213,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "silk-expanse",
+          "y": 213,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "silk-expanse",
+          "y": 213,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "luminous-subterra",
+          "y": 165,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "luminous-subterra",
+          "y": 119,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "luminous-subterra",
+          "y": 118,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "silk-expanse",
+      "target": "kinetic-city",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "silk-expanse",
+          "y": 215,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "silk-expanse",
+          "y": 215,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "silk-expanse",
+          "y": 215,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "kinetic-city",
+          "y": 142,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "kinetic-city",
+          "y": 95,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "kinetic-city",
+          "y": 94,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "celestial-archipelago",
+      "target": "vertical-core",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "celestial-archipelago",
+          "y": 214,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "celestial-archipelago",
+          "y": 214,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "celestial-archipelago",
+          "y": 214,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "vertical-core",
+          "y": 100,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "vertical-core",
+          "y": 58,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "vertical-core",
+          "y": 57,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "celestial-archipelago",
+      "target": "silk-expanse",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "celestial-archipelago",
+          "y": 215,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "celestial-archipelago",
+          "y": 215,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "celestial-archipelago",
+          "y": 215,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "silk-expanse",
+          "y": 166,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "silk-expanse",
+          "y": 119,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "silk-expanse",
+          "y": 118,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "kinetic-city",
+      "target": "silk-expanse",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "kinetic-city",
+          "y": 295,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "kinetic-city",
+          "y": 297,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "kinetic-city",
+          "y": 297,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "silk-expanse",
+          "y": 163,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "silk-expanse",
+          "y": 119,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "silk-expanse",
+          "y": 118,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "kinetic-city",
+      "target": "dragonspine",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "kinetic-city",
+          "y": 292,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "kinetic-city",
+          "y": 292,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "kinetic-city",
+          "y": 292,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "dragonspine",
+          "y": -108,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "dragonspine",
+          "y": -155,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "dragonspine",
+          "y": -156,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "dragonspine",
+      "target": "worldforge",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "dragonspine",
+          "y": 126,
+          "hits": 1
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "dragonspine",
+          "y": 126,
+          "hits": 1
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "dragonspine",
+          "y": 126,
+          "hits": 1
+        },
+        {
+          "phase": "DIVE",
+          "theme": "worldforge",
+          "y": 81,
+          "hits": 1
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "worldforge",
+          "y": 33,
+          "hits": 1
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "worldforge",
+          "y": 32,
+          "hits": 1
+        }
+      ]
+    },
+    {
+      "source": "dragonspine",
+      "target": "celestial-archipelago",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "dragonspine",
+          "y": 126,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "dragonspine",
+          "y": 126,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "dragonspine",
+          "y": 126,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "celestial-archipelago",
+          "y": 166,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "celestial-archipelago",
+          "y": 119,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "celestial-archipelago",
+          "y": 118,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "vertical-core",
+      "target": "city",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "vertical-core",
+          "y": 208,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "vertical-core",
+          "y": 208,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "vertical-core",
+          "y": 208,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "city",
+          "y": 67,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "city",
+          "y": 24,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "city",
+          "y": 23,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "vertical-core",
+      "target": "verdant-abyss",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "vertical-core",
+          "y": 208,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "vertical-core",
+          "y": 208,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "vertical-core",
+          "y": 208,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "verdant-abyss",
+          "y": 203,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "verdant-abyss",
+          "y": 156,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "verdant-abyss",
+          "y": 155,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "verdant-abyss",
+      "target": "worldforge",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "verdant-abyss",
+          "y": 304,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "verdant-abyss",
+          "y": 304,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "verdant-abyss",
+          "y": 304,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "worldforge",
+          "y": 76,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "worldforge",
+          "y": 33,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "worldforge",
+          "y": 32,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "verdant-abyss",
+      "target": "celestial-archipelago",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "verdant-abyss",
+          "y": 306,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "verdant-abyss",
+          "y": 306,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "verdant-abyss",
+          "y": 306,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "celestial-archipelago",
+          "y": 167,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "celestial-archipelago",
+          "y": 119,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "celestial-archipelago",
+          "y": 118,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "city",
+      "target": "kinetic-city",
+      "trace": [
+        {
+          "phase": "THRESHOLD",
+          "theme": "city",
+          "y": 367,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "city",
+          "y": 367,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "kinetic-city",
+          "y": 143,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "kinetic-city",
+          "y": 95,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "kinetic-city",
+          "y": 94,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "city",
+      "target": "worldforge",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "city",
+          "y": 367,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "city",
+          "y": 367,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "city",
+          "y": 367,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "worldforge",
+          "y": 80,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "worldforge",
+          "y": 33,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "worldforge",
+          "y": 32,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "worldforge",
+      "target": "dragonspine",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "worldforge",
+          "y": 226,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "worldforge",
+          "y": 232,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "worldforge",
+          "y": 234,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "dragonspine",
+          "y": -107,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "dragonspine",
+          "y": -156,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "dragonspine",
+          "y": -157,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "worldforge",
+      "target": "city",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "worldforge",
+          "y": 218,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "worldforge",
+          "y": 218,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "worldforge",
+          "y": 218,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "city",
+          "y": 71,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "city",
+          "y": 24,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "city",
+          "y": 23,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "luminous-subterra",
+      "target": "verdant-abyss",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "luminous-subterra",
+          "y": 144,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "luminous-subterra",
+          "y": 144,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "luminous-subterra",
+          "y": 144,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "verdant-abyss",
+          "y": 201,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "verdant-abyss",
+          "y": 156,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "verdant-abyss",
+          "y": 155,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "luminous-subterra",
+      "target": "dragonspine",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "luminous-subterra",
+          "y": 145,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "luminous-subterra",
+          "y": 145,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "luminous-subterra",
+          "y": 145,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "dragonspine",
+          "y": -108,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "dragonspine",
+          "y": -155,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "dragonspine",
+          "y": -156,
           "hits": 0
         }
       ]

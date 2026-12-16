@@ -74,6 +74,7 @@ export class JourneyGate {
     const fork=skyFork(world.getSpawn().position,world.settings,
       (world as RenderableWorld & {district?:{entry:{key:'vertical-core'|'verdant-abyss'}}}).district?.entry.key);
     this.sails.position.set(fork.x,fork.y,fork.z);
+    this.sails.scale.set(fork.rx/109,fork.ry/80,fork.ry/80);
     fork.destinations.forEach((d,i)=>this.colors[i].setHex(palette[d]));
     this.group.visible=enabled;
     this.sails.visible=enabled;

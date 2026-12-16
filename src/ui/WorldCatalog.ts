@@ -106,7 +106,7 @@ export class WorldCatalog {
 
   private render(entries:Entry[]){
     const focused=(document.activeElement as HTMLElement)?.dataset.worldId;
-    const fav=(e:Entry)=>Number(this.history.favorites.includes(e.id));
+    const fav=(e:Entry)=>e.id===this.active?2:Number(this.history.favorites.includes(e.id));
     entries.sort((a,b)=>fav(b)-fav(a));
     const cards=entries.map(entry=>{
       const card=document.createElement('button'),image=document.createElement('img');

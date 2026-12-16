@@ -151,7 +151,7 @@ export class GameRenderer {
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.01;
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.info.autoReset = false;
 
     this.scene.fog = new THREE.FogExp2(0x6f4152, world.settings.config.fogDensity);
@@ -521,7 +521,7 @@ export class GameRenderer {
     this.smoothedFps = this.smoothedFps * 0.94 + instantFps * 0.06;
     this.renderer.info.reset();
     const measuring = this.gpuTimer.begin(now);
-    this.relief.mesh.position.copy(this.camera.position);
+    this.relief.mesh.position.set(this.camera.position.x,0,this.camera.position.z);
     this.composer.render();
     if (measuring) this.gpuTimer.end();
     this.world?.observeRender?.(frameMs, this.gpuTimer.milliseconds, this.camera.getWorldDirection(this.viewDirection));

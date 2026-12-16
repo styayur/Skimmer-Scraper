@@ -49,6 +49,12 @@ test('each sail leads to a different world and the crossing is swept, directiona
   }
 });
 
+test('the Subterra fork stays below the low crystal vault and above the glide deck',()=>{
+  const fork=skyFork({x:112,y:110,z:192.5},routedWorld(resolveWorldSettings(),'luminous-subterra'));
+  expect(fork.y+fork.ry).toBeLessThan(180);
+  expect(fork.y-fork.ry).toBeGreaterThan(110);
+});
+
 test('whole skyline tiles exchange visibility on activation, revision and rebase',()=>{
   const horizon=new CityHorizon(resolveWorldSettings());
   horizon.cover(origin,key=>key==='0:0',()=>0);

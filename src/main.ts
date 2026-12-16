@@ -1480,7 +1480,7 @@ function updateCourseCue(){
     if(canCrossSky()){
       const fork=skyFork(activeWorld.getDefaultSpawn().position,activeWorld.settings,activeWorld instanceof ImportedWorldAdapter?activeWorld.district?.entry.key:undefined);
       const dz=p.z-fork.z;
-      const near=Math.abs(p.x-fork.x)<120+dz*.36 && Math.abs(p.y-fork.y)<88+dz*.48;
+      const near=Math.abs(p.x-fork.x)<fork.rx+dz*.32 && Math.abs(p.y-fork.y)<fork.ry+dz*.28;
       if(v.z < -10 && dz>0 && dz<510 && near)
         label='‹ '+destinationName(fork.destinations[0])+'   ·   '+destinationName(fork.destinations[1])+' ›';
       else if(v.z < -10 && dz>140 && dz<430 && p.y>fork.y-225 && p.y<fork.y-80 && Math.abs(p.x-fork.x)<145)
