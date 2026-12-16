@@ -42,6 +42,16 @@ if ($CandidateSha) {
         $candidate.buildRun -eq '49567890247' -and
         $candidate.installerSha256 -ceq '2f20e54f17990b68e57e3e01bce74e2ed6a8a0287cac656cddce414488a3de20' -and
         $candidate.exeSha256 -ceq '1782aeee67e19ffaa74763809081b19f26e51ccf7dcca83935a5591a6d74d71f'
+    # This evidence checkout still carries RC.1. Pin the independent RC.2 dispatch
+    # including its archive and both binaries. Keep all migration witnesses intact.
+    if ($CandidateSha -ceq '307aaefcffe50ea9dafee32401c8d3b1e7ae0456') {
+        $target = '0.14.0-rc.2'
+        $preview = $candidate.buildRun -ceq '49719019258' -and
+            $candidate.buildArtifactId -eq 16963497613 -and
+            $candidate.buildArtifactSha256 -ceq 'd2e3d5a7b2df5c4617a82d2ac19cf4661058cfcfdcc4b7a2b1fe892721c037c5' -and
+            $candidate.installerSha256 -ceq '252e585fb3164ff279a951a5b52afcccc04190ffe42f50d26754d8b41d1b3e62' -and
+            $candidate.exeSha256 -ceq 'a70b0bf97b7a04bc232cee7b54d756070ec35bfff8af91f3ac361f30a9b58bb1'
+    }
     if ($candidate.source -cne $CandidateSha -or $candidate.version -cne $target -or
         (!$preview -and $target -cnotmatch '^\d+\.\d+\.\d+$') -or $releases.ContainsKey($target)) {
         throw 'Candidate build artifact identity mismatch'
