@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#160f1d" />
     <meta
       name="description" data-i18n-content="ui.description"
-      content="Skimmer-Scraper — Colorful Worlds Alpha. Skim copper towers, dive through stone arches and explore the waterfalls of Verdant Abyss."
+      content="Skimmer-Scraper — Interworld. Skim copper towers, dive through stone arches and explore the waterfalls of Verdant Abyss."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title data-i18n="ui.skimmerScraperCloseSurfaceFlight">Skimmer-Scraper — Close-Surface Flight</title>
@@ -17,11 +17,13 @@
       <div class="scene-treatment" aria-hidden="true"></div>
       <div id="proximity-treatment" class="proximity-treatment" aria-hidden="true"></div>
 
+      <div id="tide-hint" hidden><i></i><strong></strong><kbd></kbd><span></span></div>
+      <div id="tide-veil" hidden><strong></strong></div>
       <div id="loading-screen" class="loading-screen" role="status" aria-live="polite">
         <div class="loading-mark" aria-hidden="true">
           <span></span><span></span><span></span>
         </div>
-        <p class="kicker">COLORFUL WORLDS ALPHA</p>
+        <p class="kicker">MORPHOGENESIS   /   INTERWORLD</p>
         <p id="loading-copy" class="loading-copy" data-i18n="ui.buildingTheSkyDistrict">Building the sky district</p>
         <div class="loading-line"><i></i></div>
       </div>
@@ -39,7 +41,7 @@
           <a class="title-guide" href="#help-panel" data-action="help" data-i18n="ui.flightGuide">Flight Guide</a>
         </div>
         <button class="title-worlds" data-action="world" type="button">
-          <span>Colorful Worlds Alpha</span>
+          <span>Interworld</span>
           <strong id="title-world-name" data-i18n="ui.worldLibrary">World Library</strong> <kbd>G</kbd>
         </button>
       </section>
@@ -201,6 +203,17 @@
           <label><input id="hud-telemetry" type="checkbox" /> <span data-i18n="aperture.telemetry">Telemetry</span> <kbd>Shift+H</kbd></label>
         </details>
         <div class="setting-heading"><label><span data-i18n="ui.wingmates">Wingmates</span> <select id="companion-count"><option value="0" data-i18n="ui.off">Off</option><option value="1" data-i18n="ui.1Wingmate">1 wingmate</option><option value="2" data-i18n="ui.2Wingmates">2 wingmates</option><option value="3" data-i18n="ui.3Wingmates">3 wingmates</option></select></label><button class="setting-help" type="button" aria-label="Wingmate count help" data-i18n-aria-label="ui.wingmateCountHelp" data-help-section="guide-companions">?</button></div>
+        <details id="comfort-settings"><summary data-i18n="ui.graphicsAndAudio">Graphics and audio</summary>
+            <div class="setting-heading settings-actions">
+            <div class="quick-controls">
+              <button id="mute-button" class="utility-button" type="button" aria-pressed="false" data-i18n="ui.soundOn">Sound · On</button>
+              <button id="effects-button" class="utility-button" type="button" aria-pressed="false" data-i18n="ui.effectsStandard">Effects · Standard</button>
+              <button id="quality-button" class="utility-button" type="button" data-i18n="ui.qualityBalanced">Quality · Balanced</button>
+            </div>
+            <button class="setting-help" type="button" aria-label="Graphics and audio help" data-i18n-aria-label="ui.graphicsAndAudioHelp" data-help-section="guide-graphics">?</button>
+            </div>
+        </details>
+        <label><input type="checkbox" id="auto-gates" checked> <span data-i18n="tide.auto">Discover gates in flight</span></label>
         <details id="advanced-flight-settings">
           <summary data-i18n="ui.advancedSettings">Advanced settings</summary>
           <details id="desktop-settings" hidden>
@@ -271,16 +284,6 @@
             <button id="anchor-save" class="utility-button" type="button" data-i18n="ui.savePositionForThisAircraft">Save position for this aircraft</button>
             <p id="anchor-message" role="status"></p>
           </details>
-          <details id="comfort-settings"><summary data-i18n="ui.graphicsAndAudio">Graphics and audio</summary>
-            <div class="setting-heading settings-actions">
-            <div class="quick-controls">
-              <button id="mute-button" class="utility-button" type="button" aria-pressed="false" data-i18n="ui.soundOn">Sound · On</button>
-              <button id="effects-button" class="utility-button" type="button" aria-pressed="false" data-i18n="ui.effectsStandard">Effects · Standard</button>
-              <button id="quality-button" class="utility-button" type="button" data-i18n="ui.qualityBalanced">Quality · Balanced</button>
-            </div>
-            <button class="setting-help" type="button" aria-label="Graphics and audio help" data-i18n-aria-label="ui.graphicsAndAudioHelp" data-help-section="guide-graphics">?</button>
-            </div>
-          </details>
         </details>
       </aside>
       <aside id="library-panel" role="dialog" aria-modal="true" class="library-panel" aria-labelledby="library-title" hidden>
@@ -306,7 +309,15 @@
           <div>
             <h2 id="world-title" data-i18n="ui.world">World</h2>
           </div>
-          <button id="world-close" data-action="close" data-panel-focus class="icon-button" type="button" aria-label="Close world settings" data-i18n-aria-label="ui.closeWorldSettings" data-i18n="ui.close">Close</button>
+          <button id="world-close" data-action="close" class="icon-button" type="button" aria-label="Close world settings" data-i18n-aria-label="ui.closeWorldSettings" data-i18n="ui.close">Close</button>
+        </div>
+        <div class="atlas-page">
+          <div class="atlas-heading"><span>INTERWORLD</span><span id="atlas-count"></span></div>
+          <div id="atlas"></div>
+          <div class="atlas-footer">
+            <span data-i18n="tide.help">Fly through three gold arcs to change the destination.</span>
+            <button id="atlas-library" type="button" data-i18n="tide.library">Library &amp; advanced ↓</button>
+          </div>
         </div>
         <section class="world-catalog" aria-label="World library" data-i18n-aria-label="ui.worldLibrary">
           <label class="world-field"><span data-i18n="ui.worldLibrary">World library</span><select id="world-catalog-filter"><option value="all" data-i18n="aperture.allWorlds">All worlds</option><option value="favorites" data-i18n="aperture.favorites">Favorites</option><option value="recent" data-i18n="aperture.recent">Recently visited</option></select></label>

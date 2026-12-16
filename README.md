@@ -1,8 +1,10 @@
 # Skimmer-Scraper
 
-## Morphogenesis 0.14.0-rc.2
+## Interworld · Morphogenesis 0.14.0-rc.3
 
-Press G, choose Celestial Archipelago, Silk Expanse or Luminous Subterra and select Generate and reload. Use Space or LB to attach or depart. Press F to select chase, cockpit, panorama or wing view. C switches between the chosen external view and cockpit. Try seed 16838 and then 80190 or 507816. Each world streams in both horizontal axes. Flying across a ridge or through a shaft can reveal a second level. Repeating a seed and coordinate reproduces the terrain.
+Press G and choose a picture to launch. In Free Flight, start in Silk Expanse and hold Shift to accelerate. Press J or gamepad confirm and fly through the ring to Luminous Subterra. To try the high line instead, tap S two seconds after launch at cruise. Thread all three gold arcs to summon the rays and reroute the gate. Leave it closed to stay. Gates connect all nine built-ins and stay out of challenges and local imports.
+
+F offers reduced effects and a switch for automatic gates. Seeds, favorites and imports are under Library & advanced in G. Use Space or LB to attach or depart. Press F to select chase, cockpit, panorama or wing view. C switches between the chosen external view and cockpit. Try seed 16838 and then 80190 or 507816. Each world streams in both horizontal axes. Flying across a ridge or through a shaft can reveal a second level. Repeating a seed and coordinate reproduces the terrain.
 
 The game bundles [V2W Stream 0.7.0-rc.2](https://github.com/styayur/V2Wpro/tree/026a924bce9fa4560ad7454dbaa5f6091351c9d9/stream) and [Jielliuq 0.6.0-rc.1](https://github.com/styayur/Jielliuq/tree/bd5e2acda08452c635a0095d88233fcc51474dc2). Existing authenticated districts retain their original asset and solver pins. The Lab stays development-only. This candidate is under joint flight acceptance.
 

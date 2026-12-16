@@ -359,9 +359,10 @@ export class WorldStreamer implements RenderableWorld {
     }
   }
 
-  public async prime(position = this.defaultSpawn.position, timeoutMs = 30_000): Promise<void> {
+  public async prime(position = this.defaultSpawn.position, timeoutMs = 30_000, signal?: AbortSignal): Promise<void> {
     const started = performance.now();
     while (!this.isCollisionCovered(position)) {
+      signal?.throwIfAborted();
       this.update(position, { x: 0, y: 0, z: -1 }, { inFlight: false });
       if (performance.now() - started > timeoutMs) {
         throw new Error('Timed out while preparing collision chunks around the spawn.');

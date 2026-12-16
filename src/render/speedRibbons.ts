@@ -1,87 +1,107 @@
 import * as THREE from 'three';
-import { damp } from '../core/math';
-
-interface Streak {
-  x: number;
-  y: number;
-  z: number;
-  length: number;
-  speed: number;
-}
+import { clamp, damp } from '../core/math';
 
 export interface SpeedRibbons {
-  object: THREE.LineSegments;
-  update(speed: number, boosting: boolean, dt: number, proximity?: number, visualScale?: number): void;
+  object: THREE.Mesh;
+  update(
+    speed: number,
+    boosting: boolean,
+    dt: number,
+    proximity?: number,
+    visualScale?: number,
+    yaw?: number,
+  ): void;
   hide(): void;
   dispose(): void;
 }
 
+// Perspective wind. Each tapered wisp accelerates out of the frame and
+// fades before recycling. Keep the forward sightline completely clear.
 export const createSpeedRibbons = (): SpeedRibbons => {
-  const count = 64;
-  const positions = new Float32Array(count * 6);
-  const streaks: Streak[] = [];
-  for (let index = 0; index < count; index += 1) {
-    const angle = index * 2.39996;
-    const radius = 4 + (index % 17) * 1.15;
-    streaks.push({
-      x: Math.cos(angle) * radius,
-      y: Math.sin(angle) * radius * 0.55,
-      z: -24 + (index % 29) * 1.6,
-      length: 2.2 + (index % 9) * 0.75,
-      speed: 0.72 + (index % 13) * 0.075,
-    });
-  }
-
   const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  const material = new THREE.LineBasicMaterial({
-    color: 0xa8fff0,
-    transparent: true,
-    opacity: 0,
+  const positions = [],
+    lanes = [],
+    index = [];
+  for (let i = 0; i < 96; i++) {
+    const angle = i * 2.39996;
+    const rate = 0.62 + (i % 13) * 0.053;
+    for (const x of [0, 1])
+      for (const y of [-1, 1]) {
+        positions.push(x, y, 0);
+        lanes.push(angle, rate, (i * 0.38193) % 1, 0.35 + (i % 9) * 0.091);
+      }
+    const j = i * 4;
+    index.push(j, j + 1, j + 2, j + 2, j + 1, j + 3);
+  }
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('lane', new THREE.Float32BufferAttribute(lanes, 4));
+  geometry.setIndex(index);
+  const material = new THREE.ShaderMaterial({
+    depthTest: false,
     depthWrite: false,
+    transparent: true,
     blending: THREE.AdditiveBlending,
-    fog: true,
+    side: THREE.DoubleSide,
+    forceSinglePass: true,
+    uniforms: {
+      time: { value: 0 },
+      power: { value: 0 },
+      near: { value: 0 },
+      turn: { value: 0 },
+      tint: { value: 0 },
+    },
+    vertexShader: `
+      attribute vec4 lane;
+      uniform float time, power, near, turn;
+      varying float alpha;
+      varying float lower;
+      void main(){
+        float t=fract(time*lane.y+lane.z);
+        vec2 dir=vec2(cos(lane.x),sin(lane.x));
+        float radius=.48+1.14*t*t;
+        float tail=position.x;
+        float len=(.07+power*.21)*lane.w*t;
+        vec2 p=dir*(radius-tail*len);
+        p.x+=turn*(1.25-radius)*.17;
+        p+=vec2(-dir.y,dir.x)*position.y*(1.-.94*tail)*(.0006+.002*t*power)*lane.w;
+        gl_Position=vec4(p,0.,1.);
+        lower=clamp(-p.y,0.,1.);
+        alpha=(1.-tail)*smoothstep(.02,.64,t)*(1.-smoothstep(.82,1.,t))*lane.w*(power+.64*lower*near);
+      }`,
+    fragmentShader: `
+      uniform float near, tint;
+      varying float alpha, lower;
+      void main(){
+        vec3 color=mix(vec3(.46,.92,1.),vec3(1.,.46,.27),max(near*lower,tint));
+        gl_FragColor=vec4(color,alpha*.88);
+        #include <colorspace_fragment>
+      }`,
   });
-  const object = new THREE.LineSegments(geometry, material);
+  const object = new THREE.Mesh(geometry, material);
   object.name = 'speed-ribbons';
   object.frustumCulled = false;
-  let opacity = 0;
-
+  object.renderOrder = 20;
+  let last = 0;
+  const u = material.uniforms;
   return {
     object,
-    update: (speed, boosting, dt, proximity = 0, visualScale = 1) => {
-      const targetOpacity = (
-        Math.max(0, Math.min(1, (speed - 72) / 34)) * 0.16 +
-        Math.max(0, Math.min(1, proximity)) * 0.3 +
-        (boosting ? 0.18 : 0)
-      ) * Math.max(0, Math.min(1, visualScale));
-      opacity = damp(opacity, targetOpacity, 5, Math.max(0, dt));
-      material.opacity = opacity;
-      const color = new THREE.Color(0xa8fff0).lerp(new THREE.Color(0xff8da8), Math.max(0, Math.min(1, proximity)));
-      material.color.copy(color);
-      object.visible = opacity > 0.004;
-      if (!object.visible) return;
-
-      for (let index = 0; index < count; index += 1) {
-        const streak = streaks[index]!;
-        streak.z += (48 + speed * 1.35) * streak.speed * dt;
-        if (streak.z > 18) streak.z = -36 - (index % 7) * 1.4;
-        const start = index * 6;
-        positions[start] = streak.x;
-        positions[start + 1] = streak.y;
-        positions[start + 2] = streak.z;
-        positions[start + 3] = streak.x * 0.93;
-        positions[start + 4] = streak.y * 0.93;
-        positions[start + 5] = streak.z - streak.length;
-      }
-      geometry.getAttribute('position').needsUpdate = true;
+    update(speed, boost, dt, near = 0, scale = 1, yaw = 0) {
+      const fast = clamp((speed - 66) / 36, 0, 1);
+      const change = last ? clamp((speed - last) / Math.max(0.04, dt) / 38, -1, 1) : 0;
+      last = speed;
+      const amount = clamp(fast * 0.53 + (boost ? 0.39 : 0) + Math.abs(change) * 0.66 + near * 0.22, 0, 1.4);
+      u.power!.value = damp(u.power!.value, amount * scale, boost ? 11 : 5, dt);
+      u.tint!.value = damp(u.tint!.value, Math.max(-change, 0), 6, dt);
+      u.turn!.value = damp(u.turn!.value, yaw, 5, dt);
+      u.near!.value = near * scale;
+      u.time!.value += dt * (0.38 + speed * 0.009 + fast * 0.82) * scale;
+      object.visible = u.power!.value > 0.01 || near > 0.05;
     },
-    hide: () => {
+    hide() {
       object.visible = false;
-      opacity = 0;
-      material.opacity = 0;
+      u.power!.value = last = 0;
     },
-    dispose: () => {
+    dispose() {
       geometry.dispose();
       material.dispose();
     },

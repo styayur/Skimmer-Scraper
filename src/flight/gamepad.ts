@@ -69,6 +69,9 @@ export class GamepadInputSource {
     const glide = this.buttonIndex(glideSlot);
     if (!changed && !navigating && glide !== selected && glide !== this.buttonIndex(settings.boostButton)
       && !actions.some(([slot]) => this.buttonIndex(slot) === glide)) actions.push([glideSlot, 'glide']);
+    const confirm = this.buttonIndex(settings.confirmButton);
+    if (!changed && !navigating && confirm !== selected && confirm !== this.buttonIndex(settings.boostButton)
+      && !actions.some(([slot]) => this.buttonIndex(slot) === confirm)) actions.push([settings.confirmButton, 'portal']);
     const canTalk = !navigating && selected >= 0 && selected !== this.buttonIndex(settings.boostButton)
       && !actions.some(([slot]) => this.buttonIndex(slot) === selected);
     if (this.voiceButton >= 0 && (!canTalk || this.voiceButton !== selected || !pad.buttons[selected]?.pressed)) {

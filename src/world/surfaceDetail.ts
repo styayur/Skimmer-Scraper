@@ -12,7 +12,13 @@ const patterns: Record<Surface,string> = {
     float seam = smoothstep(.74,1.4,max(diffuseColor.g,diffuseColor.r));
     float stitches = smoothstep(.72,.95,cos(run*.57119866));
     totalEmissiveRadiance += diffuseColor.rgb * seam * (.25 + .8*stitches*closeDetail);
+    float lane = sin(p.x*.11423973 + .7*cos(run*.05711987) + .4*fold);
+    float fringe = 1.-smoothstep(.025,.06+fwidth(lane),abs(lane));
+    float shuttle = .5+.5*cos(1.142397*run+4.*lane);
+    vec3 dye = mix(vec3(.35,.31,.83),vec3(.33,.92,1.04),.5+.5*lane);
+    diffuseColor.rgb *= mix(dye,vec3(1.),transverse+.36*(1.-transverse));
     diffuseColor.rgb *= 1. + closeDetail*(fold*.064 + weave*.034);
+    totalEmissiveRadiance += closeDetail*fringe*mix(vec3(.17,.42,.94),vec3(1.,.59,.14),shuttle)*(.36+.64*shuttle);
     totalEmissiveRadiance += .11*diffuseColor.rgb + .045*vec3(.6,.7,1.)*fold*fold;`,
   'luminous-subterra': `
     float fault = p.y*.7 + 2.5*sin(p.z*.11423973) + sin(p.x*.28559933);

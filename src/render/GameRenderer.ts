@@ -1,5 +1,8 @@
 import * as THREE from 'three';
 import { isStreamTheme } from 'v2w-stream';
+import { JetWake } from './jetWake';
+import { Tide } from './tide';
+import type { Interworld } from '../game/interworld';
 import { SkyRelief } from './skyRelief';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
@@ -90,6 +93,13 @@ export class GameRenderer {
   private readonly sun = new THREE.DirectionalLight(0xffd3ac, 3.4);
   private readonly mirrorSky = new MirrorSky();
   private readonly petals: PetalField;
+  private readonly wake = new JetWake();
+  private readonly tide = new Tide();
+  private trip?: Interworld;
+
+  public showInterworld(trip: Interworld){ this.trip = trip; }
+  public surfacePulse(releasing: boolean){ this.wake.pulse(releasing); }
+
   private readonly speedRibbons: SpeedRibbons;
   private readonly proceduralAircraft: ProceduralAircraft;
   private readonly canyonMist = new THREE.Color(0x708c91);
@@ -202,7 +212,7 @@ export class GameRenderer {
     this.shieldMesh.visible = false;
     this.aircraftModelMount.add(this.proceduralAircraft.group);
     this.speedRibbons = createSpeedRibbons();
-    this.aircraftMount.add(this.speedRibbons.object);
+    this.scene.add(this.speedRibbons.object, this.wake.mesh, this.tide.group);
     this.scene.add(this.aircraftMount);
     this.scene.add(this.companions.mesh);
 
@@ -272,6 +282,7 @@ export class GameRenderer {
   }
   public setCameraAnchor(anchor: Vec3 | null): void { this.cameraRig.setAnchor(anchor); }
   public releaseWorld(): void {
+    this.wake.clear(); this.tide.group.visible = false;
     this.skyline.release();
     if (this.world) this.scene.remove(this.world.root);
     this.world = null;
@@ -300,6 +311,7 @@ export class GameRenderer {
     else this.skyline.release();
   }
   private applyRealmAtmosphere(world: RenderableWorld): void {
+    this.atmosphere.setSilk(world.settings.theme==='silk-expanse',0);
     const dragon = world.settings.theme === 'dragonspine';
     const forge = world.settings.theme === 'worldforge';
     const abyss = (world as RenderableWorld & {district?: DistrictAssets}).district?.entry.key === 'verdant-abyss';
@@ -420,6 +432,7 @@ export class GameRenderer {
 
   public shiftRenderOrigin(delta: Vec3): void {
     this.cameraRig.shiftRenderOrigin(delta);
+    this.wake.rebase(delta);
   }
 
   public renderTitle(now: number, reading = false): void {
@@ -448,6 +461,7 @@ export class GameRenderer {
     );
     this.petals.update(1 / 60, spawn.position);
     this.speedRibbons.hide();
+    this.wake.clear(); this.tide.group.visible = false;
     this.draw(now);
   }
 
@@ -463,6 +477,9 @@ export class GameRenderer {
     this.atmosphere.update(now);
     const world = this.world;
     const origin = isStreamTheme(world?.settings.theme) ? world?.getRenderOrigin?.() : undefined;
+    if (origin && world?.settings.theme==='silk-expanse') {
+      this.atmosphere.setSilk(true,((origin.z+state.position.z)*.00145+(origin.x+state.position.x)*.00088)*this.visualScale);
+    }
     const clearance = origin && world?.queryNearest ? (p:Vec3, reach:number) =>
       world.queryNearest!({x:p.x+origin.x,y:p.y+origin.y,z:p.z+origin.z},reach)?.distance ?? reach : undefined;
     this.cameraRig.update(dt, state, proximity, this.visualScale, flow, clearance);
@@ -473,7 +490,10 @@ export class GameRenderer {
     if(this.inversion)this.camera.rotateZ(this.inversion);
     this.setAircraftTransform(state.position, state.attitude, state.boosting);
     this.petals.update(dt, state.position);
-    this.speedRibbons.update(state.speed, state.boosting || (gliding && !flow), dt, proximity * (flow ? 0.65 : 1), this.visualScale);
+    this.speedRibbons.update(state.speed, state.boosting, dt, proximity, this.visualScale, state.control.yaw);
+    if(this.trip) this.tide.update(this.trip,state,world?.getRenderOrigin?.() ?? {x:0,y:0,z:0},this.visualScale);
+    const span = (this.aircraftBounds.max.x-this.aircraftBounds.min.x)*.462;
+    this.wake.update(state,proximity,gliding,this.visualScale,!!this.trip?.resonance,this.aircraftModelMount.visible,span);
     this.draw(now);
   }
 
@@ -540,6 +560,7 @@ export class GameRenderer {
     this.mirrorSky.dispose();
     this.petals.dispose();
     this.speedRibbons.dispose();
+    this.wake.dispose(); this.tide.dispose();
     this.world?.dispose();
     this.journeyGate.dispose();
     this.renderer.dispose();

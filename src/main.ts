@@ -1,3 +1,6 @@
+import { Atlas, skyName } from './ui/Atlas';
+import { Interworld, orbit, type Sky } from './game/interworld';
+import { SkyTransfer } from './world/skyTransfer';
 import { t } from './i18n';
 import { isStreamTheme } from 'v2w-stream';
 import { advanceStreamMotion } from 'jielliuq-morph';
@@ -120,6 +123,7 @@ const queryFlightSurface = timedFlightFunction('surfaceQuery', nearestSurface);
 interface DebugSnapshot {
   cpuTimings: typeof cpuTimings | null;
   localWorld: { manifest: WorldManifest; spawn: Vec3; collisionVisible: boolean } | null;
+  interworld: Pick<Interworld,'sky'|'gate'|'chords'|'crossings'|'resonance'>;
   worldReleases: Array<{seed:number;bvhBefore:number;bvhAfter:number;dynamicBvhBefore:number;dynamicBvhAfter:number;rootChildrenAfter:number;disposedGeometryCount:number}>;
   dynamicStructures: ReturnType<WorldStreamer['getDynamicSnapshot']> | ReturnType<ImportedWorldAdapter['getDynamicSnapshot']>;
   journey: ReturnType<SkyJourney['snapshot']> & ReturnType<JourneyHud['snapshot']>;
@@ -235,7 +239,7 @@ const debugInputEnabled = params.has('debug');
 // Fixed-step recordings render every frame but take time exclusively from advance().
 const manualClock = debugInputEnabled && params.has('manualClock');
 const autoStart = params.get('autostart') === '1';
-const baseWorldSettings = worldSettingsFromSearch(window.location.search);
+let baseWorldSettings = worldSettingsFromSearch(window.location.search);
 let worldSettings = journeyWorld(baseWorldSettings,0);
 let revisionHistory = worldSettings.mode === 'ephemeral'
   ? new ChunkRevisionHistory(DEFAULT_REVISION_HISTORY_SIZE)
@@ -254,6 +258,29 @@ let runRules: RunRulesState = createRunRules(selectedRules);
 let lastSurfaceHit: SurfaceQuery | null = null;
 let activeWorld: WorldStreamer | ImportedWorldAdapter | null = null;
 const journey = new SkyJourney();
+const trip = new Interworld();
+const autoGates = document.querySelector<HTMLInputElement>('#auto-gates')!;
+const gateKey = 'skimmer-scraper.auto-gates.v1';
+try { autoGates.checked = localStorage.getItem(gateKey) !== 'off'; } catch {}
+trip.automatic = autoGates.checked;
+autoGates.addEventListener('change', () => {
+  trip.automatic = autoGates.checked;
+  if (!trip.automatic) {
+    transfer.cancel();
+    trip.gate = null;
+  }
+  try { localStorage.setItem(gateKey, trip.automatic ? 'on' : 'off'); } catch {}
+});
+let inTransit = false;
+function currentSky(): Sky | null {
+  if(activeWorld instanceof WorldStreamer) return worldSettings.theme ?? 'city';
+  const key=activeWorld?.district?.entry.key;
+  return key && key!=='experiment' ? key : null;
+}
+function resetGate() {
+  transfer.cancel();
+  trip.enter(runRules.config.mode==='free' ? currentSky() : null);
+}
 let pendingWorldSwap: Promise<void> | null = null;
 let skyPassage: SkyPassage | null = null;
 let worldReleases:DebugSnapshot['worldReleases']=[];
@@ -632,6 +659,7 @@ const createStreamer = (settings:typeof worldSettings, history = revisionHistory
     onChunkRetired:history?({chunkX,chunkZ,revision})=>history.markRetired(chunkX,chunkZ,revision):undefined});
 };
 const releaseActiveWorld = (): void => {
+  transfer.cancel();
   districtLoad?.abort();
   renderer?.releaseWorld();
   packageCaptureRequested = false;
@@ -743,6 +771,7 @@ const simulateJourneyStep = (dt: number): boolean => {
   lastSurfaceHit = queryFlightSurface(activeWorld, flightState.position, SURFACE_QUERY_RANGE);
   if (event === 'completed') {
     skyPassage = null;
+    resetGate();
     journeyHud.completed(journey.crossings, journey.time);
     enterFlightJournal();
     symbiosis.flightReport(3, 'crossing', 'notice');
@@ -753,6 +782,7 @@ const simulateJourneyStep = (dt: number): boolean => {
 
 const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosition: boolean = false, replay?: FlightInput): boolean => {
   if (mode !== 'running' || !flightState || !activeWorld) return false;
+  if(inTransit) return false;
   if(journey.active)return simulateJourneyStep(dt);
   if (!activeWorld.isCollisionCovered(flightState.position)) {
     neededCoverage = flightState;
@@ -822,7 +852,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
       candidate.state = freeGlide();
       shieldGlow = 1;
       if (shieldCooldown === 0) {
-        shieldImpacts++; gamepad.impact(); shieldCooldown = 0.2;
+        shieldImpacts++; audio.chime('impact'); renderer?.surfacePulse(true); gamepad.impact(); shieldCooldown = 0.2;
         symbiosis.flightReport(2, 'obstacle', 'risk');
       }
     }
@@ -834,9 +864,10 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
       (candidate.state.phase === 'ATTACHING' || candidate.state.phase === 'GLIDING')) {
     symbiosis.flightReport(1, 'glide', 'notice');
   }
-  if ((engine === 'jielliuq/0.5.0' || engine === continuityEngine || engine === streamEngine) && shieldGlow === 0) {
+  if (shieldGlow === 0) {
     const cue = surfaceFlowCue(feedbackGlide, candidate.state);
     if (cue) {
+      renderer?.surfacePulse(cue==='release'||cue==='lost');
       audio.surface(cue);
       gamepad.surface(cue, preferences.visualStimulation === 'reduced' || reducedMotion.matches);
     }
@@ -848,7 +879,8 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
   if (activeWorld instanceof ImportedWorldAdapter && activeWorld.district &&
     (glide.phase === 'FLIGHT' || glide.phase === 'ARMED')) activeWorld.releaseTrajectory();
   feedbackGlide = glide;
-  const previousY=flightState.position.y;
+  const from=flightState.position;
+  const previousY=from.y;
   flightState = nextState;
   const previousSurface = lastSurfaceHit;
   lastSurfaceHit = queryFlightSurface(activeWorld, flightState.position, SURFACE_QUERY_RANGE);
@@ -869,6 +901,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     }
   }
   if (canCrossSky() && journey.observe(previousY,flightState,runRules,dt)){
+    transfer.cancel(); trip.enter(null);
     pendingRadio=null;
     voiceRadio.reset();
     packageCaptureRequested = false;
@@ -883,6 +916,18 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     visualScaleFor(preferences.visualStimulation),
   );
   recordImportedFlight();
+  if (!journey.active && runRules.status === 'running' && !holdPosition && trip.sky) {
+    const event = trip.step(from, flightState, dt);
+    const gate = trip.gate;
+    if (event === 'miss') transfer.cancel();
+    if (event === 'note') audio.chime('note', gate!.struck - 1);
+    if (event === 'chord') {
+      audio.chime('chord');
+      if (gate!.armed) transfer.prepare(gate!.destination, baseWorldSettings);
+      ui.showToast(t('tide.song'), false, 1750);
+    }
+    if (event === 'cross') beginTransfer(gate!.destination);
+  }
   return runRules.status === 'running';
 });
 
@@ -931,6 +976,7 @@ const resetFlightState = (): void => {
     speed: spawn.speed,
   });
   runRules = createRunRules({ ...selectedRules, assisted: companionSettings.count > 0 });
+  resetGate();
   companions.configure(companionSettings); companions.reset(flightState, activeWorld);
   symbiosis.reset();
   journey.reset();journeyHud.reset();renderer.setInversion(0);skyPassage = null;
@@ -948,7 +994,7 @@ const resetFlightState = (): void => {
 };
 
 const startRun = async (): Promise<void> => {
-  if (!renderer || !activeWorld) return;
+  if (!renderer || !activeWorld || inTransit) return;
   if (!muted && !document.hidden) music.activate(musicWorld());
   voiceRadio.reset();
   runGeneration++;
@@ -1077,6 +1123,7 @@ const debugSnapshot = (): DebugSnapshot => {
     } : null,
     cpuTimings: profileFlight ? { fixedStep: { ...cpuTimings.fixedStep }, surfaceQuery: { ...cpuTimings.surfaceQuery } } : null,
     dynamicStructures: activeWorld?.getDynamicSnapshot() ?? [],
+    interworld:{sky:trip.sky,gate:trip.gate, crossings:trip.crossings,chords:trip.chords,resonance:trip.resonance},
     worldReleases:worldReleases.map(item=>({...item})),
     journey: {...journey.snapshot(),...journeyHud.snapshot()},
     cooperation: symbiosis.snapshot(),
@@ -1182,6 +1229,7 @@ const debugAdvance = async (
       }
       simulatedSteps += 1;
     }
+    if(inTransit && pendingWorldSwap) await pendingWorldSwap;
     if (flightState) {
       syncWorldStreaming(flightState);
       if (!journey.active) renderer?.snapCamera(toRenderFlightState(flightState));
@@ -1279,7 +1327,19 @@ const radioAvailable = () => companionSettings.count > 0 && !journey.active;
 const voiceAvailable = () => mode === 'running' && ui.canInteract && radioAvailable() && !document.hidden;
 const actionRouter = new ActionRouter(overlays, {
   mode: () => mode,
-  available: () => ui.canInteract,
+  available: () => ui.canInteract && !inTransit,
+  portal: () => {
+    if(journey.active || !flightState) return false;
+    if(!trip.toggle(flightState)){
+      if(runRules.config.mode!=='free') ui.showToast(t('tide.free'));
+      return false;
+    }
+    if(trip.gate?.armed){
+      audio.chime('arm');
+      transfer.prepare(trip.gate.destination,baseWorldSettings);
+    } else transfer.cancel();
+    return true;
+  },
   pause: debugPause,
   resume: debugResume,
   start: () => { void startRun(); },
@@ -1402,14 +1462,135 @@ function showDistrict(entry?: District | import('./world/hybrid/labPackage').Lab
     catch { skylineToggle.checked = params.get('visual') !== 'mesh'; }
   }
 }
+const transfer = new SkyTransfer((settings) => {
+  const memory = settings.mode === 'ephemeral' ? new ChunkRevisionHistory(DEFAULT_REVISION_HISTORY_SIZE) : null;
+  return { world: createStreamer(settings, memory), memory };
+}, loadDistrict);
+
+function loadDistrict(entry: District, signal: AbortSignal) {
+  const url = new URL('worlds/' + entry.folder + '/manifest.json', document.baseURI);
+  return importDistrict(
+    url,
+    entry.hash,
+    ++districtEpoch,
+    signal,
+    (loader) => renderer!.configureWorldTextures(loader),
+    params.get('motion') === 'legacy',
+  );
+}
+
+function rememberRoute(sky: Sky, world: WorldStreamer | ImportedWorldAdapter) {
+  worldPanel.clearVisit();
+  if (world instanceof WorldStreamer) baseWorldSettings = world.settings;
+  const url = new URL(buildWorldShareUrl(location.href, baseWorldSettings));
+  if (world instanceof ImportedWorldAdapter) url.searchParams.set('district', sky);
+  for (const key of ['motion', 'visual', 'lang', 'debug', 'manualClock', 'autostart']) {
+    if (params.has(key)) url.searchParams.set(key, params.get(key)!);
+  }
+  try {
+    window.history.replaceState(null, '', url);
+  } catch {}
+}
+
+// The atlas starts a fresh flight, while crossing a disk keeps speed,
+// throttle, elapsed time, camera choice, formation and the pilot's controls.
+async function chooseSky(sky: Sky) {
+  if (inTransit || !renderer) return;
+  const token = ++worldTransition;
+  districtLoad?.abort();
+  ui.showLoading(t('district.loading', { world: skyName(sky) }));
+  const next = await transfer.take(sky, baseWorldSettings);
+  if (token !== worldTransition) {
+    next?.world.dispose();
+    return;
+  }
+  if (!next) {
+    ui.finishLoading();
+    ui.showToast(t('tide.failed'), true);
+    return;
+  }
+  rememberRoute(sky, next.world);
+  activateWorld(next.world, next.memory);
+  await startRun();
+}
+
+function beginTransfer(sky: Sky) {
+  const entry = flightState!;
+  const token = ++worldTransition;
+  inTransit = true;
+  audio.chime('cross');
+  atlas.tunnel(sky, preferences.visualStimulation === 'reduced' || reducedMotion.matches);
+  const job = (async () => {
+    const [next] = await Promise.all([transfer.take(sky, baseWorldSettings), delay(journey.fast ? 240 : 610)]);
+    if (token !== worldTransition || !renderer) {
+      next?.world.dispose();
+      return;
+    }
+    if (!next) {
+      trip.gate = null;
+      ui.showToast(t('tide.failed'), true);
+      return;
+    }
+    const { world, memory } = next,
+      spawn = world.getDefaultSpawn();
+    const exit = createFlightState({ ...spawn, speed: entry.speed });
+    exit.elapsed = entry.elapsed;
+    exit.throttle = entry.throttle;
+    exit.boosting = entry.boosting;
+    exit.control = entry.control;
+    pendingRadio = null;
+    voiceRadio.reset();
+    symbiosis.invalidate();
+    companions.clearTargets();
+    releaseActiveWorld();
+    activeWorld = world;
+    worldSettings = world.settings;
+    revisionHistory = memory;
+    rememberRoute(sky, world);
+    const district = world instanceof ImportedWorldAdapter ? world.district : undefined;
+    showDistrict(district?.entry);
+    if (district) renderer.setSkylineEnabled(skylineToggle.checked);
+    renderer.setWorld(world, 0);
+    ui.setWorldSettings(baseWorldSettings);
+    worldPanel.setActive(world instanceof ImportedWorldAdapter ? world : null);
+    worldCatalog.visit((district ? 'district:' : 'builtin:') + sky);
+    flightState = exit;
+    shieldGlow = shieldCooldown = nextDragonCheck = 0;
+    dragonNearby = false;
+    usedGlide = false;
+    companions.reset(exit, world);
+    symbiosis.reset();
+    journey.reset();
+    journeyHud.reset();
+    skyPassage = null;
+    proximityFeedback = createProximityFeedback();
+    setBuffering(false);
+    neededCoverage = null;
+    syncWorldStreaming(exit);
+    lastSurfaceHit = queryFlightSurface(world, exit.position, SURFACE_QUERY_RANGE);
+    best = loadBest(runScoreContext());
+    ui.setBest(best);
+    enterFlightJournal();
+    trip.enter(sky, true);
+    atlas.discover(sky);
+    renderer.snapCamera(toRenderFlightState(exit));
+    audio.chime('arrival', orbit.indexOf(sky));
+  })().finally(() => {
+    if (pendingWorldSwap === job) pendingWorldSwap = null;
+    inTransit = false;
+    atlas.arrive();
+    stepRunner.reset();
+    lastFrameTime = performance.now();
+    if (document.hidden || !document.hasFocus()) actionRouter.route('menu');
+  });
+  pendingWorldSwap = job;
+}
 async function openDistrict(entry: District) {
   if (!renderer) throw Error('Renderer unavailable');
   districtLoad?.abort();
   const request = districtLoad = new AbortController();
-  const url = new URL('worlds/' + entry.folder + '/manifest.json', document.baseURI);
   try {
-    const world = await importDistrict(url, entry.hash, ++districtEpoch, request.signal,
-      loader => renderer!.configureWorldTextures(loader), params.get('motion') === 'legacy');
+    const world = await loadDistrict(entry,request.signal);
     if (request.signal.aborted || request !== districtLoad) { world.dispose(); return; }
     districtLoad = undefined;
     activateWorld(world, null);
@@ -1432,6 +1613,7 @@ document.getElementById('metropolis-save')!.addEventListener('click', () => reme
 const worldCatalog = new WorldCatalog(worldResources, id => worldPanel.inspectSaved(id), inspectWorldPack, openDistrict,
   () => districtLoad?.abort());
 document.getElementById('library-panel')!.addEventListener('skimmer:open', refreshModelOptions);
+const atlas=new Atlas(currentSky,chooseSky,worldPanel.catalogRequested);
 keyboard.onAction(actionRouter.route);
 
 function canCrossSky() {
@@ -1481,7 +1663,8 @@ const frame = (now: number): void => {
   lastFrameTime = now;
 
   // The veil holds the last rendered view while the old world is being replaced.
-  if (journey.phase === 'WORLD_SWAP') {
+  atlas.update(trip,mode==='running' && !inTransit && !journey.active,gamepad.device!=='Keyboard');
+  if (inTransit || journey.phase === 'WORLD_SWAP') {
     requestAnimationFrame(frame);
     return;
   }
@@ -1561,6 +1744,7 @@ const boot = async (): Promise<void> => {
   ui.setLoadingCopy(t('main.compilingTheFlightScene'));
   await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
   renderer = new GameRenderer(canvas, streamer);
+  renderer.showInterworld(trip);
   renderer.setCameraMode(preferences.cameraMode, true);
   renderer.setVisualStimulation(preferences.visualStimulation);
   ui.setLoadingCopy(t('main.loadingTheLocalHangar'));
@@ -1683,6 +1867,7 @@ window.addEventListener('skimmer:webgl-context-lost', () => {
 
 window.addEventListener('beforeunload', () => {
   voiceRadio.dispose();
+  transfer.cancel();
   symbiosis.client.disconnect();
   companions.dispose();
   audio.dispose();

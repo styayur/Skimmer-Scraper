@@ -1,6 +1,17 @@
 import type { en } from './en-US';
 
 export const zh = {
+  "tide.auto": "沿途出现界门 · 关闭后按 J 召唤",
+  "tide.core": "垂直核心区",
+  "tide.abyss": "翠渊",
+  "tide.visited": "跨界抵达　{n} / 9",
+  "tide.arm": "开门",
+  "tide.armed": "取消穿越",
+  "tide.help": "自由飞行时按 J 或手柄 A 开门。穿过三道金弧，改变目的地。",
+  "tide.library": "收藏、导入与高级设置 ↓",
+  "tide.failed": "界门失去连接，继续在原世界飞行。",
+  "tide.song": "天鳐来游 · 航路已改变",
+  "tide.free": "自由飞行模式下可开启界门。",
   "metropolis.name": "动力都会 · 垂直核心区",
   "metropolis.description": "穿过层叠螺旋塔、高架拱廊和弧形铜桥。城区随游戏提供，可离线飞行。",
   "metropolis.skyline": "混合渲染 · 高斯远景（关闭后仅显示网格）",
@@ -215,7 +226,7 @@ export const zh = {
   "ui.customAnchor": "自定义锚点",
   "ui.customRoundTrip": "自定义往返路径",
   "ui.decoration": "装饰",
-  "ui.description": "Skimmer-Scraper — Colorful Worlds Alpha。高速贴面飞越铜色高塔，在翠渊的瀑帘与石拱之间探索新航线。",
+  "ui.description": "Skimmer-Scraper — Interworld。高速贴面飞越铜色高塔，在翠渊的瀑帘与石拱之间探索新航线。",
   "ui.dragonspine": "Dragonspine · 龙脊幻境",
   "ui.effectsStandard": "视觉 · 标准",
   "ui.enableHardwareAccelerationOrTryARecent": "请开启硬件加速，或使用最新版桌面 Chrome、Edge、Firefox 或 Safari。",

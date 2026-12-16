@@ -6,6 +6,7 @@ export type GameAction =
   | 'retry'
   | 'library'
   | 'close'
+  | 'portal'
   | 'glide'
   | 'camera'
   | 'toggle-subtitles'
@@ -29,7 +30,7 @@ export type GameAction =
   | 'navigate-right';
 
 const shortcuts = new Map<string, GameAction>([
-  ['Enter', 'start'], ['KeyR', 'retry'], ['KeyM', 'library'], ['KeyC', 'camera'],
+  ['KeyJ', 'portal'], ['Enter', 'start'], ['KeyR', 'retry'], ['KeyM', 'library'], ['KeyC', 'camera'],
   ['Escape', 'close'], ['KeyF', 'rules'], ['KeyG', 'world'], ['KeyH', 'help'], ['KeyT', 'radio'],
 ]);
 const flightCodes = new Set([

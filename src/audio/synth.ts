@@ -30,6 +30,62 @@ export class FlightAudio {
   private ducked = false;
   private paused = false;
   private started = false;
+  private boost = false;
+  private wind: BiquadFilterNode | null = null;
+  private tones = new Set<OscillatorNode>();
+
+  public chime(cue: 'boost' | 'coast' | 'arm' | 'cross' | 'arrival' | 'impact' | 'note' | 'chord', note = 0) {
+    const c = this.context,
+      bus = this.master;
+    if (!c || !bus || this.muted || this.paused || !this.started || this.tones.size >= 12) return;
+    const base = [294, 370, 440, 554, 659][note % 5]!;
+    const voices: [number, number, number, number][] = (
+      {
+        boost: [[75, 278, 0.43, 0.13]],
+        coast: [[332, 88, 0.47, 0.075]],
+        impact: [[158, 32, 0.31, 0.34]],
+        arm: [[440, 660, 0.23, 0.09]],
+        note: [
+          [base, base, 0.53, 0.14],
+          [base * 2, base * 2, 0.23, 0.055],
+        ],
+        chord: [
+          [440, 440, 0.87, 0.136],
+          [554, 554, 0.97, 0.1],
+          [880, 880, 1.12, 0.1],
+        ],
+        cross: [
+          [175, 698, 0.54, 0.15],
+          [220, 880, 0.61, 0.095],
+          [87, 43, 0.6, 0.28],
+        ],
+        arrival: [
+          [base * 1.5, base * 1.5, 1.31, 0.106],
+          [base, base, 1.56, 0.139],
+        ],
+      } satisfies Record<typeof cue, [number, number, number, number][]>
+    )[cue];
+    voices.forEach(([a, b, d, peak], i) => {
+      const start = c.currentTime + i * 0.044;
+      const osc = c.createOscillator(),
+        amp = c.createGain();
+      osc.type = cue === 'impact' || cue === 'boost' ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(a!, start);
+      osc.frequency.exponentialRampToValueAtTime(b!, start + d!);
+      amp.gain.setValueAtTime(0.0001, start);
+      amp.gain.linearRampToValueAtTime(peak!, start + 0.02);
+      amp.gain.exponentialRampToValueAtTime(0.0001, start + d!);
+      osc.connect(amp).connect(bus);
+      this.tones.add(osc);
+      osc.onended = () => {
+        osc.disconnect();
+        amp.disconnect();
+        this.tones.delete(osc);
+      };
+      osc.start(start);
+      osc.stop(start + d! + 0.01);
+    });
+  }
 
   public get supported(): boolean {
     return audioContextClass() !== null;
@@ -39,9 +95,12 @@ export class FlightAudio {
     if (!this.supported) return;
     if (!this.context) this.createGraph();
     if (!this.context || !this.master || !this.engineGain) return;
+    this.boost = false;
     this.started = true;
     this.paused = false;
-    void this.context.resume().catch(() => { /* Autoplay denial or page teardown: flight remains usable. */ });
+    void this.context.resume().catch(() => {
+      /* Autoplay denial or page teardown: flight remains usable. */
+    });
     this.master.gain.setTargetAtTime(this.flightVolume(), this.context.currentTime, 0.08);
     this.engineGain.gain.setTargetAtTime(0.13, this.context.currentTime, 0.1);
   }
@@ -56,7 +115,9 @@ export class FlightAudio {
   public resume(): void {
     if (!this.context || !this.master || !this.engineGain || !this.started) return;
     this.paused = false;
-    void this.context.resume().catch(() => { /* The context can close while resume is pending. */ });
+    void this.context.resume().catch(() => {
+      /* The context can close while resume is pending. */
+    });
     this.master.gain.setTargetAtTime(this.flightVolume(), this.context.currentTime, 0.08);
   }
 
@@ -69,25 +130,40 @@ export class FlightAudio {
   public setDucked(ducked: boolean): void {
     if (ducked === this.ducked) return;
     this.ducked = ducked;
-    if (this.context && this.master && this.started) this.master.gain.setTargetAtTime(this.flightVolume(), this.context.currentTime, 0.025);
+    if (this.context && this.master && this.started)
+      this.master.gain.setTargetAtTime(this.flightVolume(), this.context.currentTime, 0.025);
   }
 
-  private flightVolume(): number { return this.muted || this.paused ? 0 : this.ducked ? 0.035 : 0.24; }
+  private flightVolume(): number {
+    return this.muted || this.paused ? 0 : this.ducked ? 0.035 : 0.24;
+  }
 
   public update(speed: number, boosting: boolean, proximity = 0, gliding = false, surfaceLoad?: number): void {
     if (!this.context || !this.engineFilter || !this.engineGain || !this.noiseGain || this.paused) return;
     const now = this.context.currentTime;
+    if (boosting !== this.boost) {
+      this.chime(boosting ? 'boost' : 'coast');
+      this.boost = boosting;
+    }
+    this.wind?.frequency.setTargetAtTime(390 + speed * 6 + proximity * 1890 + (boosting ? 1120 : 0), now, 0.115);
     const speedFactor = Math.max(0, Math.min(1.4, speed / 100));
     const frequency = 42 + speedFactor * 48 + (boosting ? 28 : 0);
     this.engineFilter.frequency.setTargetAtTime(420 + speedFactor * 860 + (boosting ? 380 : 0), now, 0.12);
     this.engineGain.gain.setTargetAtTime(0.09 + speedFactor * 0.075, now, 0.15);
     const proximityFactor = Math.max(0, Math.min(1, proximity));
-    this.noiseGain.gain.setTargetAtTime(0.018 + speedFactor * 0.04 + (boosting ? 0.025 : 0) + proximityFactor * 0.055 + (gliding ? 0.035 : 0), now, 0.18);
+    this.noiseGain.gain.setTargetAtTime(
+      0.028 + speedFactor * 0.07 + (boosting ? 0.129 : 0) + proximityFactor * 0.23 + (gliding ? 0.035 : 0),
+      now,
+      0.18,
+    );
     for (const [index, oscillator] of this.engineOscillators.entries()) {
       oscillator.frequency.setTargetAtTime(frequency * (index === 0 ? 1 : 1.505), now, 0.15);
     }
-    this.surfaceGain?.gain.setTargetAtTime(gliding && surfaceLoad !== undefined
-      ? 0.035 + Math.min(1, Math.max(0, surfaceLoad)) * 0.025 : 0, now, 0.12);
+    this.surfaceGain?.gain.setTargetAtTime(
+      gliding && surfaceLoad !== undefined ? 0.035 + Math.min(1, Math.max(0, surfaceLoad)) * 0.025 : 0,
+      now,
+      0.12,
+    );
     this.surfaceFilter?.frequency.setTargetAtTime(180 + speedFactor * 260, now, 0.18);
   }
 
@@ -98,19 +174,22 @@ export class FlightAudio {
     source.buffer = this.noiseBuffer;
     const filter = this.context.createBiquadFilter();
     filter.type = 'bandpass';
-    const releasing = cue === 'release', seeking = cue === 'seek';
-    const length = seeking ? .08 : .24;
+    const releasing = cue === 'release',
+      seeking = cue === 'seek';
+    const length = seeking ? 0.08 : 0.24;
     filter.frequency.setValueAtTime(seeking ? 1240 : releasing ? 480 : 900, now);
-    filter.frequency.exponentialRampToValueAtTime(seeking ? 1900 : releasing ? 1600 : 260, now + length - .02);
+    filter.frequency.exponentialRampToValueAtTime(seeking ? 1900 : releasing ? 1600 : 260, now + length - 0.02);
     filter.Q.value = 1.2;
     const gain = this.context.createGain();
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(seeking ? .015 : cue === 'lost' ? 0.05 : 0.035, now + 0.015);
+    gain.gain.linearRampToValueAtTime(seeking ? 0.015 : cue === 'lost' ? 0.05 : 0.035, now + 0.015);
     gain.gain.exponentialRampToValueAtTime(0.001, now + length);
     source.connect(filter).connect(gain).connect(this.master);
     this.transients.add(source);
     source.onended = () => {
-      source.disconnect(); filter.disconnect(); gain.disconnect();
+      source.disconnect();
+      filter.disconnect();
+      gain.disconnect();
       this.transients.delete(source);
     };
     source.start(now);
@@ -135,7 +214,9 @@ export class FlightAudio {
     source.connect(filter).connect(gain).connect(this.master);
     this.transients.add(source);
     source.onended = () => {
-      source.disconnect(); filter.disconnect(); gain.disconnect();
+      source.disconnect();
+      filter.disconnect();
+      gain.disconnect();
       this.transients.delete(source);
     };
     source.start(now);
@@ -157,14 +238,31 @@ export class FlightAudio {
         // Oscillator may already be stopped by the audio context.
       }
     }
+    for (const tone of this.tones) {
+      tone.stop();
+      tone.disconnect();
+    }
+    this.tones.clear();
+    this.wind = null;
     this.engineOscillators = [];
     this.noiseSource?.stop();
-    for (const source of this.transients) { source.stop(); source.disconnect(); }
+    for (const source of this.transients) {
+      source.stop();
+      source.disconnect();
+    }
     this.transients.clear();
     this.noiseSource = null;
-    void this.context?.close().catch(() => { /* Closing an already closed context is harmless. */ });
+    void this.context?.close().catch(() => {
+      /* Closing an already closed context is harmless. */
+    });
     this.context = null;
-    this.master = this.engineFilter = this.engineGain = this.noiseGain = this.surfaceGain = this.surfaceFilter = null;
+    this.master =
+      this.engineFilter =
+      this.engineGain =
+      this.noiseGain =
+      this.surfaceGain =
+      this.surfaceFilter =
+        null;
     this.noiseBuffer = null;
     this.started = false;
   }
@@ -220,6 +318,7 @@ export class FlightAudio {
     noise.buffer = buffer;
     noise.loop = true;
     const noiseFilter = context.createBiquadFilter();
+    this.wind = noiseFilter;
     noiseFilter.type = 'bandpass';
     noiseFilter.frequency.value = 920;
     noiseFilter.Q.value = 0.6;

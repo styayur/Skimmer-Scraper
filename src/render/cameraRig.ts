@@ -55,6 +55,7 @@ export class FlightCameraRig {
   private comfortMode = false;
   private currentFov: number = EXPERIENCE_CONFIG.camera.chase.minFov;
   private speed = 0;
+  private surge = 0;
   private boosting = false;
   private anchor: Vec3 | null = null;
   private previewAngle = 0;
@@ -112,6 +113,8 @@ export class FlightCameraRig {
     this.previewAngle = damp(this.previewAngle, preview, 5, Math.max(0, dt));
     this.flowBlend = damp(this.flowBlend, flow ? 1 : 0, 8, Math.max(0, dt));
     if (flow) this.flowNormal.set(flow.normal.x, flow.normal.y, flow.normal.z).normalize();
+    const acceleration = (state.speed-this.speed)/Math.max(.025,dt);
+    this.surge = damp(this.surge, this.comfortMode ? 0 : clamp(acceleration/35,-1,1), 8, dt);
     this.updateTargets(state);
     const targetBlend = this.mode === 'cockpit' ? 1 : 0;
     this.modeBlend = damp(this.modeBlend, targetBlend, EXPERIENCE_CONFIG.camera.transitionLambda, Math.max(0, dt));
@@ -145,7 +148,7 @@ export class FlightCameraRig {
 
     if (clearance && blend < .96) this.shortenBoom(state.position, dt, clearance);
     this.camera.lookAt(this.blendedLook);
-    this.currentFov = damp(this.currentFov, this.targetFov(), 3.4, Math.max(0, dt));
+    this.currentFov = damp(this.currentFov, clamp(this.targetFov()+3.5*this.surge,62,EXPERIENCE_CONFIG.camera[this.mode].maxFov), 4.9, Math.max(0, dt));
     this.camera.fov = clamp(
       this.currentFov,
       EXPERIENCE_CONFIG.camera.chase.minFov,

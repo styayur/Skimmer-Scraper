@@ -1,3 +1,4 @@
+import { moveInAtlas } from './Atlas';
 import { t } from '../i18n';
 import type { GameAction } from '../flight/input';
 import { OverlayManager, type Overlay } from './OverlayManager';
@@ -14,6 +15,7 @@ interface Actions {
   title(): void;
   camera(): void;
   hud(key: HudToggle): void;
+  portal(): boolean;
   glide(): boolean;
   radioAvailable(): boolean;
   voice(action: 'start' | 'stop' | 'cancel' | 'cancel-all', source: 'keyboard' | 'gamepad' | 'touch'): boolean;
@@ -53,6 +55,7 @@ export class ActionRouter {
       this.actions.hud(action.slice(7) as HudToggle);
       return true;
     }
+    if (action === 'portal') return !current && mode === 'running' && this.actions.portal();
     if (action === 'glide') return !current && mode === 'running' && this.actions.glide();
     if (action === 'voice-start') return !current && mode === 'running' && this.actions.voice('start', source);
     if (action === 'close' && !current && mode === 'running' && this.actions.voice('cancel-all', source)) return true;
@@ -126,6 +129,10 @@ export class ActionRouter {
       } else {
         target?.click();
       }
+      return;
+    }
+    if (current === 'world' && focused?.dataset.sky) {
+      moveInAtlas(focused, action.slice('navigate-'.length));
       return;
     }
     const delta = action === 'navigate-up' || action === 'navigate-left' ? -1 : 1;
