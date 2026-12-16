@@ -9,8 +9,8 @@ test('opens Dragonspine from the world menu, streams local tiles and restores th
   );
   await page.keyboard.press('g');
   const choices = page.locator('[data-world-id^="builtin:"]');
-  await expect(choices).toHaveCount(4);
-  await expect(choices).toContainText(['樱色巨城','Kinetic City','Dragonspine','WorldForge']);
+  await expect(choices).toHaveCount(7);
+  await expect(choices).toContainText(['樱色巨城','Kinetic City','Dragonspine','WorldForge','丝域','光脉地窟','天穹群岛']);
   await page.locator('[data-world-id="builtin:dragonspine"]').click();
   await expect(page).toHaveURL(url => url.searchParams.get('theme') === 'dragonspine' && url.searchParams.get('spans') === '1');
   await page.locator('#start-button').click();
