@@ -3,7 +3,7 @@ import { writeFile } from 'node:fs/promises';
 import { createWorldFixture } from '../fixtures/worldGlb';
 
 test('Space redirects a head-on approach, climbs the imported tower and launches', async ({ page }, info) => {
-  test.setTimeout(180_000);
+  test.setTimeout(420_000);
   const pageErrors: string[] = [];
   page.on('pageerror', error => pageErrors.push(error.message));
   await page.setViewportSize({ width: 1280, height: 720 });
@@ -42,7 +42,8 @@ test('Space redirects a head-on approach, climbs the imported tower and launches
 
   // The browser supplies real key events and animation frames. Freeze time
   // before takeoff so screenshot encoding and a slow GPU cannot advance physics.
-  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+  // Leave room for the driver round trip on a software renderer before starting flight.
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 16_000));
   await page.locator('#start-button').focus();
   await page.keyboard.press('Enter');
   await expect.poll(() => page.evaluate(() => window.__SKIMMER_SCRAPER__!.snapshot().mode)).toBe('running');

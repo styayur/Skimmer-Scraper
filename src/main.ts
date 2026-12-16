@@ -1382,8 +1382,7 @@ const activateWorld = (world: ImportedWorldAdapter | WorldStreamer, history: Chu
   worldPanel.setActive(world instanceof ImportedWorldAdapter ? world : null, source);
   if (district) document.getElementById('local-world-name')!.textContent = t(district.entry.name);
   else { try { clearDistrict(localStorage); } catch {} }
-  worldCatalog.visit(district ? 'district:' + district.entry.key : world instanceof ImportedWorldAdapter ? 'local:' + world.manifest.id : 'builtin:' + (world.settings.theme ?? 'city'), world instanceof ImportedWorldAdapter ? world.manifest.name : '');
-  if(source?.saved) {renderer.renderTitle(performance.now());worldCatalog.capture(document.getElementById('game-canvas') as HTMLCanvasElement);}
+  worldCatalog.visit(district ? 'district:' + district.entry.key : world instanceof ImportedWorldAdapter ? 'local:' + world.manifest.id : 'builtin:' + (world.settings.theme ?? 'city'), world instanceof ImportedWorldAdapter ? world.manifest.name : '', Boolean(source?.saved));
   ui.finishLoading();
   ui.showTitle();
 };
@@ -1585,6 +1584,7 @@ const frame = (now: number): void => {
     } else if (mode === 'title' && !cockpitPreview) {
       if (motionPreview && activeWorld instanceof ImportedWorldAdapter) activeWorld.stepMotion(delta);
       renderer.renderTitle(now);
+      worldCatalog.captureTitleFrame();
     } else {
       renderer.renderFlight(toRenderFlightState(flightState), 0, now);
     }
@@ -1661,6 +1661,7 @@ const boot = async (): Promise<void> => {
   ui.finishLoading();
   ui.showTitle();
   renderer.renderTitle(performance.now());
+  worldCatalog.captureTitleFrame();
   if (worldPanel.catalogRequested) actionRouter.route('advanced');
   requestAnimationFrame(frame);
 

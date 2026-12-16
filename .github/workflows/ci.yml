@@ -111,13 +111,13 @@ jobs:
       - run: python client/scripts/verify-history.py review district arrival
 
   browser:
-    name: Chromium shard ${{ matrix.shard }}/6
+    name: Chromium shard ${{ matrix.shard }}/10
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     steps:
       - name: Verify dispatched main source
         if: github.event_name == 'workflow_dispatch'
@@ -159,7 +159,7 @@ jobs:
       - name: Browser integration tests
         env:
           SHARD_INDEX: ${{ matrix.shard }}
-        run: npm run test:e2e -- --shard="${SHARD_INDEX}/6"
+        run: npm run test:e2e -- --shard="${SHARD_INDEX}/10"
 
       - name: Upload browser evidence
         if: always()

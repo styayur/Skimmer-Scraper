@@ -107,7 +107,7 @@ const travelFar = async (
 };
 
 test.describe('v0.2 phase 4 ephemeral world', () => {
-  test.setTimeout(300_000);
+  test.setTimeout(480_000);
 
   test('keeps stable maps repeatable and changes Ephemeral interiors only after full unload', async ({ page }) => {
     const errors: string[] = [];

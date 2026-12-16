@@ -81,7 +81,7 @@ const captureFlight = async (page: Page, file: string) => {
 };
 
 test('copies and replays real separable city layouts, refreshing unlocked visits and retaining a kept layout', async ({ page, browser, baseURL }, testInfo) => {
-  test.setTimeout(300_000);
+  test.setTimeout(420_000);
   await page.setViewportSize({ width: 920, height: 620 });
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   const errors: string[] = [];

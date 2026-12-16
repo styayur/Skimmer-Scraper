@@ -175,7 +175,8 @@ export class GameRenderer {
     sun.position.copy(this.atmosphere.sunDirection).multiplyScalar(480);
     sun.castShadow = true;
     sun.shadow.camera.layers.enable(CITY_SHADOW_LAYER);
-    sun.shadow.mapSize.set(1536, 1536);
+    const shadowPixels = this.softwareRasterizer ? 1024 : 1536;
+    sun.shadow.mapSize.set(shadowPixels, shadowPixels);
     sun.shadow.camera.near = 30;
     sun.shadow.camera.far = 1000;
     sun.shadow.camera.left = -330;
@@ -466,10 +467,11 @@ export class GameRenderer {
     if (this.disposed) return;
     const width = Math.max(1, this.canvas.clientWidth || window.innerWidth);
     const height = Math.max(1, this.canvas.clientHeight || window.innerHeight);
-    // Software WebGL can spend seconds shading each full-screen canyon frame,
-    // blocking title input. Bound the 3D buffer only. DOM, FOV, fixed simulation
-    // steps and both visual passes keep the same semantics across a world swap.
-    const budget = this.narrowEntrance && this.softwareRasterizer ? Math.sqrt(640 * 360 / (width * height)) : Infinity;
+    // Bound fill cost on CPU renderers. Keep native DOM resolution, view distance,
+    // projection and geometry. High quality retains the uncapped city buffer.
+    const softwarePixels = this.narrowEntrance ? 640 * 360
+      : this.quality.name === 'balanced' ? 800 * 450 : Infinity;
+    const budget = this.softwareRasterizer ? Math.sqrt(softwarePixels / (width * height)) : Infinity;
     const pixelRatio = Math.min(window.devicePixelRatio || 1, this.quality.pixelRatioCap, budget);
     this.renderer.setPixelRatio(pixelRatio);
     this.renderer.setSize(width, height, false);

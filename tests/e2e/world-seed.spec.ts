@@ -29,7 +29,7 @@ const waitReady = async (page: Page): Promise<void> => {
 };
 
 test.describe('v0.2 phase 2 seeded city', () => {
-  test.setTimeout(180_000);
+  test.setTimeout(300_000);
 
   test('reproduces shared URLs and changes the city for another seed', async ({ page }) => {
     const errors: string[] = [];

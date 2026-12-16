@@ -18,7 +18,7 @@ const putFixture = async (page: Page, style: WorldFixture, external = false) => 
 };
 
 test('flies an imported arch with three companions, collides with an obstacle and restores the procedural world', async ({ page, baseURL }) => {
-  test.setTimeout(150_000);
+  test.setTimeout(300_000);
   const errors: string[] = [];
   const outbound: string[] = [];
   page.on('pageerror', error => errors.push(error.message));

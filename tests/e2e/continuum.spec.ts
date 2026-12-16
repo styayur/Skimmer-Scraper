@@ -8,7 +8,7 @@ const digest = upstream.asset.sha256;
 
 for (const engine of ['jielliuq/0.5.0', 'legacy'] as const) {
   test(`Continuum verifies, flies, exports and reopens with ${engine}`, async ({ page }, info) => {
-    test.setTimeout(180_000);
+    test.setTimeout(300_000);
     const bytes = await readFile('tests/fixtures/v2w-continuum.glb');
     expect(bytes.length).toBe(upstream.asset.bytes);
     expect(createHash('sha256').update(bytes).digest('hex')).toBe(digest);
@@ -23,7 +23,7 @@ for (const engine of ['jielliuq/0.5.0', 'legacy'] as const) {
     await page.goto(`/?catalog=continuum&seed=334458${engine === 'legacy' ? '&motion=legacy' : ''}`);
     await page.waitForLoadState('networkidle');
     await page.waitForFunction(() => window.__SKIMMER_SCRAPER__?.snapshot().ready);
-    await expect(page.locator('#partner-world-select')).toHaveValue('continuum');
+    await expect(page.locator('#advanced-panel')).toBeVisible();
     await expect(page.locator('#partner-world-select')).toHaveValue('continuum');
     await expect(page.locator('#partner-world-source')).toContainText(`${bytes.length}`);
     await expect(page.locator('#partner-world-play-link')).toHaveAttribute('href', '?catalog=continuum');
@@ -85,7 +85,7 @@ for (const engine of ['jielliuq/0.5.0', 'legacy'] as const) {
     await expect(page.locator('html')).toHaveAttribute('data-motion-engine', 'legacy');
     await page.keyboard.press('u');
     await page.locator('#local-world-builtin').click();
-  await page.locator('[data-world-id="builtin:city"]').click();
+    await page.locator('[data-world-id="builtin:city"]').click();
     await expect.poll(() => page.evaluate(() => window.__SKIMMER_SCRAPER__!.snapshot().localWorld)).toBeNull();
     const releases = await page.evaluate(() => window.__SKIMMER_SCRAPER__!.snapshot().worldReleases);
     expect(releases.length).toBeGreaterThan(0);

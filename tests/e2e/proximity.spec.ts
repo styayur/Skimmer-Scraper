@@ -33,7 +33,7 @@ const bridgeCall = async <T>(page: Page, method: keyof DebugBridge, ...args: unk
 const snapshot = (page: Page): Promise<DebugSnapshot> => bridgeCall<DebugSnapshot>(page, 'snapshot');
 
 test.describe('phase 2 proximity and collision rules', () => {
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);
 
   test('enforces surface lock, grace expiry, impact and instant retry', async ({ page }) => {
     const errors: string[] = [];

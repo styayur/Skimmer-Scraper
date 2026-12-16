@@ -48,7 +48,8 @@ for (const { course, preset, frames } of scenarios) test(`Space flight on the im
     await page.locator('#local-world-save').uncheck();
     await page.locator('#local-world-apply').click();
     await expect.poll(() => page.evaluate(() => window.__SKIMMER_SCRAPER__!.snapshot().localWorld?.manifest.name)).toBe(course);
-    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+    // Leave room for the driver round trip on a software renderer before starting flight.
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 16_000));
     // Start exactly on a mocked animation-frame boundary on both builds.
     // A fractional first frame otherwise moves key-up by one physics tick.
     await page.evaluate(() => { requestAnimationFrame(t => { document.documentElement.dataset.frameTime = String(t); }); });

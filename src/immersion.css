@@ -103,8 +103,19 @@
 }
 #app [role=dialog] input[type=number]{appearance:textfield}
 #app [role=dialog] input::-webkit-inner-spin-button {appearance:none}
-#app [role=dialog] input[type=file] {font:460 .8rem var(--body);color:var(--mist);max-width:100%}
-#app [role=dialog] input::file-selector-button {padding:.62rem .8rem;border:none;border-radius:9px;background:#87c6ef26;color:var(--mint);font:inherit;cursor:pointer;}
+#app [role=dialog] label:has(>input[type=file]) {
+  position:relative;display:flex;align-items:center;justify-content:center;gap:.7rem;
+  min-height:44px;padding:.65rem .85rem;color:var(--mint);border:1px solid #8ce8e044;
+  background:#94dbef10;border-radius:12px;font:550 .9rem/1.25 var(--body);cursor:pointer;
+  transition:background .18s,border-color .18s;
+}
+#app [role=dialog] label:has(>input[type=file])::before {content:"＋";font:400 1.22rem/1 var(--body)}
+#app [role=dialog] label:has(>input[type=file]):is(:hover,:focus-within) {background:#a8fbd51e;border-color:var(--mint)}
+#app [role=dialog] label:has(>input[type=file]:focus-visible) {outline:2px solid white;outline-offset:3px}
+#app [role=dialog] label:has(>input[type=file]:disabled) {opacity:.48}
+#app [role=dialog] label>input[type=file] {
+  position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;
+}
 #app [role=dialog] input[type=checkbox] {
   appearance:none;position:relative;display:inline-block;width:2.3rem;height:1.28rem;
   min-height:0;flex:0 0 auto;margin:0 .4rem 0 0;padding:0;vertical-align:middle;

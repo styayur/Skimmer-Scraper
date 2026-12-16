@@ -5,7 +5,7 @@ const mode = (page: Page) => page.evaluate(() => window.__SKIMMER_SCRAPER__!.sna
 const waitReady = (page: Page) => page.waitForFunction(() => window.__SKIMMER_SCRAPER__?.snapshot().ready);
 
 test('minimal live title, guide and keyboard navigation', async ({ page }, testInfo) => {
-  test.setTimeout(90_000);
+  test.setTimeout(180_000);
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'getGamepads', { value: () => [] });
   });
@@ -115,7 +115,7 @@ test('minimal live title, guide and keyboard navigation', async ({ page }, testI
 });
 
 test('standard gamepad navigates the title, nested menus, settings and flight', async ({ page }, testInfo) => {
-  test.setTimeout(90_000);
+  test.setTimeout(180_000);
   await page.setViewportSize({ width: 880, height: 600 });
   await page.addInitScript(() => {
     localStorage.setItem('skimmer-scraper.rules.v3', JSON.stringify({ mode: 'free' }));

@@ -26,6 +26,8 @@ export class WorldCatalog {
   private history:{favorites:string[];recent:string[]}={favorites:[],recent:[]};
   private active='';
   private activeName='';
+  private previewPending=false;
+  private readonly canvas=document.getElementById('game-canvas') as HTMLCanvasElement;
   private generation=0;
   private request=0;
 
@@ -50,7 +52,8 @@ export class WorldCatalog {
     });
   }
 
-  visit(id:string,name=''){
+  visit(id:string,name='',saved=false){
+    this.previewPending=saved && id.startsWith('local:');
     this.active=id;
     if(id==='builtin:dragonspine' && nativePacksAvailable())try{
       const key=localStorage.getItem('skimmer-scraper.active-pack');
@@ -68,17 +71,31 @@ export class WorldCatalog {
     try{localStorage.setItem(historyKey,JSON.stringify(this.history));}catch{}
   }
 
-  /** Called immediately after drawing a saved local world, while WebGL's buffer is valid. */
-  capture(canvas:HTMLCanvasElement){
-    if(!this.active.startsWith('local:'))return;
+  /** Reuse the next title frame instead of forcing an extra draw and synchronous readback on import. */
+  captureTitleFrame(){
+    if(!this.previewPending)return;
+    this.previewPending=false;
+    const id=this.active;
     try{
-      const thumb=document.createElement('canvas');
-      thumb.width=440;thumb.height=174;
-      const scale=Math.max(thumb.width/canvas.width,thumb.height/canvas.height);
-      const w=canvas.width*scale,h=canvas.height*scale;
-      thumb.getContext('2d')!.drawImage(canvas,(440-w)/2,(174-h)/2,w,h);
-      localStorage.setItem(thumbKey(this.active),thumb.toDataURL('image/jpeg',.78));
-    }catch{}
+      if(localStorage.getItem(thumbKey(id)))return;
+      const {width,height}=this.canvas;
+      const scale=Math.max(440/width,174/height);
+      const w=Math.round(440/scale),h=Math.round(174/scale);
+      // The WebGL buffer is valid here. Resize before the CPU encodes the JPEG.
+      void createImageBitmap(this.canvas,Math.floor((width-w)/2),Math.floor((height-h)/2),w,h,
+        {resizeWidth:440,resizeHeight:174,resizeQuality:'medium'}).then(async bitmap=>{
+        const thumb=document.createElement('canvas');
+        thumb.width=440;thumb.height=174;
+        try{thumb.getContext('2d')!.drawImage(bitmap,0,0);}finally{bitmap.close();}
+        const src=thumb.toDataURL('image/jpeg',.78);
+        // The pilot may have removed the world before the resize completed.
+        if(!(await this.store.list()).some(m=>'local:'+m.id===id))return;
+        localStorage.setItem(thumbKey(id),src);
+        for(const card of this.list.querySelectorAll('button')){
+          if(card.dataset.worldId===id)card.querySelector('img')!.src=src;
+        }
+      }).catch(()=>{ /* The gallery keeps its local placeholder if storage or capture fails. */ });
+    }catch{ /* The world remains playable even when storage is blocked. */ }
   }
 
   private async refresh(){
