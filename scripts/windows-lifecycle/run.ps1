@@ -52,6 +52,14 @@ if ($CandidateSha) {
             $candidate.installerSha256 -ceq '252e585fb3164ff279a951a5b52afcccc04190ffe42f50d26754d8b41d1b3e62' -and
             $candidate.exeSha256 -ceq 'a70b0bf97b7a04bc232cee7b54d756070ec35bfff8af91f3ac361f30a9b58bb1'
     }
+    if ($CandidateSha -ceq '28ef4091073081258763e65193896cc946cf7efd') {
+        $target = '0.14.0-rc.2'
+        $preview = $candidate.buildRun -ceq '49725056002' -and
+            $candidate.buildArtifactId -eq 16966189262 -and
+            $candidate.buildArtifactSha256 -ceq '5abdb2f8c8d573f42958d7d86c9e5ba838049b0185a25296ef76c83df1656984' -and
+            $candidate.installerSha256 -ceq '4e5eadc04f0995d364e4ed86d36c05945a7ccf739a74d8c7f1bf40f783123c43' -and
+            $candidate.exeSha256 -ceq '3a36f96e08d7a0a08c1ba5b568064f2af06085be772a3e08c01b04e2e76493b0'
+    }
     if ($candidate.source -cne $CandidateSha -or $candidate.version -cne $target -or
         (!$preview -and $target -cnotmatch '^\d+\.\d+\.\d+$') -or $releases.ContainsKey($target)) {
         throw 'Candidate build artifact identity mismatch'
