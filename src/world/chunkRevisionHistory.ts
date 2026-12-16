@@ -37,6 +37,10 @@ export class ChunkRevisionHistory {
     this.maxEntries = maxEntries;
   }
 
+  public peekRevision(x:number,z:number) {
+    return this.entries.get(chunkKey(x,z))?.revision ?? this.epoch;
+  }
+
   public revisionFor(chunkX: number, chunkZ: number): number {
     const entry = this.entries.get(chunkKey(chunkX, chunkZ));
     if (!entry) return this.epoch;

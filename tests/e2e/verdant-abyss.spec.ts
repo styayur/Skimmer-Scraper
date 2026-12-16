@@ -102,15 +102,15 @@ test('switches, saves and restores both packaged worlds without sharing assets o
       software:/swiftshader|llvmpipe|software rasterizer|microsoft basic render driver/i.test(renderer) };
   });
   const original = await buffer();
-  const library = page.locator('.title-worlds'), select = page.locator('#world-catalog-select');
+  const library = page.locator('.title-worlds');
   for (const [key, hash, hybrid] of [
     ['verdant-abyss', canyon.manifestSha256, false], ['vertical-core', city.manifestSha256, true],
   ] as const) {
     await library.click();
-    await select.selectOption('district:' + key);
-    await page.waitForFunction(() => (document.querySelector('#world-catalog-preview') as HTMLImageElement).naturalWidth > 0);
+    const card=page.locator('[data-world-id="district:'+key+'"]');
+    await expect.poll(()=>card.locator('img').evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await page.screenshot({path: info.outputPath(key + '-library.png')});
-    await page.locator('#world-catalog-open').click();
+    await card.click();
     await ready(page, hash);
     const current = await buffer();
     if (current.software && key === 'verdant-abyss') {
@@ -120,7 +120,7 @@ test('switches, saves and restores both packaged worlds without sharing assets o
       expect(current.width).toBeGreaterThan(0);
     } else expect(current).toEqual(original);
     expect((await snapshot(page)).worldReleases.at(-1)).toMatchObject({bvhAfter: 0, rootChildrenAfter: 0});
-    await page.keyboard.press('g');
+    await page.keyboard.press('u');
     await page.locator('#metropolis-skyline').setChecked(hybrid);
     await page.locator('#metropolis-save').click();
     await page.goto('/');
@@ -154,13 +154,12 @@ test('cancels a superseded canyon import and retains Legacy collision with one w
   await page.route(pattern, async route => {await held; await route.continue().catch(() => {});});
   try {
     await page.keyboard.press('g');
-    const select = page.locator('#world-catalog-select');
-    await select.selectOption('district:verdant-abyss');
+
     const pending = page.waitForRequest(pattern);
-    await page.locator('#world-catalog-open').click();
+    await page.locator('[data-world-id="district:verdant-abyss"]').click();
     const request = await pending;
     const canceled = page.waitForEvent('requestfailed', req => req === request);
-    await select.selectOption('district:vertical-core');
+    await page.locator('[data-world-id="district:vertical-core"]').click();
     await canceled;
     expect((await snapshot(page)).localWorld?.manifest.id).toBe(city.manifestSha256);
   } finally { unblock(); await page.unroute(pattern); }

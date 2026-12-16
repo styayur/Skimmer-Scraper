@@ -1,0 +1,1487 @@
+{
+  "version": "0.15.0",
+  "scope": "Local development iterations on Windows. Release checks and published SHA are recorded separately in Actions and release attachments.",
+  "sourceBase": "381efff4433016ab32cd5ae98c5a44ecef70cd1f",
+  "seed": 334458,
+  "generator": 4,
+  "environment": {
+    "browser": "Playwright Chromium, headless",
+    "playwright": "1.65.1",
+    "renderer": "ANGLE, AMD Radeon 780M Graphics, D3D11",
+    "resolution": [
+      1240,
+      710
+    ],
+    "manualPilot": false,
+    "physicalGamepad": false,
+    "frameTimeQualification": false
+  },
+  "observations": [
+    "Images in evidence/immersion are screenshots across development iterations. The gallery, skyline and Vertical Core include earlier reference views. Poses were staged for chase, altitude and crossing comparisons.",
+    "A long conservative collision chord rejected valid deck flight. After subdivision a second trial oversteered off the Kinetic deck. Continuity preference and limited steering restored capture.",
+    "In the Dragonspine to WorldForge trial the existing impact counter was already one on approach. No trial added an impact during transfer.",
+    "The first uncommitted web build passed 81 of 82 tests. The provenance test correctly rejected dirty=true. Clean builds are checked separately."
+  ],
+  "flowSample": "Space key at takeoff. Twelve calls to game.advance(0.32) with live rendering between calls. Format is phase, rounded speed, planned turn rate or null, rounded proximity, shield impact count.",
+  "flowFirst": [
+    {
+      "theme": "city",
+      "trace": [
+        [
+          "ARMED",
+          66,
+          null,
+          24,
+          0
+        ],
+        [
+          "ARMED",
+          66,
+          null,
+          13,
+          0
+        ],
+        [
+          "RECOVERY",
+          66,
+          null,
+          11,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          23,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          22,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          22,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          18,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          8,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          21,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          21,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          20,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          20,
+          0
+        ]
+      ]
+    },
+    {
+      "theme": "kinetic-city",
+      "trace": [
+        [
+          "ATTACHING",
+          78,
+          null,
+          7,
+          0
+        ],
+        [
+          "GLIDING",
+          76,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          72,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          70,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          69,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          68,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          null,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          null,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "theme": "worldforge",
+      "trace": [
+        [
+          "ARMED",
+          66,
+          null,
+          23,
+          0
+        ],
+        [
+          "ARMED",
+          66,
+          null,
+          22,
+          0
+        ],
+        [
+          "ARMED",
+          66,
+          null,
+          21,
+          0
+        ],
+        [
+          "ARMED",
+          66,
+          null,
+          20,
+          0
+        ],
+        [
+          "ARMED",
+          66,
+          null,
+          20,
+          0
+        ],
+        [
+          "ARMED",
+          66,
+          null,
+          19,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          18,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          17,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          16,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          15,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          14,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          13,
+          0
+        ]
+      ]
+    },
+    {
+      "theme": "dragonspine",
+      "trace": [
+        [
+          "ARMED",
+          66,
+          null,
+          23,
+          0
+        ],
+        [
+          "ARMED",
+          66,
+          null,
+          23,
+          0
+        ],
+        [
+          "ARMED",
+          66,
+          null,
+          23,
+          0
+        ],
+        [
+          "ARMED",
+          66,
+          null,
+          24,
+          0
+        ],
+        [
+          "ARMED",
+          66,
+          null,
+          26,
+          0
+        ],
+        [
+          "ARMED",
+          66,
+          null,
+          28,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          30,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          26,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          22,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          22,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          29,
+          0
+        ],
+        [
+          "FLIGHT",
+          66,
+          null,
+          40,
+          0
+        ]
+      ]
+    }
+  ],
+  "flowIntermediate": [
+    {
+      "theme": "city",
+      "trace": [
+        [
+          "REDIRECT",
+          65,
+          null,
+          18,
+          0
+        ],
+        [
+          "REDIRECT",
+          62,
+          null,
+          7,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "theme": "kinetic-city",
+      "trace": [
+        [
+          "ATTACHING",
+          78,
+          0,
+          8,
+          0
+        ],
+        [
+          "GLIDING",
+          76,
+          -0.5428,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          73,
+          -1.18,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          71,
+          -1.18,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          69,
+          1.18,
+          6,
+          0
+        ],
+        [
+          "RECOVERY",
+          68,
+          null,
+          7,
+          0
+        ],
+        [
+          "FLIGHT",
+          67,
+          null,
+          23,
+          0
+        ],
+        [
+          "FLIGHT",
+          67,
+          null,
+          15,
+          0
+        ],
+        [
+          "FLIGHT",
+          67,
+          null,
+          3,
+          0
+        ],
+        [
+          "FLIGHT",
+          47,
+          null,
+          10,
+          1
+        ],
+        [
+          "FLIGHT",
+          53,
+          null,
+          18,
+          1
+        ],
+        [
+          "FLIGHT",
+          56,
+          null,
+          29,
+          1
+        ]
+      ]
+    },
+    {
+      "theme": "worldforge",
+      "trace": [
+        [
+          "REDIRECT",
+          64,
+          null,
+          18,
+          0
+        ],
+        [
+          "REDIRECT",
+          62,
+          null,
+          7,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          -0.5428,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          -0.5428,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          -0.5428,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "theme": "dragonspine",
+      "trace": [
+        [
+          "REDIRECT",
+          65,
+          null,
+          18,
+          0
+        ],
+        [
+          "REDIRECT",
+          62,
+          null,
+          7,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          -0.5428,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          -0.5428,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          -0.5428,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          -0.5428,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          -0.5428,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0.5428,
+          6,
+          0
+        ]
+      ]
+    }
+  ],
+  "flowRevised": [
+    {
+      "theme": "city",
+      "trace": [
+        [
+          "REDIRECT",
+          65,
+          null,
+          17,
+          0
+        ],
+        [
+          "REDIRECT",
+          63,
+          null,
+          7,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "theme": "kinetic-city",
+      "trace": [
+        [
+          "ATTACHING",
+          78,
+          0,
+          7,
+          0
+        ],
+        [
+          "GLIDING",
+          76,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          73,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          70,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          69,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          68,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "theme": "worldforge",
+      "trace": [
+        [
+          "REDIRECT",
+          65,
+          null,
+          18,
+          0
+        ],
+        [
+          "REDIRECT",
+          62,
+          null,
+          7,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "theme": "dragonspine",
+      "trace": [
+        [
+          "REDIRECT",
+          65,
+          null,
+          18,
+          0
+        ],
+        [
+          "REDIRECT",
+          62,
+          null,
+          7,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          66,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ],
+        [
+          "GLIDING",
+          67,
+          0,
+          6,
+          0
+        ]
+      ]
+    }
+  ],
+  "crossingMethod": "Stage 150 m before each entrance at x offset +/-33 m, resume live flight and record phase changes. Height rounded to metres. Excludes arbitrary seed coverage.",
+  "crossings": [
+    {
+      "source": "city",
+      "target": "kinetic-city",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "city",
+          "y": 367,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "city",
+          "y": 367,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "city",
+          "y": 367,
+          "hits": 0
+        },
+        {
+          "phase": "WORLD_SWAP",
+          "theme": "kinetic-city",
+          "y": 367,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "kinetic-city",
+          "y": 143,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "kinetic-city",
+          "y": 95,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "kinetic-city",
+          "y": 94,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "city",
+      "target": "worldforge",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "city",
+          "y": 367,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "city",
+          "y": 367,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "city",
+          "y": 367,
+          "hits": 0
+        },
+        {
+          "phase": "WORLD_SWAP",
+          "theme": "worldforge",
+          "y": 367,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "worldforge",
+          "y": 81,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "worldforge",
+          "y": 33,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "worldforge",
+          "y": 32,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "kinetic-city",
+      "target": "city",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "kinetic-city",
+          "y": 295,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "kinetic-city",
+          "y": 296,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "kinetic-city",
+          "y": 296,
+          "hits": 0
+        },
+        {
+          "phase": "WORLD_SWAP",
+          "theme": "city",
+          "y": 299,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "city",
+          "y": 72,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "city",
+          "y": 24,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "city",
+          "y": 23,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "kinetic-city",
+      "target": "dragonspine",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "kinetic-city",
+          "y": 292,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "kinetic-city",
+          "y": 292,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "kinetic-city",
+          "y": 292,
+          "hits": 0
+        },
+        {
+          "phase": "WORLD_SWAP",
+          "theme": "dragonspine",
+          "y": 292,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "dragonspine",
+          "y": -107,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "dragonspine",
+          "y": -155,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "dragonspine",
+          "y": -156,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "worldforge",
+      "target": "dragonspine",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "worldforge",
+          "y": 218,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "worldforge",
+          "y": 218,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "worldforge",
+          "y": 218,
+          "hits": 0
+        },
+        {
+          "phase": "WORLD_SWAP",
+          "theme": "dragonspine",
+          "y": 218,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "dragonspine",
+          "y": -107,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "dragonspine",
+          "y": -155,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "dragonspine",
+          "y": -156,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "worldforge",
+      "target": "city",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "worldforge",
+          "y": 218,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "worldforge",
+          "y": 218,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "worldforge",
+          "y": 218,
+          "hits": 0
+        },
+        {
+          "phase": "WORLD_SWAP",
+          "theme": "city",
+          "y": 218,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "city",
+          "y": 72,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "city",
+          "y": 24,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "city",
+          "y": 23,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "source": "dragonspine",
+      "target": "worldforge",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "dragonspine",
+          "y": 126,
+          "hits": 1
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "dragonspine",
+          "y": 126,
+          "hits": 1
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "dragonspine",
+          "y": 126,
+          "hits": 1
+        },
+        {
+          "phase": "WORLD_SWAP",
+          "theme": "worldforge",
+          "y": 126,
+          "hits": 1
+        },
+        {
+          "phase": "DIVE",
+          "theme": "worldforge",
+          "y": 81,
+          "hits": 1
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "worldforge",
+          "y": 33,
+          "hits": 1
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "worldforge",
+          "y": 32,
+          "hits": 1
+        }
+      ]
+    },
+    {
+      "source": "dragonspine",
+      "target": "kinetic-city",
+      "trace": [
+        {
+          "phase": "ASCENT",
+          "theme": "dragonspine",
+          "y": 126,
+          "hits": 0
+        },
+        {
+          "phase": "THRESHOLD",
+          "theme": "dragonspine",
+          "y": 126,
+          "hits": 0
+        },
+        {
+          "phase": "INVERSION",
+          "theme": "dragonspine",
+          "y": 126,
+          "hits": 0
+        },
+        {
+          "phase": "WORLD_SWAP",
+          "theme": "kinetic-city",
+          "y": 126,
+          "hits": 0
+        },
+        {
+          "phase": "DIVE",
+          "theme": "kinetic-city",
+          "y": 143,
+          "hits": 0
+        },
+        {
+          "phase": "RECOVERY",
+          "theme": "kinetic-city",
+          "y": 95,
+          "hits": 0
+        },
+        {
+          "phase": "ASCENT",
+          "theme": "kinetic-city",
+          "y": 94,
+          "hits": 0
+        }
+      ]
+    }
+  ]
+}

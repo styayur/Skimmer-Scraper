@@ -18,7 +18,7 @@ test('flies three independent local missions from an imported semantic GLB', asy
   await page.locator('#journey-memory-enabled').check();
   await expect(page.locator('#journey-memory-share')).toBeEnabled();
   await page.keyboard.press('Escape');
-  await page.keyboard.press('g');
+  await page.keyboard.press('u');
   const library = page.locator('#local-world-library');
   if (!await library.evaluate((el: HTMLDetailsElement) => el.open)) await library.locator(':scope > summary').click();
   await page.locator('#local-world-file').setInputFiles({

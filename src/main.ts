@@ -1,7 +1,9 @@
+import { isStreamTheme } from 'v2w-stream';
+import { enterFork, skyFork, routedWorld, type Destination } from './game/skyRoutes';
 import { t } from './i18n';
 import { packagedMotion, inspectActiveMotion, continuityEngine } from './flight/packagedMotion';
 import { importDistrict } from './world/hybrid/importDistrict';
-import { clearDistrict, hybridEnabled, saveDistrict, startingDistrict, type District } from './world/hybrid/districts';
+import { districts, clearDistrict, hybridEnabled, saveDistrict, startingDistrict, type District } from './world/hybrid/districts';
 import { surfaceFlowCue, surfaceSupported } from './game/surfaceFlowFeedback';
 import { localizeDiagnostic } from './i18n/diagnostics';
 import { bindPackPanel } from './ui/WorldPackPanel';
@@ -21,6 +23,7 @@ import { radioText } from './ai/radioDialogue';
 import '@fontsource-variable/syne';
 import '@fontsource-variable/ibm-plex-sans';
 import './styles.css';
+import './immersion.css';
 import { version } from '../package.json';
 import { normalizeRules, saveRules, type RuleConfig } from './game/ruleConfig';
 import { RunSettingsPanel } from './ui/RunSettings';
@@ -151,6 +154,8 @@ interface DebugSnapshot {
   render: RenderStats;
   seed: number;
   debugInput: boolean;
+  theme: Destination;
+  fork: ReturnType<typeof skyFork> | null;
   selectedAircraft: string;
   localModelCount: number;
   cameraMode: CameraMode;
@@ -251,6 +256,12 @@ let lastSurfaceHit: SurfaceQuery | null = null;
 let activeWorld: WorldStreamer | ImportedWorldAdapter | null = null;
 const journey = new SkyJourney();
 let pendingWorldSwap: Promise<void> | null = null;
+let outbound:Destination|undefined;
+function currentSky():Destination{
+  return activeWorld instanceof ImportedWorldAdapter && activeWorld.district ? activeWorld.district.entry.key : worldSettings.theme??'city';
+}
+const destinationName=(id:Destination)=>t(({'vertical-core':'metropolis.name','verdant-abyss':'verdant.name',city:'ui.sakuraMegacity','kinetic-city':'ui.kineticCity',worldforge:'ui.worldforge',dragonspine:'ui.dragonspine',
+  'silk-expanse':'ui.silk','luminous-subterra':'ui.subterra','celestial-archipelago':'ui.celestial'} as const)[id]);
 let skyPassage: SkyPassage | null = null;
 let worldReleases:DebugSnapshot['worldReleases']=[];
 const bufferEvents = new BufferingEvents();
@@ -412,7 +423,7 @@ ui.setCameraMode(preferences.cameraMode);
 ui.setVisualStimulation(preferences.visualStimulation === 'reduced');
 ui.setRecordingHintVisible(!preferences.recordingHintDismissed);
 ui.setWorldSettings(worldSettings);
-const worldTheme = document.querySelector<HTMLSelectElement>('#world-theme')!;
+const worldTheme = document.querySelector<HTMLInputElement>('#world-theme')!;
 const worldPassages = document.querySelector<HTMLInputElement>('#world-passages')!;
 worldTheme.addEventListener('change', () => { worldPassages.disabled = worldTheme.value !== 'city'; });
 document.querySelector<HTMLElement>('#legacy-dragon-notice')!.hidden =
@@ -474,14 +485,14 @@ const applyWorldSettings = (
   seedValue: string,
   worldMode: WorldMode,
   upgrade = false,
+  theme = worldTheme.value,
 ): void => {
-  const theme = worldTheme.value;
   const passages = theme === 'city' && worldPassages.checked;
   const next = resolveWorldSettings({
     seed: seedValue, preset: baseWorldSettings.preset, mode: worldMode,
     generatorVersion: upgrade || passages || theme !== 'city' ? GENERATOR_VERSION : baseWorldSettings.generatorVersion,
   });
-  if (theme === 'dragonspine' || theme === 'worldforge' || theme === 'kinetic-city') next.theme = theme;
+  if (theme === 'dragonspine' || theme === 'worldforge' || theme === 'kinetic-city' || isStreamTheme(theme)) next.theme = theme;
   if (theme === 'dragonspine' && (baseWorldSettings.theme !== theme || baseWorldSettings.dragonSpans)) {
     next.dragonSpans = true;
   }
@@ -620,6 +631,7 @@ const runScoreContext = (rules: RuleConfig = runRules.config) => activeWorld ins
   : { surfaceGlide: usedGlide, ...scoreContextFor(baseWorldSettings, rules), journey: journey.worldIndex > 0 };
 const createStreamer = (settings:typeof worldSettings, history = revisionHistory):WorldStreamer => {
   return new WorldStreamer(settings,{renderRadius:2,collisionRadius:1,maxLoadedChunks:41,
+    previewRevision:history?(x,z)=>history.peekRevision(x,z):undefined,
     revisionProvider:history?(x,z)=>history.revisionFor(x,z):undefined,
     onChunkActivated:history?({chunkX,chunkZ,revision})=>history.markActive(chunkX,chunkZ,revision):undefined,
     onChunkRetired:history?({chunkX,chunkZ,revision})=>history.markRetired(chunkX,chunkZ,revision):undefined});
@@ -643,10 +655,35 @@ const releaseActiveWorld = (): void => {
 };
 
 const loadJourneyWorld = async (index:number, token:number): Promise<boolean> => {
+  if(index>0 && (outbound==='vertical-core'||outbound==='verdant-abyss')){
+    const entry=districts.find(d=>d.key===outbound)!;
+    outbound=undefined;
+    const request=new AbortController();
+    districtLoad=request;
+    try{
+      const url=new URL('worlds/'+entry.folder+'/manifest.json',document.baseURI);
+      const world=await importDistrict(url,entry.hash,++districtEpoch,request.signal,
+        loader=>renderer!.configureWorldTextures(loader),params.get('motion')==='legacy');
+      if(token!==worldTransition || request.signal.aborted){world.dispose();return false;}
+      districtLoad=undefined;
+      releaseActiveWorld();
+      activeWorld=world;worldSettings=world.settings;revisionHistory=null;
+      showDistrict(entry);worldPanel.setActive(world);
+      renderer?.setSkylineEnabled(skylineToggle.checked);
+      renderer?.setWorld(world,index);
+      return true;
+    }catch{
+      if(token!==worldTransition || request.signal.aborted)return false;
+      outbound='city';
+      ui.showToast(t('metropolis.failed'),true);
+    }finally{if(districtLoad===request)districtLoad=undefined;}
+  }
   const leavingDistrict = activeWorld instanceof ImportedWorldAdapter && !!activeWorld.district;
   releaseActiveWorld();
   if (leavingDistrict) { worldPanel.setActive(null); showDistrict(); }
   worldSettings=journeyWorld(baseWorldSettings,index);
+  if(index>0 && outbound && outbound!=='verdant-abyss' && outbound!=='vertical-core')worldSettings=routedWorld(worldSettings,outbound);
+  outbound=undefined;
   revisionHistory=worldSettings.mode==='ephemeral'?new ChunkRevisionHistory(DEFAULT_REVISION_HISTORY_SIZE):null;
   const next=createStreamer(worldSettings);activeWorld=next;
   const spawn = next.getDefaultSpawn();
@@ -659,7 +696,7 @@ const restoreJourneyStart = async (token:number):Promise<boolean> => {
   return !replace||await loadJourneyWorld(0,token);
 };
 const carryCameraAcross = (from: Vec3, to: Vec3): void => {
-  renderer?.shiftRenderOrigin({ x: from.x - to.x, y: from.y - to.y, z: from.z - to.z });
+  renderer?.shiftRenderOrigin({ x: from.x - to.x, y: from.y - to.y, z: from.z - to.z }, true);
 };
 
 const beginSkySwap = (): void => {
@@ -673,7 +710,15 @@ const beginSkySwap = (): void => {
     const ready = await loadJourneyWorld(index, token);
     if (token !== worldTransition) return;
     if (!ready || !activeWorld) throw new Error('Unable to prepare new sky');
-    const passage = planSkyPassage(entry, activeWorld.getDefaultSpawn(), activeWorld);
+    let passage = planSkyPassage(entry, activeWorld.getDefaultSpawn(), activeWorld,
+      activeWorld instanceof ImportedWorldAdapter || isStreamTheme(worldSettings.theme));
+    if (!passage && (worldSettings.theme || activeWorld instanceof ImportedWorldAdapter)) {
+      // Very steep seeds can leave no verified descent in the requested canyon.
+      // Fall back to the seeded city, never place the aircraft inside bedrock.
+      outbound='city';
+      if (!await loadJourneyWorld(index,token)||token!==worldTransition)return;
+      passage=planSkyPassage(entry,activeWorld.getDefaultSpawn(),activeWorld);
+    }
     if (!passage) throw new Error('No safe entry and exit corridor');
     skyPassage = passage;
     flightState = { ...entry, position: passage.start };
@@ -681,6 +726,8 @@ const beginSkySwap = (): void => {
     const transferred = new Map(wings.map(([id, flight]) => [id, translateWingForSky(flight, passage)] as const));
     companions.reset(flightState, activeWorld, transferred);
     journey.worldReady();
+    worldCatalog.visit((activeWorld instanceof ImportedWorldAdapter?'district:':'builtin:')+currentSky());
+    audio.sweep(1650,128,1.2,.14);
     if (passage.adjustedHeading) ui.showToast(t('main.headingAdjustedToClearTheExitObstacle'), false, 2400);
     best = loadBest(runScoreContext());
     ui.setBest(best);
@@ -738,6 +785,7 @@ const simulateJourneyStep = (dt: number): boolean => {
     skyPassage = null;
     journeyHud.completed(journey.crossings, journey.time);
     enterFlightJournal();
+    ui.showToast(destinationName(currentSky()),false,2150);
     symbiosis.flightReport(3, 'crossing', 'notice');
     proximityFeedback = createProximityFeedback();
   }
@@ -759,7 +807,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
   const input = debugInputEnabled ? keys : keyboardActive ? shapeInput(keys, controls) : gamepad.sample(controls);
   const engine = flightEngine();
   if (document.documentElement.dataset.motionEngine !== engine) document.documentElement.dataset.motionEngine = engine;
-  const context = { world: activeWorld, worldUp: activeWorld.root.up, bodyRadius: COLLISION_RADIUS, input, settings: controls };
+  const context = { world: activeWorld, worldUp: activeWorld.root.up, bodyRadius: COLLISION_RADIUS, input, settings: controls, flow: activeWorld instanceof WorldStreamer };
   let free, candidate;
   if (engine !== 'legacy') {
     ({ free, candidate } = packagedMotion(engine).advanceMotion(flightState, glide, input, context, dt, holdPosition));
@@ -828,7 +876,8 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
   if (activeWorld instanceof ImportedWorldAdapter && activeWorld.district &&
     (glide.phase === 'FLIGHT' || glide.phase === 'ARMED')) activeWorld.releaseTrajectory();
   feedbackGlide = glide;
-  const previousY=flightState.position.y;
+  const from=flightState.position;
+  const previousY=from.y;
   flightState = nextState;
   const previousSurface = lastSurfaceHit;
   lastSurfaceHit = queryFlightSurface(activeWorld, flightState.position, SURFACE_QUERY_RANGE);
@@ -848,7 +897,12 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
       symbiosis.flightReport(3, 'island', 'notice');
     }
   }
-  if (canCrossSky() && journey.observe(previousY,flightState,runRules,dt)){
+  const fork=canCrossSky()?skyFork(activeWorld.getDefaultSpawn().position,activeWorld.settings,activeWorld instanceof ImportedWorldAdapter?activeWorld.district?.entry.key:undefined):undefined;
+  const route=fork&&enterFork(from,flightState.position,fork);
+  if (fork && journey.observe(previousY,flightState,runRules,dt,!!route,
+      activeWorld instanceof ImportedWorldAdapter || supportsSkyInversion(activeWorld.settings))){
+    outbound=route;
+    audio.sweep(90,1950,journey.fast?.62:1.6,.18);
     pendingRadio=null;
     voiceRadio.reset();
     packageCaptureRequested = false;
@@ -903,6 +957,8 @@ const resetFlightState = (): void => {
   usedGlide = false;
   nextDragonCheck = 0;
   dragonNearby = false;
+  outbound=undefined;
+  if(activeWorld instanceof WorldStreamer)worldCatalog.visit('builtin:'+(worldSettings.theme??'city'));
   const spawn = activeWorld.getDefaultSpawn();
   flightState = createFlightState({
     position: { ...spawn.position },
@@ -1096,6 +1152,8 @@ const debugSnapshot = (): DebugSnapshot => {
     render: renderer.getStats(),
     seed:worldSettings.seed,
     debugInput: debugInputEnabled,
+    theme: currentSky(),
+    fork: activeWorld && canCrossSky() ? skyFork(activeWorld.getDefaultSpawn().position,activeWorld.settings,activeWorld instanceof ImportedWorldAdapter?activeWorld.district?.entry.key:undefined) : null,
     selectedAircraft: aircraftLibrary.getSelectedId(),
     localModelCount: aircraftLibrary.options().filter(option => !isBuiltInAircraft(option.id)).length,
     cameraMode: camera.mode,
@@ -1135,7 +1193,8 @@ const debugAdvance = async (
         throw new Error('Invalid scripted flight input');
       replay = { pitch, yaw, roll, boost };
       if (surface === 'capture' || surface === 'release') {
-        if (flightEngine() === 'legacy' || (surface === 'capture') === packageCaptureRequested || !actionRouter.route('glide'))
+        const engaged=flightEngine()==='legacy'?needsGlideContact(glide):packageCaptureRequested;
+        if ((surface === 'capture') === engaged || !actionRouter.route('glide'))
           throw new Error('Rejected scripted surface request');
       }
     }
@@ -1246,6 +1305,7 @@ const overlays = new OverlayManager({
   menu: document.getElementById('pause-panel')!,
   rules: document.getElementById('rules-panel')!,
   world: document.getElementById('world-panel')!,
+  advanced: document.getElementById('advanced-panel')!,
   library: document.getElementById('library-panel')!,
   help: tutorialPanel,
   radio: document.getElementById('radio-panel')!,
@@ -1322,7 +1382,8 @@ const activateWorld = (world: ImportedWorldAdapter | WorldStreamer, history: Chu
   worldPanel.setActive(world instanceof ImportedWorldAdapter ? world : null, source);
   if (district) document.getElementById('local-world-name')!.textContent = t(district.entry.name);
   else { try { clearDistrict(localStorage); } catch {} }
-  worldCatalog.visit(district ? 'district:' + district.entry.key : world instanceof ImportedWorldAdapter ? 'local:' + world.manifest.id : 'builtin:' + (world.settings.theme ?? 'city'));
+  worldCatalog.visit(district ? 'district:' + district.entry.key : world instanceof ImportedWorldAdapter ? 'local:' + world.manifest.id : 'builtin:' + (world.settings.theme ?? 'city'), world instanceof ImportedWorldAdapter ? world.manifest.name : '');
+  if(source?.saved) {renderer.renderTitle(performance.now());worldCatalog.capture(document.getElementById('game-canvas') as HTMLCanvasElement);}
   ui.finishLoading();
   ui.showTitle();
 };
@@ -1341,19 +1402,6 @@ const worldPanel = new WorldImportPanel(worldResources, {
   motion: running => { if (activeWorld instanceof ImportedWorldAdapter) activeWorld.setMotionRunning(running); },
   preview: enabled => { motionPreview = enabled && mode === 'title'; },
   previewState: () => ({ available: mode === 'title', enabled: motionPreview }),
-  builtIn: async current => {
-    if (!(activeWorld instanceof ImportedWorldAdapter)) return;
-    const settings = journeyWorld(baseWorldSettings, 0);
-    const history = settings.mode === 'ephemeral' ? new ChunkRevisionHistory(DEFAULT_REVISION_HISTORY_SIZE) : null;
-    const next = createStreamer(settings, history);
-    try {
-      await next.prime();
-      if (!current()) return;
-      activateWorld(next, history);
-    } finally {
-      if (activeWorld !== (next as WorldStreamer | ImportedWorldAdapter)) next.dispose();
-    }
-  },
 });
 const districtOptions = document.querySelector<HTMLElement>('#metropolis-options')!;
 const skylineToggle = document.querySelector<HTMLInputElement>('#metropolis-skyline')!;
@@ -1395,14 +1443,56 @@ skylineToggle.addEventListener('change', () => {
   rememberDistrict(false);
 });
 document.getElementById('metropolis-save')!.addEventListener('click', () => rememberDistrict(true));
-const worldCatalog = new WorldCatalog(worldResources, id => worldPanel.inspectSaved(id), inspectWorldPack, openDistrict,
-  () => districtLoad?.abort());
+const worldCatalog = new WorldCatalog(worldResources, (id,current)=>worldPanel.flySaved(id,current),
+  inspectWorldPack,openDistrict,async (theme,current)=>{
+    if(activeWorld instanceof ImportedWorldAdapter && theme===(baseWorldSettings.theme??'city')){
+      const settings=journeyWorld(baseWorldSettings,0);
+      const revisions=settings.mode==='ephemeral'?new ChunkRevisionHistory(DEFAULT_REVISION_HISTORY_SIZE):null;
+      const next=createStreamer(settings,revisions);
+      try{
+        await next.prime();
+        if(!current())return;
+        activateWorld(next,revisions);
+        if(params.has('district')||params.has('catalog'))window.history.replaceState(null,'',buildWorldShareUrl(location.href,settings));
+      }finally{
+        if(activeWorld!==(next as WorldStreamer|ImportedWorldAdapter))next.dispose();
+      }
+      return;
+    }
+    try {clearDistrict(localStorage);localStorage.removeItem('skimmer-scraper.active-pack');}catch{}
+    applyWorldSettings(baseWorldSettings.seedText,baseWorldSettings.mode,true,theme);
+  },()=>districtLoad?.abort(),message=>ui.showToast(message,true));
 document.getElementById('library-panel')!.addEventListener('skimmer:open', refreshModelOptions);
 keyboard.onAction(actionRouter.route);
 
 function canCrossSky() {
-  return activeWorld instanceof WorldStreamer ? supportsSkyInversion(activeWorld.settings)
+  return activeWorld instanceof WorldStreamer ? true
     : !!activeWorld?.district;
+}
+const courseCue=document.createElement('div');
+courseCue.className='course-cue';
+courseCue.hidden=true;
+document.getElementById('app')!.appendChild(courseCue);
+function updateCourseCue(){
+  let label='';
+  if(mode==='running' && flightState && activeWorld && !journey.active){
+    const {position:p,velocity:v}=flightState;
+    if(canCrossSky()){
+      const fork=skyFork(activeWorld.getDefaultSpawn().position,activeWorld.settings,activeWorld instanceof ImportedWorldAdapter?activeWorld.district?.entry.key:undefined);
+      const dz=p.z-fork.z;
+      const near=Math.abs(p.x-fork.x)<120+dz*.36 && Math.abs(p.y-fork.y)<88+dz*.48;
+      if(v.z < -10 && dz>0 && dz<510 && near)
+        label='‹ '+destinationName(fork.destinations[0])+'   ·   '+destinationName(fork.destinations[1])+' ›';
+      else if(v.z < -10 && dz>140 && dz<430 && p.y>fork.y-225 && p.y<fork.y-80 && Math.abs(p.x-fork.x)<145)
+        label='↑  '+t('immersion.depart');
+    }
+    if(!label&&needsGlideContact(glide)){
+      const turn=glide.turnRate??0;
+      label=(glide.phase==='ARMED'?'◌  ':turn>.12?'‹  ':turn<-.12?'›  ':'◆  ')+t('immersion.assist');
+    }
+  }
+  if(label!==courseCue.textContent)courseCue.textContent=label;
+  if(courseCue.hidden===Boolean(label))courseCue.hidden=!label;
 }
 const inputDeviceLabel = document.querySelector('#input-device')!;
 let displayedDevice = '';
@@ -1429,6 +1519,7 @@ const frame = (now: number): void => {
   updateMusicPanel();
   updateVoicePanel(voiceInFlight);
   updateModelStatus();
+  updateCourseCue();
   journeyHud.update(journey, mode === 'running' && canCrossSky());
   const reducedRotation=preferences.visualStimulation==='reduced'||reducedMotion.matches;
   renderer?.setVisualStimulation(reducedRotation ? 'reduced' : 'standard');
@@ -1475,10 +1566,13 @@ const frame = (now: number): void => {
       const gliding = glide.phase === 'GLIDING' || glide.phase === 'ATTACHING' || glide.phase === 'TRANSFER' || glide.phase === 'REDIRECT';
       const motion = inspectActiveMotion(flightEngine(),
         glide, flightState.speed);
-      const flow = (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine) && surfaceSupported(glide) && glide.normal
+      const flow = motion.engine==='legacy' && gliding && glide.normal
+        ? {normal:glide.normal,turnRateRadps:glide.turnRate??0}
+        : (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine) && surfaceSupported(glide) && glide.normal
         ? { normal: glide.normal, turnRateRadps: motion.turnRateRadps } : undefined;
       audio.update(flightState.speed, flightState.boosting, proximityFeedback.intensity, gliding,
         flow && (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine) ? motion.normalAccelerationMps2 / 230 : undefined);
+      if (!pendingWorldSwap) renderer.crossing(toRenderFlightState(flightState),journey,now);
       if (!pendingWorldSwap) renderer.renderFlight(
         toRenderFlightState(flightState),
         delta,
@@ -1567,7 +1661,7 @@ const boot = async (): Promise<void> => {
   ui.finishLoading();
   ui.showTitle();
   renderer.renderTitle(performance.now());
-  if (worldPanel.catalogRequested) actionRouter.route('world');
+  if (worldPanel.catalogRequested) actionRouter.route('advanced');
   requestAnimationFrame(frame);
 
   window.__SKIMMER_SCRAPER__ = {

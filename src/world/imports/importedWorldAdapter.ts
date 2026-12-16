@@ -55,13 +55,14 @@ export class ImportedWorldAdapter implements RenderableWorld, SurfaceProvider {
     if (district) this.districtSurfaces = new Set(scene.surfaceSpans!.SURFACE.map(span => span.id));
     for (const [geometry, id, surfaceSpans] of [
       [scene.surfaces, this.surfaceId, scene.surfaceSpans?.SURFACE],
+      [scene.foundation, 'vertical-core-footings-v1', undefined],
       [scene.obstacles, `local-${physicalId}-obstacle`, scene.surfaceSpans?.OBSTACLE],
     ] as const) {
       if (!geometry) continue;
       this.adapter.addChunk({ id, chunkX: 0, chunkZ: 0, origin, bounds: geometry.boundingBox!, geometry, surfaceSpans });
     }
     motion?.attach(this.surfaces.dynamic, scene.dynamic, this.collisionView);
-    for (const [geometry, color] of [[scene.surfaces, 0x62ffd6], [scene.obstacles, 0xffa178]] as const) {
+    for (const [geometry, color] of [[scene.surfaces, 0x62ffd6], [scene.obstacles, 0xffa178], [scene.foundation, 0xffa178]] as const) {
       if (!geometry) continue;
       this.collisionView.add(new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({
         color, transparent: true, opacity: 0.62, depthWrite: false,
@@ -179,7 +180,7 @@ export class ImportedWorldAdapter implements RenderableWorld, SurfaceProvider {
   public getStats(): WorldStats {
     const triangles = this.disposed ? 0 : this.scene.triangles;
     return { chunks: 0, buildings: 0, bridges: 0, islands: 0,
-      collisionTriangles: this.disposed ? 0 : this.manifest.collisionTriangles, renderTriangles: triangles };
+      collisionTriangles: this.disposed ? 0 : this.manifest.collisionTriangles + (this.scene.foundation?.attributes.position.count ?? 0)/3, renderTriangles: triangles };
   }
 
   public dispose(): void {

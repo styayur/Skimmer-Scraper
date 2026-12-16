@@ -28,7 +28,7 @@ for (const { course, preset, frames } of scenarios) test(`Space flight on the im
     await page.waitForFunction(() => window.__SKIMMER_SCRAPER__?.snapshot().ready);
     const build = await page.evaluate(async () => (await fetch('./build-info.json')).json());
     if (reference) expect(build).toMatchObject({ sourceCommit: '991138b8c67c188bd47731d6c193142750225818', dirty: false });
-    await page.keyboard.press('g');
+    await page.keyboard.press('u');
     const library = page.locator('#local-world-library');
     if (!await library.evaluate((el: HTMLDetailsElement) => el.open)) await library.locator(':scope > summary').click();
     const buffer = createWorldFixture(course);

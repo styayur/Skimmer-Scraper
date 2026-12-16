@@ -1,3 +1,5 @@
+import { surfaceDetail } from './surfaceDetail';
+import { finishBedrock } from './terrainFinish';
 import * as T from 'three';
 import { dragonspineFloor, valleyAxis, VALLEY_SPACING } from './dragonspineTerrain';
 import { fingerprintValues } from './deterministic';
@@ -89,10 +91,10 @@ function canyonSpan(seed: number, ox: number, oz: number, module: KineticModule)
 }
 
 export class DragonspineChunkGenerator {
-  private readonly material=new T.MeshStandardMaterial({vertexColors:true,flatShading:true,side:T.DoubleSide,roughness:.9});
+  private readonly material=new T.MeshStandardMaterial({vertexColors:true,flatShading:false,side:T.DoubleSide,roughness:.9});
   private readonly vaults=new Map<string,Face[]>();
   private readonly islandCollision=new Map<string,Face[]>();
-  constructor(private readonly settings: WorldSettings) {}
+  constructor(private readonly settings: WorldSettings) { surfaceDetail(this.material,'dragon'); }
   generate(cx: number,cz: number,revision: number, module?: KineticModule): GeneratedChunk {
     const seed=this.settings.seed, ox=cx*CHUNK_SIZE, oz=cz*CHUNK_SIZE;
     const positions: number[]=[], colors: number[]=[];
@@ -140,7 +142,9 @@ export class DragonspineChunkGenerator {
       geometry.setAttribute('position',new T.Float32BufferAttribute(positions.slice(start,end),3));
       geometry.setAttribute('color',new T.Float32BufferAttribute(colors.slice(start,end),3));
       geometry.computeVertexNormals();
+      if(start===0)finishBedrock(geometry,groundFloats/3,ox,oz,(x,z)=>dragonspineFloor(x,z,seed),true);
       const mesh=new T.Mesh(geometry,this.material);
+      mesh.castShadow=start!==0;
       mesh.name=name;mesh.receiveShadow=true;
       return mesh;
     };

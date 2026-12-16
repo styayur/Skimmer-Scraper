@@ -17,10 +17,10 @@ export class SkyJourney {
  public get progress():number{return this.phase==='WORLD_SWAP'?0:this.phase==='ASCENT'?0:clamp(this.phaseTime/this.duration(this.phase),0,1);}
  private enter(phase:SkyPhase):void {this.phase=phase;this.phaseTime=0;this.history.push({phase,world:this.worldIndex,time:this.time});if(this.history.length>128)this.history.shift();}
  public reset():void {this.phase='ASCENT';this.phaseTime=0;this.time=0;this.worldIndex=0;this.crossings=0;this.history=[];this.armed=true;this.skipRequested=false;}
- public observe(previousY:number,next:FlightState,rules:RunRulesState,dt:number):boolean {
+ public observe(previousY:number,next:FlightState,rules:RunRulesState,dt:number,fork=false,inversion=true):boolean {
   if(!(dt>0)||!Number.isFinite(dt))return false;
   this.time+=dt;if(this.active)return false;if(next.position.y<SKY_HEIGHT-70)this.armed=true;
-  if(this.armed&&rules.status==='running'&&previousY<SKY_HEIGHT&&next.position.y>=SKY_HEIGHT&&next.velocity.y>8){this.armed=false;this.enter('THRESHOLD');return true;}
+  if(this.armed&&rules.status==='running'&&(fork||(inversion&&previousY<SKY_HEIGHT&&next.position.y>=SKY_HEIGHT&&next.velocity.y>8))){this.armed=false;this.enter('THRESHOLD');return true;}
   return false;
  }
  public step(dt:number):'swap'|'completed'|null {

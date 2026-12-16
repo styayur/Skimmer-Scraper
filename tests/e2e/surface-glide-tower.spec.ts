@@ -14,7 +14,7 @@ test('Space redirects a head-on approach, climbs the imported tower and launches
   });
   await page.goto('/?seed=334458&gen=2');
   await page.waitForFunction(() => window.__SKIMMER_SCRAPER__?.snapshot().ready);
-  await page.keyboard.press('g');
+  await page.keyboard.press('u');
   const library = page.locator('#local-world-library');
   if (!await library.evaluate((el: HTMLDetailsElement) => el.open)) await library.locator(':scope > summary').click();
   await page.locator('#local-world-file').setInputFiles({
@@ -94,4 +94,3 @@ test('Space redirects a head-on approach, climbs the imported tower and launches
     await info.attach('surface glide state trace', { path, contentType: 'application/json' });
   }
 });
-

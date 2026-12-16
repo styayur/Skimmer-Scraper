@@ -127,7 +127,7 @@ try {
     const { createHash } = await import('node:crypto');
     const buffer = createWorldFixture('arches');
     const id = createHash('sha256').update(buffer).digest('hex');
-    await page.keyboard.press('g');
+    await page.keyboard.press('u');
     await page.locator('#local-world-library > summary').click();
     const invokeList = () =>
       page.evaluate(() => window.__TAURI__.core.invoke('world_list'));

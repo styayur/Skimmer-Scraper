@@ -27,6 +27,7 @@ export class FlightAudio {
   private engineOscillators: OscillatorNode[] = [];
   private noiseBuffer: AudioBuffer | null = null;
   private muted = false;
+  private burning = false;
   private ducked = false;
   private paused = false;
   private started = false;
@@ -39,6 +40,7 @@ export class FlightAudio {
     if (!this.supported) return;
     if (!this.context) this.createGraph();
     if (!this.context || !this.master || !this.engineGain) return;
+    this.burning = false;
     this.started = true;
     this.paused = false;
     void this.context.resume().catch(() => { /* Autoplay denial or page teardown: flight remains usable. */ });
@@ -78,6 +80,10 @@ export class FlightAudio {
     if (!this.context || !this.engineFilter || !this.engineGain || !this.noiseGain || this.paused) return;
     const now = this.context.currentTime;
     const speedFactor = Math.max(0, Math.min(1.4, speed / 100));
+    if (this.burning!==boosting) {
+      this.burning=boosting;
+      this.sweep(boosting?95:340,boosting?460:74,boosting?.38:.62,.095);
+    }
     const frequency = 42 + speedFactor * 48 + (boosting ? 28 : 0);
     this.engineFilter.frequency.setTargetAtTime(420 + speedFactor * 860 + (boosting ? 380 : 0), now, 0.12);
     this.engineGain.gain.setTargetAtTime(0.09 + speedFactor * 0.075, now, 0.15);
@@ -89,6 +95,26 @@ export class FlightAudio {
     this.surfaceGain?.gain.setTargetAtTime(gliding && surfaceLoad !== undefined
       ? 0.035 + Math.min(1, Math.max(0, surfaceLoad)) * 0.025 : 0, now, 0.12);
     this.surfaceFilter?.frequency.setTargetAtTime(180 + speedFactor * 260, now, 0.18);
+  }
+
+  public sweep(from:number,to:number,duration:number,volume:number):void {
+    if(!this.context||!this.master||!this.started||this.paused||!this.noiseBuffer)return;
+    const ctx=this.context, now=ctx.currentTime;
+    const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+    source.buffer=this.noiseBuffer;
+    source.loop=true;
+    filter.type='bandpass';
+    filter.Q.value=2.8;
+    filter.frequency.setValueAtTime(from,now);
+    filter.frequency.exponentialRampToValueAtTime(to,now+duration);
+    gain.gain.setValueAtTime(.0001,now);
+    gain.gain.linearRampToValueAtTime(volume,now+duration*.22);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+    source.connect(filter).connect(gain).connect(this.master);
+    this.transients.add(source);
+    source.onended=()=>{source.disconnect();filter.disconnect();gain.disconnect();this.transients.delete(source);};
+    source.start(now);
+    source.stop(now+duration);
   }
 
   public surface(cue: SurfaceFlowCue): void {

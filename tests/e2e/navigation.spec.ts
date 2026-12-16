@@ -56,12 +56,12 @@ test('minimal live title, guide and keyboard navigation', async ({ page }, testI
   await expect(search).toHaveValue('');
   await page.keyboard.press('Escape');
 
-  await page.keyboard.press('g');
+  await page.keyboard.press('u');
   const seed = page.locator('#world-seed-input');
   await seed.fill('');
   await seed.pressSequentially('fghmrc wasdeq');
   await expect(seed).toHaveValue('fghmrc wasdeq');
-  await expect(page.locator('#world-panel')).toBeVisible();
+  await expect(page.locator('#advanced-panel')).toBeVisible();
   await expect(visiblePanels(page)).toHaveCount(1);
   await page.keyboard.press('Escape');
   await page.keyboard.press('f');

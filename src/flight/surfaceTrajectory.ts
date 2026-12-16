@@ -1,3 +1,4 @@
+import { chooseFlow } from './flowAssist';
 import { Euler, Quaternion, Vector3 } from 'three';
 import type { Vec3 } from '../core/math';
 import type { SurfaceProvider, SurfaceQuery } from '../world/worldTypes';
@@ -15,6 +16,7 @@ export interface GlideContext {
   input?: FlightInput;
   settings?: ControlSettings;
   acceleration?: number;
+  flow?: boolean;
 }
 type Contact = SurfaceQuery & { contact: NonNullable<SurfaceQuery['contact']> };
 const hasFrame = (hit: SurfaceQuery | null | undefined): hit is Contact =>
@@ -165,19 +167,46 @@ export function planMagnetic(flight: FlightState, ctx: GlideContext) {
   if (speed < 1) return null;
   const heading = velocity.clone().normalize(), up = vec(ctx.worldUp);
   const side = new Vector3(1, 0, 0).applyEuler(new Euler(flight.attitude.pitch, flight.attitude.yaw, flight.attitude.roll, 'YXZ'));
-  const reach = Math.min(38, glideTuning.clearance + speed * 0.16 + speed * speed / (4 * limit));
+  const reach = Math.min(38, glideTuning.clearance + speed * (ctx.flow ? 0.28 : 0.16) + speed * speed / (4 * limit));
   const input = ctx.input ?? flight.control;
   if (input.yaw + input.roll > 0) side.negate();
-  for (const axis of [side, side.clone().negate(), up, up.clone().negate()]) {
+  let chosen:SurfaceTrajectory|null=null;
+  let best=-Infinity;
+  const axes=[side,side.clone().negate(),up,up.clone().negate()];
+  if(ctx.flow)for(const sign of [-1,1])axes.push(side.clone().multiplyScalar(sign).sub(up).normalize());
+  const sampled=new Set<string>();
+  for (const axis of axes) {
     const probe = position.clone().addScaledVector(heading, speed * 0.10).addScaledVector(axis, reach * 0.65);
     const hit = ctx.world.queryGlide?.(probe, reach);
     if (!hasFrame(hit)) continue;
     // A probe may be inside a thin wall. Resolve its frame on the pilot side.
-    const face = ctx.world.queryGlide?.(vec(hit.point).lerp(position, 0.06), reach * 0.12);
-    if (!hasFrame(face) || face.surfaceId !== hit.surfaceId) continue;
+    const initial = ctx.world.queryGlide?.(vec(hit.point).lerp(position, 0.06), reach * 0.12);
+    if (!hasFrame(initial) || initial.surfaceId !== hit.surfaceId) continue;
+    let face: Contact = initial;
+    if(ctx.flow){
+      // Target the face at touchdown, even when the approach crosses a tile
+      // boundary. Recompute twice to account for slopes and a moving deck.
+      for(let i=0;i<2;i++){
+        const normal=vec(face.contact.normal);
+        const drop=vec(position).sub(face.point).dot(normal)-glideTuning.clearance;
+        if(drop<1||drop>reach)break;
+        const seconds=Math.max(.22,Math.sqrt(2.5*drop/limit));
+        const relative=vec(velocity).sub(face.contact.velocity);
+        const inward=-drop/seconds-relative.dot(normal)*.5;
+        const along=relative.length()+Math.sqrt(Math.max(0,relative.lengthSq()-inward*inward));
+        const target=vec(position).addScaledVector(normal,-drop)
+          .addScaledVector(relative.projectOnPlane(normal).normalize(),along*seconds);
+        const landing=ctx.world.queryGlide?.(target,12);
+        if(!hasFrame(landing)||normal.dot(landing.contact.normal)<.90)break;
+        face=landing;
+      }
+    }
     const n = vec(face.contact.normal), relative = velocity.clone().sub(face.contact.velocity);
     const gap = position.clone().sub(face.point).dot(n) - glideTuning.clearance;
     if (gap < 1 || gap > reach || Math.abs(relative.dot(n)) > 0.35 * speed) continue;
+    const key=face.surfaceId+':'+[n.x,n.y,n.z,gap].map(v=>Math.round(v*10)).join(',');
+    if(sampled.has(key))continue;
+    sampled.add(key);
     const tangent = relative.clone().projectOnPlane(n).normalize();
     const duration = Math.max(0.22, Math.sqrt(2.5 * gap / limit));
     const inward = -gap / duration - relative.dot(n) / 2;
@@ -185,9 +214,16 @@ export function planMagnetic(flight: FlightState, ctx: GlideContext) {
     const mid = tangent.clone().multiplyScalar(along).addScaledVector(n, inward).add(face.contact.velocity);
     const end = tangent.multiplyScalar(relative.length()).add(face.contact.velocity);
     const plan = trajectory(flight, face, limit, [[mid, duration], [end, duration]]);
-    if (plan && valid(plan, ctx)) return plan;
+    if (!plan || !valid(plan, ctx)) continue;
+    if(!ctx.flow)return plan;
+    const exit=sampleTrajectory(plan,plan.duration);
+    const route=chooseFlow(ctx.world,{...flight,...exit},n,exit.velocity,input,ctx.bodyRadius,0,plan.duration);
+    if(!route)continue;
+    const preference=axis.dot(side)*Math.min(1,Math.abs(input.yaw+input.roll))+axis.dot(up)*input.pitch;
+    const score=route.score-gap*.08-Math.abs(inward)*.035+preference*6;
+    if(score>best){chosen=plan;best=score;}
   }
-  return null;
+  return chosen;
 }
 
 /** Escape needs a clear run-out after the turn even when the target face ends. */
@@ -261,4 +297,3 @@ export function planTransfer(flight: FlightState, wall: SurfaceQuery, ctx: Glide
   }
   return null;
 }
-

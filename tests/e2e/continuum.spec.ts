@@ -23,7 +23,7 @@ for (const engine of ['jielliuq/0.5.0', 'legacy'] as const) {
     await page.goto(`/?catalog=continuum&seed=334458${engine === 'legacy' ? '&motion=legacy' : ''}`);
     await page.waitForLoadState('networkidle');
     await page.waitForFunction(() => window.__SKIMMER_SCRAPER__?.snapshot().ready);
-    await expect(page.locator('#world-catalog-select')).toHaveValue('partner:continuum');
+    await expect(page.locator('#partner-world-select')).toHaveValue('continuum');
     await expect(page.locator('#partner-world-select')).toHaveValue('continuum');
     await expect(page.locator('#partner-world-source')).toContainText(`${bytes.length}`);
     await expect(page.locator('#partner-world-play-link')).toHaveAttribute('href', '?catalog=continuum');
@@ -51,7 +51,7 @@ for (const engine of ['jielliuq/0.5.0', 'legacy'] as const) {
     expect(flight.shieldImpacts).toBe(0);
     expect(flight.companions.filter(companion => companion.deployed)).toHaveLength(3);
     await page.screenshot({ path: info.outputPath('continuum-flight.png') });
-    await page.keyboard.press('g');
+    await page.keyboard.press('u');
     const seed = await page.locator('#world-seed-input').inputValue();
     const pending = page.waitForEvent('download');
     await page.locator('#local-world-diagnostic').click();
@@ -69,11 +69,11 @@ for (const engine of ['jielliuq/0.5.0', 'legacy'] as const) {
     await page.waitForFunction(() => window.__SKIMMER_SCRAPER__?.snapshot().ready);
     await expect.poll(() => page.evaluate(() => window.__SKIMMER_SCRAPER__!.snapshot().localWorld?.manifest.id)).toBe(digest);
     await expect(page.locator('#world-seed-input')).toHaveValue(seed);
-    await page.locator('#world-close').click();
+    await page.locator('#advanced-close').click();
     await page.locator('#start-button').click();
     await page.waitForFunction(() => (window.__SKIMMER_SCRAPER__?.snapshot().runTime ?? 0) > .25);
     await expect(page.locator('html')).toHaveAttribute('data-motion-engine', engine);
-    await page.keyboard.press('g');
+    await page.keyboard.press('u');
     const library = page.locator('#local-world-library');
     if (!await library.evaluate((element: HTMLDetailsElement) => element.open)) await library.locator(':scope > summary').click();
     await page.locator('#local-world-load').click();
@@ -83,8 +83,9 @@ for (const engine of ['jielliuq/0.5.0', 'legacy'] as const) {
     await page.locator('#start-button').click();
     await page.waitForFunction(() => (window.__SKIMMER_SCRAPER__?.snapshot().runTime ?? 0) > .25);
     await expect(page.locator('html')).toHaveAttribute('data-motion-engine', 'legacy');
-    await page.keyboard.press('g');
+    await page.keyboard.press('u');
     await page.locator('#local-world-builtin').click();
+  await page.locator('[data-world-id="builtin:city"]').click();
     await expect.poll(() => page.evaluate(() => window.__SKIMMER_SCRAPER__!.snapshot().localWorld)).toBeNull();
     const releases = await page.evaluate(() => window.__SKIMMER_SCRAPER__!.snapshot().worldReleases);
     expect(releases.length).toBeGreaterThan(0);

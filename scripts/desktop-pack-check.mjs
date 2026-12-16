@@ -7,7 +7,7 @@ export async function checkDownloadCancellation(page, output, runtime) {
     (await window.__TAURI__.core.invoke('pack_list')).map(pack => [pack.id, pack.files.map(f => f.sha256)]));
   const before = await list();
   const panel = page.locator('#world-packs');
-  await page.keyboard.press('g');
+  await page.keyboard.press('u');
   await panel.locator('summary').click();
   const attempts = [];
   for (let i = 0; i < 2; i++) {
@@ -35,7 +35,7 @@ export async function checkPack(page, output, directory, runtime) {
   );
   const bytes = manifest.files.reduce((s, f) => s + f.bytes, 0);
   assert(bytes > 128 * 1024 ** 2);
-  await page.keyboard.press('g');
+  await page.keyboard.press('u');
   await page.locator('#world-packs > summary').click();
   const panel = page.locator('#world-packs');
   const present = await page.evaluate(
@@ -54,7 +54,9 @@ export async function checkPack(page, output, directory, runtime) {
     );
   }
   await panel.locator('select').selectOption(manifest.id);
-  await panel.locator('[data-pack-open]').click();
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('g');
+  await page.locator('[data-world-id="pack:' + manifest.id + '"]').click();
   await page.waitForFunction(
     () =>
       window.__SKIMMER_SCRAPER__?.snapshot().streaming?.realmDetail?.high > 0,
@@ -156,7 +158,7 @@ export async function checkPack(page, output, directory, runtime) {
     JSON.stringify(report, null, 2),
   );
   if (!present) {
-    await page.keyboard.press('g');
+    await page.keyboard.press('u');
     const details = page.locator('#world-packs');
     if (!(await details.evaluate((e) => e.open)))
       await details.locator('summary').click();

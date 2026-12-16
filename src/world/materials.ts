@@ -23,7 +23,7 @@ const createGroundTexture = (): THREE.CanvasTexture => {
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas 2D is unavailable.');
 
-  ctx.fillStyle = '#171622';
+  ctx.fillStyle = '#413f53';
   ctx.fillRect(0, 0, 512, 512);
   ctx.strokeStyle = 'rgba(104, 221, 205, 0.13)';
   ctx.lineWidth = 1;
@@ -101,7 +101,14 @@ const createFacadeTexture = (base: string, trim: string, accent: string): THREE.
       const x = 13 + column * 72;
       const y = 47 + row * 52;
       ctx.fillStyle = seed > 0.72 ? 'rgba(255, 190, 138, 0.5)' : 'rgba(12, 18, 28, 0.58)';
-      ctx.fillRect(x, y, 38, 22);
+      ctx.fillRect(x, y, 49, 26);
+      ctx.fillStyle='rgba(10,19,30,.55)';
+      ctx.fillRect(x+30,y,2,26);
+      ctx.fillRect(x,y+20,49,2);
+      if (row%6===0) {
+        ctx.fillStyle='rgba(235,227,203,.32)';
+        ctx.fillRect(x-13,y-6,72,3);
+      }
       if (seed > 0.86) {
         ctx.fillStyle = 'rgba(255, 233, 199, 0.25)';
         ctx.fillRect(x + 4, y + 3, 30, 3);
@@ -207,7 +214,7 @@ export const createWorldMaterials = (paletteHue = 0, architecturalFacades = fals
       side: THREE.DoubleSide,
     }),
     ground: new THREE.MeshStandardMaterial({
-      color: 0x7b6770,
+      color: 0xc1c5d1,
       map: groundMap,
       roughness: 0.82,
       metalness: 0.17,
@@ -219,6 +226,13 @@ export const createWorldMaterials = (paletteHue = 0, architecturalFacades = fals
       const shell = byKey[key] as THREE.MeshStandardMaterial;
       shell.map = map;
       shell.color.setHex(0xffffff);
+      shell.bumpMap = map;
+      shell.bumpScale = .13;
+      shell.roughness = .48;
+      shell.metalness = .22;
+      shell.emissiveMap = map;
+      shell.emissive.setHex(0x967f95);
+      shell.emissiveIntensity = .41;
       map.wrapT = THREE.RepeatWrapping;
     }
     // Tinted reflective cladding can share the opaque pass with the stone piers.
@@ -226,7 +240,10 @@ export const createWorldMaterials = (paletteHue = 0, architecturalFacades = fals
     glass.transmission = 0;
     glass.transparent = false;
     glass.opacity = 1;
-    glass.color.setHex(0x31595f);
+    glass.color.setHex(0x397385);
+    const warm=byKey.windowWarm as THREE.MeshBasicMaterial;
+    warm.transparent=false;
+    warm.opacity=1;
     glass.roughness = 0.31;
   }
 

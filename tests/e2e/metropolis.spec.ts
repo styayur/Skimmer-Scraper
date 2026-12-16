@@ -35,14 +35,14 @@ test('the built-in district flies offline with the same physics and saved layout
   expect(capture.shieldImpacts).toBe(0);
   expect(release.shieldImpacts).toBe(0);
   await page.screenshot({path:info.outputPath('mesh-flight.png')});
-  await page.keyboard.press('g');
+  await page.keyboard.press('u');
   await page.locator('#metropolis-save').click();
   await page.locator('#metropolis-skyline').check();
   await expect.poll(() => page.evaluate(() => window.__SKIMMER_SCRAPER__!.snapshot().render.skyline?.state),{timeout:40000}).toBe('visible');
   expect(await geometry()).toEqual(mesh);
   // Observe focus in the close task, before Chromium can clear it on the next frame.
   const afterClose = await page.evaluate(() => {
-    const button = document.getElementById('world-close')!;
+    const button = document.getElementById('advanced-close')!;
     button.focus();
     button.click();
     return {
@@ -58,8 +58,9 @@ test('the built-in district flies offline with the same physics and saved layout
   expect(await geometry()).toEqual(mesh);
   await page.waitForFunction(() => window.__SKIMMER_SCRAPER__!.snapshot().render.skyline?.state === 'visible');
   const skyline = await page.evaluate(() => window.__SKIMMER_SCRAPER__!.snapshot().render.skyline);
-  await page.keyboard.press('g');
+  await page.keyboard.press('u');
   await page.locator('#local-world-builtin').click();
+  await page.locator('[data-world-id="builtin:city"]').click();
   await page.waitForFunction(() => window.__SKIMMER_SCRAPER__!.snapshot().localWorld === null);
   const removed = await page.evaluate(() => window.__SKIMMER_SCRAPER__!.snapshot().worldReleases.at(-1));
   expect(removed).toMatchObject({bvhAfter:0,rootChildrenAfter:0});

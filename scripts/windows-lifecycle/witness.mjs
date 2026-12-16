@@ -63,7 +63,7 @@ async function exportPilot(page, filename, expected) {
 }
 
 async function populateLibrary(page) {
-  await page.keyboard.press('g');
+  await page.keyboard.press('u');
   await page.locator('#local-world-library > summary').click();
   await page.locator('#local-world-file').setInputFiles({ name: 'lifecycle-arches.glb', mimeType: 'model/gltf-binary', buffer: fixture });
   await page.locator('#local-world-analyze').click();
@@ -80,7 +80,7 @@ async function witnessState(page, expected) {
   await page.locator('#world-packs').evaluate(panel => { panel.open = true; });
   await page.waitForFunction(id => {
     const option = document.querySelector('#world-packs select')?.selectedOptions[0];
-    return option?.value === id && option.dataset.compatible === 'true' && !document.querySelector('[data-pack-open]').disabled;
+    return option?.value === id && option.dataset.compatible === 'true' && !option.parentElement.disabled;
   }, manifest.id);
   const state = await page.evaluate(async ({ keys, worldId, packId }) => {
     const invoke = window.__TAURI__.core.invoke;

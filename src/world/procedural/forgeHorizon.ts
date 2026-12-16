@@ -1,3 +1,4 @@
+import { surfaceDetail } from '../surfaceDetail';
 import { Group, Mesh, MeshStandardMaterial } from 'three';
 import type { Vec3 } from '../../core/math';
 import { CHUNK_SIZE, type WorldSettings } from '../worldConfig';
@@ -8,12 +9,12 @@ import { ForgeChunkGenerator } from './forgeChunk';
 export class ForgeHorizon {
   readonly group = new Group();
   private readonly generator: ForgeChunkGenerator;
-  private readonly material = new MeshStandardMaterial({vertexColors:true,flatShading:true,side:2,roughness:.88});
+  private readonly material = new MeshStandardMaterial({vertexColors:true,flatShading:false,side:2,roughness:.88});
   private readonly tiles = new Map<string, Mesh>();
   private queue: {x:number;z:number;key:string}[] = [];
   private center = '';
   private lastBuild = -Infinity;
-  constructor(settings: WorldSettings) { this.generator = new ForgeChunkGenerator(settings); }
+  constructor(settings: WorldSettings) { surfaceDetail(this.material,'forge'); this.generator = new ForgeChunkGenerator(settings); }
 
   cover(position: Vec3, near: (key:string)=>boolean, revision: (x:number,z:number)=>number) {
     const cx=Math.floor(position.x/CHUNK_SIZE), cz=Math.floor(position.z/CHUNK_SIZE);
@@ -35,7 +36,7 @@ export class ForgeHorizon {
     }
     for(const [key,mesh] of this.tiles) mesh.visible=!near(key);
     const now=performance.now();
-    if(now-this.lastBuild<40)return;
+    if(now-this.lastBuild<12)return;
     const next=this.queue.shift();
     if(!next)return;
     this.lastBuild=now;
@@ -48,6 +49,10 @@ export class ForgeHorizon {
     this.group.add(mesh);
   }
 
+  swap(key:string, active:boolean) {
+    const tile=this.tiles.get(key);
+    if(tile)tile.visible=!active;
+  }
   shiftOrigin(origin:Vec3){this.group.position.set(-origin.x,-origin.y,-origin.z);}
   dispose(){for(const mesh of this.tiles.values())mesh.geometry.dispose();this.tiles.clear();this.queue=[];this.group.clear();this.material.dispose();this.generator.dispose();}
 }

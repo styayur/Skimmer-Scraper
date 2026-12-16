@@ -65,6 +65,7 @@ export class RealmDetail {
     );
     this.normal.wrapS = this.normal.wrapT = T.RepeatWrapping;
     this.normal.colorSpace = T.NoColorSpace;
+    this.normal.anisotropy = 4;
     const index = (pack: WorldPack, target: Map<string, Asset>) => {
       if (pack.seed !== seed || this.abort.signal.aborted) return;
       for (const file of pack.files)
@@ -239,8 +240,10 @@ export class RealmDetail {
       const vertices = node.geometry.getAttribute('position');
       const uv = new Float32Array(vertices.count * 2);
       for (let i = 0; i < vertices.count; i++) {
-        uv[2 * i] = (asset.file.cx * 220 + vertices.getX(i)) / 28;
-        uv[2 * i + 1] = (asset.file.cz * 220 + vertices.getZ(i)) / 28;
+        const x=asset.file.cx*220+vertices.getX(i),z=asset.file.cz*220+vertices.getZ(i);
+        const lift=vertices.getY(i);
+        uv[2*i]=(x + 5*Math.sin(z*.022) + .32*lift)/64;
+        uv[2*i+1]=(z + 6*Math.sin(x*.037)+.18*lift)/77;
       }
       node.geometry.setAttribute('uv', new T.BufferAttribute(uv, 2));
       for (const material of Array.isArray(node.material)
@@ -248,7 +251,7 @@ export class RealmDetail {
         : [node.material]) {
         if (material instanceof T.MeshStandardMaterial) {
           material.normalMap = this.normal;
-          material.normalScale.setScalar(0.33);
+          material.normalScale.setScalar(0.115);
         }
       }
     });

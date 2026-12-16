@@ -304,7 +304,7 @@ export class GameUI {
   public setWorldSettings(settings: WorldSettings): void {
     this.worldSeedInput.value = settings.seedText;
     this.worldModeSelect.value = settings.mode;
-    const theme = document.querySelector<HTMLSelectElement>('#world-theme')!;
+    const theme = document.querySelector<HTMLInputElement>('#world-theme')!;
     const passages = document.querySelector<HTMLInputElement>('#world-passages')!;
     theme.value = settings.theme ?? 'city';
     passages.checked = settings.generatedPassages === true;
@@ -337,6 +337,12 @@ export class GameUI {
       const tag = document.createElement('span');
       tag.className = 'model-option__tag';
       tag.textContent = model.tag === 'LOCAL GLB' ? t('ui.localGlb') : t('ui.builtIn');
+      if (model.tag!=='LOCAL GLB') {
+        const image=document.createElement('img');
+        image.alt='';
+        image.src='./previews/'+model.id+'.jpg';
+        button.append(image);
+      }
       button.append(text, tag);
       button.addEventListener('click', () => this.hooks.onSelectModel(model.id));
       this.modelList.append(button);

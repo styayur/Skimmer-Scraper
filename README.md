@@ -2,15 +2,15 @@
 
 [简体中文](README.zh-CN.md) · [Play online](https://styayur.github.io/Skimmer-Scraper/) · [Windows downloads](https://github.com/styayur/Skimmer-Scraper/releases/latest)
 
-## Colorful Worlds Alpha
+## v0.15.0 · Immersion
 
-Choose **Verdant Abyss** or **Kinetic Metropolis** in the World Library. In the canyon, tap Space or LB near the rock shelf and steer toward the amber descent or the coral waterfall ascent. [Download the Alpha](https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.14.0-alpha.1) · [How to play offline and known issues](release-notes/v0.14.0-alpha.1.md)
+Take off in Sakura Megacity and tap **Space / LB** to catch the avenue. Bank toward the next surface and tap again to release. Climb through the left sail for Kinetic City or the right sail for WorldForge. Fly around them to stay in the current world.
 
-## Continuum candidate
+**G** opens the world gallery. **U** manages seeds, GLBs, partner downloads and packs. **M** shows the three rebuilt airframes. **Shift / RT** engages boost. **F** opens flight and comfort settings.
 
-Open World and choose Continuum District to explore its ribbon, helix, sky bowl, branching promenades and aerial courtyard. The exact unchanged district uses Jielliuq 0.5.0 Surface Flow with continuous camera transitions, surface resonance and distinct controller cues. Space/LB still captures and releases; Aperture's immersive HUD and existing shortcuts remain available. [Candidate guide and compatibility](docs/CONTINUUM.md)
+[Release notes and known issues](release-notes/v0.15.0.md) · [Flight captures](evidence/immersion) · [Earlier Colorful Worlds Alpha](release-notes/v0.14.0-alpha.1.md)
 
-This branch is a development candidate. Hardware performance, human flight and physical controller observations require separate qualification. The production site identifies the currently published version.
+![KITE-07 above the avenues](evidence/immersion/kite-07.jpg)
 
 ## Kinetic City
 
@@ -114,7 +114,7 @@ tutorial returns to the same control. Use **Copy seed** to copy a seed. Saved ci
 | C | Switch between Chase and Cockpit |
 | R | Instant retry |
 | Esc / gamepad Menu | Pause or close the current panel |
-| F / G | Flight settings / world settings |
+| F / G / U | Flight settings / preview gallery / world management |
 | M | Aircraft library |
 | H | Searchable game tutorial, source and licenses |
 | T | Companion text radio |

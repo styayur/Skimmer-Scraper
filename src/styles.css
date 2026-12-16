@@ -59,6 +59,10 @@ button { color: inherit; }
     linear-gradient(90deg, rgba(15, 8, 20, 0.9) 0%, rgba(15, 8, 20, 0.48) 38%, transparent 67%);
 }
 
+#app:has(#title-screen[hidden]) .scene-treatment {
+  background: radial-gradient(ellipse at center, transparent 54%, rgba(10,12,28,.16));
+}
+
 .scene-treatment::before {
   content: "";
   position: absolute;
@@ -693,7 +697,7 @@ kbd {
 #advanced-flight-settings > details { margin: 0.35rem 0; border-top: 1px solid var(--line); padding-top: 0.27rem; }
 .flight-settings details > summary { padding: 0.36rem 0; font-size: 0.88rem; cursor: pointer; }
 .journey-halo { position:fixed; inset:0; z-index:2; pointer-events:none; background:radial-gradient(ellipse, transparent 54%, #f4cd692e 80%, #e5985552 100%); }
-.sky-veil { position:fixed;inset:0;background:#101720;opacity:0;pointer-events:none;z-index:2; }
+.sky-veil { position:fixed;inset:0;background:radial-gradient(ellipse,#ffebc9,#93e6df 40%,#364776 93%);opacity:0;pointer-events:none;z-index:2; }
 [data-telemetry="false"] .hud-top,
 [data-companions="false"] #companion-status,
 [data-subtitles="false"] #radio-subtitle[data-priority="notice"],
@@ -709,21 +713,7 @@ kbd {
   display: block;
 }
 
-.world-catalog { border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
-.world-catalog select { width: 100%; min-height: 2.4rem; color: var(--paper); background: var(--void); border: 1px solid var(--line-strong); font: inherit; }
-#world-catalog-select { margin-top: 0.6rem; padding: 0.4rem; }
-#world-catalog-select option { padding: 0.45rem; }
-#world-catalog-select option[value="district:vertical-core"] { color: #ffb593; }
-#world-catalog-select option[value="district:verdant-abyss"] { color: #78f5cf; }
-#world-catalog-preview {
-  display: block; width: 100%; height: auto; object-fit: cover; margin-top: .6rem;
-  aspect-ratio: 72 / 25; border-bottom: 3px solid #ffb593;
-}
-#world-catalog-preview[data-district="verdant-abyss"] { border-color: #78f5cf; }
 #metropolis-options { display: grid; gap: .6rem; margin-block: .8rem; font-size: .9rem; }
 #metropolis-skyline { accent-color: var(--teal); }
-#world-catalog-detail {
-  overflow-wrap: anywhere; margin: .65rem 0 0; padding-bottom: .7rem;
-  font-size: .88rem; line-height: 1.5; color: var(--paper);
-}
+
 #world-catalog-favorite[aria-pressed="true"] { color: var(--teal); }

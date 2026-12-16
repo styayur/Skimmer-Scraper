@@ -5,7 +5,7 @@ import { createWorldFixture, type WorldFixture } from '../fixtures/worldGlb';
 const evidence = 'evidence/v0.5/pr5-world';
 const snapshot = (page: Page) => page.evaluate(() => window.__SKIMMER_SCRAPER__!.snapshot());
 const openLibrary = async (page: Page) => {
-  await page.keyboard.press('g');
+  await page.keyboard.press('u');
   const library = page.locator('#local-world-library');
   await expect(library).toBeVisible();
   if (!await library.evaluate((element: HTMLDetailsElement) => element.open)) await library.locator(':scope > summary').click();
@@ -105,6 +105,7 @@ test('flies an imported arch with three companions, collides with an obstacle an
   await expect.poll(async () => (await snapshot(page)).localWorld?.collisionVisible).toBe(true);
   await page.screenshot({ path: `${evidence}/collision-layer.png` });
   await page.locator('#local-world-builtin').click();
+  await page.locator('[data-world-id="builtin:city"]').click();
   await expect.poll(async () => (await snapshot(page)).localWorld).toBeNull();
   const restored = await snapshot(page);
   expect(restored.seed).toBe(original.seed);

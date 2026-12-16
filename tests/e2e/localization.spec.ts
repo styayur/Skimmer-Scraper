@@ -43,7 +43,7 @@ for (const language of ['en-US', 'zh-TW'] as const) {
       await page.keyboard.press('m');
       await expect(page.locator('#model-list')).toContainText(english ? 'Procedural' : '程序化');
       await page.keyboard.press('Escape');
-      await page.keyboard.press('g');
+      await page.keyboard.press('u');
       await expect(page.locator('#world-seed-input')).toHaveValue('334458');
       await page.locator('#world-mode-select').selectOption('ephemeral');
       await expect(page.locator('#world-mode-select option:checked')).toHaveText(english ? 'Ephemeral world' : '短暂世界');

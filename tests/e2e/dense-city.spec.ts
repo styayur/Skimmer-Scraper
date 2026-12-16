@@ -40,7 +40,7 @@ test('reproduces legacy URLs and flies through five dense-city worlds with three
   expect(legacy.generatorVersion).toBe(2);
   expect(legacy.worldFingerprint).toBe(3887776065);
   expect(legacy.best).toBe(21.4);
-  await page.keyboard.press('g');
+  await page.keyboard.press('u');
   await expect(page.locator('#world-legacy-note')).toContainText('樱色黄昏');
   await page.locator('#world-upgrade').click();
   await page.waitForURL(/gen=4/);
@@ -54,8 +54,8 @@ test('reproduces legacy URLs and flies through five dense-city worlds with three
   expect(await page.evaluate(() => localStorage.getItem('skimmer-scraper.best.v2:stable:sakura:gen2:334458'))).toBe('21.4');
   await page.screenshot({ path: testInfo.outputPath('dense-title.png'), animations: 'disabled' });
 
-  await page.keyboard.press('g');
-  await expect(page.locator('#world-panel')).toBeVisible();
+  await page.keyboard.press('u');
+  await expect(page.locator('#advanced-panel')).toBeVisible();
   await expect(page.locator('#world-legacy')).toBeHidden();
   await expect(page.locator('#world-preset-select')).toHaveCount(0);
   await page.keyboard.press('Escape');

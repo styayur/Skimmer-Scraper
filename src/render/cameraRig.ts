@@ -59,6 +59,9 @@ export class FlightCameraRig {
   private anchor: Vec3 | null = null;
   private previewAngle = 0;
   private flowBlend = 0;
+  private surge = 0;
+  private framing = 1;
+  public setSpan(span:number) { this.framing=clamp(span/8,.67,1); }
 
   public constructor(public readonly camera: THREE.PerspectiveCamera) {}
   public setAnchor(anchor: Vec3 | null): void { this.anchor = anchor; this.initialized = false; }
@@ -86,6 +89,7 @@ export class FlightCameraRig {
 
   public snapTo(state: Pick<FlightState, 'position' | 'attitude' | 'speed' | 'boosting' | 'elapsed'>): void {
     this.previewAngle = 0;
+    this.surge = 0;
     this.flowBlend = 0;
     this.updateTargets(state);
     this.modeBlend = this.mode === 'chase' ? 0 : 1;
@@ -105,6 +109,7 @@ export class FlightCameraRig {
 
   public update(dt: number, state: FlightState, proximity = 0, visualScale = 1, flow?: SurfaceFlowView): void {
     if (!this.initialized) this.snapTo(state);
+    this.surge = damp(this.surge, state.boosting && !this.comfortMode ? 1 : 0, state.boosting ? 7 : 3, dt);
     const preview = flow && !this.comfortMode ? clamp(flow.turnRateRadps * 0.2, -0.12, 0.12) * clamp(visualScale, 0, 1) : 0;
     this.previewAngle = damp(this.previewAngle, preview, 5, Math.max(0, dt));
     this.flowBlend = damp(this.flowBlend, flow ? 1 : 0, 8, Math.max(0, dt));
@@ -114,8 +119,8 @@ export class FlightCameraRig {
     this.modeBlend = damp(this.modeBlend, targetBlend, EXPERIENCE_CONFIG.camera.transitionLambda, Math.max(0, dt));
     const blend = this.smoothBlend();
 
-    const positionAlpha = 1 - Math.exp(-6.8 * Math.max(0, dt));
-    const lookAlpha = 1 - Math.exp(-9.0 * Math.max(0, dt));
+    const positionAlpha = 1 - Math.exp(-10.8 * Math.max(0, dt));
+    const lookAlpha = 1 - Math.exp(-12.5 * Math.max(0, dt));
     this.smoothedChasePosition.lerp(this.desiredChasePosition, positionAlpha);
     this.smoothedChaseLook.lerp(this.desiredChaseLook, lookAlpha);
 
@@ -128,8 +133,8 @@ export class FlightCameraRig {
     const shakeScale = clamp(visualScale, 0, 1) *
       (this.comfortMode ? EXPERIENCE_CONFIG.camera.reducedShake : EXPERIENCE_CONFIG.camera.standardShake);
     if (shakeScale > 0) {
-      const speedShake = clamp((state.speed - 78) / 38, 0, 1) * 0.012;
-      const proximityShake = clamp(proximity, 0, 1) * 0.035;
+      const speedShake = clamp((state.speed - 78) / 38, 0, 1) * 0.006;
+      const proximityShake = clamp(proximity, 0, 1) * 0.015;
       const magnitude = (speedShake + proximityShake + (state.boosting ? 0.008 : 0)) * shakeScale;
       if (magnitude > 0.0001) {
         const t = state.elapsed;
@@ -200,12 +205,12 @@ export class FlightCameraRig {
     this.orientedRight.set(1, 0, 0).applyQuaternion(this.aircraftQuaternion);
     this.desiredChasePosition
       .set(state.position.x, state.position.y, state.position.z)
-      .addScaledVector(this.forward, -(chase.distance + speedRatio * chase.distanceSpeedGain))
-      .addScaledVector(this.orientedUp, chase.height);
+      .addScaledVector(this.forward, -(chase.distance*this.framing + speedRatio * chase.distanceSpeedGain + this.surge * .8))
+      .addScaledVector(this.orientedUp, (chase.height + 2.55)*this.framing + this.surge*.48);
     this.desiredChaseLook
       .set(state.position.x, state.position.y, state.position.z)
       .addScaledVector(this.lookForward.copy(this.forward).applyAxisAngle(this.flowNormal, this.previewAngle), 15)
-      .addScaledVector(this.orientedUp, 2.2);
+      .addScaledVector(this.orientedUp, 1.52);
     this.cockpitPosition
       .set(state.position.x, state.position.y, state.position.z)
       .addScaledVector(this.forward, this.anchor ? -this.anchor.z : cockpit.forwardOffset)
@@ -230,4 +235,3 @@ export class FlightCameraRig {
     return x * x * (3 - 2 * x);
   }
 }
-

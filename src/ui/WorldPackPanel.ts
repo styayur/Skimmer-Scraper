@@ -19,15 +19,12 @@ export function bindPackPanel(): (id: string) => Promise<void> {
   const file = panel.querySelector<HTMLInputElement>('input[type=file]')!;
   const select = panel.querySelector('select')!;
   const status = panel.querySelector<HTMLElement>('[role=status]')!;
-  const open = panel.querySelector<HTMLButtonElement>('[data-pack-open]')!;
   const remove = panel.querySelector<HTMLButtonElement>('[data-pack-remove]')!;
   const cancel = panel.querySelector<HTMLButtonElement>('[data-pack-cancel]')!;
   const download = panel.querySelector<HTMLButtonElement>('[data-pack-download]')!;
   const verify = panel.querySelector<HTMLButtonElement>('[data-pack-verify]')!;
   let install: AbortController | null = null;
   const updateSelection = () => {
-    const compatible = select.selectedOptions[0]?.dataset.compatible === 'true';
-    open.disabled = !compatible || !!install;
     verify.disabled = remove.disabled = !select.value || !!install;
   };
   select.onchange = updateSelection;
@@ -77,7 +74,7 @@ export function bindPackPanel(): (id: string) => Promise<void> {
     const controller = new AbortController();
     install = controller;
     file.disabled = true;
-    download.disabled = remove.disabled = open.disabled = verify.disabled = true;
+    download.disabled = remove.disabled = verify.disabled = true;
     cancel.hidden = false;
     try {
       status.textContent = official ? t('worldPackPanel.connectingToGitHubReleases') : t('worldPackPanel.verifying');
@@ -112,26 +109,16 @@ export function bindPackPanel(): (id: string) => Promise<void> {
       status.textContent = localizeDiagnostic(String(e));
     }
   };
-  open.onclick = async () => {
-    try {
-      const pack = (await installedPacks()).find((p) => p.id === select.value);
-      if (!pack) return;
-      localStorage.setItem(activePackKey, pack.id);
-      const url = new URL(location.href);
-      url.search = '';
-      url.searchParams.set('theme', 'dragonspine');
-      url.searchParams.set('seed', String(pack.seed));
-      url.searchParams.set('gen', '4');
-      location.assign(url.href);
-    } catch (e) {
-      status.textContent = localizeDiagnostic(String(e));
-    }
-  };
   return async id => {
-    await refresh();
-    select.value = id;
-    updateSelection();
-    panel.open = true;
-    select.focus();
+    if (install) return;
+    const pack = (await installedPacks()).find(p => p.id === id);
+    if (!pack) throw new Error('Unavailable pack');
+    localStorage.setItem(activePackKey, pack.id);
+    const url = new URL(location.href);
+    url.search = '';
+    url.searchParams.set('theme', 'dragonspine');
+    url.searchParams.set('seed', String(pack.seed));
+    url.searchParams.set('gen', '4');
+    location.assign(url.href);
   };
 }
