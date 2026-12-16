@@ -9,6 +9,33 @@ import { WorldImporter } from '../../src/world/imports/worldImporter';
 import { defaultWorldImportOptions } from '../../src/world/imports/worldManifest';
 
 describe('companion surface flight safety', () => {
+  it('backs out of a repeated island strike without suppressing either contact', () => {
+    const wall: CompanionWorld = {
+      settings: { theme: 'celestial-archipelago' },
+      queryNearest: (position, radius) => Math.abs(position.z) <= radius
+        ? { distance: Math.abs(position.z), point: { ...position, z: 0 }, surfaceId: 'rock', chunkId: 'island' }
+        : null,
+    };
+    const pilot = createFlightState({ position: { x: 0, y: 24, z: -150 }, yaw: 0 });
+    const team = new CompanionTeam();
+    team.configure(normalizeCompanions({ count: 1 }));
+    team.reset(pilot, wall);
+    const wing = team.agents[0];
+    const approach = () => {
+      wing.flight = createFlightState({ position: { x: 0, y: 24, z: 3.55 }, yaw: 0, speed: 65 });
+      team.step(pilot, wall, 1 / 120);
+    };
+    approach();
+    expect(wing.impacts).toBe(1);
+    expect(wing.retreatFor).toBeUndefined();
+    approach();
+    expect(wing.impacts).toBe(2);
+    for (let tick = 0; tick < 60; tick++) team.step(pilot, wall, 1 / 120);
+    expect(wing.flight.position.z).toBeGreaterThan(15);
+    expect(wing.impacts).toBe(2);
+    expect(wing.task).toBe('RECOVER');
+  });
+
   it('brakes before a thin wall even when the prediction endpoint passes beyond it', () => {
     const wall: CompanionWorld = {
       queryNearest: (position, radius) => Math.abs(position.z) <= radius

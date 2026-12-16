@@ -25,6 +25,7 @@ export interface AgentState {
   perceptionIn: number;
   avoidanceFor: number;
   retreatFor?: number;
+  lastRockHit?: { time: number; position: Vec3 };
   detour?: Vec3;
   impacts: number;
   decisions: number;
@@ -204,7 +205,14 @@ export class CompanionTeam {
       if (contact.impact) {
         agent.impacts++; agent.avoidanceFor = 0.8; agent.perceptionIn = 0;
         agent.avoidance = unit(contact.flight.velocity); this.task(agent, 'RECOVER'); this.record(agent, 'impact');
-        if (cavern) {
+        // Under an island, the regroup target can be above the same overhang.
+        // Only back out after a second nearby strike, leaving lone grazes alone.
+        const island = world.settings?.theme === 'celestial-archipelago';
+        const last = agent.lastRockHit;
+        const repeat = island && last && this.elapsed - last.time < .8 &&
+          distance(last.position, agent.flight.position) < 30;
+        if (island) agent.lastRockHit = { time: this.elapsed, position: agent.flight.position };
+        if (cavern || repeat) {
           agent.avoidance = this.escapeDirection(agent, world, unit(scale(velocity, -1)));
           agent.retreatFor = .52;
           agent.perceptionIn = .52;
