@@ -1,101 +1,117 @@
-import * as T from 'three';
+import { generateOutlook, isStreamTheme, type Theme } from 'v2w-stream';
+import { BufferAttribute, BufferGeometry, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshLambertMaterial } from 'three';
 import type { Vec3 } from '../core/math';
-import { dragonspineFloor } from './dragonspineTerrain';
+import { landscape, terrainGrid, type Stratum } from './landscape';
+import { CHUNK_SIZE as size, type WorldSettings } from './worldConfig';
 
-// Match the 16 x 16 bedrock grid in all cells that can overlap the
-// streamer. Transition only beyond the last complete collision tile.
-const half=62,side=half*2, near=40;
-const offset=(i:number)=>Math.sign(i)*(Math.min(near,Math.abs(i))*13.75+Math.max(0,Math.abs(i)-near)*55);
 
-/** Coarse terrain outside the collision ring and a translucent deck of valley cloud. */
+/** Ground ownership passes directly from a survey tile to its rendered
+ * replacement. No depth bias, missing frame or double floor at handoff. */
 export class RealmHorizon {
-  readonly group = new T.Group();
-  private readonly mountains: T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>;
-  private readonly cloud: T.Mesh<T.PlaneGeometry, T.ShaderMaterial>;
-  private cx = NaN;
-  private cz = NaN;
-  private readonly origin = new T.Vector3();
-  constructor(private readonly seed: number) {
-    const count = (side + 1) ** 2;
-    const g = new T.BufferGeometry();
-    g.setAttribute(
-      'position',
-      new T.BufferAttribute(new Float32Array(count * 3), 3),
-    );
-    const indices: number[] = [];
-    for (let z = 0; z < side; z++)
-      for (let x = 0; x < side; x++) {
-        // The inner collision tiles already draw the high-resolution mountains.
-        if (x >= half-8 && x < half+8 && z >= half-8 && z < half+8) continue;
-        const a = z * (side + 1) + x,
-          b = a + side + 1;
-        indices.push(a, b, a + 1, b, b + 1, a + 1);
+  readonly group = new Group();
+  private readonly layers:Stratum[];
+  private readonly divisions:number;
+  private readonly radius:number;
+  private readonly material=new MeshLambertMaterial({vertexColors:true,side:DoubleSide});
+  private readonly tiles=new Map<string,Mesh>();
+  private rim?:Mesh;
+  private readonly outlook?:Theme;
+  private readonly seed:number;
+  private center='';
+  constructor(settings:WorldSettings) {
+    this.layers=landscape(settings);
+    this.seed=settings.seed;
+    // Long, unbroken crossings are legible from several kilometres up.
+    this.radius=settings.theme==='silk-expanse'?11:settings.theme==='celestial-archipelago'?9:5;
+    if(isStreamTheme(settings.theme))this.outlook=settings.theme;
+    this.divisions=settings.theme==='worldforge'||settings.theme==='dragonspine'||settings.theme==='luminous-subterra'
+      ?16:settings.theme==='silk-expanse'||settings.theme==='celestial-archipelago'?8:settings.config.terrainAmplitude?6:1;
+    this.group.name='continuous-landscape';
+  }
+  private outskirts(cx:number,cz:number){
+    // All four strips sample the same corners. A progressively wider spacing
+    // perpendicular to the boundary keeps the inner edge one-to-one.
+    const g=new BufferGeometry(),p:number[]=[],c:number[]=[],index:number[]=[];
+    const span=this.radius*2+1;
+    const n=span*this.divisions,half=size*span/2;
+    for(const {height,low,high,datum,relief} of this.layers){
+      let previous=-1;
+      for(const distance of [0,28,72,140,240,380,580,840,1210,1850,2880,5300,12500,46000,250000,1e7]){
+        const base=p.length/3;
+        const r=half+distance;
+        for(let side=0;side<4;side++)for(let i=0;i<n;i++){
+          const a=2*r*i/n-r;
+          const x=side===0?a:side===1?r:side===2?-a:-r;
+          const z=side===0?-r:side===1?a:side===2?r:-a;
+          const y=height(cx+x,cz+z);
+          const t=Math.min(1,Math.max(0,(y-datum)/relief));
+          p.push(x,y,z);
+          c.push(low.r+(high.r-low.r)*t,low.g+(high.g-low.g)*t,low.b+(high.b-low.b)*t);
+          if(previous>=0){
+            const u=side*n+i,v=(u+1)%(4*n);
+            index.push(previous+u,previous+v,base+u,base+u,previous+v,base+v);
+          }
+        }
+        previous=base;
       }
-    g.setIndex(indices);
-    this.mountains = new T.Mesh(
-      g,
-      new T.MeshStandardMaterial({
-        color: 0x63766c,
-        roughness: 0.99,
-        flatShading: false,
-      }),
-    );
-    const clouds = new T.ShaderMaterial({
-      transparent: true,
-      depthWrite: false,
-      side: T.DoubleSide,
-      uniforms: {
-        worldOffset: { value: new T.Vector2() },
-        phase: { value: (seed % 1024) * 0.01 },
-      },
-      vertexShader: `varying vec2 p; uniform vec2 worldOffset;
-        void main(){p=position.xy+worldOffset;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader: `varying vec2 p; uniform float phase;
-        float h(vec2 a){return fract(sin(dot(a,vec2(127.1,311.7)))*43758.5453);}
-        float noise(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
-        return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
-        void main(){vec2 q=p*.006+phase;float n=.57*noise(q)+.3*noise(q*2.7)+.13*noise(q*6.);
-        gl_FragColor=vec4(mix(vec3(.61,.68,.65),vec3(.96,.88,.69),n),smoothstep(.29,.74,n)*.42);}`,
-    });
-    this.cloud = new T.Mesh(new T.PlaneGeometry(4200, 4200), clouds);
-    this.cloud.rotation.x = -Math.PI / 2;
-    this.group.add(this.mountains, this.cloud);
+    }
+    g.setAttribute('position',new Float32BufferAttribute(p,3));
+    g.setAttribute('color',new Float32BufferAttribute(c,3));
+    g.setIndex(index);
+    g.computeVertexNormals();
+    const mesh=new Mesh(g,this.material);
+    mesh.position.set(cx,0,cz);
+    return mesh;
   }
-  cover(p: Vec3): void {
-    const cx = Math.floor(p.x / 220),
-      cz = Math.floor(p.z / 220);
-    if (cx === this.cx && cz === this.cz) return;
-    this.cx = cx;
-    this.cz = cz;
-    const x = (cx + 0.5) * 220,
-      z = (cz + 0.5) * 220;
-    const positions = this.mountains.geometry.getAttribute('position');
-    for (let j = 0; j <= side; j++)
-      for (let i = 0; i <= side; i++) {
-        const dx = offset(i-half), dz = offset(j-half);
-        positions.setXYZ(
-          j * (side+1) + i,
-          dx,
-          dragonspineFloor(x + dx, z + dz, this.seed) - .45,
-          dz,
-        );
+  cover(p:Vec3, occupied:(key:string)=>boolean){
+    const radius=this.radius;
+    const x=Math.floor(p.x/size),z=Math.floor(p.z/size);
+    if(this.center!==x+':'+z){
+      this.center=x+':'+z;
+      const keep=new Set<string>();
+      for(let j=z-radius;j<=z+radius;j++)for(let i=x-radius;i<=x+radius;i++){
+        const key=i+':'+j;
+        keep.add(key);
+        if(this.tiles.has(key))continue;
+        const base=this.outlook==='luminous-subterra' ? [] : this.layers;
+        const grid=terrainGrid(base,i,j,this.divisions);
+        const far=this.outlook && generateOutlook(this.outlook,this.seed,i,j);
+        const field=(name:'positions'|'colors')=>{
+          const values=grid[name];
+          if(!far)return new Float32BufferAttribute(values,3);
+          if(!values.length)return new BufferAttribute(far[name],3);
+          const data=new Float32Array(values.length+far[name].length);
+          data.set(values);data.set(far[name],values.length);
+          return new BufferAttribute(data,3);
+        };
+        const g=new BufferGeometry().setAttribute('position',field('positions')).setAttribute('color',field('colors'));
+        g.computeVertexNormals();
+        const tile=new Mesh(g,this.material);
+        tile.position.set(i*size,0,j*size);
+        tile.name='survey-'+key;
+        this.tiles.set(key,tile);
+        this.group.add(tile);
       }
-    positions.needsUpdate = true;
-    this.mountains.geometry.computeVertexNormals();
-    this.mountains.geometry.computeBoundingSphere();
-    this.mountains.position.set(x, 0, z);
-    this.cloud.position.set(x, 430, z);
-    this.cloud.material.uniforms.worldOffset!.value.set(x, -z);
+      for(const [key,tile] of this.tiles)if(!keep.has(key)){
+        tile.removeFromParent(); tile.geometry.dispose(); this.tiles.delete(key);
+      }
+      this.rim?.removeFromParent();
+      this.rim?.geometry.dispose();
+      this.rim=this.outskirts((x+.5)*size,(z+.5)*size);
+      this.group.add(this.rim);
+    }
+    for(const [key,tile] of this.tiles)tile.visible=!occupied(key);
   }
-  shiftOrigin(p: Vec3): void {
-    this.origin.set(p.x, p.y, p.z);
-    this.group.position.copy(this.origin).multiplyScalar(-1);
+  swap(key:string,occupied:boolean){
+    const tile=this.tiles.get(key);
+    if(tile)tile.visible=!occupied;
   }
-  dispose(): void {
-    this.mountains.geometry.dispose();
-    this.mountains.material.dispose();
-    this.cloud.geometry.dispose();
-    this.cloud.material.dispose();
+  shiftOrigin(p:Vec3){this.group.position.set(-p.x,-p.y,-p.z);}
+  dispose(){
+    for(const tile of this.tiles.values())tile.geometry.dispose();
+    this.tiles.clear();
+    this.rim?.geometry.dispose();
+    this.material.dispose();
     this.group.clear();
   }
 }

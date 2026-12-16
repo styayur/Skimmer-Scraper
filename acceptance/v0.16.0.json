@@ -1,0 +1,524 @@
+{
+  "version": "0.16.0",
+  "codename": "Verisimilitude",
+  "baseline": {
+    "tag": "v0.15.0",
+    "commit": "93b95ed48bebedaa9684007ce58ba66b24b283a5"
+  },
+  "v2wStream": {
+    "module": "0.7.0-rc.5",
+    "commit": "2c20e96a6cdd0297c5f495eb9811cc5a85060ebb",
+    "tests": 100,
+    "archiveSha256": "3e094e969e65dfad38a65f10f9afc74c13abf96c0d30ab6dbf3cfc59b5d2ff8c"
+  },
+  "candidateBuild": {
+    "version": "0.16.0",
+    "sourceCommit": "cccdf21a514ac0eb87de1549ab0ab3ca433468f7",
+    "sourceCommitTime": "2026-12-16T21:48:20+08:00",
+    "dirty": false,
+    "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/cccdf21a514ac0eb87de1549ab0ab3ca433468f7",
+    "toolchain": {
+      "node": "v24.24.0",
+      "platform": "win32",
+      "architecture": "x64"
+    }
+  },
+  "unit": {
+    "passed": 413,
+    "skipped": 1,
+    "skipReason": "Optional SKIMMER_MISSION_BENCH",
+    "releaseProvenance": 21
+  },
+  "browser": {
+    "harness": "Playwright, headless Chromium, Windows, ANGLE D3D11",
+    "passed": 93,
+    "script": "tests/e2e/verisimilitude.spec.ts",
+    "mobile": "CDP simultaneous contacts and separate releases, boost, glide, pause and resume",
+    "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+  },
+  "scope": "Browser correctness and staged views, no performance claim. This sample cannot cover all seeds or flight paths. Physical controller and touch devices were not tested.",
+  "evidence": {
+    "views": "evidence/verisimilitude/audit",
+    "telemetry": "Flight recordings and SHA-256 digests are packaged separately with the release from the merged source.",
+    "capture": "scripts/fly-verisimilitude.mjs",
+    "inputs": "Virtual standard gamepad and Start button. Real-time game loop. Read-only snapshots.",
+    "spatialChecks": "Distinct staged pose and fixed-step tests. Seven camera views per world, four cardinal bed queries, 18 samples at 0.2 s, a seam and a split sail approach."
+  },
+  "worlds": {
+    "celestial-archipelago": {
+      "spawn": {
+        "x": 112.30438801640048,
+        "y": 109.65882197162136,
+        "z": 192.5
+      },
+      "highViewMetres": 1110,
+      "undersideEye": {
+        "x": 110,
+        "y": -118.20425950852668,
+        "z": 197.06297700101075
+      },
+      "bedFromBelow": {
+        "x": 125.65858599797588,
+        "y": -383.12478081262117,
+        "z": 220
+      },
+      "perimeterBedY": [
+        -379.839,
+        -380.548,
+        -393.44,
+        -393.455
+      ],
+      "longestConsecutiveGlideSamples": 17,
+      "samplePeriodSeconds": 0.2,
+      "seamCrossing": {
+        "z": -49.19999999999997,
+        "buffering": false,
+        "shield": 0
+      },
+      "passage": {
+        "approach": {
+          "x": 87.23438801640049,
+          "y": 214.65882197162136,
+          "z": -211.5,
+          "expected": "vertical-core"
+        },
+        "world": "vertical-core",
+        "count": 1,
+        "shield": 0,
+        "mode": "running"
+      },
+      "shieldImpacts": 0,
+      "pageErrors": []
+    },
+    "city": {
+      "spawn": {
+        "x": 0,
+        "y": 24,
+        "z": 120
+      },
+      "highViewMetres": 1110,
+      "undersideEye": {
+        "x": 0,
+        "y": 10.80313825415262,
+        "z": 121.058634608884
+      },
+      "bedFromBelow": {
+        "x": 0,
+        "y": 0,
+        "z": 120
+      },
+      "perimeterBedY": [
+        -1.2,
+        -1.2,
+        -1.2,
+        -1.2
+      ],
+      "longestConsecutiveGlideSamples": 14,
+      "samplePeriodSeconds": 0.2,
+      "seamCrossing": {
+        "z": -49.19999999999997,
+        "buffering": false,
+        "shield": 0
+      },
+      "passage": {
+        "approach": {
+          "x": -25.07,
+          "y": 367,
+          "z": -284,
+          "expected": "kinetic-city"
+        },
+        "world": "kinetic-city",
+        "count": 1,
+        "shield": 0,
+        "mode": "running"
+      },
+      "shieldImpacts": 0,
+      "pageErrors": []
+    },
+    "dragonspine": {
+      "spawn": {
+        "x": 0,
+        "y": -136.3171275198793,
+        "z": 120
+      },
+      "highViewMetres": 1110,
+      "undersideEye": {
+        "x": 0,
+        "y": -160.25961931231598,
+        "z": -99.90452750183222
+      },
+      "bedFromBelow": {
+        "x": 55,
+        "y": -173.88621830869215,
+        "z": 139.413514110488
+      },
+      "perimeterBedY": [
+        -184.836,
+        -189.695,
+        -221.578,
+        -189.695
+      ],
+      "longestConsecutiveGlideSamples": 14,
+      "samplePeriodSeconds": 0.2,
+      "seamCrossing": {
+        "z": -49.19999999999997,
+        "buffering": false,
+        "shield": 0
+      },
+      "passage": {
+        "approach": {
+          "x": 80.92883769272143,
+          "y": 126,
+          "z": -284,
+          "expected": "worldforge"
+        },
+        "world": "worldforge",
+        "count": 1,
+        "shield": 0,
+        "mode": "running"
+      },
+      "shieldImpacts": 0,
+      "pageErrors": []
+    },
+    "kinetic-city": {
+      "spawn": {
+        "x": 115,
+        "y": 94,
+        "z": 220
+      },
+      "highViewMetres": 1110,
+      "undersideEye": {
+        "x": 115,
+        "y": 50.87440059737282,
+        "z": 222.54438646228667
+      },
+      "bedFromBelow": {
+        "x": 107,
+        "y": -0.4000000059604645,
+        "z": 219
+      },
+      "perimeterBedY": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "longestConsecutiveGlideSamples": 16,
+      "samplePeriodSeconds": 0.2,
+      "seamCrossing": {
+        "z": -49.19999999999997,
+        "buffering": false,
+        "shield": 0
+      },
+      "passage": {
+        "approach": {
+          "x": 89.93,
+          "y": 292,
+          "z": -184,
+          "expected": "silk-expanse"
+        },
+        "world": "silk-expanse",
+        "count": 1,
+        "shield": 0,
+        "mode": "running"
+      },
+      "shieldImpacts": 0,
+      "pageErrors": []
+    },
+    "luminous-subterra": {
+      "spawn": {
+        "x": 112.30438801640048,
+        "y": 109.65882197162136,
+        "z": 192.5
+      },
+      "highViewMetres": 1110,
+      "undersideEye": {
+        "x": 110,
+        "y": 53.795740491473325,
+        "z": 194.06297700101075
+      },
+      "bedFromBelow": {
+        "x": 113.89925181068821,
+        "y": -55,
+        "z": 227.64458487496
+      },
+      "perimeterBedY": [
+        -58.709,
+        -58.835,
+        -58.462,
+        -58.647
+      ],
+      "longestConsecutiveGlideSamples": 17,
+      "samplePeriodSeconds": 0.2,
+      "seamCrossing": {
+        "z": -49.19999999999997,
+        "buffering": false,
+        "shield": 0
+      },
+      "passage": {
+        "approach": {
+          "x": 98.73438801640049,
+          "y": 145,
+          "z": -211.5,
+          "expected": "verdant-abyss"
+        },
+        "world": "verdant-abyss",
+        "count": 1,
+        "shield": 0,
+        "mode": "running"
+      },
+      "shieldImpacts": 0,
+      "pageErrors": []
+    },
+    "silk-expanse": {
+      "spawn": {
+        "x": 112.30438801640048,
+        "y": 109.65882197162136,
+        "z": 192.5
+      },
+      "highViewMetres": 1110,
+      "undersideEye": {
+        "x": 110,
+        "y": 39.80382678801563,
+        "z": 194.05823044830797
+      },
+      "bedFromBelow": {
+        "x": 159.344205227045,
+        "y": -478.30582806832876,
+        "z": 225.655794772955
+      },
+      "perimeterBedY": [
+        -483.213,
+        -488.972,
+        -495.774,
+        -455.121
+      ],
+      "longestConsecutiveGlideSamples": 17,
+      "samplePeriodSeconds": 0.2,
+      "seamCrossing": {
+        "z": -49.19999999999997,
+        "buffering": false,
+        "shield": 0
+      },
+      "passage": {
+        "approach": {
+          "x": 87.23438801640049,
+          "y": 214.65882197162136,
+          "z": -211.5,
+          "expected": "luminous-subterra"
+        },
+        "world": "luminous-subterra",
+        "count": 1,
+        "shield": 0,
+        "mode": "running"
+      },
+      "shieldImpacts": 0,
+      "pageErrors": []
+    },
+    "verdant-abyss": {
+      "spawn": {
+        "x": 0,
+        "y": 152,
+        "z": 480
+      },
+      "highViewMetres": 1110,
+      "undersideEye": {
+        "x": 0,
+        "y": 87.7927621346299,
+        "z": 487.06472525840536
+      },
+      "bedFromBelow": {
+        "x": 0,
+        "y": -36,
+        "z": 480
+      },
+      "perimeterBedY": [
+        -70.747,
+        64.278,
+        -77.967,
+        109.924
+      ],
+      "longestConsecutiveGlideSamples": 16,
+      "samplePeriodSeconds": 0.2,
+      "seamCrossing": {
+        "z": -49.19999999999997,
+        "buffering": false,
+        "shield": 0
+      },
+      "passage": {
+        "approach": {
+          "x": -25.07,
+          "y": 306,
+          "z": 76,
+          "expected": "worldforge"
+        },
+        "world": "worldforge",
+        "count": 1,
+        "shield": 0,
+        "mode": "running"
+      },
+      "shieldImpacts": 0,
+      "pageErrors": []
+    },
+    "vertical-core": {
+      "spawn": {
+        "x": 0,
+        "y": 54,
+        "z": 215
+      },
+      "highViewMetres": 1110,
+      "undersideEye": {
+        "x": 0,
+        "y": -122.23187363397199,
+        "z": 245.57054645694788
+      },
+      "bedFromBelow": {
+        "x": -6.217764496655164,
+        "y": -189.1383409433858,
+        "z": 185.1085450651813
+      },
+      "perimeterBedY": [
+        -191.197,
+        -200.652,
+        -187.83,
+        -109.197
+      ],
+      "longestConsecutiveGlideSamples": 16,
+      "samplePeriodSeconds": 0.2,
+      "seamCrossing": {
+        "z": -49.19999999999997,
+        "buffering": false,
+        "shield": 0
+      },
+      "passage": {
+        "approach": {
+          "x": -25.07,
+          "y": 208,
+          "z": -189,
+          "expected": "city"
+        },
+        "world": "city",
+        "count": 1,
+        "shield": 0,
+        "mode": "running"
+      },
+      "shieldImpacts": 0,
+      "pageErrors": []
+    },
+    "worldforge": {
+      "spawn": {
+        "x": 0,
+        "y": 17.817886797886747,
+        "z": 120
+      },
+      "highViewMetres": 1110,
+      "undersideEye": {
+        "x": 12,
+        "y": 31.8129151266858,
+        "z": 36.0528957096853
+      },
+      "bedFromBelow": {
+        "x": -14.527763188777158,
+        "y": -6.769776970845054,
+        "z": 132.13320454637727
+      },
+      "perimeterBedY": [
+        -21.708,
+        -13.615,
+        -4.383,
+        -8.049
+      ],
+      "longestConsecutiveGlideSamples": 14,
+      "samplePeriodSeconds": 0.2,
+      "seamCrossing": {
+        "z": -49.19999999999997,
+        "buffering": false,
+        "shield": 0
+      },
+      "passage": {
+        "approach": {
+          "x": -25.07,
+          "y": 218,
+          "z": -284,
+          "expected": "dragonspine"
+        },
+        "world": "dragonspine",
+        "count": 1,
+        "shield": 0,
+        "mode": "running"
+      },
+      "shieldImpacts": 0,
+      "pageErrors": []
+    }
+  },
+  "candidateFlights": {
+    "celestial-archipelago": {
+      "simulationSeconds": 6.408,
+      "impacts": 0,
+      "glideSeconds": 6.067,
+      "maxY": 109.55,
+      "wellRows": []
+    },
+    "city": {
+      "simulationSeconds": 6.408,
+      "impacts": 0,
+      "glideSeconds": 5.4,
+      "maxY": 23.86,
+      "wellRows": []
+    },
+    "dragonspine": {
+      "simulationSeconds": 6.4,
+      "impacts": 0,
+      "glideSeconds": 2.167,
+      "maxY": -136.47,
+      "wellRows": []
+    },
+    "kinetic-city": {
+      "simulationSeconds": 6.4,
+      "impacts": 0,
+      "glideSeconds": 5.767,
+      "maxY": 94.98,
+      "wellRows": []
+    },
+    "luminous-subterra": {
+      "simulationSeconds": 20.008,
+      "impacts": 0,
+      "glideSeconds": 0,
+      "maxY": 466.24,
+      "wellRows": [
+        0,
+        -2
+      ]
+    },
+    "silk-expanse": {
+      "simulationSeconds": 6.408,
+      "impacts": 0,
+      "glideSeconds": 6.058,
+      "maxY": 109.54,
+      "wellRows": []
+    },
+    "verdant-abyss": {
+      "simulationSeconds": 6.408,
+      "impacts": 0,
+      "glideSeconds": 5.708,
+      "maxY": 152,
+      "wellRows": []
+    },
+    "vertical-core": {
+      "simulationSeconds": 6.408,
+      "impacts": 0,
+      "glideSeconds": 5.783,
+      "maxY": 54,
+      "wellRows": []
+    },
+    "worldforge": {
+      "simulationSeconds": 6.4,
+      "impacts": 0,
+      "glideSeconds": 3.617,
+      "maxY": 23.38,
+      "wellRows": []
+    }
+  },
+  "captureScriptCommit": "d0591db1f2805f6bdd65ef5a96cc9eee81dd6beb"
+}

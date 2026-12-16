@@ -62,7 +62,7 @@ export class CityHorizon {
       colors.push(palette[c]);
     };
     const foot = Math.max(0,settings.config.terrainAmplitude)*1.15;
-    box(ox+S/2,-5-foot,oz+S/2,S,10,S,5);
+
     const tower=(x:number,z:number,w:number,d:number,h:number,id:number)=>{
       const base=terrainHeightAt(x,z,settings);
       const shaft=h*(.7+(id%5)*.05);
@@ -99,7 +99,8 @@ export class CityHorizon {
             if(!tier.enabled)continue;
             const y=tier.height, line=i*spacing;
             box(along?ox+S/2:line,y,along?line:oz+S/2,along?S:8,2,along?8:S,4);
-            for(const k of [55,165])box(along?ox+k:line,y/2-foot/2,along?line:oz+k,2.6,y+foot,2.6,4);
+            const base=tier.supportBase??-foot;
+            for(const k of [55,165])box(along?ox+k:line+8.2,(y+base)/2,along?line+8.2:oz+k,2.1,y-base,2.1,4);
           }
         }
       }

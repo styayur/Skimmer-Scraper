@@ -157,14 +157,15 @@ export class FlightCameraRig {
   }
 
   public updateAttract(time: number, center: Vec3, narrow = false): void {
-    // Keep the camera over the entrance shelf and frame the fork beside the title.
-    const x = center.x + (narrow ? -9 : 42) + Math.sin(time * 0.00013) * (narrow ? 5 : 12);
-    const y = center.y + 22 + Math.sin(time * 0.00021) * 2.5;
-    const z = center.z + 58 + Math.cos(time * 0.00011) * 10;
-    this.camera.position.set(x, y, z);
-    this.camera.up.set(0, 1, 0);
-    if (narrow) this.camera.lookAt(center.x - 87 * Math.min(1, this.camera.aspect / (16 / 9)), center.y - 15, center.z - 190);
-    else this.camera.lookAt(center.x - 8, center.y + 52, center.z - 220);
+    // Fly the title camera inside the departure corridor. Keep the
+    // aircraft in the open side of the frame on portrait and wide screens.
+    const wide=Math.min(1,Math.max(0,(this.camera.aspect-.64)/.94));
+    const distance=narrow?18:17+6*(1-wide);
+    const swing=Math.sin(time*.00018);
+    const x=center.x-(narrow?2.6:1.1+5.4*wide)+swing*(.45+1.35*wide);
+    this.camera.position.set(x, center.y+4.2+Math.cos(time*.00021)*.85, center.z+distance);
+    this.camera.up.set(0,1,0);
+    this.camera.lookAt(center.x-6*wide,center.y+1+1.8*wide,center.z-15);
     this.currentFov = damp(this.currentFov, 56, 2.5, 0.016);
     this.camera.fov = this.currentFov;
     this.camera.updateProjectionMatrix();

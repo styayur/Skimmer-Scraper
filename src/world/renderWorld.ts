@@ -12,6 +12,8 @@ export interface SpawnState {
 
 export interface RenderableWorld {
   kind?: 'imported';
+  getRenderOrigin?():Vec3;
+  queryNearest?(p:Vec3,radius:number):{distance:number}|null;
   root: Group;
   settings: WorldSettings;
   setRenderQuality?(name:'balanced'|'high'): void;

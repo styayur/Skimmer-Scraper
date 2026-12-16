@@ -91,6 +91,14 @@ for asset in manifest['assets']:
             raise SystemExit('itch.io upload differs from the qualified web build')
     if asset['sha256'] != checksums[name] or (folder / name).stat().st_size != asset['bytes']:
         raise SystemExit('Archive size or digest does not match the manifest')
+    if asset.get('kind') == 'flight-video':
+        package, = (a for a in manifest['assets'] if a.get('kind') == 'flight-evidence')
+        with zipfile.ZipFile(folder / package['name']) as archive:
+            if (not name.endswith('.webm') or sha256(folder / name) != hashlib.sha256(archive.read(name)).hexdigest()
+                    or not archive.read(name).startswith(bytes.fromhex('1a45dfa3'))):
+                raise SystemExit('Flight recording does not match the evidence archive')
+        results.append({'name': name, 'kind': 'flight-video', 'sha256': checksums[name]})
+        continue
     if asset.get('kind') == 'windows-nsis':
         binary=(folder/name).read_bytes()
         if binary[:2] != b'MZ' or not name.endswith('.exe') or any(secret in binary for secret in secrets):
@@ -113,6 +121,26 @@ for asset in manifest['assets']:
             hashlib.sha256(archive.read('package-lock.json')).hexdigest() != manifest['toolchain']['lockfileSha256']
         ):
             raise SystemExit('Source lockfile does not match the manifest')
+        if asset.get('kind') == 'flight-evidence':
+            worlds = {'city', 'kinetic-city', 'dragonspine', 'worldforge', 'silk-expanse',
+                      'celestial-archipelago', 'luminous-subterra', 'vertical-core', 'verdant-abyss'}
+            if {n for n in archive.namelist() if n.endswith('.webm')} != {w+'.webm' for w in worlds}:
+                raise SystemExit('Incomplete flight recordings')
+            for world in sorted(worlds):
+                flight = json.loads(archive.read(world + '.json'))
+                start = flight['before']
+                video = archive.read(world + '.webm')
+                if (start['debugInput'] is not False or start['mode'] != 'title' or start['build'] != revision
+                        or not flight['passed'] or not flight['continuous'] or flight['world'] != world
+                        or flight['errors'] or not video.startswith(bytes.fromhex('1a45dfa3'))
+                        or hashlib.sha256(video).hexdigest() != flight['sha256']
+                        or any(p['shield'] or p['mode'] != 'running' or p['world'] != world for p in flight['trace'])):
+                    raise SystemExit('Invalid recording or telemetry for ' + world)
+                if world == 'luminous-subterra':
+                    if [(w['row'], w['direction']) for w in flight['wells']] != [(0, 'up'), (-2, 'down')]:
+                        raise SystemExit('Missing climb or return dive')
+                elif flight['gliding'] < 1:
+                    raise SystemExit('Missing sustained surface flight')
         if asset.get('kind') == 'windows-portable':
             executable = archive.read('skimmer-scraper.exe')
             if not executable.startswith(b'MZ') or hashlib.sha256(executable).hexdigest() != asset['executableSha256']:

@@ -62,6 +62,7 @@ export class ForgeHorizon {
     this.group.add(mesh);
   }
 
+  resident(key:string){return this.tiles.has(key);}
   swap(key:string, active:boolean) {
     const tile=this.tiles.get(key);
     if(tile)tile.visible=!active;
