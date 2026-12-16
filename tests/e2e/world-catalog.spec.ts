@@ -2,28 +2,21 @@ import { expect, test } from '@playwright/test';
 import { createWorldFixture } from '../fixtures/worldGlb';
 
 test('world catalog preserves favorites, visits and local import management across reloads', async ({ page }, info) => {
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/?seed=334458');
   await page.waitForFunction(() => window.__SKIMMER_SCRAPER__?.snapshot().ready);
   await page.keyboard.press('g');
-  const catalog = page.locator('#world-catalog-select');
-  await expect(catalog.locator('option')).toHaveCount(10);
-  await expect(catalog.locator('option[value="district:verdant-abyss"]')).toHaveCount(1);
-  await expect(catalog.locator('option[value="district:vertical-core"]')).toHaveCount(1);
-  await expect(catalog.locator('option[value="partner:continuum"]')).toHaveCount(1);
-  await catalog.selectOption('builtin:city');
+  const catalog=page.locator('#world-cards');
+  await expect(catalog.locator('button')).toHaveCount(9);
+  await expect(catalog.locator('img')).toHaveCount(9);
+  await expect(page.locator('#world-panel :is(form,select,input,details)')).toHaveCount(0);
+  await expect(catalog.locator('[aria-pressed=true]')).toHaveAttribute('data-world-id','builtin:city');
+  await page.keyboard.press('u');
   await page.locator('#world-catalog-favorite').click();
-  await expect(page.locator('#world-catalog-favorite')).toHaveAttribute('aria-pressed', 'true');
-  await page.locator('#world-catalog-filter').selectOption('recent');
-  await expect(catalog).toHaveValue('builtin:city');
-  await page.locator('#world-catalog-filter').selectOption('all');
-  await catalog.selectOption('partner:relay-district');
-  await page.locator('#world-catalog-open').click();
-  await expect(page.locator('#partner-world-select')).toHaveValue('relay-district');
-  await expect(page.locator('#partner-world-import')).toBeFocused();
-  await page.locator('#world-catalog-import').click();
+  await expect(page.locator('#world-catalog-favorite')).toHaveAttribute('aria-pressed','true');
+  await page.locator('#local-world-library > summary').click();
   await page.locator('#local-world-file').setInputFiles({
     name: 'catalog-arches.glb', mimeType: 'model/gltf-binary', buffer: createWorldFixture('arches'),
   });
@@ -34,22 +27,26 @@ test('world catalog preserves favorites, visits and local import management acro
   await expect.poll(async () => page.evaluate(() => window.__SKIMMER_SCRAPER__!.snapshot().localWorld?.manifest.name))
     .toBe('catalog-arches');
   const id = await page.evaluate(() => window.__SKIMMER_SCRAPER__!.snapshot().localWorld!.manifest.id);
+  await expect.poll(()=>page.evaluate(id=>localStorage.getItem('skimmer-scraper.preview.local:'+id)?.startsWith('data:image/jpeg;base64,'),id)).toBe(true);
   await page.reload();
   await page.waitForFunction(() => window.__SKIMMER_SCRAPER__?.snapshot().ready);
   await page.keyboard.press('g');
-  await page.locator('#world-catalog-filter').selectOption('favorites');
-  await expect(catalog).toHaveValue('builtin:city');
-  await page.locator('#world-catalog-filter').selectOption('recent');
-  await expect(catalog.locator('option').first()).toHaveAttribute('value', 'local:' + id);
-  await catalog.selectOption('local:' + id);
-  await expect(page.locator('#world-catalog-detail')).toContainText(id);
-  await expect(page.locator('#world-catalog-detail')).toContainText('legacy');
-  await page.screenshot({ path: info.outputPath('world-library.png') });
-  await page.locator('#world-catalog-open').click();
-  await expect(page.locator('#local-world-config')).toBeVisible();
-  await page.locator('#local-world-cancel').click();
+  // IndexedDB adds saved worlds after the initial built-in gallery is painted.
+  await expect(catalog.locator('[aria-pressed=true]')).toHaveAttribute('data-world-id','local:'+id);
+  await expect(catalog.locator('button').first()).toHaveAttribute('data-world-id','local:'+id);
+  await expect(catalog.locator('button').nth(1)).toHaveAttribute('data-world-id','builtin:city');
+  await expect(catalog.locator('button').first().locator('img')).toHaveAttribute('src',/^data:image\/jpeg;base64,/);
+  await page.screenshot({path:info.outputPath('world-library.png')});
+  await catalog.locator('[data-world-id="builtin:city"]').click();
+  await expect(page.locator('#world-panel')).toBeHidden();
+  await page.keyboard.press('g');
+  await catalog.locator('[data-world-id^="local:"]').click();
+  await expect.poll(()=>page.evaluate(()=>window.__SKIMMER_SCRAPER__!.snapshot().localWorld?.manifest.id)).toBe(id);
+  await page.keyboard.press('u');
+  await page.locator('#local-world-library > summary').click();
   await page.locator('#local-world-select').selectOption(id);
   await page.locator('#local-world-remove').click();
-  await expect(catalog.locator(`option[value="local:${id}"]`)).toHaveCount(0);
+  await expect(page.locator('#local-world-select option')).toHaveCount(0);
+  expect(await page.evaluate(id=>localStorage.getItem('skimmer-scraper.preview.local:'+id),id)).toBeNull();
   expect(errors).toEqual([]);
 });

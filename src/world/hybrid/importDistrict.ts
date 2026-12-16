@@ -1,3 +1,4 @@
+import { districtFoundations } from './foundations';
 import { Group, Mesh, Vector3 } from 'three';
 import { MOTION_CAPABILITIES, negotiateMotionCapabilities, observeStaticIdentity, SurfaceLeasePool,
   type MotionQualification, type PhysicalIdentity } from 'jielliuq-continuity';
@@ -74,6 +75,11 @@ export async function importDistrict(url: URL, expectedManifest: string, epoch: 
     signal.throwIfAborted();
     const skins = await parseWorldGlb(meshData, meshInfo.extensions, configure);
     owned.push(...skins.scenes);
+    if (entry.key==='vertical-core') {
+      const foundations=districtFoundations(solids.scene);
+      skins.scene.add(foundations);
+      scene.foundation = foundations.geometry.clone();
+    }
     scene.root = skins.scene;
     scene.triangles = 0;
     skins.scene.traverseVisible(node => {

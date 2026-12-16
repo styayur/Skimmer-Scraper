@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#160f1d" />
     <meta
       name="description" data-i18n-content="ui.description"
-      content="Skimmer-Scraper — Colorful Worlds Alpha. Skim copper towers, dive through stone arches and explore the waterfalls of Verdant Abyss."
+      content="Skimmer-Scraper — Immersion. Skim copper towers, dive through stone arches and explore the waterfalls of Verdant Abyss."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title data-i18n="ui.skimmerScraperCloseSurfaceFlight">Skimmer-Scraper — Close-Surface Flight</title>
@@ -39,9 +39,14 @@
           <a class="title-guide" href="#help-panel" data-action="help" data-i18n="ui.flightGuide">Flight Guide</a>
         </div>
         <button class="title-worlds" data-action="world" type="button">
-          <span>Colorful Worlds Alpha</span>
+          <span>Immersion</span>
           <strong id="title-world-name" data-i18n="ui.worldLibrary">World Library</strong> <kbd>G</kbd>
         </button>
+        <nav class="title-tools">
+          <button data-action="library" type="button"><span data-i18n="ui.hangar">Hangar</span><kbd>M</kbd></button>
+          <button data-action="rules" type="button"><span data-i18n="ui.flightSettings">Flight settings</span><kbd>F</kbd></button>
+          <button data-action="advanced" type="button"><span data-i18n="immersion.manage">World settings</span><kbd>U</kbd></button>
+        </nav>
       </section>
 
       <section id="hud" class="hud" aria-label="Flight status" data-i18n-aria-label="ui.flightStatus" hidden>
@@ -105,6 +110,7 @@
         <div class="quick-links">
           <button id="rules-open" type="button" class="secondary-button" data-action="rules"><span data-i18n="ui.flightSettings">Flight settings</span> <kbd>F</kbd></button>
           <button id="world-open" type="button" class="secondary-button" data-action="world"><span data-i18n="ui.world">World</span> <kbd>G</kbd></button>
+          <button id="advanced-open" type="button" class="secondary-button" data-action="advanced"><span data-i18n="immersion.manage">World settings</span> <kbd>U</kbd></button>
           <button id="library-open" type="button" class="secondary-button" data-action="library"><span data-i18n="ui.hangar">Hangar</span> <kbd>M</kbd></button>
           <button type="button" class="secondary-button" data-action="help"><span data-i18n="ui.flightGuide">Flight Guide</span> <kbd>H</kbd></button>
           <button id="radio-open" type="button" class="secondary-button" data-action="radio" hidden><span data-i18n="ui.wingmateRadio">Wingmate radio</span> <kbd>T</kbd></button>
@@ -189,6 +195,9 @@
 
       <aside id="rules-panel" role="dialog" aria-modal="true" class="library-panel flight-settings" aria-label="Flight settings" data-i18n-aria-label="ui.flightSettings" hidden>
         <div class="library-header"><h2 data-i18n="ui.flightSettings">Flight settings</h2><button id="rules-close" data-action="close" data-panel-focus class="utility-button" type="button" data-i18n="ui.close">Close</button></div>
+        <button type="button" class="manage-entry" data-action="advanced">
+          <span data-i18n="immersion.manage">World settings</span><kbd>U</kbd>
+        </button>
         <p id="rules-note" class="setting-status" hidden></p>
         <div class="setting-heading"><label><span data-i18n="ui.gameMode">Game mode</span> <select id="run-mode"><option value="challenge" data-i18n="ui.surfaceChallenge">Surface Challenge</option><option value="free" data-i18n="ui.freeFlight">Free Flight</option></select></label><button class="setting-help" type="button" aria-label="Game mode help" data-i18n-aria-label="ui.gameModeHelp" data-help-section="guide-modes">?</button></div>
         <div class="setting-heading"><label><span data-i18n="ui.view">View</span> <select id="camera-mode"><option value="chase" data-i18n="ui.chase">Chase</option><option value="cockpit" data-i18n="ui.cockpit">Cockpit</option></select></label><button class="setting-help" type="button" aria-label="Camera help" data-i18n-aria-label="ui.cameraHelp" data-help-section="guide-view">?</button></div>
@@ -308,17 +317,14 @@
           </div>
           <button id="world-close" data-action="close" data-panel-focus class="icon-button" type="button" aria-label="Close world settings" data-i18n-aria-label="ui.closeWorldSettings" data-i18n="ui.close">Close</button>
         </div>
-        <section class="world-catalog" aria-label="World library" data-i18n-aria-label="ui.worldLibrary">
-          <label class="world-field"><span data-i18n="ui.worldLibrary">World library</span><select id="world-catalog-filter"><option value="all" data-i18n="aperture.allWorlds">All worlds</option><option value="favorites" data-i18n="aperture.favorites">Favorites</option><option value="recent" data-i18n="aperture.recent">Recently visited</option></select></label>
-          <select id="world-catalog-select" size="5" aria-label="World" data-i18n-aria-label="ui.world"></select>
-          <img id="world-catalog-preview" width="720" height="250" alt="" hidden>
-          <p id="world-catalog-detail" class="world-description" role="status"></p>
-          <div class="world-inline-actions">
-            <button id="world-catalog-open" class="secondary-button" type="button" data-i18n="aperture.inspect">Inspect and select</button>
-            <button id="world-catalog-favorite" class="text-button" type="button" aria-pressed="false" data-i18n="aperture.favorite">Favorite</button>
-            <button id="world-catalog-import" class="text-button" type="button" data-i18n="ui.importLocalGlb">Import local GLB</button>
-          </div>
-        </section>
+        <div id="world-cards"></div>
+      </aside>
+      <aside id="advanced-panel" role="dialog" aria-modal="true" class="world-panel" aria-labelledby="advanced-title" hidden>
+        <div class="library-header">
+          <h2 id="advanced-title" data-i18n="immersion.manage">World settings</h2>
+          <button id="advanced-close" data-action="close" data-panel-focus class="icon-button" type="button" data-i18n="ui.close">Close</button>
+        </div>
+        <button id="world-catalog-favorite" class="text-button" type="button" aria-pressed="false" data-i18n="immersion.favorite">Pin current world</button>
         <section class="local-world" aria-label="Local GLB worlds" data-i18n-aria-label="ui.localGlbWorlds">
           <div id="metropolis-options" hidden>
             <label><input id="metropolis-skyline" type="checkbox" checked> <span data-i18n="metropolis.skyline">Hybrid · Gaussian backdrop</span></label>
@@ -334,7 +340,7 @@
             </div>
             <div class="world-inline-actions">
               <label><input id="local-world-collision" type="checkbox" /> <span data-i18n="ui.showCollisionGeometry">Show collision geometry</span></label>
-              <button id="local-world-builtin" class="secondary-button" type="button" data-i18n="ui.returnToProceduralCity">Return to procedural city</button>
+              <button id="local-world-builtin" data-action="world" class="secondary-button" type="button" data-i18n="ui.worldLibrary">Return to procedural city</button>
             </div>
             <div id="local-world-motion-controls" class="world-inline-actions" hidden>
               <label><input id="local-world-motion-running" type="checkbox" /> <span data-i18n="ui.playWorldAnimations">Play world animations</span></label>
@@ -349,7 +355,6 @@
             <label class="world-field"><span data-i18n="ui.installFromPackFolder">Install from pack folder</span><input type="file" webkitdirectory multiple /></label>
             <label class="world-field"><span data-i18n="ui.installedPacks">Installed packs</span><select disabled></select></label>
             <div class="world-inline-actions">
-              <button class="text-button" type="button" data-pack-open disabled data-i18n="ui.enterWorld">Enter world</button>
               <button class="text-button" type="button" data-pack-remove disabled data-i18n="ui.removeCopy">Remove copy</button>
               <button class="text-button" type="button" data-pack-verify disabled data-i18n="ui.verify">Verify</button>
               <button class="text-button" type="button" data-pack-cancel hidden data-i18n="ui.cancelInstallation">Cancel installation</button>
@@ -375,7 +380,7 @@
             <div id="local-world-saved" hidden>
               <label class="world-field"><span data-i18n="ui.savedWorlds">Saved worlds</span><select id="local-world-select"></select></label>
               <div class="world-inline-actions">
-                <button id="local-world-load" type="button" class="text-button" data-i18n="ui.open">Open</button>
+                <button id="local-world-load" type="button" class="text-button" data-i18n="ui.analyzeScene">Open</button>
                 <button id="local-world-export" type="button" class="text-button" data-i18n="ui.exportGlb">Export GLB</button>
                 <button id="local-world-remove" type="button" class="text-button" data-i18n="ui.removeFromDevice">Remove from device</button>
               </div>
@@ -425,7 +430,7 @@
           </details>
         </section>
         <form id="world-form" class="world-form">
-          <label class="world-field"><span data-i18n="ui.worldTheme">World theme</span><select id="world-theme"><option value="city" data-i18n="ui.sakuraMegacity">Sakura Megacity</option><option value="kinetic-city" data-i18n="ui.kineticCity">Kinetic City</option><option value="dragonspine" data-i18n="ui.dragonspine">Dragonspine</option><option value="worldforge" data-i18n="ui.worldforge">WorldForge</option></select></label>
+          <input type="hidden" id="world-theme" value="city">
           <label><input id="world-passages" type="checkbox" /> <span data-i18n="ui.generatedCityAirPassagesExperimental">Generated city air passages (experimental)</span></label>
           <div class="setting-heading"><label class="world-field"><span data-i18n="ui.worldSeed">World seed</span><input id="world-seed-input" name="seed" type="text" maxlength="64" autocomplete="off" spellcheck="false" /></label><button class="setting-help" type="button" aria-label="Seed help" data-i18n-aria-label="ui.seedHelp" data-help-section="guide-world">?</button></div>
           <div id="world-legacy" data-procedural-world hidden>

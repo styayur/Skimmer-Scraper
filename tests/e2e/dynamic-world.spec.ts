@@ -5,8 +5,8 @@ import { createWorldFixture } from '../fixtures/worldGlb';
 const evidence = 'evidence/v0.5/pr6-motion';
 const snapshot = (page: Page) => page.evaluate(() => window.__SKIMMER_SCRAPER__!.snapshot());
 const openWorld = async (page: Page) => {
-  await page.keyboard.press('g');
-  await expect(page.locator('#world-panel')).toBeVisible();
+  await page.keyboard.press('u');
+  await expect(page.locator('#advanced-panel')).toBeVisible();
 };
 
 test('moves seeded architecture during close flight and resets its phase on retry', async ({ page }) => {
@@ -135,6 +135,7 @@ test('imports an animated lift, previews and pauses it, then uses its moving col
   await page.screenshot({ path: `${evidence}/animated-lift.png` });
   await openWorld(page);
   await page.locator('#local-world-builtin').click();
+  await page.locator('[data-world-id="builtin:city"]').click();
   await expect.poll(async () => (await snapshot(page)).localWorld).toBeNull();
   const restored = await snapshot(page);
   expect(restored.worldReleases.at(-1)).toMatchObject({ dynamicBvhBefore: 1, dynamicBvhAfter: 0, bvhAfter: 0 });

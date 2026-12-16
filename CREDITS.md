@@ -170,3 +170,10 @@ Jielliuq 0.3.0 (AGPL-3.0-only) supplies finite static-world motion and continuou
 The [producer lock](src/world/kinetic/upstream.json) records the V2Wpro source revision and the digest of the [bundled exchange manifest](public/contracts/v2wpro-0.4.0.json). The manifest binds the WorldIR and flight schemas, six-module library, three partner GLBs and the included source recipes and profiles. Run `python scripts/verify-v2w-release.py PATH_TO_V2WPRO --require-tag` to check the release tag and all listed bytes from the independent producer repository.
 
 The six parametric modules in `src/world/kinetic/kinetic-flight-modules.r2.json` are by the V2Wpro contributors, copyright 2026, under MIT. Skimmer vendors the boost-profile revision 2 source bytes at commit `0ddae11cabf6c053f074b51b7e7efdd7e75da18c` with SHA-256 `02d807f0ae74a011c45043d0fa0144260c5e36236c2d1695b912e839f9d9dabd`. The runtime builds its meshes locally. [Production catalog](https://raw.githubusercontent.com/styayur/V2Wpro/0ddae11cabf6c053f074b51b7e7efdd7e75da18c/examples/kinetic-flight-modules.json) · [Original research catalog](https://github.com/styayur/V2Wpro/blob/43cbe696592ce7bbab17140cbb8c6fc6a07478e9/examples/kinetic-modules.json) · [MIT notice](licenses/V2Wpro-kinetic-MIT.txt)
+
+## Immersion
+
+The KITE-07, KITE-W and KITE-S airframes and propulsion shaders are original project work under AGPL-3.0-only. The parametric airframes live in `src/render/proceduralAircraft.ts`. Run `npm run aircraft:build` to export the two bundled GLBs. The gallery thumbnails are rendered from the game's own worlds and aircraft. To refresh them, run the Vite dev server on port 5188 and execute `node scripts/capture-immersion.mjs`. No external models or photographs were added.
+
+* [V2W Stream 0.7.0-rc.2](https://github.com/styayur/V2Wpro/tree/026a924bce9fa4560ad7454dbaa5f6091351c9d9/stream) is distributed under MIT. The original notice is included in the vendored package and dependency inventory.
+The three stream themes and surface shaders are adapted from Skimmer-Scraper commit 60bb8a0.

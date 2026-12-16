@@ -22,7 +22,7 @@ export const createSpeedRibbons = (): SpeedRibbons => {
   const streaks: Streak[] = [];
   for (let index = 0; index < count; index += 1) {
     const angle = index * 2.39996;
-    const radius = 4 + (index % 17) * 1.15;
+    const radius = 6 + (index % 17) * 1.15;
     streaks.push({
       x: Math.cos(angle) * radius,
       y: Math.sin(angle) * radius * 0.55,
@@ -52,8 +52,8 @@ export const createSpeedRibbons = (): SpeedRibbons => {
     update: (speed, boosting, dt, proximity = 0, visualScale = 1) => {
       const targetOpacity = (
         Math.max(0, Math.min(1, (speed - 72) / 34)) * 0.16 +
-        Math.max(0, Math.min(1, proximity)) * 0.3 +
-        (boosting ? 0.18 : 0)
+        Math.max(0, Math.min(1, proximity)) * 0.12 +
+        (boosting ? 0.11 : 0)
       ) * Math.max(0, Math.min(1, visualScale));
       opacity = damp(opacity, targetOpacity, 5, Math.max(0, dt));
       material.opacity = opacity;

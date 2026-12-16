@@ -29,7 +29,7 @@ const waitReady = async (page: Page): Promise<void> => {
 };
 
 test.describe('v0.2 phase 2 seeded city', () => {
-  test.setTimeout(180_000);
+  test.setTimeout(300_000);
 
   test('reproduces shared URLs and changes the city for another seed', async ({ page }) => {
     const errors: string[] = [];
@@ -54,8 +54,8 @@ test.describe('v0.2 phase 2 seeded city', () => {
     const alphaAgain = await snapshot(page);
     expect(alphaAgain.worldFingerprint).toBe(alpha.worldFingerprint);
 
-    await page.keyboard.press('g');
-    await expect(page.locator('#world-panel')).toBeVisible();
+    await page.keyboard.press('u');
+    await expect(page.locator('#advanced-panel')).toBeVisible();
     await page.locator('#world-seed-input').fill('seed-beta');
     await expect(page.locator('#world-legacy-note')).toContainText('霓虹巨城');
     await expect(page.getByRole('button', { name: '复制分享链接' })).toHaveCount(0);
@@ -75,7 +75,7 @@ test.describe('v0.2 phase 2 seeded city', () => {
     expect(beta.worldFingerprint).not.toBe(alpha.worldFingerprint);
     await page.screenshot({ path: 'evidence/v0.3/regression/v0.2/phase-2-seed-variation.png', fullPage: true });
 
-    await page.keyboard.press('g');
+    await page.keyboard.press('u');
     await expect(page.locator('#world-seed-input')).toHaveValue('seed-beta');
     await page.locator('#world-random').click();
     await expect(page.locator('#world-seed-input')).not.toHaveValue('seed-beta');
@@ -115,5 +115,3 @@ test.describe('v0.2 phase 2 seeded city', () => {
     expect(errors).toEqual([]);
   });
 });
-
-

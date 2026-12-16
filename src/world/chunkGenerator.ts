@@ -1,3 +1,4 @@
+import { visitCityLots, inSpawnSafetyCorridor } from './cityLots';
 import { packGeometry, unpackGeometry, type PackedGeometry } from './packedGeometry';
 import { indexCityDraw } from './indexCityDraw';
 import * as THREE from 'three';
@@ -134,8 +135,6 @@ const createGroundTile = (
   return geometry;
 };
 
-const inSpawnSafetyCorridor = (worldX: number, worldZ: number): boolean =>
-  worldZ > -120 && worldZ < 220 && Math.abs(worldX) < 92;
 
 export class CityGeometryGenerator {
   private readonly library = new ArchitectureLibrary();
@@ -291,6 +290,16 @@ export class CityGeometryGenerator {
         const turn = (lotSignature % 4) * Math.PI / 2;
         const landmark = model === dominant && lotSignature % 11 === 0;
         const scale = landmark ? Math.min(1.24, lotSize * 0.91 / Math.max(width, depth)) : 1;
+        // Socket the plinth below the lowest terrain sample. Bands hug the
+        // existing solid instead of blocking the openings in the upper court.
+        const foot = baseY - Math.min(...groundValues) + 1.2;
+        const plinth = height * (landmark ? 1.1 : 1) * .06;
+        const w = width*scale, d = depth*scale;
+        if (this.settings.config.terrainAmplitude>0)
+          addBox('bridge',w,foot,d,localX,baseY-foot/2,localZ,turn);
+        for (const [h,taper] of [[.12,1.01],[.79,.99]]) {
+          addBox(h<.5?'bridge':lotSignature%3?'teal':'rose',w*taper,.22,d*taper,localX,baseY+h*plinth,localZ,turn,false);
+        }
         addModel(model, matrixAt(localX, baseY, localZ, 0, turn, 0, width * scale / 32,
           height * (landmark ? 1.1 : 1) / 100, depth * scale / 32));
         work.buildings++;
@@ -375,56 +384,17 @@ export class CityGeometryGenerator {
       if (chance(random, 0.28)) addBillboard(localX, roofY + 6, localZ + Math.max(sectionDepth, 8) * 0.45 + 0.5, 0, Math.max(13, sectionWidth * 0.8), Math.max(6.5, sectionWidth * 0.4));
     };
 
-    const spacing = this.settings.config.streetSpacing;
-    const streetWidth = this.settings.config.streetWidth;
-    const lotSize = Math.max(10, (spacing - streetWidth) / 2);
-    const x0 = chunkX * CHUNK_SIZE;
-    const z0 = chunkZ * CHUNK_SIZE;
-    const blockStartX = Math.floor(x0 / spacing) - 1;
-    const blockEndX = Math.ceil((x0 + CHUNK_SIZE) / spacing) + 1;
-    const blockStartZ = Math.floor(z0 / spacing) - 1;
-    const blockEndZ = Math.ceil((z0 + CHUNK_SIZE) / spacing) + 1;
 
-    for (let blockX = blockStartX; blockX <= blockEndX; blockX += 1) {
-      for (let blockZ = blockStartZ; blockZ <= blockEndZ; blockZ += 1) {
-        for (let subX = 0; subX < 2; subX += 1) {
-          for (let subZ = 0; subZ < 2; subZ += 1) {
-            const lotRandom = seededRandom(this.settings.seed, this.settings.generatorVersion, revision, 'lot', blockX, blockZ, subX, subZ);
-            const centerX = blockX * spacing + streetWidth * 0.5 + lotSize * (subX + 0.5);
-            const centerZ = blockZ * spacing + streetWidth * 0.5 + lotSize * (subZ + 0.5);
-            if (denseCity && (centerX < x0 || centerX >= x0 + CHUNK_SIZE || centerZ < z0 || centerZ >= z0 + CHUNK_SIZE)) continue;
-            const district = denseCity ? cityDistrictAt(this.settings.seed, centerX, centerZ) : undefined;
-            const effectiveDensity = district
-              ? Math.min(0.79, Math.max(0.38, this.settings.config.buildingDensity + (district.towers - 0.5) * 0.32))
-              : Math.min(0.78, this.settings.config.buildingDensity * (0.78 + this.settings.config.farDensity * 0.28));
-            if (!chance(lotRandom, effectiveDensity)) {
-              if (district && district.gardens > 0.57 && !inSpawnSafetyCorridor(centerX, centerZ)
-                && centerX > x0 + 14 && centerX < x0 + CHUNK_SIZE - 14
-                && centerZ > z0 + 14 && centerZ < z0 + CHUNK_SIZE - 14) {
-                const x = centerX - x0;
-                const z = centerZ - z0;
-                addBox('soil', 24, 0.45, 19, x, 0.22, z);
-                addBox('wood', 24, 0.26, 3, x, 0.55, z);
-                for (const offset of [-7, 7]) {
-                  addPiece('blossom', new THREE.IcosahedronGeometry(3.3, 1), matrixAt(x + offset, 3.8, z - 4), false);
-                }
-              }
-              continue;
-            }
-            const variation = Math.min(denseCity ? 1.05 : 1.18, this.settings.config.buildingVariation);
-            const maxWidth = lotSize * range(lotRandom, 0.56, denseCity ? 0.76 : 0.82) * variation;
-            const maxDepth = lotSize * range(lotRandom, 0.56, denseCity ? 0.76 : 0.82) * variation;
-            if (centerX - maxWidth * 0.5 < x0 + 2 || centerX + maxWidth * 0.5 > x0 + CHUNK_SIZE - 2) continue;
-            if (centerZ - maxDepth * 0.5 < z0 + 2 || centerZ + maxDepth * 0.5 > z0 + CHUNK_SIZE - 2) continue;
-            if (inSpawnSafetyCorridor(centerX, centerZ)) continue;
-            const heightVariation = 0.72 + lotRandom() * 0.56 * this.settings.config.buildingVariation;
-            const districtHeight = district ? 0.77 + district.towers * 0.43 : 1;
-            const height = range(lotRandom, this.settings.config.buildingHeightMin, this.settings.config.buildingHeightMax) * heightVariation * districtHeight;
-            addTower(centerX, centerZ, maxWidth, maxDepth, height, lotSize, lotRandom, hashNumbers(blockX, blockZ, subX, subZ), district);
-          }
-        }
+    const spacing = this.settings.config.streetSpacing;
+    const x0 = chunkX * CHUNK_SIZE, z0 = chunkZ * CHUNK_SIZE;
+    visitCityLots(this.settings,chunkX,chunkZ,revision,addTower,(x,z)=>{
+      addBox('soil',24,.45,19,x,.22,z);
+      addBox('wood',24,.26,3,x,.55,z);
+      for (const offset of [-7,7]) {
+        addBox('wood',.58,3,.58,x+offset,1.8,z-4,0,false);
+        addPiece('blossom',new THREE.IcosahedronGeometry(3.3,1),matrixAt(x+offset,3.8,z-4),false);
       }
-    }
+    });
 
     const addBridgeSegment = ({ axis, lineIndex, enabled, height: y, supportBase }: BridgeLineDefinition): void => {
       if (!enabled) return;
@@ -441,6 +411,9 @@ export class CityGeometryGenerator {
             0, alongX ? 0 : Math.PI/2, 0, CHUNK_SIZE/80, 1.2, 1.25));
           const ground = supportBase ?? terrainHeightAt(alongX ? x0+center : lineWorld, alongX ? lineWorld : z0+center, this.settings);
           const h = y-ground;
+          const sx = alongX ? center : localLine+offset, sz = alongX ? localLine+offset : center;
+          addBox('bridge', 2.7, Math.min(5,h*.2), 2.7, sx, ground+Math.min(5,h*.2)/2, sz,0,false);
+          addBox('teal',2.76,.19,2.76,sx,ground+Math.min(5,h*.2),sz,0,false);
           addBox('bridge', 2.1, h, 2.1, alongX ? center : localLine+offset, ground+h/2, alongX ? localLine+offset : center);
           addBox('bridge', alongX ? 3 : 10, 1.6, alongX ? 10 : 3, alongX ? center : localLine+4.5, y-1.5, alongX ? localLine+4.5 : center);
         }

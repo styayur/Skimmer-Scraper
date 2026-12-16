@@ -1,3 +1,4 @@
+import { chooseFlow, type FlowChoice } from './flowAssist';
 import { Euler, Matrix4, Quaternion, Vector3 } from 'three';
 import { clamp, type Vec3 } from '../core/math';
 import type { SurfaceQuery } from '../world/worldTypes';
@@ -18,11 +19,14 @@ export interface GlideState {
   tangent?: Vec3;
   contactPoint?: Vec3;
   nextPlan?: number;
+  route?: FlowChoice;
+  routeUntil?: number;
   deadline?: number;
   riskChecked?: boolean;
   speedLimit?: number;
   normalLead?: number;
   turnRate?: number;
+  patchTurn?: number;
   departureNormalSpeed?: number;
   awaitingPlan?: boolean;
   coast?: { distance: number; since: number; last: number };
@@ -261,7 +265,8 @@ export function stepGlide(state: GlideState, previous: FlightState, free: Flight
     return loseContact();
   }
 
-  let speedLimit = state.speedLimit ?? Infinity, normalLead = state.normalLead ?? 0, turnRate = state.turnRate ?? 0;
+  let route=state.route,routeUntil=state.routeUntil??0;
+  let speedLimit = state.speedLimit ?? Infinity, normalLead = state.normalLead ?? 0, turnRate = state.patchTurn ?? 0;
   if (mayPlan && ctx) {
     const trajectory = state.phase === 'GLIDING' && planTransfer(previous, hit, ctx);
     if (trajectory) return followPlan({ phase: 'TRANSFER', time: 0, trajectory }, previous, free, dt, ctx);
@@ -271,8 +276,20 @@ export function stepGlide(state: GlideState, previous: FlightState, free: Flight
     }
     if (!guidance) return loseContact(true);
     ({ speedLimit, normalLead, turnRate } = guidance);
+    if(ctx.flow && previous.elapsed>=routeUntil){
+      route=chooseFlow(ctx.world,previous,normal,tangent,ctx.input??previous.control,ctx.bodyRadius,route?.turn)??undefined;
+      routeUntil=previous.elapsed+.13;
+    }
   }
 
+  // Patch steering has priority on a tight fold. Add early yaw on open
+  // approaches, with a deadband and bounded slew to prevent left/right hunting.
+  const patchTurn=turnRate;
+  if(ctx?.flow && Math.abs(turnRate)<.01){
+    const last=state.turnRate??0;
+    const assistance=route && route.support>2 && route.clearSeconds>.32 ? route.turn : 0;
+    turnRate=last+clamp(clamp(assistance,-.52,.52)-last,-dt*3.6,dt*3.6);
+  }
   const steering = clamp(free.control.roll + free.control.yaw, -1, 1);
   if (state.tangent && state.normal) tangent.copy(transportTangent(state.tangent, state.normal, normal));
   tangent.normalize().applyAxisAngle(normal, (steering * 1.25 + (1 - Math.abs(steering)) * turnRate) * dt);
@@ -292,7 +309,7 @@ export function stepGlide(state: GlideState, previous: FlightState, free: Flight
   return {
     state: { phase, time: state.time + dt, nextPlan, normal, surfaceId: hit.surfaceId, geometryId: hit.contact.geometryId,
       contactPoint: hit.point, surfaceVelocity, logicalSurfaceId: hit.contact.logicalSurfaceId,
-      tangent, speedLimit, normalLead, turnRate,
+      tangent, speedLimit, normalLead, turnRate, patchTurn, route, routeUntil,
       coast: state.coast && free.elapsed - state.coast.last < 2 / glideTuning.planningHz ? state.coast : undefined },
     flight: { ...free, position, velocity, speed: velocity.clone().sub(surfaceVelocity).length(), attitude },
   };

@@ -1,3 +1,5 @@
+import { isStreamTheme, recipe, streamSpawn } from 'v2w-stream';
+import { CityHorizon } from './cityHorizon';
 import { ForgeHorizon } from './procedural/forgeHorizon';
 import { CrownbackFlight } from './crownbackFlight';
 import { IslandHorizon } from './islandHorizon';
@@ -97,6 +99,7 @@ export interface WorldStreamerOptions {
   maxLoadedChunks?: number;
   renderRadius?: number;
   collisionRadius?: number;
+  previewRevision?: (x:number,z:number) => number;
   revisionProvider?: (chunkX: number, chunkZ: number) => number;
   onChunkActivated?: (event: ChunkStreamEvent) => void;
   onChunkRetired?: (event: ChunkStreamEvent) => void;
@@ -171,6 +174,7 @@ export class WorldStreamer implements RenderableWorld {
   public readonly adapter = new ChunkedWorldAdapter();
   private readonly surfaces = new UnifiedSurfaceQuery(this.adapter);
   private readonly detail?: RealmDetail;
+  private readonly cityHorizon?: CityHorizon;
   private readonly forgeHorizon?: ForgeHorizon;
   private readonly horizon?: RealmHorizon;
   private readonly islands?: IslandHorizon;
@@ -184,6 +188,7 @@ export class WorldStreamer implements RenderableWorld {
   private readonly maxLoadedChunks: number;
   private readonly renderRadius: number;
   private readonly collisionRadius: number;
+  private readonly previewRevision: (x:number,z:number)=>number;
   private readonly revisionProvider: (chunkX: number, chunkZ: number) => number;
   private readonly onChunkActivated: (event: ChunkStreamEvent) => void;
   private readonly onChunkRetired: (event: ChunkStreamEvent) => void;
@@ -217,7 +222,11 @@ export class WorldStreamer implements RenderableWorld {
 
   public constructor(settings: WorldSettings, options: WorldStreamerOptions = {}) {
     this.settings = settings;
-    if (settings.theme === 'worldforge') {
+    if (!settings.theme || settings.theme === 'kinetic-city') {
+      this.cityHorizon = new CityHorizon(settings);
+      this.root.add(this.cityHorizon.group);
+    }
+    if (settings.theme === 'worldforge' || isStreamTheme(settings.theme)) {
       this.forgeHorizon = new ForgeHorizon(settings);
       this.root.add(this.forgeHorizon.group);
     }
@@ -231,6 +240,7 @@ export class WorldStreamer implements RenderableWorld {
     this.collisionRadius = Math.max(1, Math.trunc(options.collisionRadius ?? 1));
     this.maxLoadedChunks = Math.max((this.collisionRadius * 2 + 1) ** 2, options.maxLoadedChunks ?? 41);
     this.revisionProvider = options.revisionProvider ?? (() => 0);
+    this.previewRevision = options.previewRevision ?? this.revisionProvider;
     this.onChunkActivated = options.onChunkActivated ?? (() => {});
     this.onChunkRetired = options.onChunkRetired ?? (() => {});
     this.root.name = `world-stream-${settings.seed}`;
@@ -243,7 +253,7 @@ export class WorldStreamer implements RenderableWorld {
     this.source = options.source ?? (settings.generatedPassages && this.architecture instanceof ProceduralArchitecture
       ? new PassageChunkSource(baseSource(), settings.seed, this.architecture.ceiling) : baseSource());
     const ground = terrainHeightAt(SPAWN_X, SPAWN_Z, settings);
-    this.defaultSpawn = settings.theme === 'kinetic-city' ? kineticSpawn(settings.seed) : {
+    this.defaultSpawn = isStreamTheme(settings.theme) ? streamSpawn(settings.theme, settings.seed) : settings.theme === 'kinetic-city' ? kineticSpawn(settings.seed) : {
       position: { x: SPAWN_X, y: ground + 24, z: SPAWN_Z },
       yaw: 0,
       pitch: -0.015,
@@ -259,7 +269,7 @@ export class WorldStreamer implements RenderableWorld {
       settings.config.streetSpacing,
       settings.config.islandFrequency,
       settings.config.terrainAmplitude,
-      ...(settings.theme === 'kinetic-city' ? [KINETIC_RECIPE, KINETIC_CATALOG_SHA256] :
+      ...(isStreamTheme(settings.theme) ? [recipe,settings.theme] : settings.theme === 'kinetic-city' ? [KINETIC_RECIPE, KINETIC_CATALOG_SHA256] :
         settings.theme === 'worldforge' ? ['worldforge-1'] : settings.theme === 'dragonspine' ? ['ascendant-2'] : []),
       ...(settings.dragonSpans ? ['canyon-span-1', KINETIC_CATALOG_SHA256] : []),
       ...(settings.generatedPassages ? ['generated-passage', PASSAGE_GRAMMAR_VERSION] : []),
@@ -291,7 +301,8 @@ export class WorldStreamer implements RenderableWorld {
       this.companionPositions, this.architecture instanceof CrownbackFlight
         ? this.architecture.residentPosition : undefined,
       this.synchronousBuildP95Ms ?? 0);
-    this.forgeHorizon?.cover(position, key => this.chunks.get(key)?.state === 'ACTIVE', this.revisionProvider);
+    this.cityHorizon?.cover(position, key=>this.chunks.get(key)?.state==='ACTIVE',this.previewRevision);
+    this.forgeHorizon?.cover(position, key => this.chunks.get(key)?.state === 'ACTIVE', this.previewRevision);
     this.horizon?.cover(position);
     this.islands?.cover(position);
     const now = performance.now();
@@ -420,7 +431,7 @@ export class WorldStreamer implements RenderableWorld {
   public semanticCandidates(position: Vec3) {
     const found = [];
     const reach = 160;
-    if ((this.settings.theme === 'kinetic-city' || this.settings.dragonSpans) && Number.isFinite(position.x) && Number.isFinite(position.z)) {
+    if ((isStreamTheme(this.settings.theme) || this.settings.theme === 'kinetic-city' || this.settings.dragonSpans) && Number.isFinite(position.x) && Number.isFinite(position.z)) {
       for (let x = Math.floor((position.x-reach)/CHUNK_SIZE); x <= Math.floor((position.x+reach)/CHUNK_SIZE); x++) {
         for (let z = Math.floor((position.z-reach)/CHUNK_SIZE); z <= Math.floor((position.z+reach)/CHUNK_SIZE); z++) {
           const owner = this.chunks.get(chunkKey(x,z));
@@ -598,6 +609,7 @@ export class WorldStreamer implements RenderableWorld {
     this.chunks.clear();
     this.adapter.dispose();
     this.architecture?.dispose();
+    this.cityHorizon?.dispose();
     this.forgeHorizon?.dispose();
     this.horizon?.dispose();
     this.islands?.dispose();
@@ -755,6 +767,8 @@ export class WorldStreamer implements RenderableWorld {
         this.detail?.attach(generated.key,generated.group);
         record.state = 'ACTIVE';
         record.generated = generated;
+        this.cityHorizon?.swap(record.key,true,record.revision);
+        this.forgeHorizon?.swap(record.key,true);
         this.generatedTotal += 1;
         this.activationP95Ms = addTiming(this.activationTimes, performance.now() - started).p95;
         if (!this.disposed) {
@@ -809,6 +823,10 @@ export class WorldStreamer implements RenderableWorld {
         } catch (error) {
           console.error('Chunk retirement observer failed', record.key, error);
         }
+        // The near cell is no longer drawn. Restore its outer owner in this
+        // tick, after the revision observer has advanced ephemeral history.
+        this.cityHorizon?.swap(record.key,false,this.previewRevision(record.chunkX,record.chunkZ));
+        this.forgeHorizon?.swap(record.key,false);
       }
     }
     record.state = 'DISPOSED';
@@ -839,6 +857,7 @@ export class WorldStreamer implements RenderableWorld {
     this.renderOrigin.x = nextX;
     this.renderOrigin.z = nextZ;
     this.architecture?.shiftOrigin(this.renderOrigin);
+    this.cityHorizon?.shiftOrigin(this.renderOrigin);
     this.forgeHorizon?.shiftOrigin(this.renderOrigin);
     this.horizon?.shiftOrigin(this.renderOrigin);
     this.islands?.shiftOrigin(this.renderOrigin);

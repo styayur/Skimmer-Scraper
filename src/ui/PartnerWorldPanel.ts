@@ -13,9 +13,9 @@ export function bindPartnerWorlds(load: (world: PartnerWorld) => Promise<void>):
   const details = pin.closest('details')!;
   const requested = new URLSearchParams(location.search).get('catalog');
   const selected = partnerFromSearch(location.search);
-  const hasKineticCity = !!document.querySelector('#world-theme option[value="kinetic-city"]');
+  const hasKineticCity = !!document.querySelector('#world-theme');
   select.replaceChildren(...partnerWorlds.map(world => new Option(t(world.label), world.id)));
-  if (hasKineticCity || requested === 'kinetic-city') select.add(new Option(t('partner.kinetic'), 'kinetic-city'));
+  if (requested === 'kinetic-city') select.add(new Option(t('partner.kinetic'), 'kinetic-city'));
   if (selected || requested === 'kinetic-city') select.value = requested!;
   function update() {
     const world = partnerWorlds.find(w => w.id === select.value);
@@ -27,11 +27,13 @@ export function bindPartnerWorlds(load: (world: PartnerWorld) => Promise<void>):
       pin.textContent = world.source + ' · SHA-256 ' + world.sha256;
       link.textContent = t('partner.inspect');
       link.href = world.inspector;
+      delete link.dataset.action;
       link.target = '_blank';
     } else {
       source.textContent = t(hasKineticCity ? 'partner.procedural' : 'partner.requiresCity');
       link.textContent = t('ui.enterWorld');
-      link.href = '?theme=kinetic-city';
+      link.href = '#world-panel';
+      link.dataset.action='world';
       link.target = '_self';
     }
   }

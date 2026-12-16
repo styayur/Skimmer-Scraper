@@ -1,3 +1,4 @@
+import { isStreamTheme, type Theme } from 'v2w-stream';
 import { hashNumbers } from './deterministic';
 import { mulberry32 } from './rng';
 
@@ -35,7 +36,7 @@ export interface CityGenerationConfig {
 }
 
 export interface WorldSettings {
-  theme?: 'dragonspine' | 'worldforge' | 'kinetic-city';
+  theme?: Theme | 'dragonspine' | 'worldforge' | 'kinetic-city';
   dragonSpans?: true;
   generatedPassages?: true;
   paletteHue?: number;
@@ -227,9 +228,9 @@ export const worldSettingsFromSearch = (search: string | URLSearchParams): World
     seed: params.get('seed'),
     preset: params.get('preset'),
     mode: params.get('world'),
-    generatorVersion: dragon || kinetic || theme === 'worldforge' ? GENERATOR_VERSION : generatorVersion,
+    generatorVersion: dragon || kinetic || isStreamTheme(theme) || theme === 'worldforge' ? GENERATOR_VERSION : generatorVersion,
   });
-  if (theme === 'worldforge' || kinetic) settings.theme = theme;
+  if (theme === 'worldforge' || kinetic || isStreamTheme(theme)) settings.theme = theme;
   if (dragon) settings.theme = 'dragonspine';
   if (dragon && params.get('spans') === '1') settings.dragonSpans = true;
   if (!settings.theme && settings.generatorVersion === GENERATOR_VERSION && params.get('passages') === '1') {

@@ -12,18 +12,18 @@ const clearAt = (world: SkyWorld, position: Vec3): boolean =>
   world.isCompanionCovered?.(position) !== false && !world.queryNearest(position, clearance);
 
 /** Candidates are ordered by the pilot's approach direction and then the city grid. */
-function* skyArrivals(spawn: SpawnState, world: SkyWorld, preferredYaw: number): Generator<SpawnState> {
+function* skyArrivals(spawn: SpawnState, world: SkyWorld, preferredYaw: number, elevated:boolean): Generator<SpawnState> {
   const headings = [preferredYaw, spawn.yaw, spawn.yaw + Math.PI, spawn.yaw + Math.PI / 2, spawn.yaw - Math.PI / 2];
-  for (const height of [0, -8, 4]) {
+  for (const height of (elevated ? [4,12,24,42,60,84,116,150,200] : [0,-8,4])) {
     for (const [dx, dz] of [[0, 0], [0, 40], [0, -40], [40, 0], [-40, 0]]) {
       const position = { x: spawn.position.x + dx, y: spawn.position.y + height, z: spawn.position.z + dz };
       const nearest = world.queryNearest(position, 33);
-      if (!nearest || nearest.distance < 10 || nearest.distance > 32) continue;
+      if (elevated ? nearest && nearest.distance<9 : !nearest || nearest.distance<10 || nearest.distance>32) continue;
       for (const yaw of headings) {
         const pitch = -0.015;
         const forward = forwardFromAttitude({ yaw, pitch, roll: 0 });
         let safe = true;
-        for (let along = 0; along <= 180; along += 2) {
+        for (let along = 0; along <= (elevated?112:180); along += 2) {
           if (!clearAt(world, {
             x: position.x + forward.x * along,
             y: position.y + forward.y * along,
@@ -77,9 +77,9 @@ const pathPoint = ({ entry, start, end, exitVelocity }: SkyPassage, t: number): 
   z: pathValue(start.z, end.z, entry.velocity.z, exitVelocity.z, t),
 });
 
-export const planSkyPassage = (entry: FlightState, spawn: SpawnState, world: SkyWorld): SkyPassage | null => {
+export const planSkyPassage = (entry: FlightState, spawn: SpawnState, world: SkyWorld, elevated=false): SkyPassage | null => {
   const entranceFrame = orientation({ ...entry.attitude, roll: 0 });
-  for (const arrival of skyArrivals(spawn, world, entry.attitude.yaw)) {
+  for (const arrival of skyArrivals(spawn, world, entry.attitude.yaw,elevated)) {
     const destination = { yaw: arrival.yaw, pitch: arrival.pitch ?? 0, roll: 0 };
     const worldRotation = orientation(destination).multiply(entranceFrame.clone().invert());
     const exitAttitude = attitudeOf(worldRotation.multiply(orientation(entry.attitude)));

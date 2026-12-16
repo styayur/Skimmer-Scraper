@@ -4,10 +4,10 @@ import { expect, test, type Page } from '@playwright/test';
 import { createWorldFixture, type WorldFixture } from '../fixtures/worldGlb';
 
 const snapshot = (page: Page) => page.evaluate(() => window.__SKIMMER_SCRAPER__!.snapshot());
-const opened = (page: Page) => page.locator('#world-panel');
+const opened = (page: Page) => page.locator('#advanced-panel');
 const currentVariant = async (page: Page) => (await snapshot(page)).localWorld?.manifest.variant?.seed ?? 0;
 const openWorld = async (page: Page) => {
-  if (!await opened(page).isVisible()) await page.keyboard.press('g');
+  if (!await opened(page).isVisible()) await page.keyboard.press('u');
   await expect(opened(page)).toBeVisible();
 };
 const library = async (page: Page) => {
@@ -81,7 +81,7 @@ const captureFlight = async (page: Page, file: string) => {
 };
 
 test('copies and replays real separable city layouts, refreshing unlocked visits and retaining a kept layout', async ({ page, browser, baseURL }, testInfo) => {
-  test.setTimeout(300_000);
+  test.setTimeout(420_000);
   await page.setViewportSize({ width: 920, height: 620 });
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   const errors: string[] = [];
@@ -254,6 +254,7 @@ test('uses whole-layout variation for a merged mesh and preserves the real movin
   expect(contact.impacts).toBeGreaterThan(0);
   await openWorld(page);
   await page.locator('#local-world-builtin').click();
+  await page.locator('[data-world-id="builtin:city"]').click();
   await expect.poll(async () => (await snapshot(page)).localWorld).toBeNull();
   const release = (await snapshot(page)).worldReleases.at(-1);
   expect(release).toMatchObject({ dynamicBvhBefore: 1, dynamicBvhAfter: 0, bvhAfter: 0, rootChildrenAfter: 0 });

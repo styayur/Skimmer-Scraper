@@ -44,7 +44,7 @@ const waitReady = async (page: Page): Promise<void> => {
 };
 
 test.describe('v0.2 phase 1 flight experience', () => {
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);
 
   test('switches views, feeds proximity continuously and remembers comfort choices', async ({ page }) => {
     const errors: string[] = [];

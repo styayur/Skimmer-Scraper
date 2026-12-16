@@ -36,7 +36,6 @@ interface Hooks {
   open: (data: ArrayBuffer, name: string, options: WorldImportOptions, variant?: ImportVariantRequest) => Promise<ImportedWorldAdapter>;
   apply: (world: ImportedWorldAdapter, source: ImportedWorldSource) => void;
   notice: (message: string, warning?: boolean) => void;
-  builtIn: (current: () => boolean) => Promise<void>;
   collision: (visible: boolean) => void;
   motion: (running: boolean) => void;
   preview: (enabled: boolean) => void;
@@ -58,7 +57,7 @@ function download(blob: Blob, filename: string): void {
 }
 
 export class WorldImportPanel {
-  private readonly panel = document.getElementById('world-panel')!;
+  private readonly panel = document.getElementById('advanced-panel')!;
   private readonly form = get<HTMLFormElement>('config');
   private readonly file = get<HTMLInputElement>('file');
   private readonly library = get<HTMLDetailsElement>('library');
@@ -144,9 +143,6 @@ export class WorldImportPanel {
     get<HTMLInputElement>('collision').addEventListener('change', event => this.hooks.collision((event.target as HTMLInputElement).checked));
     get<HTMLInputElement>('motion-running').addEventListener('change', event => this.hooks.motion((event.target as HTMLInputElement).checked));
     get<HTMLInputElement>('motion-preview').addEventListener('change', event => this.hooks.preview((event.target as HTMLInputElement).checked));
-    get('builtin').addEventListener('click', () => {
-      void this.run(t('worldImportPanel.preparingProceduralCity'), current => this.hooks.builtIn(current));
-    });
     get('new-variant').addEventListener('click', () => {
       const current = this.active;
       if (!current) return;
@@ -202,6 +198,7 @@ export class WorldImportPanel {
       void this.run(t('worldImportPanel.removingLocalCopy'), async current => {
         const id = this.select.value;
         await this.store.remove(id);
+        try{localStorage.removeItem('skimmer-scraper.preview.local:'+id);}catch{}
         if (this.active?.world.manifest.id === id) {
           this.active.source.saved = false;
           this.rememberVisit();
@@ -234,16 +231,12 @@ export class WorldImportPanel {
     this.rememberVisit();
   }
 
-  public async inspectSaved(id: string): Promise<void> {
-    this.pendingSeed = null;
-    this.library.open = true;
-    await this.run(t('worldImportPanel.openingLocalWorld'), async current => {
-      const record = await this.store.get(id);
-      if (!record) throw new Error(t('worldImportPanel.thisWorldWasRemovedFromThisDevice'));
-      if (current()) await this.prepare(record.data, record.manifest.name, record.manifest.options, current,
-        { keptVariant: record.keptVariant });
-    });
-    this.form.scrollIntoView({ block: 'nearest' });
+  public async flySaved(id:string,current:()=>boolean) {
+    const record=await this.store.get(id);
+    if (!current()) return;
+    if (!record) throw new Error(t('worldImportPanel.thisWorldWasRemovedFromThisDevice'));
+    await this.openVisit({fingerprint:id,variant:record.keptVariant??newImportedVariant(),
+      options:record.manifest.options},record.data,record.manifest.name,true,record.keptVariant!==undefined,current);
   }
 
   public get activeSeed(): string | undefined {

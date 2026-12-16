@@ -1,3 +1,4 @@
+import { surfaceDetail } from '../surfaceDetail';
 import { Box3, Color, DoubleSide, Group, LOD, Mesh, MeshStandardMaterial } from 'three';
 import { ArchitectureLibrary, towerModel } from '../architectureLibrary';
 import { hashNumbers } from '../deterministic';
@@ -49,8 +50,8 @@ function overlapsRoute(target: MeshBuffer, x: number, z: number, radius: number)
 export class KineticChunkGenerator {
   private disposed = false;
   private readonly architecture = new ArchitectureLibrary();
-  private readonly material = new MeshStandardMaterial({ vertexColors: true, side: DoubleSide, flatShading: true, roughness: 0.78 });
-  constructor(private readonly settings: WorldSettings) {}
+  private readonly material = new MeshStandardMaterial({ vertexColors: true, side: DoubleSide, roughness: .56, metalness: .15 });
+  constructor(private readonly settings: WorldSettings) { surfaceDetail(this.material,'kinetic'); }
 
   async prepare(cx: number, cz: number, revision: number) {
     const modules = await kineticLibrary();
@@ -162,7 +163,7 @@ export class KineticChunkGenerator {
     const surface = (geometry: KineticPacket['render'], name: string) => {
       const mesh = new Mesh(unpackGeometry(geometry), this.material);
       mesh.name = name;
-      mesh.receiveShadow = true;
+      mesh.receiveShadow = mesh.castShadow = true;
       return mesh;
     };
     group.add(surface(packet.render, 'kinetic-district'));

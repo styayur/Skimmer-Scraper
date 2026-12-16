@@ -20,7 +20,7 @@ interface Actions {
 }
 
 const focusable = 'button:not(:disabled), a[href], summary, select:not(:disabled), input:not([type=file]):not(:disabled), textarea:not(:disabled)';
-const panels = { rules: 'rules', world: 'world', library: 'library', help: 'help', menu: 'menu', radio: 'radio' } as const;
+const panels = { advanced: 'advanced', rules: 'rules', world: 'world', library: 'library', help: 'help', menu: 'menu', radio: 'radio' } as const;
 
 export class ActionRouter {
   private resumeOnClose = false;

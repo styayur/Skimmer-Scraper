@@ -1,3 +1,5 @@
+import { isStreamTheme } from 'v2w-stream';
+import { MorphChunkGenerator } from './morphChunk';
 import { ForgeChunkGenerator } from './procedural/forgeChunk';
 import { KineticChunkGenerator } from './kinetic/kineticChunk';
 import { kineticLibrary } from './kinetic/sweep';
@@ -24,12 +26,13 @@ export interface ChunkSource {
 export class CityWorkerSource implements ChunkSource {
   private worker: Worker | null = null;
   private workerReady = false;
-  private readonly generator: ChunkGenerator | ForgeChunkGenerator | KineticChunkGenerator;
+  private readonly generator: ChunkGenerator | ForgeChunkGenerator | KineticChunkGenerator | MorphChunkGenerator;
   private pending?: { resolve: (result: GeneratedChunk) => void; reject: (error: Error) => void };
   private disposed = false;
 
   constructor(settings: WorldSettings) {
-    this.generator = settings.theme === 'kinetic-city' ? new KineticChunkGenerator(settings) :
+    this.generator = isStreamTheme(settings.theme) ? new MorphChunkGenerator(settings) :
+      settings.theme === 'kinetic-city' ? new KineticChunkGenerator(settings) :
       settings.theme === 'worldforge' ? new ForgeChunkGenerator(settings) : new ChunkGenerator(settings);
     try {
       this.worker = new Worker(new URL('./cityChunk.worker.ts', import.meta.url), { type: 'module' });
@@ -49,7 +52,8 @@ export class CityWorkerSource implements ChunkSource {
         try {
           const started = performance.now();
           const packet = data.packet;
-          const chunk = 'kinetic' in packet && this.generator instanceof KineticChunkGenerator ? this.generator.assemble(packet) :
+          const chunk = 'morph' in packet && this.generator instanceof MorphChunkGenerator ? this.generator.assemble(packet) :
+            'kinetic' in packet && this.generator instanceof KineticChunkGenerator ? this.generator.assemble(packet) :
             'forge' in packet && this.generator instanceof ForgeChunkGenerator ? this.generator.assemble(packet) :
             'surfaces' in packet && this.generator instanceof ChunkGenerator ? this.generator.assemble(packet) : null;
           if (!chunk) throw new Error('Worker returned geometry for a different world');
@@ -115,11 +119,12 @@ const yieldToBrowser = (): Promise<void> => new Promise((resolve) => {
  * but the streamer can cancel queued work and never generates the whole city in a physics tick.
  */
 export class InlineChunkSource implements ChunkSource {
-  private readonly generator: ChunkGenerator | DragonspineChunkGenerator | ForgeChunkGenerator | KineticChunkGenerator;
+  private readonly generator: ChunkGenerator | DragonspineChunkGenerator | ForgeChunkGenerator | KineticChunkGenerator | MorphChunkGenerator;
   private disposed = false;
 
   public constructor(private readonly settings: WorldSettings) {
-    this.generator = settings.theme === 'kinetic-city' ? new KineticChunkGenerator(settings) :
+    this.generator = isStreamTheme(settings.theme) ? new MorphChunkGenerator(settings) :
+      settings.theme === 'kinetic-city' ? new KineticChunkGenerator(settings) :
       settings.theme === 'worldforge' ? new ForgeChunkGenerator(settings) :
       settings.theme === 'dragonspine' ? new DragonspineChunkGenerator(settings) : new ChunkGenerator(settings);
   }

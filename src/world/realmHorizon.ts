@@ -2,6 +2,11 @@ import * as T from 'three';
 import type { Vec3 } from '../core/math';
 import { dragonspineFloor } from './dragonspineTerrain';
 
+// Match the 16 x 16 bedrock grid in all cells that can overlap the
+// streamer. Transition only beyond the last complete collision tile.
+const half=62,side=half*2, near=40;
+const offset=(i:number)=>Math.sign(i)*(Math.min(near,Math.abs(i))*13.75+Math.max(0,Math.abs(i)-near)*55);
+
 /** Coarse terrain outside the collision ring and a translucent deck of valley cloud. */
 export class RealmHorizon {
   readonly group = new T.Group();
@@ -11,8 +16,7 @@ export class RealmHorizon {
   private cz = NaN;
   private readonly origin = new T.Vector3();
   constructor(private readonly seed: number) {
-    const side = 64,
-      count = (side + 1) ** 2;
+    const count = (side + 1) ** 2;
     const g = new T.BufferGeometry();
     g.setAttribute(
       'position',
@@ -22,7 +26,7 @@ export class RealmHorizon {
     for (let z = 0; z < side; z++)
       for (let x = 0; x < side; x++) {
         // The inner collision tiles already draw the high-resolution mountains.
-        if (x >= 30 && x < 34 && z >= 30 && z < 34) continue;
+        if (x >= half-8 && x < half+8 && z >= half-8 && z < half+8) continue;
         const a = z * (side + 1) + x,
           b = a + side + 1;
         indices.push(a, b, a + 1, b, b + 1, a + 1);
@@ -33,7 +37,7 @@ export class RealmHorizon {
       new T.MeshStandardMaterial({
         color: 0x63766c,
         roughness: 0.99,
-        flatShading: true,
+        flatShading: false,
       }),
     );
     const clouds = new T.ShaderMaterial({
@@ -66,14 +70,13 @@ export class RealmHorizon {
     const x = (cx + 0.5) * 220,
       z = (cz + 0.5) * 220;
     const positions = this.mountains.geometry.getAttribute('position');
-    for (let j = 0; j <= 64; j++)
-      for (let i = 0; i <= 64; i++) {
-        const dx = (i - 32) * 55,
-          dz = (j - 32) * 55;
+    for (let j = 0; j <= side; j++)
+      for (let i = 0; i <= side; i++) {
+        const dx = offset(i-half), dz = offset(j-half);
         positions.setXYZ(
-          j * 65 + i,
+          j * (side+1) + i,
           dx,
-          dragonspineFloor(x + dx, z + dz, this.seed) - 14,
+          dragonspineFloor(x + dx, z + dz, this.seed) - .45,
           dz,
         );
       }

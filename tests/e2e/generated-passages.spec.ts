@@ -11,7 +11,7 @@ test('flies through an authored city passage and streams it again after leaving 
   await page.goto('/?seed=334458&gen=4');
   await page.waitForFunction(() => window.__SKIMMER_SCRAPER__?.snapshot().ready);
   expect(moduleResponses).toEqual([]);
-  await page.keyboard.press('g');
+  await page.keyboard.press('u');
   await page.locator('#world-passages').check();
   await page.locator('#world-form button[type=submit]').click();
   await expect(page).toHaveURL(/passages=1/);

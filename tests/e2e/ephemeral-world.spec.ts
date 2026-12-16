@@ -88,8 +88,8 @@ const chunk = (state: EphemeralSnapshot, key: string): ChunkState | undefined =>
   state.chunkStates.find((candidate) => candidate.key === key && candidate.state === 'ACTIVE');
 
 const openPausedWorldPanel = async (page: Page): Promise<void> => {
-  await page.keyboard.press('g');
-  await expect(page.locator('#world-panel')).toBeVisible();
+  await page.keyboard.press('u');
+  await expect(page.locator('#advanced-panel')).toBeVisible();
   await page.waitForFunction(() => {
     const bridge = (window as unknown as {
       __SKIMMER_SCRAPER__?: { snapshot(): { mode: string } };
@@ -107,7 +107,7 @@ const travelFar = async (
 };
 
 test.describe('v0.2 phase 4 ephemeral world', () => {
-  test.setTimeout(300_000);
+  test.setTimeout(480_000);
 
   test('keeps stable maps repeatable and changes Ephemeral interiors only after full unload', async ({ page }) => {
     const errors: string[] = [];

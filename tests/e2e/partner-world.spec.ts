@@ -41,7 +41,7 @@ test('selects a partner without a request, verifies the GLB, exports the active 
   async function flyAndOpenWorlds() {
     await page.locator('#start-button').click();
     await page.waitForFunction(() => (window.__SKIMMER_SCRAPER__?.snapshot().runTime ?? 0) > .25);
-    await page.keyboard.press('g');
+    await page.keyboard.press('u');
   }
   await flyAndOpenWorlds();
   const seed = await page.locator('#world-seed-input').inputValue();
@@ -66,7 +66,7 @@ test('selects a partner without a request, verifies the GLB, exports the active 
   await page.reload();
   await page.waitForFunction(() => window.__SKIMMER_SCRAPER__?.snapshot().ready, undefined, { timeout: 90_000 });
   await expect(page.locator('#world-seed-input')).toHaveValue(seed);
-  await page.locator('#world-close').click();
+  await page.locator('#advanced-close').click();
   await flyAndOpenWorlds();
   const reopened = JSON.parse(await download('#local-world-diagnostic'));
   expect(reopened.replayed).toEqual(reopened.imported);

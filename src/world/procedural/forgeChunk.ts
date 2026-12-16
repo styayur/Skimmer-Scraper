@@ -1,3 +1,5 @@
+import { surfaceDetail } from '../surfaceDetail';
+import { finishBedrock } from '../terrainFinish';
 import { BufferGeometry, Color, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial } from 'three';
 import { packGeometry, unpackGeometry } from '../packedGeometry';
 import { CHUNK_SIZE, type WorldSettings } from '../worldConfig';
@@ -12,9 +14,9 @@ const outerRadiusRatio = Math.max(...profile.radii.map(section => section[1]!)) 
 type Point = [number, number, number];
 const palette = [0x465a62,0x668789,0x9aa68d,0xc69767,0x495265,0x847877].map(hex=>new Color(hex));
 export class ForgeChunkGenerator {
-  private readonly material = new MeshStandardMaterial({vertexColors:true,side:DoubleSide,roughness:.88,flatShading:true});
+  private readonly material = new MeshStandardMaterial({vertexColors:true,side:DoubleSide,roughness:.88,flatShading:false});
   private readonly plan;
-  constructor(private readonly settings: WorldSettings) { this.plan = forgeLanes(settings.seed); }
+  constructor(private readonly settings: WorldSettings) { surfaceDetail(this.material,'forge');  this.plan = forgeLanes(settings.seed); }
 
   prepare(cx:number, cz:number, revision:number, distant = false) {
     const ox = cx*CHUNK_SIZE, oz = cz*CHUNK_SIZE;
@@ -28,7 +30,7 @@ export class ForgeChunkGenerator {
     };
     const quad = (a:Point,b:Point,c:Point,d:Point,color:number) => { face(a,b,c,color); face(a,c,d,color); };
     const floor=(x:number,z:number)=>forgeFloor(ox+x,oz+z,this.plan);
-    const grid=distant ? 4 : 16, step=CHUNK_SIZE/grid;
+    const grid=16, step=CHUNK_SIZE/grid;
     const terrain=(i:number,j:number):Point=>[i*step,floor(i*step,j*step),j*step];
     for(let j=0;j<grid;j++)for(let i=0;i<grid;i++){
       const a=terrain(i,j),b=terrain(i,j+1),c=terrain(i+1,j+1),d=terrain(i+1,j);
@@ -53,7 +55,7 @@ export class ForgeChunkGenerator {
     }
     const vault = candidate && rise >= 32;
     if (vault) {
-      const sections=distant ? 2 : 6;
+      const sections=distant ? 6 : 12;
       const ring=(i:number,j:number,outer:boolean):Point=>{
         const a=Math.PI*i/(profile.radii.length-1), t=j/sections;
         const radius=profile.radii[i]![outer?1:0]!/7;
@@ -75,6 +77,7 @@ export class ForgeChunkGenerator {
         const foot=(p:Point):Point=>[p[0],Math.min(floor(p[0],p[2])-3,p[1]-2),p[2]];
         quad(inner,foot(inner),foot(nextInner),nextInner,4);
         quad(outer,nextOuter,foot(nextOuter),foot(outer),0);
+        quad(foot(inner),foot(outer),foot(nextOuter),foot(nextInner),4);
         if(j===0)quad(inner,outer,foot(outer),foot(inner),0);
         if(j===sections-1)quad(nextOuter,nextInner,foot(nextInner),foot(nextOuter),0);
       }
@@ -99,6 +102,7 @@ export class ForgeChunkGenerator {
     collision.computeBoundingBox();
     const geometry=collision.clone().setAttribute('color',new Float32BufferAttribute(colors,3));
     geometry.computeVertexNormals();
+    finishBedrock(geometry,grid*grid*6,ox,oz,(x,z)=>forgeFloor(x,z,this.plan),false);
     const triangles=positions.length/9;
     return {forge:true as const, key:cx+':'+cz, chunkX:cx, chunkZ:cz, revision, origin:{x:ox,y:0,z:oz},
       fingerprint:hashNumbers(seed,triangles), render:packGeometry(geometry), collision:packGeometry(collision),
@@ -107,7 +111,7 @@ export class ForgeChunkGenerator {
   assemble(packet: ForgePacket): GeneratedChunk {
     const mesh = new Mesh(unpackGeometry(packet.render), this.material);
     mesh.name = 'strata-vault';
-    mesh.receiveShadow = true;
+    mesh.castShadow = mesh.receiveShadow = true;
     const group = new Group();
     group.position.set(packet.origin.x,packet.origin.y,packet.origin.z);
     group.add(mesh);

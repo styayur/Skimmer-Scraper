@@ -1,4 +1,4 @@
-export type Overlay = 'menu' | 'rules' | 'world' | 'library' | 'help' | 'radio';
+export type Overlay = 'menu' | 'rules' | 'world' | 'advanced' | 'library' | 'help' | 'radio';
 
 interface View {
   name: Overlay;

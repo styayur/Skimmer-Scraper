@@ -12,8 +12,7 @@ test('selects Kinetic City, flies a shared opening, evicts and restores the dist
   await page.goto('/?seed='+seed+'&gen=4');
   await page.waitForFunction(() => window.__SKIMMER_SCRAPER__?.snapshot().ready);
   await page.keyboard.press('g');
-  await page.locator('#world-theme').selectOption('kinetic-city');
-  await page.locator('#world-form button[type=submit]').click();
+  await page.locator('[data-world-id="builtin:kinetic-city"]').click();
   await expect(page).toHaveURL(/theme=kinetic-city/);
   await page.waitForFunction(() => window.__SKIMMER_SCRAPER__?.snapshot().streaming?.workerBuildP95Ms != null);
   await page.locator('#start-button').click();

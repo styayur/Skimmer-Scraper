@@ -2,15 +2,15 @@
 
 **Make the surface your escape route.** 在樱色巨城贴着屋顶和墙面飞行，带领三台伴机穿过世界翻转。在稳定世界中可用种子重飞同一条航线。[在线游玩](https://styayur.github.io/Skimmer-Scraper/) · [Windows 下载](https://github.com/styayur/Skimmer-Scraper/releases/latest) · [English](README.md)
 
-## Colorful Worlds Alpha
+## v0.15.0 · Immersion
 
-在世界库中选择翠渊或 Kinetic Metropolis。贴近翠渊入口的岩架，轻按空格或 LB 捕获曲面。沿琥珀色左线俯冲至谷底，或沿珊瑚色右线爬升穿过瀑布。[下载 Alpha](https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.14.0-alpha.1) · [离线运行与已知问题](release-notes/v0.14.0-alpha.1.md)
+从樱色巨城起飞，按 **空格 / LB** 沿街谷贴飞，用转向引导路线，再按一次脱离。朝双色风帆爬升，左侧通往动能之城，右侧通往层岩回廊。绕过入口可继续留在原世界。
 
-## Continuum 候选
+**G** 用预览图选择世界，**U** 管理种子、本地 GLB、合作世界和资源包，**M** 查看三架新机体，**Shift / RT** 加速，**F** 调整飞行和舒适度。
 
-从世界入口选择连续体城区，探索缎带墙、螺旋塔、天空碗、分支步道和空中庭院。未经变换的固定城区采用 Jielliuq 0.5.0，加入连续镜头、贴面共鸣和区别捕获、转移、脱离的手柄反馈。空格/LB、Aperture 极简界面及已有快捷键保持原有语义。[候选试玩与兼容性](docs/CONTINUUM.md)
+[发布说明与已知问题](release-notes/v0.15.0.md) · [实机截图](evidence/immersion) · [早期 Colorful Worlds Alpha](release-notes/v0.14.0-alpha.1.md)
 
-本分支仍是研发候选，真实 GPU、人工飞行和实体手柄验收单独记录。公开站点显示实际正式版本。
+![KITE-07 飞越高架](evidence/immersion/kite-07.jpg)
 
 ## 可飞行建筑
 

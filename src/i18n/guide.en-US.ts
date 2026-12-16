@@ -7,7 +7,7 @@ export const chapters = {
   ],
   'guide-flight': [
     "Keyboard flight controls",
-    "Approaching danger? Press LB or Space. Let the surface become your escape route. For two seconds the aircraft searches ahead and to either side. A clear route can turn a late approach into a braking turn, a wall climb or an escape into open air. Use the wall to climb and approach the roof edge. Press the same button again to launch with your current momentum. Capturing a surface or changing course with assistance counts toward assisted records. W or ↑ pitches down, S or ↓ pitches up. A/D or ←/→ rolls, Q/E yaws and Shift boosts. Tap near buildings and hold a bank to change heading.",
+    "Press LB or Space for Flow Assist. Steer toward a wall or deck to influence the next turn. For two seconds the aircraft searches ahead and to either side. A clear route can turn a late approach into a braking turn, a wall climb or an escape into open air. Use the wall to climb and approach the roof edge. Press the same button again to launch with your current momentum. Capturing a surface or changing course with assistance counts toward assisted records. W or ↑ pitches down, S or ↓ pitches up. A/D or ←/→ rolls, Q/E yaws and Shift boosts. Tap near buildings and hold a bank to change heading.",
     "Esc pauses or goes back, C changes view and R retries. F opens flight settings, G the world, M the hangar, H the Flight Guide and T the radio. Hold V to talk once voice input is enabled.",
     "Arm glide early on a clear approach. A steep wall can redirect your aircraft upward if there is room to turn. Follow the wall toward its roof for a corner transfer. A blocked route or a late toggle can still end in a collision. Arming alone keeps your current score category.",
   ],
@@ -47,7 +47,8 @@ export const chapters = {
   ],
   'guide-world': [
     "World generation, seeds and memory",
-    "Press G to choose a world theme and enter a number or text seed, or generate a random seed. Copy seed saves the input to your clipboard. Select Generate and reload to apply it. WorldForge builds rock passages from the seed. The hangar includes the KITE-W wingsuit and KITE-S micro aircraft. Legacy links restore their seed, world mode and generator.",
+    "Climb toward the split sails ahead of takeoff. Watch for destination names and fly through the left or right side to follow the current into another world. Fly around the sails to stay here. High altitude inversion still works above the cities.",
+    "Press G to select a preview. Press U to enter a number or text seed, or generate a random seed. Copy seed saves the input to your clipboard. Select Generate and reload to apply it. WorldForge builds rock passages from the seed. The hangar includes the KITE-W wingsuit and KITE-S micro aircraft. Legacy links restore their seed, world mode and generator.",
     "Choose Stable world to repeat a route. In an Ephemeral world, parts of the city change after a chunk unloads completely. The page remembers the last 256 unloaded chunks. Reloading starts a fresh session.",
   ],
   'guide-dragonspine': [
@@ -62,7 +63,7 @@ export const chapters = {
   ],
   'guide-dragon': [
     "Dragonspine world packs",
-    "The web and desktop editions share terrain, routes and seeds. On Windows, open World library to download the official high-detail pack or select a folder containing world-pack.json. Each chunk is verified. Select Enter world after installation. You can verify, repair or remove a local copy. Cancelling a download preserves the previous copy. In Windows desktop settings, choose a new library folder, export or import records and settings, or check for a release. Export imported GLBs separately from the world menu.",
+    "The web and desktop editions share terrain, routes and seeds. On Windows, press U and open World library to download the official high-detail pack or select a folder containing world-pack.json. Each chunk is verified. Press G and choose the pack preview after installation. You can verify, repair or remove a local copy. Cancelling a download preserves the previous copy. In Windows desktop settings, choose a new library folder, export or import records and settings, or check for a release. Export imported GLBs separately from World settings.",
   ],
   'guide-aircraft': [
     "Importing GLB aircraft",
@@ -71,7 +72,7 @@ export const chapters = {
   ],
   'guide-import': [
     "Importing and saving GLB worlds",
-    "For a V2Wpro world, press G, choose a catalog entry and check its source and SHA-256. Confirm the download to inspect the scene, then activate it. Download exact layout saves text you can paste into World seed with the same GLB. Download player flight diagnostic saves the latest flight in that world to your device.",
+    "For a V2Wpro world, press U, choose a catalog entry and check its source and SHA-256. Confirm the download to inspect the scene, then activate it. Download exact layout saves text you can paste into World seed with the same GLB. Download player flight diagnostic saves the latest flight in that world to your device.",
     "Open Local GLB worlds, select or drop a self-contained GLB, then choose Analyze scene. Start with scale 1, Y up and an automatic spawn. Check orientation and collision geometry before activating. Scale accepts 0.001 to 1000 and the file limit is 128 MB.",
     "Enable local saving to reopen the world in this browser. The library holds six cities and 256 MB total. If you collide at takeoff, check scale and orientation, then choose an open spawn and heading. Re-export damaged files or externally linked resources as an embedded GLB.",
   ],
@@ -82,7 +83,7 @@ export const chapters = {
   ],
   'guide-variants': [
     "World variants and replay",
-    "With a local GLB active, press G and select Generate new variant to explore a different route. Separate islands or buildings can move, while linked bridges move together. Merged or animated cities retain their structure and vary in scale, heading and takeoff route. Take off from the title screen when generation finishes.",
+    "With a local GLB active, press U and select Generate new variant to explore a different route. Separate islands or buildings can move, while linked bridges move together. Merged or animated cities retain their structure and vary in scale, heading and takeoff route. Take off from the title screen when generation finishes.",
     "Select Keep this world to retain a route. Saved cities rebuild on refresh. An unpinned world gets a new variant. Copy seed copies the full layout code. When replaying in another browser, select the matching original GLB and choose Analyze scene if prompted.",
     "Procedural cities accept ordinary numbers and text seeds. Use Stable world to replay a route or Ephemeral world to explore changing blocks.",
   ],

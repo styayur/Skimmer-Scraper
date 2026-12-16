@@ -7,6 +7,7 @@ export interface SkyAtmosphere {
   update(time: number): void;
   follow(camera: THREE.Camera): void;
   palette(top:number,mid:number,horizon:number):void;
+  setSilk(value:boolean,cycle:number):void;
   setMirrorGround(palette: MirrorGroundPalette | null): void;
   dispose(): void;
 }
@@ -22,6 +23,8 @@ export const createSkyAtmosphere = (): SkyAtmosphere => {
     fog: false,
     uniforms: {
       uTime: { value: 0 },
+      uSilk: { value: false },
+      uCycle: { value: 0 },
       uSunDirection: { value: sunDirection },
       uTop: { value: new THREE.Color(0x21152e) },
       uMid: { value: new THREE.Color(0x9f4f66) },
@@ -44,6 +47,8 @@ export const createSkyAtmosphere = (): SkyAtmosphere => {
     fragmentShader: `
       precision highp float;
       uniform float uTime;
+      uniform bool uSilk;
+      uniform float uCycle;
       uniform vec3 uSunDirection;
       uniform vec3 uTop;
       uniform vec3 uMid;
@@ -71,6 +76,31 @@ export const createSkyAtmosphere = (): SkyAtmosphere => {
         cloudBand = smoothstep(0.52, 0.86, cloudBand) * smoothstep(0.44, 0.76, height) * (1.0 - height * 0.7);
         color += haze + vec3(cloudBand) * vec3(0.16, 0.075, 0.13);
         color = mix(color, uHorizon, (1.0 - horizonBand) * 0.1);
+        if(uSilk){
+          // A partial eclipse and luminous folds over the loom. Band phase
+          // follows travel in metres, including floating-origin rebases.
+          float az=atan(direction.x,-direction.z);
+          float phase=uCycle;
+          float fold=.145+.064*sin(az*5.+phase)+.038*sin(az*13.-phase*.48);
+          float y=direction.y-fold;
+          float tint=.5+.5*cos(az*6.+phase);
+          float rays=.84+.16*cos(112.*az+sin(31.*az)*4.-phase);
+          float veil=exp(-abs(y)*mix(39.,6.,smoothstep(-.04,.05,y)))*rays;
+          color+=mix(vec3(.09,.31,.42),vec3(.36,.09,.22),tint)*veil;
+          vec3 axis=normalize(vec3(.47,.28,-.97));
+          float dist=length(direction-axis);
+          float q=dist-.176;
+          float halo=exp(-abs(q)*19.);
+          color+=vec3(.54,.17,.081)*halo;
+          float limb=1.-smoothstep(-.002,.002,q);
+          float shadow=length(direction-normalize(axis+vec3(.048+.058*sin(phase),.032,0.)));
+          vec3 night=mix(vec3(.072,.037,.16),vec3(.41,.16,.35),smoothstep(-.07,.13,direction.y-.16));
+          vec3 sun=mix(vec3(.98,.31,.15),vec3(1.6,.95,.48),halo);
+          color=mix(color,mix(night,sun,smoothstep(.165,.179,shadow)),limb)+vec3(.76,.49,.31)*exp(-abs(q)*380.);
+          vec2 cell=vec2(az,direction.y)*115.;
+          float spark=fract(sin(dot(floor(cell),vec2(41.,293.)))*21843.);
+          color+=.65*step(.955,spark)*exp(-34.*length(fract(cell)-.5))*smoothstep(.04,.39,direction.y)*(1.-limb);
+        }
         // Project an upward sightline onto the underside of the district plane.
         // Only the atmosphere pass draws the ground, so regular geometry still
         // occludes it through the existing scene depth.
@@ -145,6 +175,10 @@ export const createSkyAtmosphere = (): SkyAtmosphere => {
       (skyMaterial.uniforms.uTop!.value as THREE.Color).setHex(top);
       (skyMaterial.uniforms.uMid!.value as THREE.Color).setHex(mid);
       (skyMaterial.uniforms.uHorizon!.value as THREE.Color).setHex(horizon);
+    },
+    setSilk:(value,cycle)=>{
+      skyMaterial.uniforms.uSilk!.value=value;
+      skyMaterial.uniforms.uCycle!.value=cycle;
     },
     setMirrorGround: (palette) => {
       skyMaterial.uniforms.uMirrorGround!.value = palette !== null;

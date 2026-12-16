@@ -10,8 +10,9 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   workers: 1,
   reporter: [['list'], ['html', { open: 'never' }]],
-  timeout: 45_000,
-  expect: { timeout: 10_000 },
+  timeout: process.env.CI ? 120_000 : 45_000,
+  // A single SwiftShader readback on a shared runner can take longer than a UI assertion.
+  expect: { timeout: process.env.CI ? 45_000 : 10_000 },
   use: {
     baseURL,
     screenshot: 'only-on-failure',

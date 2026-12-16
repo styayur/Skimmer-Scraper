@@ -49,6 +49,10 @@ export class ChunkedWorldAdapter implements SurfaceProvider {
       surfaceSpans: chunk.surfaceSpans,
       bvh: prepared ?? new MeshBVH(chunk.geometry, collisionBvhOptions),
     });
+    // Equal-distance boundary faces must not depend on worker completion order.
+    const ordered = [...this.chunks.entries()].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
+    this.chunks.clear();
+    for (const [id, record] of ordered) this.chunks.set(id, record);
   }
 
   public removeChunk(id: string): void {
