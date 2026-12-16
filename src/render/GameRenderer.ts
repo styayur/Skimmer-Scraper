@@ -108,6 +108,8 @@ export class GameRenderer {
   private inversion = 0;
   private readonly resizeObserver: ResizeObserver;
   private readonly softwareRasterizer: boolean;
+  private staticTitle = false;
+  private titleSkyline: string | undefined;
   private readonly aircraftEuler = new THREE.Euler(0, 0, 0, 'YXZ');
   private quality = QUALITY_PRESETS.balanced;
   private lastFrameTime = performance.now();
@@ -238,6 +240,7 @@ export class GameRenderer {
   }
 
   public setAircraftModel(model: THREE.Object3D | null): void {
+    this.titleSkyline = undefined;
     if (this.externalAircraft) {
       this.aircraftModelMount.remove(this.externalAircraft);
       this.externalAircraft = null;
@@ -288,6 +291,7 @@ export class GameRenderer {
     this.setSkylineEnabled(this.skylineEnabled);
   }
   public setSkylineEnabled(enabled: boolean): void {
+    this.titleSkyline = undefined;
     this.skylineEnabled = enabled;
     const district = (this.world as (RenderableWorld & {district?:DistrictAssets}) | null)?.district;
     const asset = district?.manifest.assets.find(a => a.role === 'splat');
@@ -299,6 +303,8 @@ export class GameRenderer {
     const forge = world.settings.theme === 'worldforge';
     const abyss = (world as RenderableWorld & {district?: DistrictAssets}).district?.entry.key === 'verdant-abyss';
     const core = (world as RenderableWorld & {district?: DistrictAssets}).district?.entry.key === 'vertical-core';
+    this.staticTitle = this.softwareRasterizer && (abyss || core);
+    this.titleSkyline = undefined;
     const kinetic = world.settings.theme === 'kinetic-city';
     // Keep roughly two seconds of close structural shadows in the dense city.
     // Its tower batches span entire chunks, so an oversized projection also
@@ -417,6 +423,11 @@ export class GameRenderer {
 
   public renderTitle(now: number): void {
     if(!this.world){this.draw(now);return;}
+    // On software WebGL the moving title can queue several canyon frames
+    // before the first click. Keep the last complete image between changes
+    // to the static district. The menu and flight loop still tick normally.
+    if(this.staticTitle && this.titleSkyline === this.skyline.status) return;
+    this.titleSkyline = this.skyline.status;
     this.aircraftModelMount.visible = true;
     this.atmosphere.update(now);
     const spawn = this.world.getSpawn();
@@ -437,6 +448,7 @@ export class GameRenderer {
   }
 
   public renderFlight(state: FlightState, dt: number, now: number, proximity = 0, gliding = false, flow?: import('./cameraRig').SurfaceFlowView): void {
+    this.titleSkyline = undefined;
     if (this.world?.settings.theme === 'dragonspine' && this.scene.fog instanceof THREE.FogExp2) {
       const altitude=state.position.y;
       const low=THREE.MathUtils.smoothstep(altitude,-110,420);
@@ -484,6 +496,7 @@ export class GameRenderer {
 
   public resize(): void {
     if (this.disposed) return;
+    this.titleSkyline = undefined;
     const width = Math.max(1, this.canvas.clientWidth || window.innerWidth);
     const height = Math.max(1, this.canvas.clientHeight || window.innerHeight);
     // Software WebGL can spend seconds shading each full-screen canyon frame,
