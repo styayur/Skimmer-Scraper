@@ -1,0 +1,282 @@
+{
+  "pullRequests": {
+    "Skimmer-Scraper": {
+      "sha": "8c6444b1e469ec296dc82334b327d63e2b32a764",
+      "base": "381efff4433016ab32cd5ae98c5a44ecef70cd1f",
+      "pr": 121,
+      "draft": true,
+      "checks": [
+        {
+          "id": 49732285694,
+          "name": "Native auto-merge",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/styayur/Skimmer-Scraper/actions/runs/49732285694"
+        },
+        {
+          "id": 49732285893,
+          "name": "Agentic Actions security",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/styayur/Skimmer-Scraper/actions/runs/49732285893"
+        },
+        {
+          "id": 49732285695,
+          "name": "Linux GLib verification",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/styayur/Skimmer-Scraper/actions/runs/49732285695"
+        },
+        {
+          "id": 49732285754,
+          "name": "Windows desktop",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/styayur/Skimmer-Scraper/actions/runs/49732285754"
+        },
+        {
+          "id": 49732285782,
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/styayur/Skimmer-Scraper/actions/runs/49732285782"
+        }
+      ]
+    },
+    "V2Wpro": {
+      "sha": "026a924bce9fa4560ad7454dbaa5f6091351c9d9",
+      "base": "1a0a3ccc44e28173dfaf5eb0440064cd670b57a1",
+      "pr": 18,
+      "draft": true,
+      "checks": [
+        {
+          "id": 49724733130,
+          "name": "Verify and deploy",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/styayur/V2Wpro/actions/runs/49724733130"
+        },
+        {
+          "id": 49724733126,
+          "name": "Native auto-merge",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/styayur/V2Wpro/actions/runs/49724733126"
+        }
+      ]
+    },
+    "Jielliuq": {
+      "sha": "bd5e2acda08452c635a0095d88233fcc51474dc2",
+      "base": "1d1ed07ac254a1f5e3e18cc1a09d3ac415d1dccd",
+      "pr": 10,
+      "draft": true,
+      "checks": [
+        {
+          "id": 49555440963,
+          "name": "Native auto-merge",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/styayur/Jielliuq/actions/runs/49555440963"
+        },
+        {
+          "id": 49555440749,
+          "name": "Verify",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/styayur/Jielliuq/actions/runs/49555440749"
+        }
+      ]
+    }
+  },
+  "checkedJobs": [
+    {
+      "id": 49724733130,
+      "jobs": [
+        {
+          "id": 153176444028,
+          "name": "compatibility (macos-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 153176444497,
+          "name": "verify",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 153176444511,
+          "name": "compatibility (windows-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 153176444546,
+          "name": "endurance",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 153179394345,
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "id": 49555440749,
+      "jobs": [
+        {
+          "id": 152580626400,
+          "name": "verify",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 49732285782,
+      "jobs": [
+        {
+          "id": 153200982497,
+          "name": "Cross-repository flight records and release bytes",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 153200982720,
+          "name": "Chromium shard 2/3",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 153200982732,
+          "name": "Chromium shard 1/3",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 153200982794,
+          "name": "Chromium shard 3/3",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 153200982839,
+          "name": "Recheck preserved Phase 1 evidence",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 153216080848,
+          "name": "Typecheck, unit tests, build, browser tests",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 49732285754,
+      "jobs": [
+        {
+          "id": 153200982082,
+          "name": "windows",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 153200984835,
+          "name": "installer-lifecycle",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "id": 49732281924,
+      "jobs": [
+        {
+          "id": 153200979186,
+          "name": "windows",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 153200981163,
+          "name": "installer-lifecycle",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "id": 49735604227,
+      "jobs": [
+        {
+          "id": 153211819834,
+          "name": "installer-lifecycle / candidate",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 153211822221,
+          "name": "windows",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 153212345515,
+          "name": "installer-lifecycle / lifecycle (0.8.2)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 153212345521,
+          "name": "installer-lifecycle / lifecycle (0.9.1)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 153212345594,
+          "name": "installer-lifecycle / lifecycle (0.12.0)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 153212345655,
+          "name": "installer-lifecycle / lifecycle (0.11.0)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 153212345659,
+          "name": "installer-lifecycle / lifecycle (0.13.0)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 153212345724,
+          "name": "installer-lifecycle / lifecycle (0.9.2)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 153212345869,
+          "name": "installer-lifecycle / lifecycle (0.10.0)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "productionDeploy": false,
+  "preview": {
+    "harness": "025aff087943cc1e325d3a925e7327fb443ee65c",
+    "run": 49735604227,
+    "source": "8c6444b1e469ec296dc82334b327d63e2b32a764",
+    "installerBuild": 49732281924,
+    "scope": "preview-rehearsal-only"
+  },
+  "note": "Only workflow-specific gating jobs count. The deployment and auto-merge jobs were not run. The preview is separate from numeric release testing."
+}

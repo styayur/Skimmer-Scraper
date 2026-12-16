@@ -1,0 +1,53 @@
+https://github.com/styayur/Skimmer-Scraper/actions/runs/49725061263/artifacts/16967997163
+sha256:1b74a1a3d4a3742dc2012dddd2682bee4b1b82ddf631b93c20c1853ac2580b74
+character-radio-previews-b-9d9bc-handles-an-unavailable-clip-chromium
+- Name: character-radio.spec.ts >> previews bundled character calls on demand and handles an unavailable clip
+- Location: tests/e2e/character-radio.spec.ts:4:1
+
+# Error details
+
+```
+Error: expect(locator).toHaveText(expected) failed
+
+Locator:  locator('#voice-preview-status')
+Expected: "Navigator on channel. Route check."
+Received: "试听完成。"
+Timeout:  10000ms
+
+Call log:
+  - Expect "toHaveText" locator('#voice-preview-status') with timeout 10000ms
+  - waiting for locator('#voice-preview-status')
+character-radio-previews-b-9d9bc-handles-an-unavailable-clip-chromium-retry1
+- Name: character-radio.spec.ts >> previews bundled character calls on demand and handles an unavailable clip
+- Location: tests/e2e/character-radio.spec.ts:4:1
+
+# Error details
+
+```
+Error: expect(locator).toHaveText(expected) failed
+
+Locator:  locator('#voice-preview-status')
+Expected: "Navigator on channel. Route check."
+Received: "试听完成。"
+Timeout:  10000ms
+
+Call log:
+  - Expect "toHaveText" locator('#voice-preview-status') with timeout 10000ms
+  - waiting for locator('#voice-preview-status')
+flight-experience-v0-2-pha-673c2-d-remembers-comfort-choices-chromium
+- Name: flight-experience.spec.ts >> v0.2 phase 1 flight experience >> switches views, feeds proximity continuously and remembers comfort choices
+- Location: tests/e2e/flight-experience.spec.ts:49:3
+
+# Error details
+
+```
+Test timeout of 120000ms exceeded.
+```
+
+```
+Error: keyboard.press: Test timeout of 120000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml

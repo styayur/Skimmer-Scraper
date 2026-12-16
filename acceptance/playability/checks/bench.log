@@ -1,0 +1,15 @@
+
+ RUN  v5.1.2 ./Skimmer-Scraper
+
+stdout | tests/unit/morph-departure.test.ts > returns player control by tick 276 on the original #96 oblique approach
+{ firstFlight: 257, min: 2.470334783335227, phase: 'GLIDING' }
+
+ ✓ tests/unit/morph-departure.test.ts (1 test) 242ms
+ ✓ tests/unit/companionMissions.test.ts (36 tests) 1685ms
+   ✓ times actual parallel mission ticks 907ms
+
+ Test Files  2 passed (2)
+      Tests  37 passed (37)
+   Start at  14:11:28
+   Duration  2.12s (tests 78%, import 15%, transform 7%)
+

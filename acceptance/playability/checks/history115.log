@@ -1,0 +1,150 @@
+baseline-780m-01: 81.35 FPS, p50/p95/p99 8.60/18.70/25.10 ms over 60.003 sampled seconds, max 58.2 ms
+baseline-780m-02: 72.83 FPS, p50/p95/p99 16.50/25.00/33.70 ms over 60.003 sampled seconds, max 117.0 ms
+baseline-dragonspine-01: 99.47 FPS, p50/p95/p99 8.40/16.80/25.30 ms over 45.017 sampled seconds, max 91.7 ms
+baseline-worldforge-01: 114.85 FPS, p50/p95/p99 8.40/8.90/16.80 ms over 45.008 sampled seconds, max 50.1 ms
+candidate-hybrid-01: 79.63 FPS, p50/p95/p99 8.50/25.10/25.60 ms over 59.275 sampled seconds, max 41.9 ms MEAN/P95 PASS
+candidate-lifecycle-01: 73.23 FPS, p50/p95/p99 8.50/25.20/33.70 ms over 29.580 sampled seconds, max 83.1 ms MEAN/P95 PASS
+candidate-mesh-01: 85.48 FPS, p50/p95/p99 8.50/18.60/25.10 ms over 59.324 sampled seconds, max 36.2 ms MEAN/P95 PASS
+candidate-sakura-01: 92.21 FPS, p50/p95/p99 8.40/16.90/17.00 ms over 60.003 sampled seconds, max 41.8 ms
+final-candidate-dragonspine: 96.11 FPS, p50/p95/p99 8.40/16.90/25.10 ms over 45.009 sampled seconds, max 42.1 ms
+final-candidate-sakura: 77.12 FPS, p50/p95/p99 8.60/24.90/25.20 ms over 60.012 sampled seconds, max 58.5 ms
+final-candidate-worldforge: 93.66 FPS, p50/p95/p99 8.40/16.90/25.20 ms over 44.992 sampled seconds, max 50.1 ms
+final-district-hybrid: 63.66 FPS, p50/p95/p99 16.50/33.40/33.60 ms over 59.219 sampled seconds, max 50.1 ms DISTRICT OUTSIDE GATE
+final-district-mesh: 85.74 FPS, p50/p95/p99 8.40/25.00/25.30 ms over 59.427 sampled seconds, max 42.0 ms MEAN/P95 PASS
+final-materials-9d86d1d: 53.84 FPS, p50/p95/p99 18.10/22.40/22.90 ms over 29.476 sampled seconds, max 23.4 ms DISTRICT OUTSIDE GATE
+final-materials-f32e53a: 53.23 FPS, p50/p95/p99 18.30/22.60/23.10 ms over 29.475 sampled seconds, max 23.5 ms DISTRICT OUTSIDE GATE
+final-memory-50: 61.90 FPS, p50/p95/p99 16.10/16.40/16.50 ms over 59.113 sampled seconds, max 16.7 ms MEAN/P95 PASS
+final-native-hybrid: 67.95 FPS, p50/p95/p99 11.10/31.00/34.00 ms over 59.033 sampled seconds, max 243.6 ms MEAN/P95 PASS
+final-native-mesh: 77.17 FPS, p50/p95/p99 13.00/13.80/15.80 ms over 59.312 sampled seconds, max 30.4 ms MEAN/P95 PASS
+final-quad-chrome-default: FAILED AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   1442,
++   822
+-   1920,
+-   1080
+  ]
+
+    at measureFlight (./Urbanogenesis-Continuity-Metropolis/measure-flight.mjs:164:12)
+    at async ./Urbanogenesis-Continuity-Metropolis/measure-flight.mjs:384:3
+final-quad-chrome-default-1080: 93.38 FPS, p50/p95/p99 8.40/16.80/25.10 ms over 59.393 sampled seconds, max 33.5 ms MEAN/P95 PASS
+final-quad-chromium-comparison: 53.79 FPS, p50/p95/p99 18.10/22.50/23.00 ms over 58.972 sampled seconds, max 23.5 ms DISTRICT OUTSIDE GATE
+final-quad-default-endurance: 103.33 FPS, p50/p95/p99 8.40/16.80/25.00 ms over 297.308 sampled seconds, max 66.6 ms MEAN/P95 PASS
+final-quad-endurance: 53.86 FPS, p50/p95/p99 18.10/22.50/23.00 ms over 294.933 sampled seconds, max 24.0 ms DISTRICT OUTSIDE GATE
+final-quad-managed-pair: 112.74 FPS, p50/p95/p99 8.40/16.60/16.80 ms over 59.493 sampled seconds, max 25.2 ms MEAN/P95 PASS
+final-quad-material-probe: 54.55 FPS, p50/p95/p99 18.00/22.30/22.80 ms over 29.496 sampled seconds, max 27.6 ms DISTRICT OUTSIDE GATE
+final-quad-native-hybrid: 106.12 FPS, p50/p95/p99 8.40/13.90/22.00 ms over 59.468 sampled seconds, max 38.7 ms MEAN/P95 PASS
+final-quad-native-mesh: 102.99 FPS, p50/p95/p99 9.60/10.70/11.40 ms over 59.480 sampled seconds, max 16.8 ms MEAN/P95 PASS
+final-quad-plain-mesh: 119.26 FPS, p50/p95/p99 8.30/8.50/8.50 ms over 59.543 sampled seconds, max 25.1 ms MEAN/P95 PASS
+final-quad-web-hybrid: 53.64 FPS, p50/p95/p99 18.20/22.40/22.90 ms over 58.946 sampled seconds, max 23.5 ms DISTRICT OUTSIDE GATE
+final-quad-web-mesh: 52.06 FPS, p50/p95/p99 18.50/22.60/23.10 ms over 58.954 sampled seconds, max 24.0 ms DISTRICT OUTSIDE GATE
+final-quad-window-dragonspine-1-stable: 54.85 FPS, p50/p95/p99 18.00/22.10/22.70 ms over 44.993 sampled seconds, max 23.9 ms
+final-quad-window-dragonspine-2-candidate: 55.06 FPS, p50/p95/p99 17.90/22.10/22.80 ms over 45.002 sampled seconds, max 24.5 ms
+final-quad-window-sakura-1-stable: 50.47 FPS, p50/p95/p99 19.10/23.00/36.40 ms over 59.995 sampled seconds, max 91.2 ms
+final-quad-window-sakura-2-candidate: 51.53 FPS, p50/p95/p99 18.70/22.70/23.10 ms over 60.006 sampled seconds, max 24.0 ms
+final-quad-window-sakura-3-candidate: 51.35 FPS, p50/p95/p99 18.80/22.80/23.20 ms over 60.004 sampled seconds, max 37.8 ms
+final-quad-window-sakura-4-stable: 50.47 FPS, p50/p95/p99 20.30/22.70/23.20 ms over 60.010 sampled seconds, max 23.8 ms
+final-quad-window-worldforge-1-candidate: 54.99 FPS, p50/p95/p99 17.90/22.20/22.90 ms over 44.987 sampled seconds, max 23.7 ms
+final-quad-window-worldforge-2-stable: 55.47 FPS, p50/p95/p99 17.70/22.00/22.70 ms over 44.994 sampled seconds, max 24.0 ms
+final-quiet-hybrid-control-a: 64.69 FPS, p50/p95/p99 15.40/15.70/16.10 ms over 59.145 sampled seconds, max 77.4 ms MEAN/P95 PASS
+final-quiet-hybrid-control-b: 61.77 FPS, p50/p95/p99 15.80/16.70/31.50 ms over 59.078 sampled seconds, max 71.5 ms MEAN/P95 PASS
+final-quiet-hybrid-scope-a: 59.97 FPS, p50/p95/p99 16.70/17.00/17.00 ms over 59.081 sampled seconds, max 17.3 ms MEAN/P95 PASS
+final-quiet-hybrid-scope-b: 64.23 FPS, p50/p95/p99 15.60/15.90/15.90 ms over 59.134 sampled seconds, max 16.2 ms MEAN/P95 PASS
+final-quiet-sakura-candidate-a: 60.37 FPS, p50/p95/p99 16.60/16.90/17.10 ms over 59.996 sampled seconds, max 24.6 ms
+final-quiet-sakura-candidate-b: 72.56 FPS, p50/p95/p99 13.80/14.10/14.30 ms over 59.993 sampled seconds, max 14.8 ms
+final-quiet-sakura-stable-a: 67.37 FPS, p50/p95/p99 14.80/15.20/15.30 ms over 60.001 sampled seconds, max 16.2 ms
+final-quiet-sakura-stable-b: 60.39 FPS, p50/p95/p99 16.60/16.90/17.20 ms over 60.006 sampled seconds, max 17.9 ms
+final-repeat-candidate-sakura: 68.88 FPS, p50/p95/p99 16.60/25.10/25.20 ms over 60.003 sampled seconds, max 41.8 ms
+final-repeat-hybrid: 63.33 FPS, p50/p95/p99 16.60/33.30/41.40 ms over 59.068 sampled seconds, max 66.7 ms MEAN/P95 PASS
+final-repeat-stable-sakura: 68.49 FPS, p50/p95/p99 16.60/25.00/25.50 ms over 60.011 sampled seconds, max 75.1 ms
+final-retirement-endurance: 53.64 FPS, p50/p95/p99 18.20/22.50/22.90 ms over 294.915 sampled seconds, max 24.0 ms DISTRICT OUTSIDE GATE
+final-retirement-native-hybrid: 105.46 FPS, p50/p95/p99 8.40/14.20/17.50 ms over 59.465 sampled seconds, max 31.3 ms MEAN/P95 PASS
+final-retirement-native-mesh: 108.15 FPS, p50/p95/p99 9.20/10.20/11.00 ms over 59.512 sampled seconds, max 17.0 ms MEAN/P95 PASS
+final-retirement-web-hybrid: 60.73 FPS, p50/p95/p99 16.50/16.80/16.80 ms over 59.096 sampled seconds, max 17.2 ms MEAN/P95 PASS
+final-retirement-web-mesh: 66.56 FPS, p50/p95/p99 15.00/15.20/15.40 ms over 59.177 sampled seconds, max 19.6 ms MEAN/P95 PASS
+final-stable-dragonspine: 96.71 FPS, p50/p95/p99 8.40/16.80/25.10 ms over 45.000 sampled seconds, max 75.1 ms
+final-stable-sakura: 85.05 FPS, p50/p95/p99 8.40/16.90/25.20 ms over 60.003 sampled seconds, max 58.5 ms
+final-stable-worldforge: 92.05 FPS, p50/p95/p99 8.40/17.00/25.20 ms over 45.008 sampled seconds, max 41.9 ms
+final-window-dragonspine-1-stable: 74.64 FPS, p50/p95/p99 13.40/13.70/13.80 ms over 45.002 sampled seconds, max 14.7 ms
+final-window-dragonspine-2-candidate: 103.56 FPS, p50/p95/p99 8.40/13.60/16.90 ms over 45.000 sampled seconds, max 41.8 ms
+final-window-sakura-1-stable: 74.64 FPS, p50/p95/p99 13.40/13.70/13.90 ms over 59.994 sampled seconds, max 14.4 ms
+final-window-sakura-2-candidate: 74.64 FPS, p50/p95/p99 13.40/13.70/13.90 ms over 59.994 sampled seconds, max 14.6 ms
+final-window-sakura-3-candidate: 74.62 FPS, p50/p95/p99 13.40/13.70/13.90 ms over 59.999 sampled seconds, max 26.7 ms
+final-window-sakura-4-stable: 74.64 FPS, p50/p95/p99 13.40/13.70/13.90 ms over 60.007 sampled seconds, max 14.5 ms
+final-window-worldforge-1-candidate: 116.69 FPS, p50/p95/p99 8.40/8.50/16.70 ms over 45.008 sampled seconds, max 26.6 ms
+final-window-worldforge-2-stable: 116.13 FPS, p50/p95/p99 8.40/8.50/16.70 ms over 45.000 sampled seconds, max 25.2 ms
+native-baseline-01: 99.21 FPS, p50/p95/p99 9.80/12.60/14.40 ms over 60.012 sampled seconds, max 26.6 ms
+final-focus-web-mesh: FAILED page.waitForFunction: Timeout 30000ms exceeded.
+    at measureFlight (.\Urbanogenesis-Continuity-Metropolis\measure-flight.mjs:334:20)
+    at async ./Urbanogenesis-Continuity-Metropolis/measure-flight.mjs:383:3
+final-focus-web-hybrid: 101.39 FPS, p50/p95/p99 8.40/16.70/16.90 ms over 59.402 sampled seconds, max 33.4 ms MEAN/P95 PASS
+final-focus-material-probe: 108.18 FPS, p50/p95/p99 8.40/16.70/16.80 ms over 29.746 sampled seconds, max 25.1 ms MEAN/P95 PASS
+final-focus-direct-endurance: 83.64 FPS, p50/p95/p99 8.40/16.70/16.90 ms over 204.741 sampled seconds, max 1002.9 ms MEAN/P95 PASS
+  REVIEW final-focus-direct-endurance: 46 intervals of at least half a second
+final-focus-web-mesh-retry: 117.28 FPS, p50/p95/p99 8.40/8.50/16.70 ms over 59.535 sampled seconds, max 24.8 ms MEAN/P95 PASS
+final-focus-native-mesh: 115.10 FPS, p50/p95/p99 8.70/9.20/9.70 ms over 59.531 sampled seconds, max 17.3 ms MEAN/P95 PASS
+  All callbacks including placements: 115.11 FPS, 60.003 seconds, max 17.3 ms
+final-focus-native-hybrid: 109.36 FPS, p50/p95/p99 8.40/12.70/16.70 ms over 59.501 sampled seconds, max 30.5 ms MEAN/P95 PASS
+  All callbacks including placements: 109.37 FPS, 59.999 seconds, max 30.5 ms
+final-focus-direct-full: 112.36 FPS, p50/p95/p99 8.40/16.60/16.80 ms over 297.541 sampled seconds, max 25.3 ms MEAN/P95 PASS
+  All callbacks including placements: 112.35 FPS, 299.999 seconds, max 25.3 ms
+final-focus-direct-activation: 103.89 FPS, p50/p95/p99 8.40/16.70/16.80 ms over 297.318 sampled seconds, max 33.5 ms MEAN/P95 PASS
+  All callbacks including placements: 103.87 FPS, 300.007 seconds, max 33.5 ms
+final-stable-sakura / final-candidate-sakura: FPS -9.32%, p95 +47.34%, OUTSIDE GATE
+final-repeat-stable-sakura / final-repeat-candidate-sakura: FPS +0.57%, p95 +0.40%, PASS
+final-stable-dragonspine / final-candidate-dragonspine: FPS -0.62%, p95 +0.60%, PASS
+final-stable-worldforge / final-candidate-worldforge: FPS +1.75%, p95 -0.59%, PASS
+final-quiet-sakura-stable-a / final-quiet-sakura-candidate-a: FPS -10.38%, p95 +11.18%, OUTSIDE GATE
+final-quiet-sakura-stable-b / final-quiet-sakura-candidate-b: FPS +20.14%, p95 -16.57%, PASS
+final-quad-window-sakura-1-stable / final-quad-window-sakura-2-candidate: FPS +2.09%, p95 -1.30%, PASS
+final-quad-window-sakura-4-stable / final-quad-window-sakura-3-candidate: FPS +1.73%, p95 +0.44%, PASS
+final-quad-window-dragonspine-1-stable / final-quad-window-dragonspine-2-candidate: FPS +0.38%, p95 +0.00%, PASS
+final-quad-window-worldforge-2-stable / final-quad-window-worldforge-1-candidate: FPS -0.87%, p95 +0.91%, PASS
+final-window-sakura-1-stable / final-window-sakura-2-candidate: FPS +0.00%, p95 +0.00%, PASS
+final-window-sakura-4-stable / final-window-sakura-3-candidate: FPS -0.03%, p95 +0.00%, PASS
+final-window-dragonspine-1-stable / final-window-dragonspine-2-candidate: FPS +38.74%, p95 -0.73%, PASS
+final-window-worldforge-2-stable / final-window-worldforge-1-candidate: FPS +0.48%, p95 +0.00%, PASS
+Verified 75 attempts, 73 measured. Integrity and performance are separate checks.
+Verified 8 offline flights, 12 rapid closes, installed client, device identity and retirement.
+{
+  "history": "ed89a565a5c9f4118488bbf12eaa969c02e0e9d1",
+  "producer": "272c0135d6fef314148c9458b402e142e03061e7",
+  "solver": "5f3c9907f49e8ce5cf72939ef79b9955b11d6ff5",
+  "bundle": {
+    "web": "Metropolis-Phase1-Web-eee5c1a.zip",
+    "source": "eee5c1aad687e174492a7d265807f48c5ee2ee2b",
+    "sha256": "a4cba1200724405a2434d2101d0ade02c0860e8d7b687593cb6b83325d4ebc62",
+    "files": 117,
+    "byteLength": 7061851,
+    "originalDistCompared": false,
+    "recipeSource": "https://github.com/styayur/V2Wpro/tree/272c0135d6fef314148c9458b402e142e03061e7/examples/vertical-core",
+    "exchange": {
+      "packageSha256": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+      "physicsIdentity": {
+        "worldId": "kinetic-metropolis",
+        "worldVersion": "1.0.0",
+        "seed": 11,
+        "collisionSha256": "1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5",
+        "motionSha256": "e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7",
+        "transformSha256": "ccc7977ae7987f37c2235e57c320a5142d6b58413825b6457a4a1c9fe469ac1c",
+        "spawnSha256": "b2e1558da45d8db70af25fb0ef8d35f97d21c816c1a1e46a83411f3d1180444c"
+      },
+      "replaySha256": "62d1431372ee12a62f2f598a5eea70f38d1cf8357a468527a9f8ca1537236fe1",
+      "engineSource": "d1c9a28f7f8313c48f32f0ab2a44c5ec5c88fe10f796574639d1d3a777f11a30",
+      "surfaceIds": 72,
+      "routes": 5,
+      "assetBytes": {
+        "mesh": 2337704,
+        "collision": 177624,
+        "motion": 12525,
+        "semantic": 639,
+        "structure": 715,
+        "splat": 224960
+      },
+      "optionalSplatCount": 7030,
+      "status": "PASS"
+    }
+  },
+  "performance": "UNRESOLVED"
+}

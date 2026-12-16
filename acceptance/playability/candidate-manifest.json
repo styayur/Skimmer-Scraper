@@ -1,0 +1,634 @@
+{
+  "edition": "Morphogenesis Phase III",
+  "release": "local RC only",
+  "stableAuthorized": false,
+  "commits": {
+    "Skimmer-Scraper": {
+      "version": "0.14.0-rc.2",
+      "sha": "8c6444b1e469ec296dc82334b327d63e2b32a764",
+      "pr": 121
+    },
+    "V2Wpro": {
+      "version": "0.7.0-rc.2",
+      "sha": "026a924bce9fa4560ad7454dbaa5f6091351c9d9",
+      "pr": 18,
+      "package": "v2w-stream-0.7.0-rc.2.tgz"
+    },
+    "Jielliuq": {
+      "version": "0.6.0-rc.1",
+      "sha": "bd5e2acda08452c635a0095d88233fcc51474dc2",
+      "pr": 10,
+      "reused": true,
+      "package": "jielliuq-0.6.0-rc.1.tgz"
+    }
+  },
+  "gameSources": {
+    "rc1": "c6a0d70b62e172e5d0e41104fd00014853b23d2c",
+    "rc2-before-crossing-fix": "307aaefcffe50ea9dafee32401c8d3b1e7ae0456",
+    "rc2-final": "8c6444b1e469ec296dc82334b327d63e2b32a764"
+  },
+  "web": {
+    "version": "0.14.0-rc.2",
+    "sourceCommit": "8c6444b1e469ec296dc82334b327d63e2b32a764",
+    "sourceCommitTime": "2026-12-16T14:08:03+08:00",
+    "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/8c6444b1e469ec296dc82334b327d63e2b32a764",
+    "scope": "Static distribution and complete tracked project source with evidence.",
+    "reproducibility": "Sorted static ZIP entries, fixed commit timestamp/mode, compression level9. Same clean commit, lockfile and documented toolchain. Cross-platform ZIP identity is not asserted.",
+    "toolchain": {
+      "build": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      },
+      "packaging": {
+        "git": "git version 2.56.1.windows.2",
+        "python": "3.15.2",
+        "zlib": "1.3.1.zlib-ng",
+        "platform": "Windows",
+        "machine": "AMD64"
+      },
+      "lockfileSha256": "f36002262c5e053e610d60795274b48c0fe2324183c59d0e4410549c12a1df1e"
+    },
+    "assets": [
+      {
+        "name": "skimmer-scraper-v0.14.0-rc.2-static.zip",
+        "bytes": 10513737,
+        "sha256": "1baeccec5003edac0188e8f9aab412953cb8236d550db744cf24d6e20a364d88"
+      },
+      {
+        "name": "skimmer-scraper-v0.14.0-rc.2-source.zip",
+        "bytes": 309339797,
+        "sha256": "7a4d23ba9fa40c406c8187d5f94bc229bb02b06498f7f5b1fb5de723369a75f5"
+      }
+    ]
+  },
+  "windows": {
+    "run": 49732281924,
+    "artifact": 16968923267,
+    "archive": "248efd50d93cd1f79808255104ebb21e408214f5ad2c6f6e817f5777fa30a81d",
+    "file": "Skimmer-Scraper_0.14.0-rc.2_x64-setup.exe",
+    "installer": "b18126dde2de6711eab9c9068d396381869bdbff45e097f729284d110328648a",
+    "exe": "18c0ac0461c35b75f6aa360e1511734682ed30476ea1a307e6804f56f93a7a1d",
+    "signature": "NotSigned",
+    "build": {
+      "version": "0.14.0-rc.2",
+      "sourceCommit": "8c6444b1e469ec296dc82334b327d63e2b32a764",
+      "sourceCommitTime": "2026-12-16T14:08:03+08:00",
+      "dirty": false,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/8c6444b1e469ec296dc82334b327d63e2b32a764",
+      "toolchain": {
+        "node": "v24.23.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    }
+  },
+  "allVendoredPackages": {
+    "jielliuq-0.3.0.tgz": "fbb47979a48016cc9e144eee1549a49e7521e0a9331dd7fb073495147544a3d5",
+    "jielliuq-0.4.0.tgz": "40a6800f17797012aeb89a4ee4c14644d9e20fbf0d744a57779b7fb1c7c3ab9e",
+    "jielliuq-0.5.0.tgz": "1b43507ca1d937352d6a457f9455ee44945a039446df9f70bfddfc746a29ff18",
+    "jielliuq-0.6.0-alpha.1.tgz": "15c4716161f8cde397a16ec1a8bbc6923e02a564674a04aa4405b2cfe0c023f4",
+    "jielliuq-0.6.0-rc.1.tgz": "bbdaa73c77a456d3e3fba8cbce2ed4224ac1a9527ddd92692851096323391116",
+    "v2w-stream-0.7.0-rc.1.tgz": "982f2cc4c73816012f27f0eaff1cb9099f876176574bddfe3b496a3bb6ea87b8",
+    "v2w-stream-0.7.0-rc.2.tgz": "d84cf84dbda38c47421d1cfdd733ae1e541227bf7827e1dc6bbe20487006dbe5"
+  },
+  "optionalPartners": {
+    "switchyard.glb": {
+      "name": "switchyard.glb",
+      "source": "https://raw.githubusercontent.com/styayur/V2Wpro/241bd0eec72439d77a43e8d289cc29c714bf0e4e/examples/switchyard.glb",
+      "sha256": "7227e0cfe7d9c4051ea509e298028c7ae7eece2cde0e1d54b324f7f09197a348",
+      "license": "LICENSE-241bd0e.txt",
+      "size": 326792
+    },
+    "continuum.glb": {
+      "name": "continuum.glb",
+      "source": "https://raw.githubusercontent.com/styayur/V2Wpro/ce1f2fb66a73367f4a3be08b85afe6636d1b72f2/examples/continuum.glb",
+      "sha256": "d825d1751a6a3ba25d4aaf03bbfc8ff2391f18379a0e5dcdfb4f54a78a0bdd2c",
+      "license": "LICENSE-ce1f2fb.txt",
+      "size": 809392
+    },
+    "relay-district.glb": {
+      "name": "relay-district.glb",
+      "source": "https://raw.githubusercontent.com/styayur/V2Wpro/7eb42fd3db2693989db7d3626101ed1b6e92e533/examples/district.glb",
+      "sha256": "a707d463ce3279c9517d51b3dccde296c461eea2131b214315923b58b4f383d0",
+      "license": "LICENSE-7eb42fd.txt",
+      "size": 18928
+    },
+    "contact-deck.glb": {
+      "name": "contact-deck.glb",
+      "source": "https://raw.githubusercontent.com/styayur/V2Wpro/7eb42fd3db2693989db7d3626101ed1b6e92e533/examples/contact.glb",
+      "sha256": "243949bbceae959ee58da971859bd5f614bf4b2f30ae7e5cf711fb3f597d89f3",
+      "license": "LICENSE-7eb42fd.txt",
+      "size": 72744
+    }
+  },
+  "licensedDistrictAssets": {
+    "worlds/metropolis/assets/154e8eb87ce71bc94f09a24d9222bfa5f879cb6612425653ed2373b284f550e8.glb": "154e8eb87ce71bc94f09a24d9222bfa5f879cb6612425653ed2373b284f550e8",
+    "worlds/metropolis/assets/1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5.glb": "1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5",
+    "worlds/metropolis/assets/4c09df066b5dfe2138d15137cc910cdc0d5cedafb1fcc85f1050964e00f6df51.json": "4c09df066b5dfe2138d15137cc910cdc0d5cedafb1fcc85f1050964e00f6df51",
+    "worlds/metropolis/assets/63f6e194d020351b3048ab56c865221a63fdfb87f41fc4ce344f1a9ed11b6a64.splat": "63f6e194d020351b3048ab56c865221a63fdfb87f41fc4ce344f1a9ed11b6a64",
+    "worlds/metropolis/assets/ce07c198ce264aa74da625ec2bcf12bf30770ef120d6c10156ac344fdcca3ea1.json": "ce07c198ce264aa74da625ec2bcf12bf30770ef120d6c10156ac344fdcca3ea1",
+    "worlds/metropolis/assets/e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7.json": "e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7",
+    "worlds/metropolis/manifest.json": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+    "worlds/verdant-abyss/assets/2650284ab869ab15c88fcf00fcd16349f543729598a6031fe10a4ee9a690b12e.splat": "2650284ab869ab15c88fcf00fcd16349f543729598a6031fe10a4ee9a690b12e",
+    "worlds/verdant-abyss/assets/4790ccbde5072bef2754d1cec3f212ba2cdbb829c31666b79d2b107d9da3017f.json": "4790ccbde5072bef2754d1cec3f212ba2cdbb829c31666b79d2b107d9da3017f",
+    "worlds/verdant-abyss/assets/60355bfcb445a1f23d5f5317d63d66bbdcbadedbae1fdb9ac0f72887444f7447.json": "60355bfcb445a1f23d5f5317d63d66bbdcbadedbae1fdb9ac0f72887444f7447",
+    "worlds/verdant-abyss/assets/74945d0be93deadc375e462867f16a5edf54b15f782667036d0a13d81aca7edd.json": "74945d0be93deadc375e462867f16a5edf54b15f782667036d0a13d81aca7edd",
+    "worlds/verdant-abyss/assets/ba8262fa8afc8dd348e96dd544328e7b7de28ac6777bef6b17fe37e178f9b727.glb": "ba8262fa8afc8dd348e96dd544328e7b7de28ac6777bef6b17fe37e178f9b727",
+    "worlds/verdant-abyss/assets/baccecd416fd3d04849f766e23a0d5589b255066be0f62623175c34d2c50cd75.glb": "baccecd416fd3d04849f766e23a0d5589b255066be0f62623175c34d2c50cd75",
+    "worlds/verdant-abyss/manifest.json": "d8f856ceb458d6477a8a0aa9e33c248ca9c5829c2fd51233f39f01424b02320d"
+  },
+  "scope": "All listed paths are relative to the candidate root. The evidence archive and signed-off human feedback are outside this inventory. No human ratings have been supplied.",
+  "files": [
+    {
+      "path": "gallery.html",
+      "bytes": 20922,
+      "sha256": "475aa7b64c95aa300cf919473606fa775c6d7cf1f88861e917aba403d7261313"
+    },
+    {
+      "path": "jielliuq-0.6.0-rc.1.tgz",
+      "bytes": 95266,
+      "sha256": "bbdaa73c77a456d3e3fba8cbce2ed4224ac1a9527ddd92692851096323391116"
+    },
+    {
+      "path": "jielliuq-v0.6.0-rc.1-source.zip",
+      "bytes": 1772213,
+      "sha256": "61913775f460344b76fa599cc56f7b4b25f1454e6e7f4336ed962e66ebffc889"
+    },
+    {
+      "path": "media/approach.jpg",
+      "bytes": 120718,
+      "sha256": "15bb59ce306afb6a5bfe8f058c55ca261292c512d3302f0de3aa2e5e17354b6b"
+    },
+    {
+      "path": "media/cave-chase.jpg",
+      "bytes": 136154,
+      "sha256": "3fb7a03d8eaa34c00498d9e92d19566bbdf3776702ad0b93f737312691786425"
+    },
+    {
+      "path": "media/cave-cockpit.jpg",
+      "bytes": 130630,
+      "sha256": "ba3e2efd7ab9d3b9e35ebc97f8d055c00bc3c1f8fd8c5cc9786d76c8039218a5"
+    },
+    {
+      "path": "media/cave-long.mp4",
+      "bytes": 123245487,
+      "sha256": "a66ec68c1d157e24bc275d6a243819b01d4e843b10ea7bcf501a81e393353c27"
+    },
+    {
+      "path": "media/cave-panorama.jpg",
+      "bytes": 140855,
+      "sha256": "58ff7dc7edcc3696ad3a72ca7ab0077d4e32367ec1c189d72f78846455c36e45"
+    },
+    {
+      "path": "media/cave-test1.jpg",
+      "bytes": 31058,
+      "sha256": "be6533fec052673943fc0b924730f7c7ffc1a1eb15ed79a279babbc750bf30d4"
+    },
+    {
+      "path": "media/cave-test1.mp4",
+      "bytes": 6645670,
+      "sha256": "7e73441bf7211671879672d8b3ae670c28cf0a810aa33754fe4e36fa1730fdb8"
+    },
+    {
+      "path": "media/cave-test2.jpg",
+      "bytes": 44101,
+      "sha256": "46992743cd6a9b9b89af4784ded8c8f1964d1e631dcd279f006300cc6dd77cad"
+    },
+    {
+      "path": "media/cave-test2.mp4",
+      "bytes": 3659475,
+      "sha256": "3e2461e15fc978467c59b0103e427c2004b5c5dc4490c61de5cafb4cd8c705c2"
+    },
+    {
+      "path": "media/cave-wing.jpg",
+      "bytes": 100749,
+      "sha256": "8cef1e7007a6bbf3d76f03ef79d756e8f95dd2a17a409ce23e94626f4b415c69"
+    },
+    {
+      "path": "media/cave1.jpg",
+      "bytes": 140517,
+      "sha256": "b50083d91ca2088c067e1c6f90d750ce254f89244c701b2396426c21809938c7"
+    },
+    {
+      "path": "media/cave1.mp4",
+      "bytes": 17719339,
+      "sha256": "bee4f875026ac9dc20b823ca527d897b82ee09865d7332e716c789f03f2267fe"
+    },
+    {
+      "path": "media/cave2.jpg",
+      "bytes": 141476,
+      "sha256": "888a084c2b6b2b5395f9f36682c761e151716be1e8845a327dd1eb25035121ef"
+    },
+    {
+      "path": "media/cave2.mp4",
+      "bytes": 18440683,
+      "sha256": "84cb8d3d904d17c0228691273484b00ca67c8cb9df1a2197d1c1ff1eedf86158"
+    },
+    {
+      "path": "media/cross1.jpg",
+      "bytes": 154923,
+      "sha256": "755d8bc0b2664a0f18d6131f82d8896c4d862b290764e0de1ee75afa51766ceb"
+    },
+    {
+      "path": "media/cross1.mp4",
+      "bytes": 2844207,
+      "sha256": "a394c2b5068c9d8d26bd62126c32ede306d663981c535e0f53080aeee36663a2"
+    },
+    {
+      "path": "media/cross2.jpg",
+      "bytes": 146425,
+      "sha256": "25f846fcfd2deb1fafa6159cb9fc78e9b852f2f4c19764de10adb40464db2c18"
+    },
+    {
+      "path": "media/cross2.mp4",
+      "bytes": 3345219,
+      "sha256": "ae6918ad611f3a24f389c6500d42cf453828eecf736e8ef3fc7162189f6337b9"
+    },
+    {
+      "path": "media/hold.jpg",
+      "bytes": 154214,
+      "sha256": "62e122c214e2e4154e2744a73f452d18324fe071b0059c43a80fb6075677de43"
+    },
+    {
+      "path": "media/hold.mp4",
+      "bytes": 6842205,
+      "sha256": "e4fb225be2af4ec38e86d383f45b5ab5aa3dce3cf32c12c94d05c0b4209aad59"
+    },
+    {
+      "path": "media/inverse.jpg",
+      "bytes": 118121,
+      "sha256": "ef17aa41dcc3f02d6ef359701c387606ad59b8ca25a4b2daa30787a7e3f86225"
+    },
+    {
+      "path": "media/neutral.jpg",
+      "bytes": 128052,
+      "sha256": "9a7563fd2006fbb8271278af7da27f1b5ec0a7ec556f7ef7479eb229f262ccf2"
+    },
+    {
+      "path": "media/neutral.mp4",
+      "bytes": 6098243,
+      "sha256": "3c8f5d0bdf5d1cfc390edf16235e18d672b3b8c4a444c45f7f52439316ec71e3"
+    },
+    {
+      "path": "media/retry1.jpg",
+      "bytes": 43259,
+      "sha256": "82c9a8eed012dae7365fbdc46a889b2701ca32f671ef8017877b2d635648bda0"
+    },
+    {
+      "path": "media/retry1.mp4",
+      "bytes": 3213851,
+      "sha256": "c00757ec5a40d1cb41342b1004e737ae80531553d9f6b966043e6e0f207b9d87"
+    },
+    {
+      "path": "media/retry2.jpg",
+      "bytes": 44913,
+      "sha256": "cbf38f40236773f34fd12c77b523ccbc432f6be04235189c2abd66b9f52566e2"
+    },
+    {
+      "path": "media/retry2.mp4",
+      "bytes": 4089251,
+      "sha256": "2aa4c866a614dcec8453ff4662dbf1366c3f31400c248a71b7397f6606e7d8d3"
+    },
+    {
+      "path": "media/rise.jpg",
+      "bytes": 163860,
+      "sha256": "5717b9f4a522d85f69d5b466618a96320cb9ffe3d77f04ce5d898dd7947bafd1"
+    },
+    {
+      "path": "media/rise.mp4",
+      "bytes": 6205719,
+      "sha256": "e245a8bac7de77bc1114d42e0ef55eb8260fde51443425cd741fef08abba5a2b"
+    },
+    {
+      "path": "media/silk-chase.jpg",
+      "bytes": 93021,
+      "sha256": "d194dbbc62b416ea4da3b2b1d227835f5f4359d695907f6d27783e6b71e1c61d"
+    },
+    {
+      "path": "media/silk-cockpit.jpg",
+      "bytes": 124798,
+      "sha256": "8a830004d761b3d2524c101bc37e86612057c9870da13a081a2bf36bac0b6c3d"
+    },
+    {
+      "path": "media/silk-long.mp4",
+      "bytes": 100246687,
+      "sha256": "ff9d92bfb6ef7e8bd715e478f537d2cd09fb99c9b5cc090524bb0ab4da18b17a"
+    },
+    {
+      "path": "media/silk-minute.mp4",
+      "bytes": 42480982,
+      "sha256": "203173c7ba5b2e65007133d418966f198e7fb57a9cc2d4ed14b0e56f6940548a"
+    },
+    {
+      "path": "media/silk-panorama.jpg",
+      "bytes": 76140,
+      "sha256": "b8f6883fdd314babc98981e9decb8e7dafdd7a8ac0fc0568f5cc78895bda680a"
+    },
+    {
+      "path": "media/silk-wing.jpg",
+      "bytes": 61216,
+      "sha256": "ad45a653d76e1b5712d6fe8f25bd4ad76fdcbcf118be062345a753d43cf9a3bb"
+    },
+    {
+      "path": "media/silk1.jpg",
+      "bytes": 140766,
+      "sha256": "00cbb1898650d29644db1177186fe336c0603d09d4437cebfff0da2dfe670718"
+    },
+    {
+      "path": "media/silk1.mp4",
+      "bytes": 11008194,
+      "sha256": "8e556fcfbea3b30bced0c4ba1b2243d99e56ba022b478a989fe1a63ab002dc79"
+    },
+    {
+      "path": "media/silk2.jpg",
+      "bytes": 140693,
+      "sha256": "550918a822c54bbae885f65e35ee59d933cd6a8973f29a228db72a34d87a70b6"
+    },
+    {
+      "path": "media/silk2.mp4",
+      "bytes": 11594317,
+      "sha256": "19f8cf62f2597e20bb6f31911187f9dc65a3c4d25e7bbcbc6cd157bc263f2973"
+    },
+    {
+      "path": "media/sky-chase.jpg",
+      "bytes": 77874,
+      "sha256": "03a9f793c017c5d90360fae2c097a9c42fa5c93b7870dbff2e4d3913a1807ab3"
+    },
+    {
+      "path": "media/sky-cockpit.jpg",
+      "bytes": 113379,
+      "sha256": "04557fd0141b34d8c1497e9634d331f3c3136951671714108900e303a4dba34d"
+    },
+    {
+      "path": "media/sky-long.mp4",
+      "bytes": 90769661,
+      "sha256": "6a8aa65699e4b390dfdb1056382ab2c4ea8937b76ea2c9ffa0829e2aaad847f2"
+    },
+    {
+      "path": "media/sky-panorama.jpg",
+      "bytes": 42182,
+      "sha256": "ffd45399ee0342dc727f98a755274e135c3e2dca9b14ade4d25f063fba11a785"
+    },
+    {
+      "path": "media/sky-test1.jpg",
+      "bytes": 139881,
+      "sha256": "2b7c92235591228fd61281e8e22682b076a2d0d7ede9c7371f603521c20ee6f4"
+    },
+    {
+      "path": "media/sky-test1.mp4",
+      "bytes": 4066063,
+      "sha256": "1cc27d66df3801bb6c85cd451de80bab254b3869766721164f55ba266926e98e"
+    },
+    {
+      "path": "media/sky-test2.jpg",
+      "bytes": 146696,
+      "sha256": "7505e2d50f13aaf4b70dd6c8727f129bfcf83eea095fd6eefee4325c06c8dfec"
+    },
+    {
+      "path": "media/sky-test2.mp4",
+      "bytes": 4191411,
+      "sha256": "69fe4e2efc079f3c18572dcee330a7c57cda74e08958723fdb03fa34cefac9cd"
+    },
+    {
+      "path": "media/sky-wing.jpg",
+      "bytes": 40774,
+      "sha256": "dfbe064203f16919b3c7d73fee9c94ce9f740caf85979972464b43fbfdb690ef"
+    },
+    {
+      "path": "media/sky1.jpg",
+      "bytes": 87316,
+      "sha256": "bf7b081d5e41d7825b4dae7903440054073ca8230bb1a83d826dd3b8f9f35cbd"
+    },
+    {
+      "path": "media/sky1.mp4",
+      "bytes": 9734219,
+      "sha256": "77e16f80b05384b3e2a34087edf05c61da500867fa2af8ee817d52f92890898c"
+    },
+    {
+      "path": "media/sky2.jpg",
+      "bytes": 124580,
+      "sha256": "712037335d1d27621c0f827c1b8c7003b24568faf79b3042b36eef2522e99bc9"
+    },
+    {
+      "path": "media/sky2.mp4",
+      "bytes": 11817605,
+      "sha256": "b9667ae7ff8d10e9777054abea6ef55dcc496398d88c25225c248666d4df35ba"
+    },
+    {
+      "path": "Morphogenesis-gallery.zip",
+      "bytes": 491637098,
+      "sha256": "53eeec08b7bde9353f6072242802cf988f530082851725aa4490ef76c432c203"
+    },
+    {
+      "path": "Morphogenesis-web-offline.zip",
+      "bytes": 10647471,
+      "sha256": "0bd30aa028921a1f43b5064abd98cc762478e827da91ae23687c35622748e9df"
+    },
+    {
+      "path": "Morphogenesis-Windows-portable.zip",
+      "bytes": 13804700,
+      "sha256": "52c57444521651fed8b4ed117dfec598d5e36c002dee00ddbb0ad73c5b228df0"
+    },
+    {
+      "path": "optional-worlds/contact-deck.glb",
+      "bytes": 72744,
+      "sha256": "243949bbceae959ee58da971859bd5f614bf4b2f30ae7e5cf711fb3f597d89f3"
+    },
+    {
+      "path": "optional-worlds/continuum.glb",
+      "bytes": 809392,
+      "sha256": "d825d1751a6a3ba25d4aaf03bbfc8ff2391f18379a0e5dcdfb4f54a78a0bdd2c"
+    },
+    {
+      "path": "optional-worlds/LICENSE-241bd0e.txt",
+      "bytes": 1077,
+      "sha256": "4708b64ac79722cac26defdaabf748bd6fcb108d24dc528ecab2ff7e56a21adb"
+    },
+    {
+      "path": "optional-worlds/LICENSE-7eb42fd.txt",
+      "bytes": 1077,
+      "sha256": "4708b64ac79722cac26defdaabf748bd6fcb108d24dc528ecab2ff7e56a21adb"
+    },
+    {
+      "path": "optional-worlds/LICENSE-ce1f2fb.txt",
+      "bytes": 1077,
+      "sha256": "4708b64ac79722cac26defdaabf748bd6fcb108d24dc528ecab2ff7e56a21adb"
+    },
+    {
+      "path": "optional-worlds/manifest.json",
+      "bytes": 1266,
+      "sha256": "bd489063fe6dbef0d9bb31d52951c4108cf0a99de1da6ce263fd6b80ce691b21"
+    },
+    {
+      "path": "optional-worlds/relay-district.glb",
+      "bytes": 18928,
+      "sha256": "a707d463ce3279c9517d51b3dccde296c461eea2131b214315923b58b4f383d0"
+    },
+    {
+      "path": "optional-worlds/switchyard.glb",
+      "bytes": 326792,
+      "sha256": "7227e0cfe7d9c4051ea509e298028c7ae7eece2cde0e1d54b324f7f09197a348"
+    },
+    {
+      "path": "Play-Windows.cmd",
+      "bytes": 438,
+      "sha256": "d1fb0e2c36248b76a8c048eedcb4d6274f73e22774b6f690877a0b87b55cf651"
+    },
+    {
+      "path": "Play.cmd",
+      "bytes": 57,
+      "sha256": "1a2870fa4dc867a7ff2f2ac86a381e7983102f544aed5bdc5b93a28a0af7cdc6"
+    },
+    {
+      "path": "release-manifest.json",
+      "bytes": 1306,
+      "sha256": "9f322ec689d223ae4444122ab822fecf89096e4d8c5cbc4bc57be6f509adfb18"
+    },
+    {
+      "path": "run-web.py",
+      "bytes": 2348,
+      "sha256": "2b3940768f63e8cbbe8261f3f2afba59144aca5aef9dc32603387afaf18698d2"
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "bytes": 300,
+      "sha256": "06cb0f3e2204316d3c98c3fbfdbaa4a833da67552e550992b7407cac9917e285"
+    },
+    {
+      "path": "skimmer-scraper-v0.14.0-rc.2-source.zip",
+      "bytes": 309339797,
+      "sha256": "7a4d23ba9fa40c406c8187d5f94bc229bb02b06498f7f5b1fb5de723369a75f5"
+    },
+    {
+      "path": "skimmer-scraper-v0.14.0-rc.2-static.zip",
+      "bytes": 10513737,
+      "sha256": "1baeccec5003edac0188e8f9aab412953cb8236d550db744cf24d6e20a364d88"
+    },
+    {
+      "path": "Skimmer-Scraper_0.14.0-rc.2_x64-setup.exe",
+      "bytes": 12485360,
+      "sha256": "b18126dde2de6711eab9c9068d396381869bdbff45e097f729284d110328648a"
+    },
+    {
+      "path": "v2w-stream-0.7.0-rc.2.tgz",
+      "bytes": 13189,
+      "sha256": "d84cf84dbda38c47421d1cfdd733ae1e541227bf7827e1dc6bbe20487006dbe5"
+    },
+    {
+      "path": "v2wpro-v0.7.0-rc.2-source.zip",
+      "bytes": 30697744,
+      "sha256": "943f4f68ee2edbc78fb9b2f5ab8bb51b486faaaad06df65d02c094e7aa35a896"
+    },
+    {
+      "path": "Web-build-cache-win-x64.zip",
+      "bytes": 53709576,
+      "sha256": "eee27835bc780bdddcfcacacea5f4e247a6727ff9bee9bda8ca12ad07cf7be94"
+    },
+    {
+      "path": "windows/LICENSE.txt",
+      "bytes": 35184,
+      "sha256": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e"
+    },
+    {
+      "path": "windows/licenses/APACHE-2.0.txt",
+      "bytes": 11560,
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+    },
+    {
+      "path": "windows/licenses/BASIS-UNIVERSAL-NOTICE.txt",
+      "bytes": 1011,
+      "sha256": "3a1472f3a9edae76258cd73411c373a4ae1263fdd5bd28de1157bc2abaeb8301"
+    },
+    {
+      "path": "windows/licenses/CMU-ARCTIC-SLT.txt",
+      "bytes": 2316,
+      "sha256": "203f2aa19a444e1beb614569670c33d7433102d2fb3a596484fbff230f90a571"
+    },
+    {
+      "path": "windows/licenses/DEPENDENCIES.json",
+      "bytes": 17840,
+      "sha256": "cee4b1ac4a138a0a176903f2ab8f92b0c4c2f98abae1d0ed880ef0bbf2b9e042"
+    },
+    {
+      "path": "windows/licenses/HUGGINGFACE-JINJA-MIT.txt",
+      "bytes": 1090,
+      "sha256": "d1cbd90225ebab59fc04b1739164a8635c124a780cf20770b20db6f62474469a"
+    },
+    {
+      "path": "windows/licenses/KTX-PARSE-LICENSE.txt",
+      "bytes": 1099,
+      "sha256": "f9570e6578f16e1cd3babeffc3627fb43ab566e33e6a654001bca40e2e9fd80f"
+    },
+    {
+      "path": "windows/licenses/MESHOPTIMIZER-MIT.txt",
+      "bytes": 1100,
+      "sha256": "2c420c79ff65dea863ce1990a173ebd1e6e5778116d498e54738ae5002799509"
+    },
+    {
+      "path": "windows/licenses/MZK-MIT.txt",
+      "bytes": 1085,
+      "sha256": "c5743682264336e52b2b8cf88445925e88005a95b63110eaed92e2028fd1df3d"
+    },
+    {
+      "path": "windows/licenses/ONNX-RUNTIME-MIT.txt",
+      "bytes": 1094,
+      "sha256": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674"
+    },
+    {
+      "path": "windows/licenses/ONNX-RUNTIME-THIRD-PARTY.txt",
+      "bytes": 344457,
+      "sha256": "c53a76501ef60db6f865f20599f220761201ac4057683acefdab37d861b86622"
+    },
+    {
+      "path": "windows/licenses/PINYIN-PRO-MIT.txt",
+      "bytes": 1091,
+      "sha256": "78a96a7af30756a001be5d809a1de014f7618184a388feeb13f2730a8e2e198e"
+    },
+    {
+      "path": "windows/licenses/PROJECT-MIT-v0.2.0.txt",
+      "bytes": 1085,
+      "sha256": "c5743682264336e52b2b8cf88445925e88005a95b63110eaed92e2028fd1df3d"
+    },
+    {
+      "path": "windows/licenses/Spark-MIT.txt",
+      "bytes": 1108,
+      "sha256": "c67353b4a38e373f0fde6d74acf02bcf42f0455425b303fb65e3b554a7972a56"
+    },
+    {
+      "path": "windows/licenses/THIRD-PARTY-NOTICES.txt",
+      "bytes": 11397,
+      "sha256": "93347078996f26e20c49d9042d9b0ca6ea6b83eef05e6bbc7e26c59a27432fd7"
+    },
+    {
+      "path": "windows/licenses/V2Wpro-kinetic-MIT.txt",
+      "bytes": 1097,
+      "sha256": "beba3ccffc82afbde505060bce18f5da372416c1444d671405b286173673f4a8"
+    },
+    {
+      "path": "windows/licenses/V2Wpro-MIT.txt",
+      "bytes": 1097,
+      "sha256": "beba3ccffc82afbde505060bce18f5da372416c1444d671405b286173673f4a8"
+    },
+    {
+      "path": "windows/licenses/ZSTDDEC-LICENSE.txt",
+      "bytes": 2671,
+      "sha256": "944062611de2e797a6b5dd9834fe586b8292bd9a38b865e877fe7df7b785ee4f"
+    },
+    {
+      "path": "windows/skimmer-scraper.exe",
+      "bytes": 22368768,
+      "sha256": "18c0ac0461c35b75f6aa360e1511734682ed30476ea1a307e6804f56f93a7a1d"
+    },
+    {
+      "path": "真人试飞.md",
+      "bytes": 2347,
+      "sha256": "61cef3f3b101aee6c192acf57ec747b0bd947362c7b5f0ae480dcce5672ffad4"
+    },
+    {
+      "path": "立即体验.md",
+      "bytes": 1953,
+      "sha256": "16ec69a4ad1cdb2c3b4d314aebb84a3e60c029611c606dcaf5fc7b1b2a283707"
+    }
+  ]
+}

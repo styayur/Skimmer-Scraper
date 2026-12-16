@@ -1,0 +1,155 @@
+
+> skimmer-scraper@0.14.0-rc.2 test
+> vitest run
+
+
+ RUN  v5.1.2 ./Skimmer-Scraper
+
+ ✓ tests/unit/passageStreaming.test.ts (2 tests) 361ms
+   ✓ streams the authored passage into the city BVH and retires its instance buffers with the chunk 348ms
+ ✓ tests/unit/dynamicWorld.test.ts (6 tests) 245ms
+stderr | tests/unit/crownback.test.ts > Crownback flight > keeps colliders through an origin shift and retirement (far asset available: false)
+Crownback far unavailable Error: 404
+    at CrownbackFlight.load (./Skimmer-Scraper/src/world/crownbackFlight.ts:148:33)
+
+ ✓ tests/unit/forgeAirspace.test.ts (4 tests) 1050ms
+   ✓ WorldForge airspace, seed silica (1)
+     ✓ keeps the main, transverse and available diagonal routes open across tile boundaries 373ms
+ ✓ tests/unit/districtLeases.test.ts (2 tests) 868ms
+   ✓ pins metropolis support before acceptance and holds it through retirement until the swept handoff 411ms
+   ✓ pins verdant-abyss support before acceptance and holds it through retirement until the swept handoff 451ms
+ ✓ tests/unit/crownback.test.ts (5 tests) 974ms
+   ✓ Crownback flight (5)
+     ✓ keeps colliders through an origin shift and retirement (far asset available: true) 591ms
+ ✓ tests/unit/semanticMissions.test.ts (6 tests) 1088ms
+   ✓ semantic mission registration and steering (6)
+     ✓ flies independent Navigator, Guardian and Explorer assignments, returns and guides the pilot 605ms
+ ✓ tests/unit/companionMissions.test.ts (36 tests | 1 skipped) 1235ms
+ ✓ tests/unit/worldStreamer.test.ts (9 tests) 1264ms
+   ✓ world streamer lifecycle (9)
+     ✓ cancels an in-flight generation when the aircraft leaves its region 321ms
+     ✓ stays bounded during a deterministic 15-minute curved flight 656ms
+ ✓ tests/unit/companions.test.ts (9 tests) 1919ms
+   ✓ local autonomous companion team (9)
+     ✓ bounds memory and resets exactly once across a 15-minute flight and rapid retries 1585ms
+stdout | tests/unit/surfaceTrajectory.test.ts > finite-mesh surface manoeuvres > sweeps speed, approach angle, trigger distance and acceleration at fixed 120 Hz
+┌─────────┬──────────────┬──────────┬─────────┬──────────┬───────────────────┬────────────────────┬────────────────────┬────────────────────┬────────────────────┬────────────────────────┬────────┐
+│ (index) │ acceleration │ captured │ escaped │ rejected │ clearance         │ maxAcceleration    │ peakTurn           │ longest            │ retention          │ error                  │ chords │
+├─────────┼──────────────┼──────────┼─────────┼──────────┼───────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────────┼────────┤
+│ 0       │ 180          │ 10       │ 0       │ 8        │ 5.999999999999998 │ 169.2524658254749  │ 4.200053461645673  │ 1.4916666666666638 │ 0.5843152132415035 │ 1.2434497875801753e-14 │ 5499   │
+│ 1       │ 260          │ 14       │ 0       │ 4        │ 5.999999999999991 │ 254.5161608351373  │ 4.200053593868022  │ 1.3666666666666643 │ 0.4327366125322145 │ 5.329070518200751e-15  │ 7719   │
+│ 2       │ 320          │ 14       │ 0       │ 4        │ 5.999999999999991 │ 305.21557098284126 │ 4.2000535966407675 │ 1.2999999999999978 │ 0.584374235190795  │ 8.881784197001252e-15  │ 7874   │
+│ 3       │ 440          │ 14       │ 1       │ 3        │ 4.439569150170243 │ 436.89457036480724 │ 4.200053596794556  │ 1.2999999999999978 │ 0.5701497551416256 │ 8.881784197001252e-15  │ 8335   │
+│ 4       │ 560          │ 15       │ 1       │ 2        │ 4.741010967906478 │ 556.0857619398452  │ 4.200053596794556  │ 1.2999999999999978 │ 0.4645801121128446 │ 8.881784197001252e-15  │ 8852   │
+│ 5       │ 680          │ 16       │ 0       │ 2        │ 5.999999999999991 │ 666.8336767598064  │ 4.200053596794556  │ 1.2999999999999978 │ 0.5847206703134349 │ 8.881784197001252e-15  │ 9256   │
+└─────────┴──────────────┴──────────┴─────────┴──────────┴───────────────────┴────────────────────┴────────────────────┴────────────────────┴────────────────────┴────────────────────────┴────────┘
+┌─────────┬──────────────┬───────┬──────────┬──────────┬─────────┬────────┬───────┬────────┐
+│ (index) │ acceleration │ calls │ accepted │ declined │ totalMs │ meanUs │ p95Us │ maxUs  │
+├─────────┼──────────────┼───────┼──────────┼──────────┼─────────┼────────┼───────┼────────┤
+│ 0       │ 180          │ 75    │ 10       │ 65       │ 7.247   │ 96.63  │ 425.3 │ 2019.5 │
+│ 1       │ 260          │ 63    │ 14       │ 49       │ 2.066   │ 32.79  │ 155.3 │ 216.8  │
+│ 2       │ 320          │ 66    │ 14       │ 52       │ 8.279   │ 125.44 │ 416.6 │ 4126.8 │
+│ 3       │ 440          │ 83    │ 14       │ 69       │ 2.068   │ 24.92  │ 120.5 │ 145.4  │
+│ 4       │ 560          │ 74    │ 15       │ 59       │ 1.766   │ 23.86  │ 118.9 │ 226    │
+│ 5       │ 680          │ 61    │ 16       │ 45       │ 1.745   │ 28.61  │ 91.3  │ 176.5  │
+└─────────┴──────────────┴───────┴──────────┴──────────┴─────────┴────────┴───────┴────────┘
+108 fixture replays including collision oracle and assertions (ms) 2050
+
+ ✓ tests/unit/radioDialogue.test.ts (13 tests) 144ms
+ ✓ tests/unit/surfacePatchGraph.test.ts (31 tests) 2170ms
+ ✓ tests/unit/ai.test.ts (38 tests) 291ms
+ ✓ tests/unit/dragonspineTerrain.test.ts (3 tests) 185ms
+ ✓ tests/unit/radioLifecycle.test.ts (10 tests) 432ms
+stdout | tests/unit/dragonPackCollision.test.ts > matches shipped terrain vertices to the shared collision mesh in public/realms/dragonspine/web
+ascendant-web-2-334458 tiles 12 rays 252 maximum vertical separation (m) 0.03731994628907387
+
+ ✓ tests/unit/dragonPackCollision.test.ts (1 test) 734ms
+   ✓ matches shipped terrain vertices to the shared collision mesh in public/realms/dragonspine/web 732ms
+ ✓ tests/unit/surfaceTrajectory.test.ts (20 tests) 2945ms
+   ✓ finite-mesh surface manoeuvres (20)
+     ✓ sweeps speed, approach angle, trigger distance and acceleration at fixed 120 Hz 2057ms
+ ✓ tests/unit/forgeChunk.test.ts (1 test) 350ms
+   ✓ reproduces individual chunks and changes terrain, vault layouts and branches across seeds 348ms
+ ✓ tests/unit/voiceRadio.test.ts (5 tests) 89ms
+ ✓ tests/unit/partnerWorlds.test.ts (6 tests) 252ms
+ ✓ tests/unit/ribbonBridgeGlide.test.ts (7 tests) 3134ms
+   ✓ holds the public ribbon 8131 through manual release 725ms
+   ✓ holds the public ribbon 8132 through manual release 391ms
+   ✓ clears boost departures from five public release positions on 8131 587ms
+   ✓ clears boost departures from five public release positions on 8132 622ms
+   ✓ clears boost departures from five public release positions on 95603 678ms
+ ✓ tests/unit/worldVariant.test.ts (3 tests) 206ms
+ ✓ tests/unit/journeyMemory.test.ts (3 tests) 95ms
+ ✓ tests/unit/labPackage.test.ts (2 tests) 115ms
+ ✓ tests/unit/surfaceGlide.test.ts (7 tests) 107ms
+ ✓ tests/unit/localization.test.ts (4 tests) 45ms
+ ✓ tests/unit/mirrorSky.test.ts (1 test) 56ms
+ ✓ tests/unit/skyJourney.test.ts (12 tests) 41ms
+ ✓ tests/unit/ruleConfig.test.ts (9 tests) 47ms
+ ✓ tests/unit/passageGrammar.test.ts (2 tests) 152ms
+stdout | tests/unit/morph-departure.test.ts > returns player control by tick 276 on the original #96 oblique approach
+{ firstFlight: 257, min: 2.470334783335227, phase: 'GLIDING' }
+
+ ✓ tests/unit/morph-departure.test.ts (1 test) 218ms
+ ✓ tests/unit/flightModel.test.ts (5 tests) 28ms
+ ✓ tests/unit/cameraRig.test.ts (6 tests) 36ms
+ ✓ tests/unit/companionsSurfaceFlow.test.ts (3 tests) 1505ms
+   ✓ companion surface flight safety (3)
+     ✓ follows the District surface route without using shields to clear buildings 1402ms
+ ✓ tests/unit/kineticCity.test.ts (9 tests) 3817ms
+   ✓ seed 334458 (1)
+     ✓ keeps independent render, distant and collision surfaces within the authored error across the region 957ms
+   ✓ seed 17 (1)
+     ✓ keeps independent render, distant and collision surfaces within the authored error across the region 621ms
+   ✓ seed 4294967295 (1)
+     ✓ keeps independent render, distant and collision surfaces within the authored error across the region 558ms
+   ✓ expires live leases across eviction and rebases in stable mode 598ms
+   ✓ expires live leases across eviction and rebases in ephemeral mode 756ms
+ ✓ tests/unit/glb.test.ts (3 tests) 11ms
+ ✓ tests/unit/motionCompatibility.test.ts (3 tests) 6ms
+ ✓ tests/unit/controls-shield.test.ts (16 tests) 35ms
+ ✓ tests/unit/frameRateConsistency.test.ts (2 tests) 23ms
+ ✓ tests/unit/terrain.test.ts (3 tests) 7ms
+ ✓ tests/unit/architectureLibrary.test.ts (2 tests) 20ms
+ ✓ tests/unit/chunkGenerator.test.ts (13 tests) 4264ms
+   ✓ deterministic chunk generation (13)
+     ✓ keeps the launch corridor clear across 16 fixed dense-city seeds 3097ms
+ ✓ tests/unit/chunkedWorldAdapter.test.ts (4 tests) 13ms
+ ✓ tests/unit/proximityFeedback.test.ts (3 tests) 6ms
+ ✓ tests/unit/storage.test.ts (7 tests) 12ms
+ ✓ tests/unit/speechQueue.test.ts (3 tests) 13ms
+ ✓ tests/unit/streamingForecast.test.ts (1 test) 7ms
+ ✓ tests/unit/stableBoundary.test.ts (3 tests) 12ms
+ ✓ tests/unit/dragonspinePack.test.ts (1 test) 7ms
+ ✓ tests/unit/chunkRevisionHistory.test.ts (4 tests) 9ms
+ ✓ tests/unit/runRules.test.ts (5 tests) 8ms
+ ✓ tests/unit/worldConfig.test.ts (4 tests) 9ms
+ ✓ tests/unit/metropolis.test.ts (2 tests) 9ms
+ ✓ tests/unit/modelStore.test.ts (1 test) 11ms
+ ✓ tests/unit/worldCatalogMetadata.test.ts (3 tests) 5ms
+ ✓ tests/unit/preferences.test.ts (9 tests) 8ms
+ ✓ tests/unit/fixedStep.test.ts (3 tests) 5ms
+ ✓ tests/unit/surfaceFlowFeedback.test.ts (3 tests) 9ms
+ ✓ tests/unit/indexCityDraw.test.ts (1 test) 5ms
+ ✓ tests/unit/coloredDistricts.test.ts (1 test) 5ms
+ ✓ tests/unit/importedWorld.test.ts (5 tests) 24ms
+stdout | tests/unit/morphogenesis.test.ts > Morphogenesis static tile contract > flies the paired speed, profile and lateral probes through the packaged stream kernel
+celestial-archipelago 50 blocked 0 misses 0
+silk-expanse 50 blocked 0 misses 0
+luminous-subterra 50 blocked 0 misses 0
+
+ ✓ tests/unit/morphogenesis.test.ts (6 tests) 10945ms
+   ✓ Morphogenesis static tile contract (6)
+     ✓ retains a seam and a distant revisit in celestial-archipelago 1408ms
+     ✓ retains a seam and a distant revisit in silk-expanse 1296ms
+     ✓ retains a seam and a distant revisit in luminous-subterra 1241ms
+     ✓ flies the paired speed, profile and lateral probes through the packaged stream kernel 6857ms
+
+ Test Files  61 passed (61)
+      Tests  391 passed | 1 skipped (392)
+   Start at  14:11:15
+   Duration  12.58s (tests 67%, import 19%, transform 13%, worker 1%)
+
+    Isolate  61 workers spawned · ~493ms startup each (spawn + environment, per file)
+             at least ~1.51s faster with isolate: false — reuses workers across files instead of one per file
+

@@ -1,0 +1,11 @@
+node:path:513
+      validateString(arg, 'path');
+      ^
+
+TypeError [ERR_INVALID_ARG_TYPE]: The "path" argument must be of type string. Received undefined
+    at join (node:path:513:7)
+    at ./playability-final/landmarks.mjs:146:52 {
+  code: 'ERR_INVALID_ARG_TYPE'
+}
+
+Node.js v24.24.0

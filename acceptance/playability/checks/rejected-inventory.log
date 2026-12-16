@@ -1,0 +1,29 @@
+windows	Run npm run desktop:build -- --ci	﻿2026-12-16T05:18:56.4629703Z ##[group]Run npm run desktop:build -- --ci
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:56.4630074Z ^[[36;1mnpm run desktop:build -- --ci^[[0m
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:56.4659410Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:56.4659695Z ##[endgroup]
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:56.9583914Z 
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:56.9584305Z > skimmer-scraper@0.14.0-rc.2 desktop:build
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:56.9584776Z > tauri build --bundles nsis --ci
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:56.9585009Z 
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:57.7218230Z         Info Looking up installed tauri packages to check mismatched versions...
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:58.2051836Z      Running beforeBuildCommand `npm run build`
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:58.3884179Z 
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:58.3884792Z > skimmer-scraper@0.14.0-rc.2 build
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:58.3885417Z > npm run licenses:check && node scripts/verify-hybrid-package.mjs && tsc -p tsconfig.json --noEmit && vite build
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:58.3885767Z 
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:58.5739793Z 
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:58.5740291Z > skimmer-scraper@0.14.0-rc.2 licenses:check
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:58.5740728Z > node scripts/dependency-notices.mjs --check
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:58.5740900Z 
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:58.6226595Z ./scripts/dependency-notices.mjs:21
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:58.6229085Z   if (existing !== inventory) throw new Error('Dependency notices are stale. Run npm run licenses:update.');
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:58.6229716Z                                     ^
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:58.6229910Z 
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:58.6230185Z Error: Dependency notices are stale. Run npm run licenses:update.
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:58.6230748Z     at ./scripts/dependency-notices.mjs:21:37
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:58.6231057Z 
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:58.6231131Z Node.js v24.23.0
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:58.6506242Z beforeBuildCommand `npm run build` failed with exit code 1
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:58.6509064Z        Error beforeBuildCommand `npm run build` failed with exit code 1
+windows	Run npm run desktop:build -- --ci	2026-12-16T05:18:58.7063410Z ##[error]Process completed with exit code 1.
