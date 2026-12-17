@@ -90,5 +90,33 @@
     "One latest sighting per world, habitat and manoeuvre. A bearing may go through obstacles.",
     "Windows x64 installer is unsigned. Use SHA256SUMS.txt to check downloads."
   ],
-  "reproduction": "docs/EMERGENCE.md"
+  "reproduction": "docs/EMERGENCE.md",
+  "renderRegression": {
+    "initialCandidate": "c50491f695707a277b4a78cadd65a83d0f425d7b",
+    "status": "Withheld before deployment",
+    "world": "celestial-archipelago",
+    "seed": 334458,
+    "pose": [
+      0,
+      620,
+      446
+    ],
+    "pitch": -0.76,
+    "viewport": [
+      960,
+      540
+    ],
+    "camera": "cockpit",
+    "observations": [
+      "The v0.16.0 static ZIP and initial candidate produced an all-black image at the south survey pose.",
+      "In a D3D11 diagnostic run the scene buffer had three non-finite channels at one pixel. After bloom all 1555200 RGB values were non-finite.",
+      "After the fix the same readback found no non-finite samples. The synthetic HDR test failed on the previous candidate and passed on D3D11 and SwiftShader after correction."
+    ],
+    "evidence": [
+      "evidence/emergence/cockpit-before.jpg",
+      "evidence/emergence/cockpit-corrected.jpg"
+    ],
+    "unitWithOptionalMissionTimer": 430,
+    "note": "One concurrent local run timed out during the dense-city seed test. The full suite passed with other Chromium workloads idle."
+  }
 }

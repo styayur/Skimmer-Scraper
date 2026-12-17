@@ -55,7 +55,11 @@ $env:OUT=Join-Path $env:TEMP 'emergence-frames.json'
 node scripts/sample-emergence.mjs
 ```
 
-The survey stages poses. The Playwright passage tests inject fixed-step inputs. The two recorders start at the title and use ordinary Gamepad API buttons and axes with read-only telemetry. Expedition climbs through the first well, heads north beyond 12 km, then turns east, south and west. Its checks require continuous motion, no shield impacts, at least one floating-origin shift, 500 retired cells and 21 km. A migration explicitly accepts a discovered route. Time during the world handoff is excluded from the survival clock. The frame sampler uses keyboard input, reports actual requestAnimationFrame intervals between seconds 1 and 8, and includes streaming stalls. These are automated observations. No human controller impressions are inferred.
+The survey stages poses. All 63 screenshots are decoded after postprocessing, sampled on a 64 by 36 grid and checked for brightness and contrast. A separate test injects one non-finite HDR sample before bloom extraction. During qualification an actual collapsed cap produced a zero normal in a far tile. The original south view at (0, 620, 446), pitch −0.76 in Celestial Archipelago could go black on the v0.16.0 build and the initial candidate. The far renderer now skips these triangles and the brightness filter discards non-finite samples before blurring. The collision packets and near surfaces are unchanged.
+
+The seven procedural generators accept the URL seed. Vertical Core and Verdant Abyss keep the seed from the installed district manifest, respectively 11 and 630317. Repeat those two with different URL seeds to verify that their layouts and flight traces remain fixed.
+
+The flight scripts measure two kinds of input. The Playwright passage tests inject fixed-step inputs. The two recorders start at the title and use ordinary Gamepad API buttons and axes with read-only telemetry. Expedition climbs through the first well, heads north beyond 12 km, then turns east, south and west. Its checks require continuous motion, no shield impacts, at least one floating-origin shift, 500 retired cells and 21 km. A migration explicitly accepts a discovered route. Time during the world handoff is excluded from the survival clock. The frame sampler uses keyboard input, reports actual requestAnimationFrame intervals between seconds 1 and 8, and includes streaming stalls. These are automated observations. No human controller impressions are inferred.
 
 ## Release and recovery
 

@@ -224,6 +224,15 @@ export class GameRenderer {
     this.composer = new EffectComposer(this.renderer);
     this.composer.addPass(new RenderPass(this.scene, this.camera));
     this.bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.36, 0.31, 0.86);
+    // One non-finite HDR sample can contaminate every mip of UnrealBloomPass.
+    // Reject it at extraction, before the first blur, including for user GLBs.
+    const bright=this.bloomPass.materialHighPassFilter;
+    bright.fragmentShader=bright.fragmentShader.replace('float v = luminance',`
+      if(any(isnan(texel)) || any(isinf(texel))){
+        gl_FragColor=vec4(0.);
+        return;
+      }
+      float v = luminance`);
     this.composer.addPass(this.bloomPass);
     const output=new ScreenOutputPass();
     this.propulsion=new Propulsion(output);

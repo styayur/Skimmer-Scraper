@@ -127,6 +127,15 @@ for asset in manifest['assets']:
             missions = {'migration', 'expedition'} if manifest["version"] == "0.17.0" else set()
             if {n for n in archive.namelist() if n.endswith('.webm')} != {w+'.webm' for w in worlds | missions}:
                 raise SystemExit('Incomplete flight recordings')
+            if missions:
+                observations = json.loads(archive.read('staged/luminance.json'))
+                expected_views = {name for name in archive.namelist() if name.startswith('staged/') and name.endswith('.jpg')}
+                if (len(observations) != 63 or len(expected_views) != 63
+                        or {'staged/'+sample['label'] for sample in observations} != expected_views
+                        or any(not (sample['mean'] > 2 and sample['max'] - sample['min'] > 5)
+                               or sample['sha256'] != hashlib.sha256(archive.read('staged/'+sample['label'])).hexdigest()
+                               for sample in observations)):
+                    raise SystemExit('Invalid visual survey or screenshot digest')
             for name in missions:
                 from emergence_evidence import validate_mission
                 video = archive.read(name+'.webm')
