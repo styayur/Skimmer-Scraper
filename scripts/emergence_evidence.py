@@ -51,6 +51,18 @@ def add_emergence(archive, root, src, report, site, installed):
         archive.write(src / file, file)
     for file in ("atlas-webview2.png", "metropolis-webview2.json", "verdant-abyss-webview2.json"):
         archive.write(installed / file, "installed/" + file)
+    views = root / "matrix" / "views"
+    samples = json.loads((views / "luminance.json").read_bytes())
+    indexed = {item["label"]: item for item in samples}
+    expected = {path.relative_to(views).as_posix(): path for path in views.glob("*/*.jpg")}
+    require(len(samples) == len(indexed) == 63 and indexed.keys() == expected.keys(), "Incomplete visual survey")
+    for label, path in expected.items():
+        item = indexed[label]
+        require(item["mean"] > 2 and item["max"] - item["min"] > 5
+                and item["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest(), "Invalid view " + label)
+    archive.write(views / "luminance.json", "staged/luminance.json")
+    report["survey"] = dict(count=len(samples), minimumMean=min(item["mean"] for item in samples),
+                            minimumContrast=min(item["max"]-item["min"] for item in samples))
     report["missions"] = {}
     for name in ("migration", "expedition"):
         path = root / "flights" / name

@@ -1,12 +1,14 @@
 // Staged inspection only. Run after the spatial Playwright suite with
 // SKIMMER_SPATIAL_REPORT set to the same directory. Never record video here.
 import { chromium } from 'playwright';
-import { mkdir, readdir, readFile } from 'node:fs/promises';
+import { checkFrame } from './qualification/visible-frame.mjs';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 
 const root=process.env.SKIMMER_SPATIAL_REPORT;
 assert(root,'Specify SKIMMER_SPATIAL_REPORT first');
+const stats=[];
 const reports=(await readdir(root)).filter(name=>name.endsWith('.json'));
 assert.equal(reports.length,9);
 const browser=await chromium.launch({args:['--use-angle=d3d11','--enable-webgl','--ignore-gpu-blocklist']});
@@ -37,9 +39,13 @@ try {
       assert.equal(s.theme,world);
       assert.equal(s.buffering,false);
       await page.waitForTimeout(320);
-      await page.screenshot({path:join(folder,i+'-'+labels[i]+'.jpg'),quality:86});
+      const file=i+'-'+labels[i]+'.jpg';
+      const bytes=await page.screenshot({path:join(folder,file),quality:86});
+      stats.push(await checkFrame(page,bytes,world+'/'+file));
     }
     await page.close();
     console.log(world,frames.length);
   }
+  assert.equal(stats.length,63);
+  await writeFile(join(root,'views','luminance.json'),JSON.stringify(stats,null,2)+'\n');
 } finally {await browser.close()}
