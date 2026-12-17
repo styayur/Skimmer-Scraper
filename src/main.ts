@@ -1,3 +1,6 @@
+import { PilotMap } from './ui/PilotMap';
+import { FlywayAtlas } from './ui/FlywayAtlas';
+import { Migration } from './game/migration';
 import { TouchFlight } from './ui/TouchFlight';
 import { isStreamTheme } from 'v2w-stream';
 import { enterFork, skyFork, routedWorld, type Destination } from './game/skyRoutes';
@@ -25,6 +28,7 @@ import '@fontsource-variable/syne';
 import '@fontsource-variable/ibm-plex-sans';
 import './styles.css';
 import './verisimilitude.css';
+import './emergence.css';
 import { version } from '../package.json';
 import { normalizeRules, saveRules, type RuleConfig } from './game/ruleConfig';
 import { RunSettingsPanel } from './ui/RunSettings';
@@ -124,6 +128,7 @@ interface DebugSnapshot {
   localWorld: { manifest: WorldManifest; spawn: Vec3; collisionVisible: boolean } | null;
   worldReleases: Array<{seed:number;bvhBefore:number;bvhAfter:number;dynamicBvhBefore:number;dynamicBvhAfter:number;rootChildrenAfter:number;disposedGeometryCount:number}>;
   dynamicStructures: ReturnType<WorldStreamer['getDynamicSnapshot']> | ReturnType<ImportedWorldAdapter['getDynamicSnapshot']>;
+  migration: ReturnType<Migration['snapshot']>;
   journey: ReturnType<SkyJourney['snapshot']> & ReturnType<JourneyHud['snapshot']>;
   cooperation: ReturnType<SymbiosisRuntime['snapshot']>;
   voice: ReturnType<VoiceRadio['snapshot']>;
@@ -187,7 +192,7 @@ interface DebugSnapshot {
 interface DebugStep {
   holdPosition?: boolean;
   // A replay supplies stock, already-shaped input. Requests use the player's action router.
-  input?: FlightInput & {surface?: string};
+  input?: FlightInput & {surface?: string; migrate?:boolean};
 }
 
 interface SkimmerDebugBridge {
@@ -263,6 +268,13 @@ function currentSky():Destination{
 }
 const destinationName=(id:Destination)=>t(({'vertical-core':'metropolis.name','verdant-abyss':'verdant.name',city:'ui.sakuraMegacity','kinetic-city':'ui.kineticCity',worldforge:'ui.worldforge',dragonspine:'ui.dragonspine',
   'silk-expanse':'ui.silk','luminous-subterra':'ui.subterra','celestial-archipelago':'ui.celestial'} as const)[id]);
+const migration=new Migration();
+const pilotChart=()=>flightState && canCrossSky() && !journey.active ? {
+  world:currentSky(),settings:worldSettings,position:flightState.position,yaw:flightState.attitude.yaw,
+  revision:(x:number,z:number)=>revisionHistory?.peekRevision(x,z)??0
+} : undefined;
+const pilotMap=new PilotMap(pilotChart);
+const atlas=new FlywayAtlas(destinationName,currentSky,pilotMap,()=>worldSettings.seed);
 let skyPassage: SkyPassage | null = null;
 let worldReleases:DebugSnapshot['worldReleases']=[];
 const bufferEvents = new BufferingEvents();
@@ -775,11 +787,15 @@ const simulateJourneyStep = (dt: number): boolean => {
     flightState = next;
   } else {
     const { position, velocity } = flightState;
-    flightState = {
+    const coast = {
       ...flightState,
       position: { x: position.x + velocity.x * dt, y: position.y + velocity.y * dt, z: position.z + velocity.z * dt },
       elapsed: flightState.elapsed + dt,
     };
+    // A surface departure can face a wall. Hold at the last clear point
+    // while the veil closes instead of coasting through solid geometry.
+    if (previousPhase==='RECOVERY' || (activeWorld.isCollisionCovered(coast.position)
+        && !flightWouldCollide(flightState,coast,activeWorld))) flightState=coast;
   }
   companions.step(flightState, activeWorld, dt);
   lastSurfaceHit = queryFlightSurface(activeWorld, flightState.position, SURFACE_QUERY_RANGE);
@@ -851,10 +867,12 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
   activeWorld.stepMotion(dt);
   shieldCooldown = Math.max(0, shieldCooldown - dt);
   shieldGlow = Math.max(0, shieldGlow - dt * 3);
+  let struck=false;
   if (runRules.config.shield) {
     const contact = resolveShield(flightState, nextState, activeWorld);
     nextState = contact.flight;
     if (contact.impact) {
+      struck=true;
       candidate.state = freeGlide();
       shieldGlow = 1;
       if (shieldCooldown === 0) {
@@ -903,9 +921,17 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     }
   }
   const fork=canCrossSky()?skyFork(activeWorld.getDefaultSpawn().position,activeWorld.settings,activeWorld instanceof ImportedWorldAdapter?activeWorld.district?.entry.key:undefined):undefined;
-  const route=fork&&enterFork(from,flightState.position,fork);
+  const passage=fork && runRules.config.mode==='free' && !holdPosition
+    ? migration.step(currentSky(),worldSettings.seed,from,flightState,lastSurfaceHit,struck) : undefined;
+  if(passage?.gathered)audio.sweep(440,660,.45,.058);
+  if(passage?.discovery){
+    atlas.remember(passage.discovery);
+    audio.sweep(660,passage.discovery.branch==='climb'?1320:990,.54,.08);
+  }
+  const route=passage?.destination??(fork&&enterFork(from,flightState.position,fork));
   if (fork && journey.observe(previousY,flightState,runRules,dt,!!route,
       activeWorld instanceof ImportedWorldAdapter || supportsSkyInversion(activeWorld.settings))){
+    migration.reset();
     outbound=route;
     audio.sweep(90,1950,journey.fast?.62:1.6,.18);
     pendingRadio=null;
@@ -964,6 +990,7 @@ const resetFlightState = (): void => {
   nextDragonCheck = 0;
   dragonNearby = false;
   outbound=undefined;
+  migration.reset();
   if(activeWorld instanceof WorldStreamer)worldCatalog.visit('builtin:'+(worldSettings.theme??'city'));
   const spawn = activeWorld.getDefaultSpawn();
   flightState = createFlightState({
@@ -1123,6 +1150,7 @@ const debugSnapshot = (): DebugSnapshot => {
     cpuTimings: profileFlight ? { fixedStep: { ...cpuTimings.fixedStep }, surfaceQuery: { ...cpuTimings.surfaceQuery } } : null,
     dynamicStructures: activeWorld?.getDynamicSnapshot() ?? [],
     worldReleases:worldReleases.map(item=>({...item})),
+    migration:migration.snapshot(),
     journey: {...journey.snapshot(),...journeyHud.snapshot()},
     cooperation: symbiosis.snapshot(),
     voice: voiceRadio.snapshot(),
@@ -1201,6 +1229,7 @@ const debugAdvance = async (
       if (![pitch,yaw,roll].every(v => Number.isFinite(v) && Math.abs(v) <= 1) || typeof boost !== 'boolean')
         throw new Error('Invalid scripted flight input');
       replay = { pitch, yaw, roll, boost };
+      if(command.migrate && !actionRouter.route('migrate'))throw Error('No migration route available');
       if (surface === 'capture' || surface === 'release') {
         const engaged=flightEngine()==='legacy'?needsGlideContact(glide):packageCaptureRequested;
         if ((surface === 'capture') === engaged || !actionRouter.route('glide'))
@@ -1244,6 +1273,7 @@ const debugSetPose = async (
   options: { pitch?: number; yaw?: number; roll?: number; preserveCompanions?: boolean } = {},
 ): Promise<DebugSnapshot> => {
   if (!flightState || !activeWorld) return debugSnapshot();
+  migration.reset();
   const covered = await waitForCollisionCoverage(position, flightState.velocity);
   if (!options.preserveCompanions) companions.relocate({ x: position.x - flightState.position.x, y: position.y - flightState.position.y, z: position.z - flightState.position.z });
   flightState = {
@@ -1330,6 +1360,7 @@ const actionRouter = new ActionRouter(overlays, {
   title: () => { void returnToTitle(); },
   camera: toggleCameraMode,
   hud: key => hudSettings.toggle(key),
+  migrate: () => !journey.active && migration.request(),
   glide: () => {
     if (journey.active) return false;
     const engine = flightEngine();
@@ -1482,6 +1513,7 @@ courseCue.className='course-cue';
 courseCue.hidden=true;
 document.getElementById('app')!.appendChild(courseCue);
 function updateCourseCue(){
+  const view=mode==='running'&&!journey.active?migration.snapshot():undefined;
   let label='';
   if(mode==='running' && flightState && activeWorld && !journey.active){
     const {position:p,velocity:v}=flightState;
@@ -1494,11 +1526,13 @@ function updateCourseCue(){
       else if(v.z < -10 && dz>140 && dz<430 && p.y>fork.y-225 && p.y<fork.y-80 && Math.abs(p.x-fork.x)<145)
         label='↑  '+t('immersion.depart');
     }
-    if(!label&&needsGlideContact(glide)){
+    if(!label&&!view?.flock&&needsGlideContact(glide)){
       const turn=glide.turnRate??0;
       label=(glide.phase==='ARMED'?'◌  ':turn>.12?'‹  ':turn<-.12?'›  ':'◆  ')+t('immersion.assist');
     }
   }
+  pilotMap.update(!!view);
+  atlas.update(view,gamepad.device.startsWith('Gamepad'));
   if(label!==courseCue.textContent)courseCue.textContent=label;
   if(courseCue.hidden===Boolean(label))courseCue.hidden=!label;
 }
@@ -1580,6 +1614,7 @@ const frame = (now: number): void => {
         ? { normal: glide.normal, turnRateRadps: motion.turnRateRadps } : undefined;
       audio.update(flightState.speed, flightState.boosting, proximityFeedback.intensity, gliding,
         flow && (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine) ? motion.normalAccelerationMps2 / 230 : undefined);
+      if (!pendingWorldSwap) renderer.migration(toRenderFlightState(flightState),migration.snapshot());
       if (!pendingWorldSwap) renderer.crossing(toRenderFlightState(flightState),journey,now);
       if (!pendingWorldSwap) renderer.renderFlight(
         toRenderFlightState(flightState),

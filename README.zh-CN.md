@@ -2,6 +2,14 @@
 
 **Make the surface your escape route.** 在樱色巨城贴着屋顶和墙面飞行，带领三台伴机穿过世界翻转。在稳定世界中可用种子重飞同一条航线。[在线游玩](https://styayur.github.io/Skimmer-Scraper/) · [Windows 下载](https://github.com/styayur/Skimmer-Scraper/releases/latest) · [English](README.md)
 
+## v0.17.0 · Emergence（涌现）
+
+[从光脉地窟出发](https://styayur.github.io/Skimmer-Scraper/?theme=luminous-subterra&seed=334458&gen=4)。在自由飞行中沿堤面直飞，风群聚拢时拉起机头，穿过天井。看到丝域的航线提示后按 **J** 随群穿越。下次试试贴面转过 55°，同一个起点会通向另一个世界。也可以任风群飞散，继续自己的航程。
+
+按 **G** 打开「迁徙图鉴」，在地形图上标记地标或同一种子下的相遇地点。沿方位和高差寻找入口，潜到浮岛或丝带下方，穿过海槽中的石拱。
+
+[航路与复现指南](docs/EMERGENCE.md) · [版本说明](release-notes/v0.17.0.md) · [连续实飞录像](https://github.com/styayur/Skimmer-Scraper/releases/download/v0.17.0/migration.webm)
+
 ## v0.16.0 · Verisimilitude
 
 [从光脉地窟起飞](https://styayur.github.io/Skimmer-Scraper/?theme=luminous-subterra&seed=334458&gen=4)，拉起机头穿出天井，越过分水岭，从第二口天井俯冲回到地下长廊。也可以沿垂直核心区双龙骨下方的潮道穿行，或在丝域的经纬之间滚转折返。

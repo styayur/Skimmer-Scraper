@@ -1,0 +1,64 @@
+# Emergence · field guide
+
+## First crossing
+
+[Launch in Luminous Subterra](https://styayur.github.io/Skimmer-Scraper/?theme=luminous-subterra&gen=4&seed=334458) in Free Flight. Fly straight along the causeway until two flocks appear. Pull up before the next turn. After gaining 60 m, tap **J**, the gamepad confirmation button or **Cross** to follow the flock to Silk Expanse. Let the counter expire to keep exploring. The launch sails and Sky Inversion still work independently.
+
+The second choice is to turn 55° from the course at first contact with the flock. Finish close to a surface. A wall, roof or underside works just as well as the floor. The trigger reads the same 32 m proximity sample as the flight rules. A metre close adds a metre to the 150 m threshold and each metre outside subtracts two. The next 760 m give you time to finish a figure. A discovered passage remains available for 850 m. Impacts scatter the flock. Challenge, imported personal models used as worlds, and legacy mission scores have no migration transfer.
+
+## Reading the terrain
+
+Open **G → Flyway atlas**. The pilot is the white arrow. The orange point marks a landmark in the current sky. Pin it, close the panel and fly towards the bearing. The second HUD number is the height difference. Choose an entry for this world and seed to revisit a previous sighting. A pin clears within 25 m. The dashed straight line may cross stone. Use the view out of the cockpit to choose a safe approach.
+
+| Sky | Where to look | What the chart samples |
+| --- | --- | --- |
+| Sakura Megacity | Skim a tower face, then level out among rooftop gardens | Seeded building lots, with the current ephemeral revision |
+| Kinetic City | Transfer from the high spine to a side ramp at a junction | Approximate route bands and a real boundary socket |
+| WorldForge | Turn at the saddle where two erosion cuts meet | The shared valley floor and crossing axes |
+| Dragonspine | Enter the barrel vault below the ridge | Meandering gorge, watershed and vault centre |
+| Celestial Archipelago | Slip off a causeway, turn below the island keels and head north along the jade trench | Tidal bed and a real arch throat |
+| Silk Expanse | Leave the lowest spiral and fly west under an amber rib | Transposed channel system and arch throat |
+| Luminous Subterra | Climb out of a river gallery and roll over the rim of a well | Upper karst and a skylight from the survey mesh |
+| Vertical Core | Descend into the tidal race under the twin foundations | Basin height and the central channel |
+| Verdant Abyss | Continue past the falls and follow the river around its bend | Outer drainage field and a point near the river mouth |
+
+## Reproducibility and ownership
+
+Each sky has three habitats. The surface point that completes a skim fixes both the habitat and a region on a warped 1,320 m grid. A regional permutation distributes the six other skies beyond the two launch sails across the three pairs of choices. A manoeuvre keeps its initial pair even if it ends over the next region. A different region can repeat a particular choice. There are 54 habitat and manoeuvre combinations. The latest sighting for each is stored locally in `skimmer-scraper.flyways.v1` and included in pilot exports. Coordinates are rounded to metres. The map is a survey, omitting moving objects, vertical occlusion and most elevated structures. A changed generator, different journey palette or retired ephemeral tile may change an approach.
+
+[V2Wpro 3777488](https://github.com/styayur/V2Wpro/tree/37774889552adbe57819d9e9a801b6b5c24ffabe/stream) supplies the lower relief function, rib triangles and throat hints. The client samples a bed shared between collision, the render mesh and the horizon. The existing district packages still come from [d5d1008](https://github.com/styayur/V2Wpro/tree/d5d1008af76b35d05ab81d88a893243ff86732a2). CI rebuilds the new stream archive and the frozen [Jielliuq package](https://github.com/styayur/Jielliuq/tree/f38334290db98c8ee86570d8d3882f360dfbf39c), compares their bytes with the client vendor files, verifies both district identities, and replays their qualified inputs. The migration rules observe accepted flight steps. They do not steer the aircraft, grant surface contact, or change the solver.
+
+## Repeat the checks
+
+Use Node 24, Python 3.11 or newer and Playwright Chromium. Build a clean checkout. In PowerShell run the following, omitting SKIMMER_D3D11 on a software runner.
+
+```powershell
+npm ci
+npm run typecheck
+npm test -- --maxWorkers=3
+npm run build
+python -m unittest discover -s tests/release
+$env:SKIMMER_D3D11 = '1'
+$env:SKIMMER_SPATIAL_REPORT = Join-Path $env:TEMP 'emergence-matrix'
+npm run test:e2e
+```
+
+Serve the exact same distribution with `npm run preview -- --port 5168 --strictPort` in a second shell. Run the following in the original terminal.
+
+```powershell
+$env:BASE='http://127.0.0.1:5168/'
+node scripts/survey-verisimilitude.mjs
+$env:OUT=Join-Path $env:TEMP 'emergence-flights'
+node scripts/fly-verisimilitude.mjs
+node scripts/fly-emergence.mjs
+$env:OUT=Join-Path $env:TEMP 'emergence-frames.json'
+node scripts/sample-emergence.mjs
+```
+
+The survey stages poses. The Playwright passage tests inject fixed-step inputs. The two recorders start at the title and use ordinary Gamepad API buttons and axes with read-only telemetry. Expedition climbs through the first well, heads north beyond 12 km, then turns east, south and west. Its checks require continuous motion, no shield impacts, at least one floating-origin shift, 500 retired cells and 21 km. A migration explicitly accepts a discovered route. Time during the world handoff is excluded from the survival clock. The frame sampler uses keyboard input, reports actual requestAnimationFrame intervals between seconds 1 and 8, and includes streaming stalls. These are automated observations. No human controller impressions are inferred.
+
+## Release and recovery
+
+Require successful merged-source CI, Windows desktop dispatch, an installed WebView2 smoke including the atlas, matching clean source stamps, and the Web flight checks. Assemble with `python scripts/assemble-verisimilitude.py STAGING --windows-run WINDOWS_RUN --ci-run CI_RUN`. The assembler expects extracted `web` and `windows` artifacts, `matrix` and `flights` output, the three `ui` screenshots and the reference and candidate samples in `baseline.json` and `candidate.json`. Verify the staged package, follow [the Pages procedure](DEPLOYMENT.md), and compare the live inventory to the staged Web tree before tagging.
+
+Keep the v0.16.0 static ZIP, checksums and installer available. While that version is latest, the deployment workflow can restore it with `restore_latest=true`. After a newer release is latest, revert the release changes through a protected PR, qualify the restored commit on main and redeploy. Do not move the historical tag. Save the pre-upgrade pilot export and local worlds separately. Earlier versions may reject an export containing the new atlas key.

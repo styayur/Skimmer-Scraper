@@ -1,0 +1,94 @@
+{
+  "version": "0.17.0",
+  "codename": "Emergence",
+  "baseline": {
+    "tag": "v0.16.0",
+    "commit": "e9f2ede597d54d5662327405b265f14d07ee333e"
+  },
+  "worlds": [
+    "city",
+    "kinetic-city",
+    "worldforge",
+    "dragonspine",
+    "celestial-archipelago",
+    "silk-expanse",
+    "luminous-subterra",
+    "vertical-core",
+    "verdant-abyss"
+  ],
+  "v2wStream": {
+    "module": "v2w-stream@0.7.0-rc.6",
+    "commit": "37774889552adbe57819d9e9a801b6b5c24ffabe",
+    "tests": 101,
+    "archiveSha256": "28ac5a3efe6ecf919030c1a564f725671a80d75320a1c590be48d71e63d4f9bf"
+  },
+  "districtProducer": "d5d1008af76b35d05ab81d88a893243ff86732a2",
+  "solver": "f38334290db98c8ee86570d8d3882f360dfbf39c",
+  "development": {
+    "scope": "Pre-merge Windows development builds. The distributed report adds results from matched clean artifacts.",
+    "unit": {
+      "passed": 428,
+      "skipped": 1,
+      "skip": "Optional companion timing benchmark"
+    },
+    "releaseTests": 21,
+    "seeds": {
+      "count": 35,
+      "edges": [
+        0,
+        334458,
+        4294967295
+      ],
+      "source": "tests/unit/emergence.test.ts",
+      "coverage": "Signed regional choices in all skies, tideway seams and BVH trajectories in the two new trenches."
+    },
+    "stagedChromium": {
+      "passed": 11,
+      "seed": 334458,
+      "suites": [
+        "emergence.spec.ts",
+        "verisimilitude.spec.ts"
+      ],
+      "screenshots": "evidence/emergence",
+      "method": "Staged poses, fixed-step flight inputs, DOM and simulated touch."
+    },
+    "trials": {
+      "method": "Simulated Gamepad API, continuous title starts without debug controls.",
+      "expedition": {
+        "seconds": 234.317,
+        "metres": 23528.3,
+        "legs": 4,
+        "originShifts": 1,
+        "retired": 922,
+        "shieldHits": 0
+      },
+      "migration": {
+        "from": "luminous-subterra",
+        "to": "silk-expanse",
+        "branch": "climb",
+        "crossings": 1
+      }
+    },
+    "notes": [
+      "Initial parallel local unit execution hit timeouts. Reran with two workers.",
+      "First local browser run rejected an uncommitted build stamp. Retain the clean-source gate and require a fresh complete CI run.",
+      "Local Cargo lacked the MSVC linker. Windows qualification requires the installed CI build."
+    ]
+  },
+  "methods": {
+    "recordings": "Real-time scripted Gamepad API input from title. No debug pose placement.",
+    "staged": "Seven inspection views per world, fixed-step seeded collision, contact and passage checks.",
+    "frames": "Keyboard input in headless Chromium at 1280 by 720. requestAnimationFrame intervals in milliseconds from seconds 1 to 8. Not representative GPU benchmarks."
+  },
+  "unperformed": [
+    "Manual piloting",
+    "Physical gamepad and touch hardware",
+    "Human listening test",
+    "Multi-GPU and multi-device performance qualification"
+  ],
+  "limitations": [
+    "One latest sighting per world, habitat and manoeuvre. A bearing may go through obstacles.",
+    "Windows x64 installer is unsigned. Use SHA256SUMS.txt to check downloads."
+  ],
+  "reproduction": "docs/EMERGENCE.md"
+}
