@@ -20,7 +20,7 @@ def record(target, output):
     (output / f"{target}.metadata.json").write_bytes(metadata)
     tree = subprocess.check_output([
         "cargo", "tree", *options, "--target", target, "--edges", "normal,build",
-        "--invert", "glib", "--charset", "ascii",
+        "--invert", "glib@0.22.11", "--charset", "ascii",
     ])
     (output / f"{target}.reverse-tree.txt").write_bytes(tree)
     data = json.loads(metadata)
@@ -45,8 +45,8 @@ def record(target, output):
             raise ValueError("GLib is reachable from the Windows desktop")
     else:
         [glib] = glibs
-        if (glib["source"] is not None or glib["version"] != "0.18.5"
-                or Path(glib["manifest_path"]) != ROOT / "vendor/glib/Cargo.toml"):
+        if (glib["source"] != "registry+https://github.com/rust-lang/crates.io-index"
+                or glib["version"] != "0.22.11"):
             raise ValueError("The Linux desktop resolved a different GLib")
         path = [
             packages[root]["name"], "tauri", "tauri-runtime-wry", "wry", "webkit2gtk", "gtk", "glib",

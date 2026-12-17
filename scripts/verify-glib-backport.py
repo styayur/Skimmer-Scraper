@@ -73,7 +73,11 @@ def verify(archive):
     if (ROOT / "src-tauri" / patch["path"]).resolve() != PAYLOAD:
         raise ValueError("The Tauri manifest selects a different GLib source")
     lock = tomllib.loads((ROOT / "src-tauri/Cargo.lock").read_text())
-    [glib] = [p for p in lock["package"] if p["name"] == "glib"]
+    glib, runtime = sorted((p for p in lock["package"] if p["name"] == "glib"),
+                           key=lambda p: p["version"])
+    if (runtime["version"] != "0.22.11" or runtime["source"] != "registry+https://github.com/rust-lang/crates.io-index"
+            or runtime["checksum"] != "c9c4cbf1972a07741ae5ce9b23a582a90efc69745fc713f8b037b8d962f604da"):
+        raise ValueError("Unexpected runtime GLib identity")
     if glib["version"] != source["version"] or "source" in glib or "checksum" in glib:
         raise ValueError("Expected one local GLib package at its original version")
     print(f"Rebuilt and verified all {len(expected)} GLib {glib['version']} files, including LICENSE and COPYRIGHT.")
