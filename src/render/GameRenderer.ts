@@ -24,6 +24,8 @@ import { createSpeedRibbons, type SpeedRibbons } from './speedRibbons';
 import { CompanionRenderer } from './companions';
 import type { AgentState } from '../companions/AgentController';
 import { journeyProfile } from '../world/journeyWorlds';
+import { WindFlock } from './WindFlock';
+import type { Migration } from '../game/migration';
 import { JourneyGate } from './journeyGate';
 import { CITY_SHADOW_LAYER, supportsSkyInversion } from '../world/worldConfig';
 import { GpuFrameTimer } from './gpuFrameTimer';
@@ -113,6 +115,7 @@ export class GameRenderer {
   private externalAircraft: THREE.Object3D | null = null;
   private world: RenderableWorld | null;
   private baseDensity=0;
+  private readonly flock=new WindFlock();
   private readonly journeyGate = new JourneyGate();
   private inversion = 0;
   private readonly resizeObserver: ResizeObserver;
@@ -164,7 +167,7 @@ export class GameRenderer {
     this.scene.fog = new THREE.FogExp2(0x6f4152, world.settings.config.fogDensity);
     this.scene.background = new THREE.Color(0x241723);
     this.scene.add(world.root);
-    this.scene.add(this.journeyGate.group);
+    this.scene.add(this.journeyGate.group,this.flock.mesh);
     this.journeyGate.configure(world,!world.kind);
     this.scene.add(this.relayLine); this.relayLine.visible=false; this.relayLine.frustumCulled=false;
     const spawn = world.getSpawn();
@@ -293,6 +296,7 @@ export class GameRenderer {
     this.mirrorSky.clear();
     this.atmosphere.setMirrorGround(null);
     this.journeyGate.group.visible = false;
+    this.flock.mesh.visible=false;
   }
   public setWorld(world:RenderableWorld,index:number):void {
     this.releaseWorld();this.world=world;this.scene.add(world.root);world.setRenderQuality?.(this.quality.name);
@@ -373,6 +377,9 @@ export class GameRenderer {
     }
     if(this.scene.fog instanceof THREE.FogExp2)this.baseDensity=this.scene.fog.density;
   }
+  public migration(state:FlightState,view:ReturnType<Migration['snapshot']>){
+    this.flock.update(state,view,this.visualScale);
+  }
   public crossing(state:FlightState,journey:import('../game/skyJourney').SkyJourney,now:number){
     this.journeyGate.update(state,journey.phase,journey.progress,now,this.visualScale);
   }
@@ -412,6 +419,7 @@ export class GameRenderer {
   }
 
   public renderTitle(now: number): void {
+    this.flock.mesh.visible=false;
     if(!this.world){this.draw(now);return;}
     this.aircraftModelMount.visible = true;
     this.atmosphere.update(now);
@@ -570,6 +578,7 @@ export class GameRenderer {
     this.propulsion.dispose();
     this.speedRibbons.dispose();
     this.world?.dispose();
+    this.flock.dispose();
     this.journeyGate.dispose();
     this.renderer.dispose();
   }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.17.0 · Emergence
+
+- The surface you skim and the manoeuvre you fly now open different crossings across nine skies. Accept a crossing or let it pass.
+- Pin nearby landmarks and revisit a previous sighting on the seeded contour map. The local, exportable atlas remembers 54 combinations.
+- Follow sunken channels under Celestial Archipelago and Silk Expanse. V2Wpro supplies continuous relief and solid arch geometry. The qualified Jielliuq package stays pinned.
+- [Flight guide, ownership and verification](docs/EMERGENCE.md) · [Release notes and recovery](release-notes/v0.17.0.md)
+
 ## 0.16.0 · Verisimilitude
 
 - Rebuilds the title, gallery, hangar, settings, pause menu and flight instruments around the live flight view. Adds independent touch controls.

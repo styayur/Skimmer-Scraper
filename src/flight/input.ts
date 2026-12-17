@@ -7,6 +7,7 @@ export type GameAction =
   | 'library'
   | 'close'
   | 'glide'
+  | 'migrate'
   | 'camera'
   | 'toggle-subtitles'
   | 'toggle-companions'
@@ -31,7 +32,7 @@ export type GameAction =
 
 const shortcuts = new Map<string, GameAction>([
   ['Enter', 'start'], ['KeyR', 'retry'], ['KeyM', 'library'], ['KeyC', 'camera'],
-  ['Escape', 'close'], ['KeyF', 'rules'], ['KeyG', 'world'], ['KeyU', 'advanced'], ['KeyH', 'help'], ['KeyT', 'radio'],
+  ['Escape', 'close'], ['KeyF', 'rules'], ['KeyG', 'world'], ['KeyU', 'advanced'], ['KeyH', 'help'], ['KeyT', 'radio'], ['KeyJ', 'migrate'],
 ]);
 const flightCodes = new Set([
   'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE',

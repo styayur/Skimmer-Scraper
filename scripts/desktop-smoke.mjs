@@ -187,6 +187,19 @@ try {
     });
     assert.equal(flight.companions, 3);
     await page.screenshot({ path: path.join(output, 'city-webview2.png') });
+    if(runtime.app.version==='0.17.0'){
+      await page.waitForFunction(()=>!!window.__SKIMMER_SCRAPER__.snapshot().migration.flock);
+      await page.keyboard.press('g');
+      await page.locator('#atlas-toggle').click();
+      await page.locator('.pilot-chart canvas').waitFor({state:'visible'});
+      assert.equal(await page.locator('.atlas-skies button').count(),9);
+      await page.locator('#pin-mark').click();
+      assert.equal(await page.locator('#pin-mark').getAttribute('aria-pressed'),'true');
+      await page.screenshot({path:path.join(output,'atlas-webview2.png')});
+      await page.keyboard.press('Escape');
+      await page.locator('#bearing').waitFor({state:'visible'});
+      flight.chart=true;
+    }
     await page.keyboard.press('Escape');
     await page.locator('#pause-panel').waitFor({ state: 'visible' });
     await page.keyboard.press('Alt+Enter');

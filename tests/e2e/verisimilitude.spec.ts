@@ -14,6 +14,7 @@ for(const world of Object.keys(geography) as RouteWorld[]){
     await page.setViewportSize({width:880,height:495});
     await page.goto('/?seed=334458&gen=4&debug=1&spans=1&visual=mesh&'+(district?'district=':'theme=')+world);
     await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__?.snapshot().mode==='running',null,{timeout:90000});
+    const build=await page.evaluate(async()=>fetch('./build-info.json').then(r=>r.json()));
     const flight=await page.evaluate(async()=>{
       const g=window.__SKIMMER_SCRAPER__!;
       await g.start();
@@ -23,7 +24,7 @@ for(const world of Object.keys(geography) as RouteWorld[]){
       for(let i=0;i<18;i++){
         const s=await g.advance(.2,{input:{...neutral,surface:i?'none':'capture'}});
         samples.push({t:s.runTime,position:s.position,phase:s.glide.phase,distance:s.surfaceDistance,
-          shield:s.shieldImpacts,locked:s.surfaceLocked,buffering:s.buffering});
+          shield:s.shieldImpacts,locked:s.surfaceLocked,buffering:s.buffering,flock:s.migration.flock});
       }
       g.pause();
       return {world:start.theme,spawn:start.position,samples};
@@ -88,7 +89,7 @@ for(const world of Object.keys(geography) as RouteWorld[]){
     },{world,district,p:flight.spawn});
     if(output)await mkdir(output,{recursive:true});
     await writeFile(output?join(output,world+'.json'):info.outputPath('spatial.json'),
-      JSON.stringify({flight,checks,errors},null,2));
+      JSON.stringify({build,flight,checks,errors},null,2));
     let streak=0,longest=0;
     for(const s of flight.samples){
       streak=s.phase==='GLIDING'&&s.distance!==null&&s.distance<12?streak+1:0;
@@ -97,6 +98,7 @@ for(const world of Object.keys(geography) as RouteWorld[]){
       expect(s.buffering).toBe(false);
     }
     expect(longest).toBeGreaterThanOrEqual(5);
+    expect(flight.samples.some(s=>s.flock?.world===world)).toBe(true);
     expect(checks.below?.y).toBeLessThan(flight.spawn.y);
     for(const view of [checks.low,checks.high,checks.underside,...checks.perimeter]){
       expect(view.buffering).toBe(false);

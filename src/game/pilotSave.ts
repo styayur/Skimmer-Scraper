@@ -1,6 +1,6 @@
 const prefix = 'skimmer-scraper.';
 const settings = new Set(['preferences.v2', 'controls.v3', 'rules.v3', 'journey.v3', 'companions.v3',
-  'voice.v1', 'camera-anchors.v3', 'transition-speed', 'selected-model.v1', 'active-pack']);
+  'voice.v1', 'camera-anchors.v3', 'transition-speed', 'selected-model.v1', 'active-pack', 'flyways.v1']);
 const allowed = (key: string) => key.startsWith(prefix) && key.length <= 1200 &&
   (settings.has(key.slice(prefix.length)) || key === prefix + 'best.v1' || key.startsWith(prefix + 'best.v2:'));
 

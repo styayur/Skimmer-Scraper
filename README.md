@@ -2,6 +2,14 @@
 
 [简体中文](README.zh-CN.md) · [Play online](https://styayur.github.io/Skimmer-Scraper/) · [Windows downloads](https://github.com/styayur/Skimmer-Scraper/releases/latest)
 
+## v0.17.0 · Emergence
+
+[Take the first flyway](https://styayur.github.io/Skimmer-Scraper/?theme=luminous-subterra&seed=334458&gen=4) in Free Flight. Hold a straight course until the swifts gather. Pull up through the skylight and press **J** when Silk Expanse appears. Or stay low and turn 55° to find another destination. You can always let the flock go.
+
+**G → Flyway atlas** opens a contour map with a nearby landmark. Pin a sighting to get a bearing and height difference. Below the islands and the silken spirals, look for sunken arches and a second route along the seabed.
+
+[Field guide and replay](docs/EMERGENCE.md) · [Release notes](release-notes/v0.17.0.md) · [Flight recording](https://github.com/styayur/Skimmer-Scraper/releases/download/v0.17.0/migration.webm)
+
 ## v0.16.0 · Verisimilitude
 
 [Launch in Luminous Subterra](https://styayur.github.io/Skimmer-Scraper/?theme=luminous-subterra&seed=334458&gen=4). Pull up through the first skylight, level off above the ridge, then dive through a second opening into the underground gallery. Follow the river below Vertical Core or try a rolling return between the woven ribbons of Silk Expanse.
