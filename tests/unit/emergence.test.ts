@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
-import { Mesh } from 'three';
+import { BufferGeometry, Float32BufferAttribute, Mesh } from 'three';
+import { surveyNormals } from '../../src/world/realmHorizon';
 import { tideway } from 'v2w-stream';
 import { survey } from '../../src/world/survey';
 import { Migration } from '../../src/game/migration';
@@ -13,6 +14,24 @@ import { createFlightState, NEUTRAL_INPUT, stepFlight } from '../../src/flight/f
 import { DEFAULT_CONTROLS } from '../../src/flight/controlSettings';
 import { mulberry32 } from '../../src/world/rng';
 import { flightWouldCollide } from '../../src/game/shield';
+
+test('flat survey caps with zero area never submit a zero normal to WebGL',()=>{
+  const positions=new Float32BufferAttribute([
+    0,0,0, 1,0,0, 0,1,0,
+    0,0,0, 1,1,1, 2,2,2,
+    0,2,0, 0,2,0, 1,2,3,
+    0,0,0, 0,1,0, 0,0,1,
+  ],3);
+  const g=new BufferGeometry().setAttribute('position',positions);
+  surveyNormals(g);
+  expect([...g.index!.array]).toEqual([0,1,2,9,10,11]);
+  expect(g.getAttribute('position')).toBe(positions);
+  const good=new BufferGeometry().setAttribute('position',new Float32BufferAttribute(positions.array.slice(0,9),3));
+  surveyNormals(good);
+  expect(good.index).toBeNull();
+  g.dispose();
+  good.dispose();
+});
 
 const random=mulberry32(0x1700);
 const seeds=[0,334458,4294967295,...Array.from({length:32},()=>Math.floor(random()*2**32))];

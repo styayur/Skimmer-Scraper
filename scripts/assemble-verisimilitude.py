@@ -68,7 +68,7 @@ archive = out / f"skimmer-scraper-{tag}-flight-evidence.zip"
 with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as evidence:
     for name in ["build-info.json", "LICENSE", "CREDITS.md", "licenses/PROJECT-MIT-v0.2.0.txt"]:
         evidence.write(web / name, name)
-    for name in ["scripts/fly-verisimilitude.mjs", "scripts/survey-verisimilitude.mjs", "docs/VERISIMILITUDE.md"]:
+    for name in ["scripts/fly-verisimilitude.mjs", "scripts/survey-verisimilitude.mjs", "scripts/qualification/visible-frame.mjs", "docs/VERISIMILITUDE.md"]:
         evidence.write(src / name, name)
     for name in ["desktop-smoke.json", "hashes.json", "city-webview2.png"]:
         evidence.write(installed / name, "installed/" + name)

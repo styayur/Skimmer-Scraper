@@ -127,14 +127,23 @@ for asset in manifest['assets']:
             missions = {'migration', 'expedition'} if manifest["version"] == "0.17.0" else set()
             if {n for n in archive.namelist() if n.endswith('.webm')} != {w+'.webm' for w in worlds | missions}:
                 raise SystemExit('Incomplete flight recordings')
-            for name in missions:
+            if missions:
+                observations = json.loads(archive.read('staged/luminance.json'))
+                expected_views = {name for name in archive.namelist() if name.startswith('staged/') and name.endswith('.jpg')}
+                if (len(observations) != 63 or len(expected_views) != 63
+                        or {'staged/'+sample['label'] for sample in observations} != expected_views
+                        or any(not (sample['mean'] > 2 and sample['max'] - sample['min'] > 5)
+                               or sample['sha256'] != hashlib.sha256(archive.read('staged/'+sample['label'])).hexdigest()
+                               for sample in observations)):
+                    raise SystemExit('Invalid visual survey or screenshot digest')
+            for mission in sorted(missions):
                 from emergence_evidence import validate_mission
-                video = archive.read(name+'.webm')
+                video = archive.read(mission+'.webm')
                 if not video.startswith(bytes.fromhex('1a45dfa3')):
-                    raise SystemExit("Invalid WebM for " + name)
-                summary = validate_mission(json.loads(archive.read(name+'.json')), name, revision,
+                    raise SystemExit("Invalid WebM for " + mission)
+                summary = validate_mission(json.loads(archive.read(mission+'.json')), mission, revision,
                                            hashlib.sha256(video).hexdigest())
-                if summary != report["missions"][name]:
+                if summary != report["missions"][mission]:
                     raise SystemExit("Mission summary mismatch")
             for world in sorted(worlds):
                 flight = json.loads(archive.read(world + '.json'))
