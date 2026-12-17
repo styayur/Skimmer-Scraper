@@ -124,8 +124,18 @@ for asset in manifest['assets']:
         if asset.get('kind') == 'flight-evidence':
             worlds = {'city', 'kinetic-city', 'dragonspine', 'worldforge', 'silk-expanse',
                       'celestial-archipelago', 'luminous-subterra', 'vertical-core', 'verdant-abyss'}
-            if {n for n in archive.namelist() if n.endswith('.webm')} != {w+'.webm' for w in worlds}:
+            missions = {'migration', 'expedition'} if manifest["version"] == "0.17.0" else set()
+            if {n for n in archive.namelist() if n.endswith('.webm')} != {w+'.webm' for w in worlds | missions}:
                 raise SystemExit('Incomplete flight recordings')
+            for name in missions:
+                from emergence_evidence import validate_mission
+                video = archive.read(name+'.webm')
+                if not video.startswith(bytes.fromhex('1a45dfa3')):
+                    raise SystemExit("Invalid WebM for " + name)
+                summary = validate_mission(json.loads(archive.read(name+'.json')), name, revision,
+                                           hashlib.sha256(video).hexdigest())
+                if summary != report["missions"][name]:
+                    raise SystemExit("Mission summary mismatch")
             for world in sorted(worlds):
                 flight = json.loads(archive.read(world + '.json'))
                 start = flight['before']

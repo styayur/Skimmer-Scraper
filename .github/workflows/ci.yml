@@ -43,6 +43,24 @@ jobs:
           repository: styayur/Jielliuq
           ref: f38334290db98c8ee86570d8d3882f360dfbf39c
           path: solver
+      - name: Check out the terrain recipe pinned by the flight client
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          repository: styayur/V2Wpro
+          ref: 37774889552adbe57819d9e9a801b6b5c24ffabe
+          sparse-checkout: |
+            stream
+            test/tideway.test.js
+            test/stream.test.js
+          sparse-checkout-cone-mode: false
+          path: terrain
+      - name: Rebuild the open-world terrain module and compare the shipped bytes
+        working-directory: terrain
+        run: |
+          node --test test/stream.test.js test/tideway.test.js
+          npm pack ./stream --silent
+          cmp v2w-stream-0.7.0-rc.6.tgz ../game/vendor/v2w-stream-0.7.0-rc.6.tgz
       - name: Reproduce both layouts and measure the exchanged collision geometry
         working-directory: producer
         run: |

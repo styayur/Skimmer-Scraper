@@ -58,6 +58,8 @@ export const chapters = {
   ],
   'guide-sky': [
     "Sky Inversion and the mirror city",
+    "In Free Flight, stay within 32 m of a surface for 150 m to call a flock. Climb 60 m or change heading by 55° and return close to a surface. Press J, tap Cross or use gamepad Confirm before the remaining distance runs out. Fly on to stay in this sky. Impacts scatter the flock. Open World (G) for the flyway atlas.",
+    "Dive below the floating islands and fly north under the jade ribs. Beneath the Silk Expanse, follow the amber trench west. Both have winding side channels.",
     "The mirror city is a distant skyline whose colors and layout follow the sky and seed. Fly against the solid surfaces in your current world for collisions and proximity.",
     "In the procedural city, climb through 520 m to trigger Sky Inversion. The inversion and dive carry you into a new world. Select Full or Fast transitions in Advanced settings. Fast shortens the rotation and waits for exit collision geometry and formation before the dive. Use reduced effects for a gentler rotation. Complete five crossings in a row to unlock the fifth-sky marker.",
   ],

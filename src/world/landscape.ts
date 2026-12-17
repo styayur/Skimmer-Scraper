@@ -1,8 +1,8 @@
 import { Color } from 'three';
-import { karstHeights } from 'v2w-stream';
+import { karstHeights, tideway } from 'v2w-stream';
 import { dragonspineFloor } from './dragonspineTerrain';
 import { forgeFloor, forgeLanes } from './procedural/forgeAirspace';
-import { terrainHeightAt, valueNoise } from './terrain';
+import { terrainHeightAt } from './terrain';
 import { CHUNK_SIZE as size, type WorldSettings } from './worldConfig';
 
 export type Height = (x:number,z:number)=>number;
@@ -21,15 +21,8 @@ export function landscape(settings:WorldSettings):Stratum[] {
   }
   if(theme==='celestial-archipelago'||theme==='silk-expanse'){
     const silk=theme==='silk-expanse';
-    const bed=(x:number,z:number)=>{
-      const fold=valueNoise(seed,x/580,z/540), ripple=valueNoise(seed+73,x/175,z/157);
-      const axis=silk ? x+160*Math.sin(z/390) : z+112*Math.sin(x/270);
-      // Exposed reefs alternate with low tidal channels. Even the deepest
-      // helical return and the longest island keel clear the highest saddle.
-      const ridge=Math.sin(axis/144+fold*3)**2;
-      return (silk?-505:-403)+36*ripple+ridge*(39+80*fold);
-    };
-    return [silk?layer(bed,0x393557,0xa97776,-480,102):layer(bed,0x265374,0x8dc8aa,-390,110)];
+    const {height,level}=tideway(theme,seed);
+    return [silk?layer(height,0x38305e,0xc98273,level,223):layer(height,0x1f516d,0x91d1a7,level,225)];
   }
   if(theme==='dragonspine')return [layer((x,z)=>dragonspineFloor(x,z,seed),0x466367,0xabc3a5,-100,770)];
   if(theme==='worldforge'){

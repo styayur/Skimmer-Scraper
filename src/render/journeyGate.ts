@@ -4,7 +4,7 @@ import type { RenderableWorld } from '../world/renderWorld';
 import type { FlightState } from '../flight/flightModel';
 import type { SkyPhase } from '../game/skyJourney';
 
-const palette={city:0xff87b7,'kinetic-city':0x63dfff,worldforge:0xffb769,dragonspine:0x75ffe0,
+export const palette={city:0xff87b7,'kinetic-city':0x63dfff,worldforge:0xffb769,dragonspine:0x75ffe0,
   'silk-expanse':0xff87e1,'luminous-subterra':0x7dbaff,'celestial-archipelago':0xffdd88,
   'vertical-core':0xff8b5d,'verdant-abyss':0x72ffd6};
 

@@ -15,6 +15,7 @@ interface Actions {
   camera(): void;
   hud(key: HudToggle): void;
   glide(): boolean;
+  migrate(): boolean;
   radioAvailable(): boolean;
   voice(action: 'start' | 'stop' | 'cancel' | 'cancel-all', source: 'keyboard' | 'gamepad' | 'touch'): boolean;
 }
@@ -53,6 +54,7 @@ export class ActionRouter {
       this.actions.hud(action.slice(7) as HudToggle);
       return true;
     }
+    if (action === 'migrate') return !current && mode === 'running' && this.actions.migrate();
     if (action === 'glide') return !current && mode === 'running' && this.actions.glide();
     if (action === 'voice-start') return !current && mode === 'running' && this.actions.voice('start', source);
     if (action === 'close' && !current && mode === 'running' && this.actions.voice('cancel-all', source)) return true;

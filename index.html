@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#160f1d" />
     <meta
       name="description" data-i18n-content="ui.description"
-      content="Skimmer-Scraper — Verisimilitude. Skim copper towers, dive through stone arches and explore the waterfalls of Verdant Abyss."
+      content="Skimmer-Scraper — Emergence. Skim a surface, rise with a flock and discover new routes between nine skies."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title data-i18n="ui.skimmerScraperCloseSurfaceFlight">Skimmer-Scraper — Close-Surface Flight</title>
@@ -117,6 +117,12 @@
         </div>
       </section>
 
+      <div id="bearing" hidden><i>↑</i><span></span></div>
+      <div id="flock-cue" hidden>
+        <svg viewBox="0 0 38 26" aria-hidden="true"><path d="M1 2 Q14 4 19 10 Q25 3 37 2 L27 10 Q22 12 19 24 Q16 12 11 10 Z"/></svg>
+        <div><strong id="flock-mark"></strong><span id="flock-hint"></span></div>
+        <button id="join-flock" type="button" data-action="migrate" hidden></button>
+      </div>
       <section id="pause-panel" class="pause-panel" role="dialog" aria-modal="true" aria-labelledby="quick-title" hidden>
         <div class="library-header">
           <h2 id="quick-title" data-i18n="ui.gameMenu">Game menu</h2>
@@ -332,6 +338,10 @@
           </div>
           <button id="world-close" data-action="close" data-panel-focus class="icon-button" type="button" aria-label="Close world settings" data-i18n-aria-label="ui.closeWorldSettings" data-i18n="ui.close">Close</button>
         </div>
+        <button id="atlas-toggle" type="button" aria-controls="flyway-atlas" aria-expanded="false">
+          <span data-i18n="flock.atlas">Flyway atlas</span><span id="atlas-count"></span>
+        </button>
+        <div id="flyway-atlas" hidden></div>
         <div id="world-cards"></div>
         <button id="advanced-open" type="button" class="manage-entry" data-action="advanced"><span data-i18n="immersion.manage">Advanced worlds</span> <kbd>U</kbd></button>
       </aside>
