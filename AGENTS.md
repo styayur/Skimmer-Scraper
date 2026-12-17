@@ -83,3 +83,7 @@ The authorized v0.3 upgrade adds configurable grace, Free Flight, shields, three
 Use the platform adapters for native world storage. Keep the flight and rule modules independent of Tauri. Browser exports are player-initiated. Desktop commands operate on application-owned data and validated content IDs. A terrain detail tile may refine rendering only after base collision is ready.
 
 Run Cargo tests and a current-user NSIS installation on a Windows machine for desktop changes. Record the actual WebView2 GPU renderer, source SHA, installer hash and scope of device tests. A production release requires acceptance of both builds from the same merged commit.
+
+## Documentation maintenance
+
+Update the existing guide first. Check commands and limitations against the implementation and distinguish published builds from work on main. Keep English and Chinese entry points consistent. Link to the canonical architecture guide and release history. Keep work logs, agent handoffs and historical checklists out of the README. Preserve unique evidence and verify links and automation before removing a document.
