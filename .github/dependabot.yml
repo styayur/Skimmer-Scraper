@@ -14,6 +14,29 @@ updates:
         update-types:
           - version-update:semver-minor
           - version-update:semver-patch
+    # These exact keys resolve to checked-in tarballs. Review local upgrades with their integrity pins.
+    # Remove an entry when moving it to the registry. Restrict only version updates.
+    ignore:
+      - dependency-name: "jielliuq"
+        update-types:
+          - version-update:semver-patch
+          - version-update:semver-minor
+          - version-update:semver-major
+      - dependency-name: "jielliuq-aperture"
+        update-types:
+          - version-update:semver-patch
+          - version-update:semver-minor
+          - version-update:semver-major
+      - dependency-name: "jielliuq-continuity"
+        update-types:
+          - version-update:semver-patch
+          - version-update:semver-minor
+          - version-update:semver-major
+      - dependency-name: "v2w-stream"
+        update-types:
+          - version-update:semver-patch
+          - version-update:semver-minor
+          - version-update:semver-major
     groups:
       npm-compatible:
         applies-to: version-updates
