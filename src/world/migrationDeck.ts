@@ -15,8 +15,8 @@ const vec=(p:Vec3)=>new Vector3().copy(p);
 export async function loadMigrationDeck(){
   const bytes=new TextEncoder().encode(data);
   const installed=await readRigidExchange(bytes);
-  if(installed.identity.digest!==digest||VERSION!=='0.7.0-dev.1'||
-    SOURCE!=='5f32b0363cdddf898d0ae376e110c8c31d16c4f68fbf593405b29d77fd1d6ddd')
+  if(installed.identity.digest!==digest||VERSION!=='0.7.0-dev.2'||
+    SOURCE!=='0036ec4be8277ef30a056a2832aea13af0c44670beab44bf4229931d7ca9532e')
     throw Error('Migration Deck identity mismatch');
   const root=new Group();
   for(const visual of installed.visuals){

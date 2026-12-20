@@ -4,7 +4,7 @@ import * as continuity from '#jielliuq-continuity';
 import * as morph from '#jielliuq-morph';
 
 import * as rigid from '#jielliuq-rigid';
-export const rigidEngine = 'jielliuq/0.7.0-dev.1' as const;
+export const rigidEngine = 'jielliuq/0.7.0-dev.2' as const;
 export const morphTrial = import.meta.env.MODE === 'morphogenesis';
 if (morphTrial && (morph.VERSION !== '0.6.0' ||
     morph.SOURCE !== 'a979610adef2a5d4e4e42e570b7ba1ca76dfddc9fcd39fd0fe04338b33ec8e18'))

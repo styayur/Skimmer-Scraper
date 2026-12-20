@@ -16,3 +16,21 @@ the absolute Jielliuq acceptance/confluence folder and JIELLIUQ_96_OUT to anothe
 Compare the complete rows using Jielliuq verification/frozen.mjs with the original frozen file.
 The host keeps its existing shared BVH patch. Offline persistence and hardware qualification
 for this experiment are pending.
+
+## Occupied crossing and oblique exit
+
+The original host neutral strike remains in surfacePatchGraph.test.ts. The added candidate
+crossing uses the original panel dimensions, velocity, 3.2 m radius, precision controls and
+neutral input. It applies bounded avoidance to the host free-flight acceleration. Both host
+collision and shield queries observe every executed chord. The minimum gap is the 16-step
+binary search lower bound over a 0–10 m swept sphere radius, less the hull radius.
+This is a narrow success. Other intersecting or ambiguous surfaces remain unqualified.
+
+The first 15 rows in issue96.json have the unchanged capture/release schedule, including
+the original speed 66 and yaw −0.45 case first. At ticks 223, 229 and 235 its planning depth
+was 2, 2 and 1 while center distance stayed near 6 m. The last GLIDING sample was 238.
+The path entered REACQUIRE on 239, RECOVERY on 249 and FLIGHT on 250, before LB at 276.
+The separate no-release control lost support at the same tick. Close proximity alone does
+not supply a continuous reachable tangent across the bend. The extra release at tick 160
+tests a different intervention and returns to FLIGHT at 191. Neither intervention replaces
+the original 2.300 s gate or demonstrates uninterrupted glide.

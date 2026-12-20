@@ -19,7 +19,7 @@ const trace=await page.evaluate(async()=>{
 writeFileSync('acceptance/kinematogenesis/game.json',JSON.stringify(trace,null,2));
 console.log(trace.map(r=>[r.name,r.phase,r.impacts,r.position.z]));
 await page.screenshot({path:'acceptance/kinematogenesis/game.jpg',quality:90});
-assert.ok(trace.every(r=>r.engine==='jielliuq/0.7.0-dev.1'&&r.mode==='running'&&!r.impacts));
+assert.ok(trace.every(r=>r.engine==='jielliuq/0.7.0-dev.2'&&r.mode==='running'&&!r.impacts));
 assert.ok(trace.some(r=>r.phase==='GLIDING')&&trace.at(-1).position.z>80);
 assert.notDeepEqual(trace[0].objects,trace.at(-1).objects);
 }finally{await browser.close()}
