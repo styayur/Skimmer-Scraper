@@ -1,5 +1,5 @@
 import { Color } from 'three';
-import { karstHeights, tideway } from 'v2w-stream';
+import { karstHeights, tideway } from '#v2w-stream';
 import { dragonspineFloor } from './dragonspineTerrain';
 import { forgeFloor, forgeLanes } from './procedural/forgeAirspace';
 import { terrainHeightAt } from './terrain';

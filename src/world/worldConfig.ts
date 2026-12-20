@@ -1,4 +1,4 @@
-import { isStreamTheme, type Theme } from 'v2w-stream';
+import { isStreamTheme, type Theme } from '#v2w-stream';
 import { hashNumbers } from './deterministic';
 import { mulberry32 } from './rng';
 

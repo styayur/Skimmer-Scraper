@@ -1,7 +1,9 @@
 # Local runtime packages
 
-The three Jielliuq snapshots (including the aperture and continuity import aliases) and V2Wpro stream are private npm workspaces. Root workspace discovery links them without registry version requests. The manifests expose their real registry dependencies, including each solver's nested three-mesh-bvh. Keep security updates enabled.
+Node package imports point directly to four local archives after extraction. The three Jielliuq snapshots and V2Wpro stream are versioned in pins.json. No local names or workspace paths are npm dependencies. The registry graph remains visible to npm audit and Dependabot.
 
-Use npm ci with Node 24 and tar on PATH. Root postinstall checks each archive against vendor/pins.json and validates upstream identity, exports, dependency versions, lock links and licenses before unpacking under ignored runtime directories. No upstream lifecycle script runs. With lifecycle scripts disabled, run node scripts/local-packages.mjs before building.
+Use Node 24 with tar on PATH and run npm ci. Remove old vendor/*/node_modules from the previous workspace layout first. Root postinstall authenticates the archives against SHA-512 pins and checks package identity, licenses, export paths and external dependencies. No upstream script runs. With scripts disabled run node scripts/local-packages.mjs before building.
 
-For an upgrade, reproduce npm pack from the reviewed upstream revision. Update the checked-in archive, SHA-512 pin, matching workspace manifest and relevant release provenance together. Regenerate the lock with npm install --package-lock-only --ignore-scripts, then run npm ci, npm run licenses:update and npm run test:all. Review workspace dependency bumps against the upstream archive before merging. CI still compares packed terrain bytes and checks hybrid motion provenance.
+The three Jielliuq snapshots declare three-mesh-bvh 0.10.0. They now share the client's 0.10.1 patch as proposed in #135. A further version change requires compatibility review of the collision and imported-world tests. The lock contains one implementation. The notice manifest covers every registry package and each original archive, with separate digests for both dependency sources.
+
+For upgrades reproduce npm pack from the reviewed upstream revision. Update archives, pins, package imports and provenance together. Regenerate the lock for registry changes. Run npm ci, npm run licenses:update and npm run test:all. Review notices before merge. CI also compares packed terrain bytes and checks hybrid motion provenance.

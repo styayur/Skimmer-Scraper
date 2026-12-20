@@ -1,4 +1,4 @@
-import { karstHeights } from 'v2w-stream';
+import { karstHeights } from '#v2w-stream';
 import type { Vec3 } from '../core/math';
 import { hashNumbers, hashString } from './deterministic';
 import { geography, type RouteWorld } from './spatialTopology';

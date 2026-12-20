@@ -1,4 +1,4 @@
-import { generateOutlook, karstHeights, tideway } from 'v2w-stream';
+import { generateOutlook, karstHeights, tideway } from '#v2w-stream';
 import type { Vec3 } from '../core/math';
 import { visitCityLots } from './cityLots';
 import { dragonspineFloor, valleyAxis, VALLEY_SPACING } from './dragonspineTerrain';

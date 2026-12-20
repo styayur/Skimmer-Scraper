@@ -1,4 +1,4 @@
-import { karstHeights } from 'v2w-stream';
+import { karstHeights } from '#v2w-stream';
 import type { Vec3 } from '../core/math';
 import { valleyAxis, VALLEY_SPACING } from './dragonspineTerrain';
 import { forgeLaneOffset, forgeLanes } from './procedural/forgeAirspace';

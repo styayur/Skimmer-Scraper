@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { BufferGeometry, Float32BufferAttribute, Mesh } from 'three';
 import { surveyNormals } from '../../src/world/realmHorizon';
-import { tideway } from 'v2w-stream';
+import { tideway } from '#v2w-stream';
 import { survey } from '../../src/world/survey';
 import { Migration } from '../../src/game/migration';
 import { geography } from '../../src/world/spatialTopology';

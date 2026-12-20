@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { GlideState } from 'jielliuq';
+import type { GlideState } from '#jielliuq';
 import { inspectActiveMotion } from '../../src/flight/packagedMotion';
 import { surfaceFlowCue } from '../../src/game/surfaceFlowFeedback';
 

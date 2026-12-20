@@ -14,7 +14,7 @@ updates:
         update-types:
           - version-update:semver-minor
           - version-update:semver-patch
-    # Private workspaces carry the runtime dependencies of the pinned vendor archives.
+    # Local archives use package imports. All registry dependencies remain in this project.
     groups:
       npm-compatible:
         applies-to: version-updates

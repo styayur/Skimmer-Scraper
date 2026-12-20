@@ -1,6 +1,6 @@
-import * as surfaceFlow from 'jielliuq';
-import * as aperture from 'jielliuq-aperture';
-import * as continuity from 'jielliuq-continuity';
+import * as surfaceFlow from '#jielliuq';
+import * as aperture from '#jielliuq-aperture';
+import * as continuity from '#jielliuq-continuity';
 
 export const continuityEngine = 'jielliuq/0.6.0-alpha.1' as const;
 

@@ -1,4 +1,4 @@
-import { generateOutlook, isStreamTheme, type Theme } from 'v2w-stream';
+import { generateOutlook, isStreamTheme, type Theme } from '#v2w-stream';
 import { BufferAttribute, BufferGeometry, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshLambertMaterial } from 'three';
 import type { Vec3 } from '../core/math';
 import { landscape, terrainGrid, type Stratum } from './landscape';

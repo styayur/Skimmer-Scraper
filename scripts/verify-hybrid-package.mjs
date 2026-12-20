@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {readFile, readdir} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import Ajv from 'ajv';
-import {negotiateMotionCapabilities, observeStaticIdentity} from 'jielliuq-continuity';
+import {negotiateMotionCapabilities, observeStaticIdentity} from '#jielliuq-continuity';
 
 const root = new URL('../', import.meta.url);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');

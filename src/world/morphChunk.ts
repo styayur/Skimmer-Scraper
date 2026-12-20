@@ -1,6 +1,6 @@
 import { landscape, terrainGrid, type Stratum } from './landscape';
 import { BufferAttribute, BufferGeometry, DoubleSide, Group, Mesh, MeshStandardMaterial } from 'three';
-import { generateTile, isStreamTheme, size, type Theme } from 'v2w-stream';
+import { generateTile, isStreamTheme, size, type Theme } from '#v2w-stream';
 import { surfaceDetail } from './surfaceDetail';
 import { packGeometry, unpackGeometry } from './packedGeometry';
 import { CHUNK_SIZE, type WorldSettings } from './worldConfig';
