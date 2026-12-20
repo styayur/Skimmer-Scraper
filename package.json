@@ -26,7 +26,8 @@
     "release:package": "python scripts/package-release.py",
     "desktop:dev": "tauri dev",
     "desktop:build": "tauri build --bundles nsis",
-    "postinstall": "node scripts/local-packages.mjs"
+    "postinstall": "node scripts/local-packages.mjs",
+    "build:morph": "npm run build -- --mode morphogenesis --outDir dist-morph"
   },
   "repository": {
     "type": "git",
@@ -92,6 +93,18 @@
     "#v2w-stream": {
       "types": "./vendor/v2w-stream/runtime/index.d.ts",
       "import": "./vendor/v2w-stream/runtime/index.js"
+    },
+    "#jielliuq-morph": {
+      "types": "./vendor/jielliuq-morph/runtime/dist/index.d.ts",
+      "import": "./vendor/jielliuq-morph/runtime/dist/index.js"
+    },
+    "#jielliuq-morph/three": {
+      "types": "./vendor/jielliuq-morph/runtime/dist/three.d.ts",
+      "import": "./vendor/jielliuq-morph/runtime/dist/three.js"
+    },
+    "#v2w-stream-morph": {
+      "types": "./vendor/v2w-stream-morph/runtime/index.d.ts",
+      "import": "./vendor/v2w-stream-morph/runtime/index.js"
     }
   }
 }
