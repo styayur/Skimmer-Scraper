@@ -657,6 +657,22 @@ export class WorldStreamer implements RenderableWorld {
       }
     };
     collisionRing(centerX, centerZ, 0);
+    // A forecast can jump across both seams between samples. The strips at
+    // the trailing corners of either intermediate ring are then absent.
+    // Reserve all crossing orders before spending any budget on scenery.
+    // For radius 2 this union is at most 6 x 6, within the 41-slot limit.
+    if (inFlight && this.maxLoadedChunks >= (2 * this.collisionRadius + 2) ** 2) {
+      const horizon = Math.min(1.35, .55 + 6 * this.activationP95Ms / 1000);
+      const next = (p: number, v: number, cell: number) =>
+        Math.sign(Math.floor((p + v * horizon) / CHUNK_SIZE) - cell);
+      const dx = next(position.x, velocity.x, centerX);
+      const dz = next(position.z, velocity.z, centerZ);
+      if (dx && dz) {
+        collisionRing(centerX + dx, centerZ, .6);
+        collisionRing(centerX, centerZ + dz, .6);
+        collisionRing(centerX + dx, centerZ + dz, 1.2);
+      }
+    }
 
     const speed = Math.hypot(velocity.x, velocity.z);
     const path = forecast?.samples ?? (speed > 1 ? [1, 2, 3, MAX_FORECAST_SECONDS].map(seconds => ({
@@ -670,6 +686,11 @@ export class WorldStreamer implements RenderableWorld {
       const x = Math.floor(sample.position.x / CHUNK_SIZE);
       const z = Math.floor(sample.position.z / CHUNK_SIZE);
       if (x === centerX && z === centerZ) continue;
+      if (sample.seconds <= lead && x !== centerX && z !== centerZ &&
+          Math.abs(x - centerX) === 1 && Math.abs(z - centerZ) === 1) {
+        collisionRing(x, centerZ, 2 + sample.seconds * .6);
+        collisionRing(centerX, z, 2 + sample.seconds * .6);
+      }
       if (sample.seconds <= lead) collisionRing(x, z, 2 + sample.seconds * 0.6);
       else collisionRing(x, z, 23 + sample.seconds);
     }
