@@ -1,6 +1,6 @@
 import { landscape, terrainGrid, type Stratum } from './landscape';
 import { BufferAttribute, BufferGeometry, DoubleSide, Group, Mesh, MeshStandardMaterial } from 'three';
-import { generateTile, isStreamTheme, size, type Theme } from '#v2w-stream';
+import { integrated, finish, tileSignature, generateTile, isStreamTheme, size, type Theme } from './integration';
 import { surfaceDetail } from './surfaceDetail';
 import { packGeometry, unpackGeometry } from './packedGeometry';
 import { CHUNK_SIZE, type WorldSettings } from './worldConfig';
@@ -18,7 +18,7 @@ export class MorphChunkGenerator {
     if (size !== CHUNK_SIZE || !isStreamTheme(settings.theme)) throw Error('Invalid stream recipe');
     this.theme = settings.theme;
     this.bed=this.theme==='luminous-subterra'?[]:landscape(settings);
-    surfaceDetail(this.material, this.theme);
+    surfaceDetail(this.material, finish(this.theme));
   }
 
   prepare(chunkX: number, chunkZ: number, revision: number) {
@@ -35,6 +35,7 @@ export class MorphChunkGenerator {
       tile.spans.push({first:(tile.positions.length-floor.positions.length)/3,end:tile.positions.length/3,
         id:this.theme+'.'+this.settings.seed+'.basin'});
     }
+    if (integrated(this.theme)) tile.fingerprint = tileSignature(this.settings.seed, chunkX, chunkZ, tile.positions);
     const position = new BufferAttribute(tile.positions, 3);
     const collision = new BufferGeometry().setAttribute('position', position);
     const render = new BufferGeometry().setAttribute('position', position)
@@ -42,9 +43,10 @@ export class MorphChunkGenerator {
     const { bridges, islands, buildings, fingerprint, layout, hints, spans } = tile;
     const triangles = position.count / 3;
     return {
-      morph: true as const, key: 'chunk:' + chunkX + ':' + chunkZ + ':r' + revision,
+      theme: this.theme, seed: this.settings.seed, morph: true as const, key: 'chunk:' + chunkX + ':' + chunkZ + ':r' + revision,
       chunkX, chunkZ, revision, origin: { x: chunkX * size, y: 0, z: chunkZ * size },
-      render: packGeometry(render), collision: packGeometry(collision), topology: { layout, hints },
+      render: packGeometry(render), collision: packGeometry(collision), topology: { layout, hints: hints.map(h =>
+        ({ ...h, kind: h.kind === 'path' ? 'route' as const : h.kind })) },
       fingerprint, surfaceSpans: spans,
       stats: { bridges, islands, buildings, renderTriangles: triangles, collisionTriangles: triangles },
     };
@@ -52,6 +54,15 @@ export class MorphChunkGenerator {
 
   assemble(packet: MorphPacket): GeneratedChunk {
     const { render, collision, morph, ...metadata } = packet;
+    if (integrated(this.theme)) {
+      const a = render.attributes.find(item => item.name === 'position')?.array;
+      const b = collision.attributes.find(item => item.name === 'position')?.array;
+      if (packet.theme !== this.theme || packet.seed !== this.settings.seed ||
+          !(a instanceof Float32Array) || !(b instanceof Float32Array) ||
+          a.length !== b.length || a.length % 9 || !a.length ||
+          tileSignature(packet.seed, packet.chunkX, packet.chunkZ, a) !== packet.fingerprint ||
+          (a !== b && a.some((v, i) => v !== b[i]))) throw Error('Invalid stream binding');
+    }
     const group = new Group();
     const mesh = new Mesh(unpackGeometry(render), this.material);
     mesh.name = this.theme;

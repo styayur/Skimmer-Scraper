@@ -1,14 +1,16 @@
+import { integrated } from '../world/integration';
 import { crossAperture, geography } from '../world/spatialTopology';
 import type { Vec3 } from '../core/math';
 import { resolveWorldSettings, GENERATOR_VERSION, type WorldSettings } from '../world/worldConfig';
 import { valleyAxis } from '../world/dragonspineTerrain';
 
 export type Destination = Crossing | 'vertical-core' | 'verdant-abyss';
-export type Crossing = 'city'|NonNullable<WorldSettings['theme']>;
+export type Crossing = 'city'|Exclude<NonNullable<WorldSettings['theme']>,import('../world/integration').Integrated>;
 
 /** The sails stand above the outbound canyon. Two sides lead to different skies. */
 export function skyFork(spawn:Vec3,settings:WorldSettings,district?:'vertical-core'|'verdant-abyss') {
   const z=spawn.z-420;
+  if (integrated(settings.theme)) throw Error('No scheduled migration for an external stream');
   const theme=district??settings.theme??'city';
   const x=theme==='dragonspine'?valleyAxis(z,settings.seed,0):spawn.x;
   const cave=theme==='luminous-subterra';

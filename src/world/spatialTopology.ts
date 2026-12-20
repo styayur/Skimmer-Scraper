@@ -5,7 +5,7 @@ import { forgeLaneOffset, forgeLanes } from './procedural/forgeAirspace';
 import type { WorldSettings } from './worldConfig';
 import type { District } from './hybrid/districts';
 
-export type RouteWorld = NonNullable<WorldSettings['theme']> | District['key'] | 'city';
+export type RouteWorld = Exclude<NonNullable<WorldSettings['theme']>,import('../world/integration').Integrated> | District['key'] | 'city';
 type Profile = { routes:[RouteWorld,RouteWorld]; layers:[string,string,string] };
 
 export const geography = {

@@ -1,3 +1,4 @@
+import { integrated } from '../world/integration';
 import * as T from 'three';
 import { skyFork } from '../game/skyRoutes';
 import type { RenderableWorld } from '../world/renderWorld';
@@ -71,6 +72,7 @@ export class JourneyGate {
   }
   configure(world:RenderableWorld,enabled:boolean){
     this.enabled=enabled;
+    if (integrated(world.settings.theme)) { this.group.visible=false; return; }
     const fork=skyFork(world.getSpawn().position,world.settings,
       (world as RenderableWorld & {district?:{entry:{key:'vertical-core'|'verdant-abyss'}}}).district?.entry.key);
     this.sails.position.set(fork.x,fork.y,fork.z);

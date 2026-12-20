@@ -1,3 +1,5 @@
+import { integrated, nameOf } from './integration';
+import * as current from '#v2w-integration';
 import { Color } from 'three';
 import { karstHeights, tideway } from '#v2w-stream';
 import { dragonspineFloor } from './dragonspineTerrain';
@@ -8,7 +10,10 @@ import { CHUNK_SIZE as size, type WorldSettings } from './worldConfig';
 export type Height = (x:number,z:number)=>number;
 export interface Stratum { height:Height; low:Color; high:Color; datum:number; relief:number }
 export function landscape(settings:WorldSettings):Stratum[] {
-  const {seed,theme}=settings;
+  const {seed}=settings;
+  const modern=integrated(settings.theme);
+  const theme=integrated(settings.theme)?nameOf(settings.theme):settings.theme;
+  if (modern && (current.isGeo(theme) || theme==='luminous-subterra')) return [];
   const layer=(height:Height,low:number,high:number,datum:number,relief:number)=>
     ({height,low:new Color(low),high:new Color(high),datum,relief});
   if(theme==='luminous-subterra'){
@@ -21,7 +26,7 @@ export function landscape(settings:WorldSettings):Stratum[] {
   }
   if(theme==='celestial-archipelago'||theme==='silk-expanse'){
     const silk=theme==='silk-expanse';
-    const {height,level}=tideway(theme,seed);
+    const {height,level}=(modern ? current.tideway : tideway)(theme,seed);
     return [silk?layer(height,0x38305e,0xc98273,level,223):layer(height,0x1f516d,0x91d1a7,level,225)];
   }
   if(theme==='dragonspine')return [layer((x,z)=>dragonspineFloor(x,z,seed),0x466367,0xabc3a5,-100,770)];

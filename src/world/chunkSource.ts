@@ -1,4 +1,4 @@
-import { isStreamTheme } from '#v2w-stream';
+import { isStreamTheme } from './integration';
 import { MorphChunkGenerator } from './morphChunk';
 import { ForgeChunkGenerator } from './procedural/forgeChunk';
 import { KineticChunkGenerator } from './kinetic/kineticChunk';
