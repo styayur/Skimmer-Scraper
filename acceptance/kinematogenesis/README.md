@@ -14,8 +14,13 @@ Use the separate Vitest configuration in acceptance/kinematogenesis.config.ts.
 Set MORPH_PROBES to an absolute output file, MORPH_COUNT to 10, JIELLIUQ_96 to
 the absolute Jielliuq acceptance/confluence folder and JIELLIUQ_96_OUT to another output file.
 Compare the complete rows using Jielliuq verification/frozen.mjs with the original frozen file.
-The host keeps its existing shared BVH patch. Offline persistence and hardware qualification
-for this experiment are pending.
+The host keeps its existing shared BVH patch. During flight press K to save one local checkpoint and L to replay it from spawn.
+The entry is isolated from existing saves. Replay checks world, SDK, rules and controls,
+resimulates shaped input at 120 Hz and compares position, velocity, phase, contact ID and
+shield counts on every tick before returning control. It does not restore companion dialogue.
+The browser test reloads the client, disconnects the network and runs all 336 saved steps,
+rejects another identity, then reconnects and checks the default kernel. The browser needs
+the site on initial load. Full hardware and installer upgrade qualification are pending.
 
 ## Occupied crossing and oblique exit
 

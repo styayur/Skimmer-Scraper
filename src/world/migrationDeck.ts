@@ -3,7 +3,7 @@ import {createRealtimeRuntime,readRigidExchange,VERSION,SOURCE} from '#jielliuq-
 import {ImportedWorldAdapter} from './imports/importedWorldAdapter';
 import {defaultWorldImportOptions} from './imports/worldManifest';
 import type {AnalyzedWorldScene} from './imports/sceneAnalyzer';
-import type {FlightState} from '../flight/flightModel';
+import type {FlightInput,FlightState} from '../flight/flightModel';
 import type {GlideState} from '../flight/surfaceGlide';
 import type {Vec3} from '../core/math';
 import type {SurfaceQuery} from './worldTypes';
@@ -35,7 +35,55 @@ export async function loadMigrationDeck(){
   return deck;
 }
 
+type Frame={input:FlightInput;requested:boolean;result:string};
+const slot='skimmer-scraper.migration-deck.flight.v1';
+const maxTicks=60*120;
+
+// Save only shaped inputs and comparison data. Restoring never assigns stored
+// positions, shield counters, or scores to the live game.
+export class DeckFlight {
+  private log:Frame[]=[];
+  private replay?:Frame[];
+  private identity='';
+  reset(configuration:unknown){
+    this.log=[];this.replay=undefined;
+    this.identity=JSON.stringify([1,digest,VERSION,SOURCE,120,3.26,116,configuration]);
+  }
+  save(storage:Storage){
+    if(!this.log.length||this.replay||this.log.length>maxTicks)throw Error('No flight');
+    storage.setItem(slot,JSON.stringify({identity:this.identity,frames:this.log}));
+  }
+  read(storage:Storage){
+    const text=storage.getItem(slot);
+    if(!text||text.length>4_000_000)throw Error('No recording');
+    const {identity,frames}=JSON.parse(text);
+    if(identity!==this.identity||!Array.isArray(frames)||!frames.length||frames.length>maxTicks)
+      throw Error('Incompatible flight');
+    for(const {input,requested,result} of frames){
+      if(![input.yaw,input.roll,input.pitch].every(x=>Number.isFinite(x)&&Math.abs(x)<=1)||
+        typeof input.boost!=='boolean'||typeof requested!=='boolean'||typeof result!=='string')
+        throw Error('Invalid input');
+    }
+    return {identity,frames:frames as Frame[]};
+  }
+  play(record:ReturnType<DeckFlight['read']>){
+    if(record.identity!==this.identity||this.log.length)throw Error('Start from spawn');
+    this.replay=record.frames;
+  }
+  get command(){return this.replay?.[this.log.length]}
+  commit(input:FlightInput,requested:boolean,flight:FlightState,glide:GlideState,impacts:number){
+    const {position:p,velocity:v}=flight;
+    const result=JSON.stringify([p.x,p.y,p.z,v.x,v.y,v.z,glide.phase,glide.surfaceId,impacts]);
+    if(this.command&&this.command.result!==result){this.replay=undefined;return 'mismatch'}
+    const {yaw,pitch,roll,boost}=input;
+    this.log.push({input:{yaw,pitch,roll,boost},requested,result});
+    if(this.log.length===this.replay?.length){this.replay=undefined;return 'verified'}
+    return this.replay?'playing':'recording';
+  }
+}
+
 export class MigrationDeck extends ImportedWorldAdapter {
+  readonly tape=new DeckFlight();
   private tick=0;
   private pilot!:ReturnType<typeof createRealtimeRuntime>;
   private armed=false;
