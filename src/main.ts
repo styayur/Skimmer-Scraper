@@ -6,7 +6,8 @@ import { isStreamTheme } from '#v2w-stream';
 import { enterFork, skyFork, routedWorld, type Destination } from './game/skyRoutes';
 import { t } from './i18n';
 import { advanceStreamMotion } from '#jielliuq-morph';
-import { packagedMotion, inspectActiveMotion, continuityEngine, morphTrial, morphEngine } from './flight/packagedMotion';
+import {MigrationDeck,loadMigrationDeck} from './world/migrationDeck';
+import {rigidEngine, packagedMotion, inspectActiveMotion, continuityEngine, morphTrial, morphEngine } from './flight/packagedMotion';
 import { importDistrict } from './world/hybrid/importDistrict';
 import { districts, clearDistrict, hybridEnabled, saveDistrict, startingDistrict, type District } from './world/hybrid/districts';
 import { surfaceFlowCue, surfaceSupported } from './game/surfaceFlowFeedback';
@@ -282,6 +283,10 @@ const bufferEvents = new BufferingEvents();
 let glide = freeGlide();
 let feedbackGlide = glide;
 function flightEngine(): string {
+  if (activeWorld instanceof MigrationDeck) return rigidEngine;
+  if (params.get('motion')==='kinematogenesis' && activeWorld instanceof ImportedWorldAdapter &&
+      !activeWorld.district && activeWorld.motionCompatibility.engine!=='legacy' &&
+      activeWorld.manifest.id==='af8e104b5bdc5ca998b012e511973b6a473268c9209a8f6ff22aa90114eaece9') return rigidEngine;
   if (morphTrial && activeWorld instanceof WorldStreamer && isStreamTheme(activeWorld.settings.theme) &&
       params.get('motion') !== 'legacy') return morphEngine;
   if (!(activeWorld instanceof ImportedWorldAdapter)) return 'legacy';
@@ -825,6 +830,8 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     return false;
   }
 
+  const saved=activeWorld instanceof MigrationDeck?activeWorld.tape.command:undefined;
+  if(saved){replay=saved.input;packageCaptureRequested=saved.requested;}
   const keys = replay ?? inputSource.sample(flightState.elapsed);
   const keyboardActive = keys.boost || Math.abs(keys.pitch) + Math.abs(keys.roll) + Math.abs(keys.yaw) > 0;
   const pad=touch.sample();
@@ -836,7 +843,18 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
   const context = { world: activeWorld, worldUp: activeWorld.root.up, bodyRadius: COLLISION_RADIUS, input, settings: controls, flow: activeWorld instanceof WorldStreamer };
   let free, candidate;
   let sweptImpact = false;
-  if (engine === morphEngine && activeWorld instanceof WorldStreamer) {
+  if(activeWorld instanceof MigrationDeck){
+    free=stepFlight(flightState,input,dt,controls);
+    const result=activeWorld.fly(flightState,free,packageCaptureRequested);
+    if(!result){
+      activeWorld.stepMotion(dt);
+      ui.showToast('Migration Deck · End of safe flight / 安全航段结束',true);
+      void returnToTitle();
+      return false;
+    }
+    document.documentElement.dataset.pilotDecision=result.decision;
+    candidate=result;
+  } else if (engine === morphEngine && activeWorld instanceof WorldStreamer) {
     const step = advanceStreamMotion(flightState, glide, input, context, holdPosition);
     if (step.status !== 'ready') {
       neededCoverage = flightState;
@@ -860,7 +878,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     candidate = stepGlide(glide, flightState, free, hit, dt, holdPosition ? undefined : context);
   }
   let nextState = candidate.flight;
-  if (holdPosition) {
+  if (holdPosition && !(activeWorld instanceof MigrationDeck)) {
     nextState = {
       ...nextState,
       position: { ...flightState.position },
@@ -923,6 +941,16 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
   const from=flightState.position;
   const previousY=from.y;
   flightState = nextState;
+  if(activeWorld instanceof MigrationDeck){
+    const check=activeWorld.tape.commit(input,packageCaptureRequested,flightState,glide,shieldImpacts);
+    document.documentElement.dataset.deckFlight=check;
+    if(check==='mismatch'){
+      ui.showToast('Replay diverged / 回放不一致',true);
+      void returnToTitle();
+      return false;
+    }
+    if(check==='verified')ui.showToast('Verified · Take control / 回放一致 · 已交还控制');
+  }
   const previousSurface = lastSurfaceHit;
   lastSurfaceHit = queryFlightSurface(activeWorld, flightState.position, SURFACE_QUERY_RANGE);
   runRules = updateRunRules(runRules, { distance: lastSurfaceHit?.distance ?? null, collisionDistance }, dt);
@@ -1005,6 +1033,10 @@ const resetFlightState = (): void => {
   motionPreview = false;
   pendingRadio = null;
   activeWorld.resetMotion();
+  if(activeWorld instanceof MigrationDeck){
+    activeWorld.tape.reset([version,controls,selectedRules,companionSettings.count]);
+    document.documentElement.dataset.deckFlight='ready';
+  }else delete document.documentElement.dataset.deckFlight;
   packageCaptureRequested = false;
   discardSurfaceMotion();
   usedGlide = false;
@@ -1082,10 +1114,35 @@ const startRun = async (): Promise<void> => {
   audio.setMuted(muted);
   ui.finishLoading();
   ui.showFlight();
+  if(activeWorld instanceof MigrationDeck)ui.showToast('K Save · L Replay / K 存档 · L 回放');
   syncHud();
   renderer.snapCamera(toRenderFlightState(flightState));
   if (document.hidden || !document.hasFocus()) actionRouter.route('menu');
 };
+
+// Local checkpoint for the opt-in region only. A fresh run recomputes every
+// saved motion step, including the game's own collision and shield queries.
+window.addEventListener('keydown',async e=>{
+  if(!(activeWorld instanceof MigrationDeck)||mode!=='running'||e.repeat||e.defaultPrevented||
+     e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||debugAdvancing||
+     (e.target instanceof Element&&e.target.closest('input,select,textarea,[contenteditable]'))||
+     !['KeyK','KeyL'].includes(e.code))return;
+  e.preventDefault();
+  const deck=activeWorld;
+  try{
+    if(e.code==='KeyK'){
+      deck.tape.save(localStorage);
+      ui.showToast('Saved · L to replay / 已保存 · L 回放');
+      return;
+    }
+    const record=deck.tape.read(localStorage);
+    await startRun();
+    if(activeWorld!==deck||mode!=='running')return;
+    deck.tape.play(record);
+    document.documentElement.dataset.deckFlight='playing';
+    ui.showToast('Replaying / 正在回放');
+  }catch{ui.showToast('Checkpoint unavailable / 存档不可用',true);}
+});
 
 const debugPause = (): boolean => {
   if (mode !== 'running') return mode === 'paused';
@@ -1328,6 +1385,11 @@ const bindFlightOptions = (): void => {
   }, () => mode === 'title' || mode === 'failed');
   bindControlSettings(next => {
     const previous = flightEngine();
+    if(activeWorld instanceof MigrationDeck&&(mode==='running'||mode==='paused')&&
+      JSON.stringify(controls)!==JSON.stringify(next)){
+      activeWorld.tape.invalidate();
+      ui.showToast('Restart to record with new controls / 操控已改变，请重开后录制',true);
+    }
     controls = next;
     if (flightEngine() !== previous) { packageCaptureRequested = false; discardSurfaceMotion(); }
   });
@@ -1461,8 +1523,8 @@ const worldPanel = new WorldImportPanel(worldResources, {
   notice: (message, warning) => ui.showToast(message, warning),
   collision: visible => { if (activeWorld instanceof ImportedWorldAdapter) activeWorld.setCollisionVisible(visible); },
   motion: running => { if (activeWorld instanceof ImportedWorldAdapter) activeWorld.setMotionRunning(running); },
-  preview: enabled => { motionPreview = enabled && mode === 'title'; },
-  previewState: () => ({ available: mode === 'title', enabled: motionPreview }),
+  preview: enabled => { motionPreview = enabled && mode === 'title' && !(activeWorld instanceof MigrationDeck); },
+  previewState: () => ({ available: mode === 'title' && !(activeWorld instanceof MigrationDeck), enabled: motionPreview }),
 });
 const districtOptions = document.querySelector<HTMLElement>('#metropolis-options')!;
 const skylineToggle = document.querySelector<HTMLInputElement>('#metropolis-skyline')!;
@@ -1713,9 +1775,13 @@ const boot = async (): Promise<void> => {
   }
   let entry: District | undefined;
   try { entry = startingDistrict(params, localStorage); } catch {}
+  if(params.get('motion')==='kinematogenesis' && params.get('region')==='migration')entry=undefined;
   if (entry) {
     ui.setLoadingCopy(t('district.loading', {world: t(entry.name)}));
     try { await openDistrict(entry); } catch { ui.showToast(t('metropolis.failed'), true); }
+  } else if(params.get('motion')==='kinematogenesis' && params.get('region')==='migration'){
+    try {activateWorld(await loadMigrationDeck(),null);}
+    catch(error){console.warn('Migration Deck unavailable',error);ui.showToast('World unavailable / 场景不可用',true);}
   } else await worldPanel.restoreVisit();
   if (activeWorld instanceof WorldStreamer) worldCatalog.visit('builtin:' + (worldSettings.theme ?? 'city'));
   best = loadBest(runScoreContext(selectedRules));

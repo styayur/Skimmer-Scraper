@@ -7,7 +7,7 @@ const [exe, out, stage, version, source, scope] = process.argv.slice(2);
 const candidate = scope === 'candidate';
 const original = stage === 'original';
 const upgrade = stage === 'upgrade';
-const rolledBack = stage === 'rollback';
+const rolledBack = stage === 'rollback' || stage === 'restored';
 const readJson = async name => JSON.parse(await readFile(path.join(out, name), 'utf8'));
 const saveJson = (name, value) => writeFile(path.join(out, name), JSON.stringify(value, null, 2) + '\n');
 
@@ -128,7 +128,11 @@ try {
       await importPilot(page, pilot(records));
       console.log('Imported pilot through the historical client');
       await populateLibrary(page);
-      await page.locator('#local-world-builtin').evaluate(button => button.click());
+      // Newer catalog clients open the library first. Older clients switch directly.
+      const back = page.locator('#local-world-builtin');
+      const viaCatalog = await back.getAttribute('data-action') === 'world';
+      await back.evaluate(button => button.click());
+      if (viaCatalog) await page.locator('[data-world-id="builtin:city"]').click();
       await page.waitForFunction(() => window.__SKIMMER_SCRAPER__.snapshot().localWorld === null);
     }
     const expected = { ...records };

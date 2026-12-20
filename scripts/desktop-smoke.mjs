@@ -70,7 +70,22 @@ try {
   });
   assert.match(runtime.origin, /^https?:\/\/tauri\.localhost$/);
   if (process.env.SKIMMER_QA_SHA) assert.equal(runtime.app.sourceCommit, process.env.SKIMMER_QA_SHA);
-  if (libraryCheck === 'partner-catalog') {
+  if (libraryCheck === 'migration') {
+    await page.goto(runtime.origin + '/?debug=1&motion=kinematogenesis&region=migration');
+    await page.waitForFunction(() => window.__SKIMMER_SCRAPER__?.snapshot().mode === 'running');
+    const rows = await page.evaluate(async () => {
+      const game = window.__SKIMMER_SCRAPER__;
+      const input = {yaw:0,roll:0,pitch:0,boost:false};
+      return [await game.advance(.25,{input:{...input,surface:'capture'}}),
+        await game.advance(2.25,{input})];
+    });
+    await writeFile(path.join(output,'migration.json'),JSON.stringify({runtime,rows},null,2));
+    assert.equal(rows[0].glide.phase,'GLIDING');
+    assert.equal(rows[1].motion.engine,'jielliuq/0.7.0');
+    assert.equal(rows[1].shieldImpacts,0);
+    assert.ok(rows[1].position.z>75);
+    await page.screenshot({path:path.join(output,'migration.png')});
+  } else if (libraryCheck === 'partner-catalog') {
     const { checkDesktopCatalog } = await import('./desktop-partner-check.mjs');
     await checkDesktopCatalog(page, output, runtime);
   } else if (libraryCheck === 'product') {

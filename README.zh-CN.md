@@ -1,5 +1,8 @@
 # Skimmer-Scraper · 掠面飞行
 
+集成版在网址后加 `?motion=kinematogenesis&region=migration` 进入[迁移平台](acceptance/kinematogenesis/README.md)。K 存档、L 回放，移除参数恢复常规飞行。
+
+
 贴着屋顶飞行，俯冲穿过桥洞，跟随风群探索九片相连的天空。可以独自上路，也可以带上最多三架伴机。无需账号。
 
 **[在线游玩](https://styayur.github.io/Skimmer-Scraper/)** · [Windows x64 下载](https://github.com/styayur/Skimmer-Scraper/releases/latest) · [穿越实录](https://github.com/styayur/Skimmer-Scraper/releases/download/v0.17.0/migration.webm) · [English](README.md)
