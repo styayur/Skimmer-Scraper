@@ -7,7 +7,7 @@ import { downloadPartnerWorld, partnerFromSearch, partnerWorlds } from '../../sr
 import { WORLD_IMPORT_LIMITS } from '../../src/world/imports/worldManifest';
 import desktop from '../../src-tauri/tauri.conf.json';
 import continuum from '../../src/world/continuum/upstream.json';
-import { MOTION_CAPABILITIES } from 'jielliuq';
+import { MOTION_CAPABILITIES } from '#jielliuq';
 
 const world = partnerWorlds[0]!;
 const signal = new AbortController().signal;

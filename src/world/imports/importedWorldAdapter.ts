@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { ChunkedWorldAdapter as PackageAdapter } from 'jielliuq/three';
-import { ChunkedWorldAdapter as ApertureAdapter } from 'jielliuq-aperture/three';
-import { ChunkedWorldAdapter as ContinuityAdapter } from 'jielliuq-continuity/three';
-import type { SurfaceLease } from 'jielliuq-continuity';
+import { ChunkedWorldAdapter as PackageAdapter } from '#jielliuq/three';
+import { ChunkedWorldAdapter as ApertureAdapter } from '#jielliuq-aperture/three';
+import { ChunkedWorldAdapter as ContinuityAdapter } from '#jielliuq-continuity/three';
+import type { SurfaceLease } from '#jielliuq-continuity';
 import type { GlideState } from '../../flight/surfaceGlide';
 import { forwardFromAttitude, type Vec3 } from '../../core/math';
 import { ChunkedWorldAdapter } from '../chunkedWorldAdapter';

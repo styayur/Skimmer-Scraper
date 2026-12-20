@@ -1,4 +1,4 @@
-import { isStreamTheme, recipe, streamSpawn } from 'v2w-stream';
+import { isStreamTheme, recipe, streamSpawn } from '#v2w-stream';
 import { CityHorizon } from './cityHorizon';
 import { ForgeHorizon } from './procedural/forgeHorizon';
 import { CrownbackFlight } from './crownbackFlight';

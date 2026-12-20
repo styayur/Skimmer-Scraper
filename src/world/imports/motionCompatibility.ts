@@ -1,6 +1,6 @@
 import type { WorldManifest } from './worldManifest';
-import { assessMotionCompatibility as assessSurfaceFlow } from 'jielliuq';
-import { assessMotionCompatibility as assessAperture } from 'jielliuq-aperture';
+import { assessMotionCompatibility as assessSurfaceFlow } from '#jielliuq';
+import { assessMotionCompatibility as assessAperture } from '#jielliuq-aperture';
 import continuum from '../continuum/upstream.json';
 
 const staticAssets = new Set([

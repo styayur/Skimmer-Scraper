@@ -2,7 +2,7 @@ import { districtBasin } from './basin';
 import { districtFoundations } from './foundations';
 import { Group, Mesh, Vector3 } from 'three';
 import { MOTION_CAPABILITIES, negotiateMotionCapabilities, observeStaticIdentity, SurfaceLeasePool,
-  type MotionQualification, type PhysicalIdentity } from 'jielliuq-continuity';
+  type MotionQualification, type PhysicalIdentity } from '#jielliuq-continuity';
 import { defaultWorldImportOptions } from '../imports/worldManifest';
 import { analyzeWorldScene, disposeWorldScenes, type AnalyzedWorldScene } from '../imports/sceneAnalyzer';
 import type { ConfigureWorldTextures } from '../imports/worldCodecs';

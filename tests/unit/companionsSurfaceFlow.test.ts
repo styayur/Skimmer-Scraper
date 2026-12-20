@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { advanceMotion, DEFAULT_CONTROLS, freeGlide, NEUTRAL_INPUT, requestSurface } from 'jielliuq';
+import { advanceMotion, DEFAULT_CONTROLS, freeGlide, NEUTRAL_INPUT, requestSurface } from '#jielliuq';
 import { CompanionTeam, type CompanionWorld } from '../../src/companions/AgentController';
 import { normalizeCompanions } from '../../src/companions/settings';
 import { createFlightState } from '../../src/flight/flightModel';

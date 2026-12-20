@@ -64,10 +64,34 @@
     "vitest": "5.1.2"
   },
   "private": true,
-  "workspaces": [
-    "vendor/jielliuq",
-    "vendor/jielliuq-aperture",
-    "vendor/jielliuq-continuity",
-    "vendor/v2w-stream"
-  ]
+  "imports": {
+    "#jielliuq": {
+      "types": "./vendor/jielliuq/runtime/dist/index.d.ts",
+      "import": "./vendor/jielliuq/runtime/dist/index.js"
+    },
+    "#jielliuq/three": {
+      "types": "./vendor/jielliuq/runtime/dist/three.d.ts",
+      "import": "./vendor/jielliuq/runtime/dist/three.js"
+    },
+    "#jielliuq-aperture": {
+      "types": "./vendor/jielliuq-aperture/runtime/dist/index.d.ts",
+      "import": "./vendor/jielliuq-aperture/runtime/dist/index.js"
+    },
+    "#jielliuq-aperture/three": {
+      "types": "./vendor/jielliuq-aperture/runtime/dist/three.d.ts",
+      "import": "./vendor/jielliuq-aperture/runtime/dist/three.js"
+    },
+    "#jielliuq-continuity": {
+      "types": "./vendor/jielliuq-continuity/runtime/dist/index.d.ts",
+      "import": "./vendor/jielliuq-continuity/runtime/dist/index.js"
+    },
+    "#jielliuq-continuity/three": {
+      "types": "./vendor/jielliuq-continuity/runtime/dist/three.d.ts",
+      "import": "./vendor/jielliuq-continuity/runtime/dist/three.js"
+    },
+    "#v2w-stream": {
+      "types": "./vendor/v2w-stream/runtime/index.d.ts",
+      "import": "./vendor/v2w-stream/runtime/index.js"
+    }
+  }
 }

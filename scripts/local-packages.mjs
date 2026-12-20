@@ -1,34 +1,40 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, mkdirSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, mkdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
 const pins = json('vendor/pins.json');
 const lock = json('package-lock.json').packages;
-assert.deepEqual(json('package.json').workspaces, Object.keys(pins).map(name => 'vendor/' + name));
-for (const [name, pin] of Object.entries(pins)) {
-  const dir = 'vendor/' + name;
-  const local = json(dir + '/package.json');
+const manifest = json('package.json');
+const imports = {};
+for (const [alias, pin] of Object.entries(pins)) {
+  assert.match(alias, /^[a-z0-9-]+$/);
+  assert.match(pin.archive, /^vendor\/[a-z0-9.-]+\.tgz$/);
   const bytes = readFileSync(pin.archive);
   assert.equal('sha512-' + createHash('sha512').update(bytes).digest('base64'), pin.integrity);
   const original = JSON.parse(execFileSync('tar', ['-xzOf', pin.archive, 'package/package.json']));
-  assert.equal(original.name, pin.name);
-  assert.equal(local.name, name);
-  assert.equal(local.private, true);
-  for (const key of ['version', 'license', 'type', 'repository', 'dependencies'])
-    assert.deepEqual(local[key], original[key], name + ' ' + key);
-  const exports = structuredClone(original.exports);
-  for (const conditions of Object.values(exports))
-    for (const key of Object.keys(conditions))
-      conditions[key] = conditions[key].replace(/^\.\//, './runtime/');
-  assert.deepEqual(local.exports, exports);
-  assert.deepEqual(lock['node_modules/' + name], { resolved: dir, link: true });
-  for (const key of ['version', 'license', 'dependencies']) assert.deepEqual(lock[dir][key], local[key]);
-  const runtime = dir + '/runtime';
+  for (const key of ['name', 'version', 'license', 'repository'])
+    assert.equal(original[key], pin[key], alias + ' ' + key);
+  assert.equal(original.type, 'module');
+  for (const [name, version] of Object.entries(original.dependencies ?? {})) {
+    // The three solvers share the client's patch release, as proposed by Dependabot #135.
+    const expected = name === 'three-mesh-bvh' && version === '0.10.0' ? '0.10.1' : version;
+    assert.equal(manifest.dependencies[name] ?? manifest.devDependencies[name], expected);
+    assert.equal(lock['node_modules/' + name].version, expected);
+  }
+  for (const parent of ['vendor', 'vendor/' + alias])
+    assert(!existsSync(parent + '/node_modules'), 'Remove stale workspace dependencies under ' + parent);
+  const runtime = 'vendor/' + alias + '/runtime';
+  for (const [key, conditions] of Object.entries(original.exports)) {
+    const entry = imports['#' + alias + key.slice(1)] = {};
+    for (const [condition, path] of Object.entries(conditions))
+      entry[condition] = './' + runtime + '/' + path.slice(2);
+  }
   rmSync(runtime, { recursive: true, force: true });
-  mkdirSync(runtime);
+  mkdirSync(runtime, { recursive: true });
   execFileSync('tar', ['-xzf', pin.archive, '--strip-components=1', '-C', runtime]);
 }
+assert.deepEqual(manifest.imports, imports);

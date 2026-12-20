@@ -1,4 +1,4 @@
-import type { GlideState } from 'jielliuq';
+import type { GlideState } from '#jielliuq';
 
 export type SurfaceFlowCue = 'capture' | 'transfer' | 'release' | 'lost';
 

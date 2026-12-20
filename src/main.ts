@@ -2,7 +2,7 @@ import { PilotMap } from './ui/PilotMap';
 import { FlywayAtlas } from './ui/FlywayAtlas';
 import { Migration } from './game/migration';
 import { TouchFlight } from './ui/TouchFlight';
-import { isStreamTheme } from 'v2w-stream';
+import { isStreamTheme } from '#v2w-stream';
 import { enterFork, skyFork, routedWorld, type Destination } from './game/skyRoutes';
 import { t } from './i18n';
 import { packagedMotion, inspectActiveMotion, continuityEngine } from './flight/packagedMotion';

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { BufferAttribute, BufferGeometry, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three';
-import { generateTile } from 'v2w-stream';
+import { generateTile } from '#v2w-stream';
 import { geography, topology, type RouteWorld } from '../../src/world/spatialTopology';
 import { landscape, terrainGrid } from '../../src/world/landscape';
 import { RealmHorizon } from '../../src/world/realmHorizon';
@@ -104,7 +104,7 @@ test('well lips are solid on both sides, the launch and return shafts are open t
 });
 
 test('the normal fixed-step climb and dive clear two different openings without a position override',async()=>{
-  const {streamSpawn}=await import('v2w-stream');
+  const {streamSpawn}=await import('#v2w-stream');
   const world=new MorphChunkGenerator(routedWorld(base,'luminous-subterra'));
   const adapter=new ChunkedWorldAdapter();
   for(let row=-4;row<=1;row++){

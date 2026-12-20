@@ -1,4 +1,4 @@
-import { isStreamTheme } from 'v2w-stream';
+import { isStreamTheme } from '#v2w-stream';
 import { MorphChunkGenerator } from '../morphChunk';
 import { surfaceDetail } from '../surfaceDetail';
 import { Group, Mesh, MeshStandardMaterial } from 'three';
