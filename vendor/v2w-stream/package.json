@@ -1,0 +1,14 @@
+{
+  "version": "0.7.0-rc.6",
+  "license": "MIT",
+  "type": "module",
+  "repository": "github:styayur/V2Wpro",
+  "name": "v2w-stream",
+  "private": true,
+  "exports": {
+    ".": {
+      "types": "./runtime/index.d.ts",
+      "import": "./runtime/index.js"
+    }
+  }
+}

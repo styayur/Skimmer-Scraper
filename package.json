@@ -25,7 +25,8 @@
     "release:privacy": "node scripts/release-privacy.mjs",
     "release:package": "python scripts/package-release.py",
     "desktop:dev": "tauri dev",
-    "desktop:build": "tauri build --bundles nsis"
+    "desktop:build": "tauri build --bundles nsis",
+    "postinstall": "node scripts/local-packages.mjs"
   },
   "repository": {
     "type": "git",
@@ -48,12 +49,8 @@
     "@fontsource-variable/ibm-plex-sans": "5.3.1",
     "@fontsource-variable/syne": "5.3.1",
     "@sparkjsdev/spark": "2.4.0",
-    "jielliuq": "file:vendor/jielliuq-0.5.0.tgz",
-    "jielliuq-aperture": "file:vendor/jielliuq-0.4.0.tgz",
-    "jielliuq-continuity": "file:vendor/jielliuq-0.6.0-alpha.1.tgz",
     "three": "0.187.0",
-    "three-mesh-bvh": "0.10.1",
-    "v2w-stream": "file:vendor/v2w-stream-0.7.0-rc.6.tgz"
+    "three-mesh-bvh": "0.10.1"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",
@@ -66,5 +63,11 @@
     "vite": "8.4.4",
     "vitest": "5.1.2"
   },
-  "private": true
+  "private": true,
+  "workspaces": [
+    "vendor/jielliuq",
+    "vendor/jielliuq-aperture",
+    "vendor/jielliuq-continuity",
+    "vendor/v2w-stream"
+  ]
 }
