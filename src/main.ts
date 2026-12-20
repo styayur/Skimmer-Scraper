@@ -1385,6 +1385,11 @@ const bindFlightOptions = (): void => {
   }, () => mode === 'title' || mode === 'failed');
   bindControlSettings(next => {
     const previous = flightEngine();
+    if(activeWorld instanceof MigrationDeck&&(mode==='running'||mode==='paused')&&
+      JSON.stringify(controls)!==JSON.stringify(next)){
+      activeWorld.tape.invalidate();
+      ui.showToast('Restart to record with new controls / 操控已改变，请重开后录制',true);
+    }
     controls = next;
     if (flightEngine() !== previous) { packageCaptureRequested = false; discardSurfaceMotion(); }
   });

@@ -81,7 +81,7 @@ try {
     });
     await writeFile(path.join(output,'migration.json'),JSON.stringify({runtime,rows},null,2));
     assert.equal(rows[0].glide.phase,'GLIDING');
-    assert.equal(rows[1].motion.engine,'jielliuq/0.7.0-dev.2');
+    assert.equal(rows[1].motion.engine,'jielliuq/0.7.0');
     assert.equal(rows[1].shieldImpacts,0);
     assert.ok(rows[1].position.z>75);
     await page.screenshot({path:path.join(output,'migration.png')});

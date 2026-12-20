@@ -10,13 +10,13 @@ import type {SurfaceQuery} from './worldTypes';
 import data from './migration.json?raw';
 
 type Installed=Awaited<ReturnType<typeof readRigidExchange>>;
-const digest='6b3e02cad4c75ad27aa2a83a0c1585df65f1bc04789d846d089696250a992a60';
+const digest='705b2cf52ab2dfc0c37f551abbe9aaa63c7262496ddbc106fec0682c6c9a22c9';
 const vec=(p:Vec3)=>new Vector3().copy(p);
 export async function loadMigrationDeck(){
   const bytes=new TextEncoder().encode(data);
   const installed=await readRigidExchange(bytes);
-  if(installed.identity.digest!==digest||VERSION!=='0.7.0-dev.2'||
-    SOURCE!=='0036ec4be8277ef30a056a2832aea13af0c44670beab44bf4229931d7ca9532e')
+  if(installed.identity.digest!==digest||VERSION!=='0.7.0'||
+    SOURCE!=='b115482756a571bd9aba412c862fcc5686e96726690babcaec1f1cd702f1f715')
     throw Error('Migration Deck identity mismatch');
   const root=new Group();
   for(const visual of installed.visuals){
@@ -49,6 +49,9 @@ export class DeckFlight {
     this.log=[];this.replay=undefined;
     this.identity=JSON.stringify([1,digest,VERSION,SOURCE,120,3.26,116,configuration]);
   }
+  invalidate(){
+    this.log=[];this.replay=undefined;this.identity='';
+  }
   save(storage:Storage){
     if(!this.log.length||this.replay||this.log.length>maxTicks)throw Error('No flight');
     storage.setItem(slot,JSON.stringify({identity:this.identity,frames:this.log}));
@@ -57,7 +60,7 @@ export class DeckFlight {
     const text=storage.getItem(slot);
     if(!text||text.length>4_000_000)throw Error('No recording');
     const {identity,frames}=JSON.parse(text);
-    if(identity!==this.identity||!Array.isArray(frames)||!frames.length||frames.length>maxTicks)
+    if(!this.identity||identity!==this.identity||!Array.isArray(frames)||!frames.length||frames.length>maxTicks)
       throw Error('Incompatible flight');
     for(const {input,requested,result} of frames){
       if(![input.yaw,input.roll,input.pitch].every(x=>Number.isFinite(x)&&Math.abs(x)<=1)||
@@ -72,6 +75,7 @@ export class DeckFlight {
   }
   get command(){return this.replay?.[this.log.length]}
   commit(input:FlightInput,requested:boolean,flight:FlightState,glide:GlideState,impacts:number){
+    if(!this.identity)return 'unavailable';
     const {position:p,velocity:v}=flight;
     const result=JSON.stringify([p.x,p.y,p.z,v.x,v.y,v.z,glide.phase,glide.surfaceId,impacts]);
     if(this.command&&this.command.result!==result){this.replay=undefined;return 'mismatch'}
@@ -119,12 +123,22 @@ export class MigrationDeck extends ImportedWorldAdapter {
     if(dt!==1/120)throw Error('Migration Deck clock');
     this.tick++;this.draw();
   }
+  override dispose(){
+    super.dispose();
+    // The group is also retained outside the scene root for pose updates.
+    this.meshes.clear();
+    this.tape.invalidate();
+  }
+  override isCollisionCovered(p:Vec3){
+    return this.tick<this.installed.identity.validUntil&&super.isCollisionCovered(p);
+  }
   override getDynamicSnapshot(){
     return this.meshes.children.map(m=>({id:m.name,type:'rigid',position:{...m.position},yaw:m.rotation.y}));
   }
   private sample(x:Vec3,range:number,seconds=0,all=true):SurfaceQuery|null{
-    if(!this.isCollisionCovered(x)||range<=0)return null;
-    const c=this.installed.world.nearby(x,this.tick/120+seconds,range,all)[0];
+    const time=this.tick/120+seconds;
+    if(!this.isGlideVolumeCovered(x,range)||range<=0||!(time>=0&&time<this.installed.identity.validUntil/120))return null;
+    const c=this.installed.world.nearby(x,time,range,all)[0];
     return c?{surfaceId:c.id,chunkId:c.id,distance:c.distance,point:c.point,
       contact:{velocity:c.velocity,normal:c.normal,localPoint:c.local,triangle:c.triangle,geometryId:c.id+'/'+c.revision}}:null;
   }
@@ -132,10 +146,13 @@ export class MigrationDeck extends ImportedWorldAdapter {
   override queryProximity(p:Vec3,r:number){return this.sample(p,r);}
   override queryGlideAhead(p:Vec3,r:number,t:number,all=false){return this.sample(p,r,t,all);}
   override glideChordClear(a:Vec3,b:Vec3,r:number,t:number,u:number){
-    return u>t&&!this.installed.world.sweep(a,b,r,this.tick/120+t,this.tick/120+u);
+    const start=this.tick/120+t,end=this.tick/120+u;
+    return this.isGlideVolumeCovered(a,r)&&this.isGlideVolumeCovered(b,r)&&r>0&&r<=100&&
+      start>=0&&end<this.installed.identity.validUntil/120&&end-start>=1e-9&&end-start<=1&&
+      !this.installed.world.sweep(a,b,r,start,end);
   }
   override sweepDynamic(a:Vec3,b:Vec3,r:number){
-    if(!this.tick)return null;
+    if(!this.tick||!this.isCollisionCovered(a)||!this.isCollisionCovered(b))return null;
     const h=this.installed.world.sweep(a,b,r,(this.tick-1)/120,this.tick/120);
     if(!h)return null;
     const fraction=Math.max(0,Math.min(1,h.estimate*120-this.tick+1));
@@ -143,7 +160,7 @@ export class MigrationDeck extends ImportedWorldAdapter {
     return hit?{fraction,hit,velocity:hit.contact!.velocity}:null;
   }
   fly(prev:FlightState,free:FlightState,requested:boolean){
-    if(this.tick>=this.installed.identity.validUntil-120)return null;
+    if(!this.isCollisionCovered(prev.position)||this.tick>=this.installed.identity.validUntil-120)return null;
     const before=this.pilot.observe().state;
     if(vec(prev.position).distanceTo(before.position)>1e-6||vec(prev.velocity).distanceTo(before.velocity)>1e-6)
       this.start(prev);

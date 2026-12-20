@@ -1,5 +1,8 @@
 # Skimmer-Scraper
 
+In an integrated build, open [Migration Deck](acceptance/kinematogenesis/README.md) with `?motion=kinematogenesis&region=migration`. K saves, L replays. Clear the query for the normal flight path.
+
+
 Skim rooftops, dive under bridges and follow flocks through nine connected skies. Fly solo or bring up to three wingmates. No account required.
 
 **[Play in your browser](https://styayur.github.io/Skimmer-Scraper/)** · [Windows x64](https://github.com/styayur/Skimmer-Scraper/releases/latest) · [Title screen](docs/game-off/en-US-title.png) · [Watch a crossing](https://github.com/styayur/Skimmer-Scraper/releases/download/v0.17.0/migration.webm) · [简体中文](README.zh-CN.md)

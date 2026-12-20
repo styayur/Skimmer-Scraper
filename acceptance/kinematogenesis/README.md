@@ -2,7 +2,7 @@
 
 Opt into the experimental region with `?motion=kinematogenesis&region=migration`.
 Use the ordinary player controls and surface toggle. Clear the query for the previous path.
-The fixed step, camera, shield and rule owner stay in the client. The candidate is restricted
+The fixed step, camera, shield and rule owner stay in the client. Jielliuq 0.7.0 is restricted
 to the opt-in region and the unchanged gallery fixture with an explicit motion query.
 The region consumes a sidecar from styayur/V2Wpro#22, seed 8131 at tick 0.
 The 60-second exchange ends with a one-second prediction reserve. Respawn on planning failure.
@@ -20,7 +20,11 @@ resimulates shaped input at 120 Hz and compares position, velocity, phase, conta
 shield counts on every tick before returning control. It does not restore companion dialogue.
 The browser test reloads the client, disconnects the network and runs all 336 saved steps,
 rejects another identity, then reconnects and checks the default kernel. The browser needs
-the site on initial load. Full hardware and installer upgrade qualification are pending.
+the site on initial load. The Windows lifecycle job tests registered installs, same-version payload changes and restoration from a closed WebView2 and SQLite snapshot. This does not certify physical devices.
+
+The Migration Deck world is 1.0.1, revision 2. Every display triangle matches its collision triangle. The client reserves 0.06 m for the shield. In the crossing test, a 1 m lateral shift can reach the shield when planning for the hull alone. Local planning cannot guarantee escape or continuous support at junctions.
+
+在正式构建的 URL 后加 ?motion=kinematogenesis&region=migration 进入迁移平台，按 K 保存、L 回放。移除参数恢复原路径。世界寿命 60 秒，末秒留作预测。默认世界资格不变，复杂交界可能失去支撑。
 
 ## Occupied crossing and oblique exit
 

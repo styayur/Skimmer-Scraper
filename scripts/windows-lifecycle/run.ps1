@@ -37,10 +37,18 @@ if ($CandidateSha) {
     $candidate = Get-Content candidate-package/identity.json -Raw | ConvertFrom-Json -AsHashtable
     $target = (Get-Content package.json -Raw | ConvertFrom-Json).version
     if ($candidate.source -cne $CandidateSha -or $candidate.version -cne $target -or
-        $target -cnotmatch '^\d+\.\d+\.\d+$' -or $releases.ContainsKey($target)) {
+        $target -cnotmatch '^\d+\.\d+\.\d+$') {
         throw 'Candidate build artifact identity mismatch'
     }
     $rollback = @($releases.Keys | Sort-Object { [version]$_ })[-1]
+    # A library update may share the product version. Never use that string
+    # alone to select a payload or overwrite a published installer receipt.
+    if ($releases.ContainsKey($target)) {
+        if ($target -cne $rollback -or $candidate.source -ceq $releases[$target].source) {
+            throw 'Expected a distinct integration of the current stable release'
+        }
+        $target = "$target-integration"
+    }
     $releases[$target] = $candidate
 }
 $receipt = [ordered]@{
@@ -54,10 +62,12 @@ function Save-Receipt {
     $receipt | ConvertTo-Json -Depth 12 | Set-Content -Encoding utf8 "$out/lifecycle.json"
 }
 function Get-Digest($file) { (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant() }
+function Get-DisplayVersion($key) { return ($key -replace '-integration$', '') }
 function Read-Installed($version) {
+    $display = Get-DisplayVersion $version
     $reg = Get-ItemProperty $registration
     $hive = Get-ItemProperty $sidRegistration
-    if ($reg.DisplayVersion -cne $version -or $hive.DisplayVersion -cne $version -or
+    if ($reg.DisplayVersion -cne $display -or $hive.DisplayVersion -cne $display -or
         $reg.InstallLocation.Trim('"') -ine $install -or $hive.InstallLocation -ine $reg.InstallLocation) {
         throw "Expected the current-user registration at $install for $version"
     }
@@ -100,10 +110,24 @@ try {
         if ($stage -ne 'original') {
             python "$PSScriptRoot/snapshot.py" verify $appData "$scratch/backup-$stage" "$out/$stage-after-nsis.json"
         }
-        node "$PSScriptRoot/witness.mjs" $exe $out $stage $version $releases[$version].source $scope
+        node "$PSScriptRoot/witness.mjs" $exe $out $stage (Get-DisplayVersion $version) $releases[$version].source $scope
     }
     # Reopen the re-upgraded binary once more without reinstalling or reseeding it.
-    node "$PSScriptRoot/witness.mjs" $exe $out 'relaunch' $target $releases[$target].source $scope
+    node "$PSScriptRoot/witness.mjs" $exe $out 'relaunch' (Get-DisplayVersion $target) $releases[$target].source $scope
+    if ($CandidateSha -and $From -eq '0.17.0') {
+        # Restore the pre-rollback snapshot on a clean profile and read it
+        # through the installed public build. Keep the displaced test profile.
+        $receipt.restoreInstall = Install-Version $From
+        $saved = Join-Path $scratch 'backup-rollback'
+        $displaced = Join-Path $scratch 'reupgraded-profile'
+        if ((Resolve-Path -LiteralPath $appData).Path -ine (Join-Path $localData 'io.github.styayur.skimmer-scraper') -or
+            (Test-Path $displaced) -or (Get-Item -LiteralPath $appData).LinkType) { throw 'Unsafe profile path' }
+        Move-Item -LiteralPath $appData -Destination $displaced
+        Copy-Item -LiteralPath $saved -Destination $appData -Recurse
+        python "$PSScriptRoot/snapshot.py" verify $appData $saved "$out/restored-profile.json"
+        node "$PSScriptRoot/witness.mjs" $exe $out restored $From $releases[$From].source $scope
+        $receipt.restored = $true
+    }
     $receipt.passed = $true
 } catch {
     $receipt.error = $_.Exception.Message

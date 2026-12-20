@@ -21,7 +21,7 @@ const trace=await page.evaluate(async()=>{
 writeFileSync('acceptance/kinematogenesis/game.json',JSON.stringify(trace,null,2));
 console.log(trace.map(r=>[r.name,r.phase,r.impacts,r.position.z]));
 await page.screenshot({path:'acceptance/kinematogenesis/game.jpg',quality:90});
-assert.ok(trace.every(r=>r.engine==='jielliuq/0.7.0-dev.2'&&r.mode==='running'&&!r.impacts));
+assert.ok(trace.every(r=>r.engine==='jielliuq/0.7.0'&&r.mode==='running'&&!r.impacts));
 assert.ok(trace.some(r=>r.phase==='GLIDING')&&trace.at(-1).position.z>80);
 assert.notDeepEqual(trace[0].objects,trace.at(-1).objects);
 const slot='skimmer-scraper.migration-deck.flight.v1';
@@ -45,12 +45,28 @@ await page.evaluate(({slot,saved})=>localStorage.setItem(slot,JSON.stringify({..
 const before=await page.evaluate(()=>window.__SKIMMER_SCRAPER__.snapshot().runTime);
 await page.keyboard.press('l');
 assert.ok(await page.evaluate(()=>window.__SKIMMER_SCRAPER__.snapshot().runTime)>=before);
-await page.evaluate(()=>window.__SKIMMER_SCRAPER__.pause());
+// A paused settings change cannot append a different profile under the
+// initial replay identity or overwrite the previous checkpoint.
+assert.ok(await page.evaluate(async slot=>{
+ const game=window.__SKIMMER_SCRAPER__;
+ const save=()=>window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyK'}));
+ save();
+ const previous=localStorage.getItem(slot);
+ game.pause();
+ const profile=document.querySelector('[data-control="profile"]');
+ profile.value=profile.value==='precision'?'classic':'precision';
+ profile.dispatchEvent(new Event('change'));
+ game.resume();
+ await game.advance(.2,{input:{yaw:.8,pitch:0,roll:0,boost:false}});
+ save();
+ game.pause();
+ return !!previous&&localStorage.getItem(slot)===previous&&document.documentElement.dataset.deckFlight==='unavailable';
+},slot));
 await page.context().setOffline(false);
 await page.goto('http://127.0.0.1:4541/?debug=1');
 await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__?.snapshot().mode==='running');
 const fallback=await page.evaluate(()=>window.__SKIMMER_SCRAPER__.snapshot().motion.engine);
-assert.notEqual(fallback,'jielliuq/0.7.0-dev.2');
+assert.notEqual(fallback,'jielliuq/0.7.0');
 assert.deepEqual(errors,[]);
 console.log('Offline flight, stale identity rejection, default fallback',saved.frames.length,fallback);
 }finally{await browser.close()}

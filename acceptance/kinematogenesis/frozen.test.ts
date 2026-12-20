@@ -52,9 +52,9 @@ describe('Morphogenesis static tile contract',()=>{
   it('verifies the exact separately packed stream and motion dependencies',()=>{
     const sha=(file:string)=>createHash('sha256').update(readFileSync('vendor/'+file)).digest('hex');
     expect(recipe).toBe('v2w-stream/1');
-    expect(VERSION).toBe('0.7.0-dev.2');
-    expect(SOURCE).toBe('0036ec4be8277ef30a056a2832aea13af0c44670beab44bf4229931d7ca9532e');
-    expect(sha('jielliuq-0.7.0-dev.2.tgz')).toBe('a555166da98588e6a14f2dfdbb108aef690040408d1702a5838c54f8d91f53f9');
+    expect(VERSION).toBe('0.7.0');
+    expect(SOURCE).toBe('b115482756a571bd9aba412c862fcc5686e96726690babcaec1f1cd702f1f715');
+    expect(sha('jielliuq-0.7.0.tgz')).toBe('3a2c73156c78f20c372795fde536d48f267b0d2240b56b9d50b4dc5c72e2303d');
     expect(sha('v2w-stream-0.7.0-rc.7.tgz')).toBe('098751c2e68d53f88fb6266bdeccbd80b563ed31a041e7834ebceb878df60e20');
   });
   it('shares a vertex stream across rendering and collision, with distinct score and URL identities',()=>{

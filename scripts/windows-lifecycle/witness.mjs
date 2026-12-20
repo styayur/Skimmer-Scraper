@@ -7,7 +7,7 @@ const [exe, out, stage, version, source, scope] = process.argv.slice(2);
 const candidate = scope === 'candidate';
 const original = stage === 'original';
 const upgrade = stage === 'upgrade';
-const rolledBack = stage === 'rollback';
+const rolledBack = stage === 'rollback' || stage === 'restored';
 const readJson = async name => JSON.parse(await readFile(path.join(out, name), 'utf8'));
 const saveJson = (name, value) => writeFile(path.join(out, name), JSON.stringify(value, null, 2) + '\n');
 
