@@ -23,3 +23,11 @@ Test the resulting executable with scripts/desktop-smoke.mjs and separate
 output directories for normal launch, gamepad and glide-pad. See
 [desktop checks](windows-desktop.md). Human flight and physical input require
 new observations on the target hardware. No public release is implied.
+
+The [Jielliuq 0.6.0 archive](https://github.com/styayur/Jielliuq/releases/tag/v0.6.0)
+has SHA-256 `1d2501f501394562e74790c40e482bc3c78dce3a53d45a2bf958c65a504254ec`. The documentation repack keeps
+the tested runtime. The integration retains v2w-stream 0.7.0-rc.7.
+The owner waived physical input, target-device acceptance, human flight
+and independent review for this release only. These checks were not
+performed. See the [scope](https://github.com/styayur/Jielliuq/blob/main/acceptance/stable/waiver.json).
+The separate trial does not promote the three themes or #96 to production.

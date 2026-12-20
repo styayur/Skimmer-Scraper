@@ -1,5 +1,11 @@
 name: Morphogenesis trial
 on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Merged commit for the isolated integration build
+        required: true
+        type: string
   pull_request:
     paths:
       - 'src-tauri/tauri.morphogenesis.conf.json'
@@ -16,6 +22,14 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # originally v4, v4.4.0
         with:
           persist-credentials: false
+      - name: Confirm the requested main revision
+        if: github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        env:
+          EXPECTED: ${{ inputs.expected_sha }}
+        run: |
+          if ($env:GITHUB_REF -cne 'refs/heads/main' -or $env:EXPECTED -cne $env:GITHUB_SHA -or
+              (git rev-parse HEAD) -cne $env:EXPECTED) { throw 'Unexpected build source' }
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # originally v4, v4.4.0
         with:
           node-version: 24
