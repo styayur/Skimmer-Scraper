@@ -1,0 +1,8 @@
+{
+  "productName": "Skimmer Morphogenesis Trial",
+  "identifier": "io.github.styayur.skimmer-scraper.morphogenesis-trial",
+  "build": {
+    "beforeBuildCommand": "npm run build:morph",
+    "frontendDist": "../dist-morph"
+  }
+}

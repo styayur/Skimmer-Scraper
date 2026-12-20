@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -18,7 +19,11 @@ const buildInfo = { version, sourceCommit, sourceCommitTime, dirty,
   toolchain: { node: process.version, platform: process.platform, architecture: process.arch },
 };
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  // Keep the installed recipe and world URLs untouched in the normal build.
+  resolve: mode === 'morphogenesis' ? { alias: {
+    '#v2w-stream': fileURLToPath(new URL('./vendor/v2w-stream-morph/runtime/index.js', import.meta.url)),
+  }} : undefined,
   base: './',
   worker: { format: 'es' },
   plugins: [{
@@ -36,10 +41,10 @@ export default defineConfig({
       for (const file of ['LICENSE', 'CREDITS.md', ...readdirSync('licenses').sort().map(name => `licenses/${name}`)]) {
         this.emitFile({ type: 'asset', fileName: file, source: readFileSync(file) });
       }
-      this.emitFile({ type: 'asset', fileName: 'build-info.json', source: `${JSON.stringify(buildInfo, null, 2)}\n` });
+      this.emitFile({ type: 'asset', fileName: 'build-info.json', source: `${JSON.stringify(mode === 'morphogenesis' ? {...buildInfo, experiment:mode} : buildInfo, null, 2)}\n` });
     } },
   }],
   // The complete source is linked above. Asset modules can emit different
   // synthetic references in their source maps across identical builds.
   build: { target: 'es2022', sourcemap: false },
-});
+}));

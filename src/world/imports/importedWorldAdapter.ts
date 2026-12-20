@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { ChunkedWorldAdapter as MorphAdapter } from '#jielliuq-morph/three';
+import { morphEngine } from '../../flight/packagedMotion';
 import { ChunkedWorldAdapter as PackageAdapter } from '#jielliuq/three';
 import { ChunkedWorldAdapter as ApertureAdapter } from '#jielliuq-aperture/three';
 import { ChunkedWorldAdapter as ContinuityAdapter } from '#jielliuq-continuity/three';
@@ -23,7 +25,7 @@ export class ImportedWorldAdapter implements RenderableWorld, SurfaceProvider {
   public readonly settings;
   public readonly root: THREE.Group;
   public readonly motionCompatibility;
-  private readonly adapter: ChunkedWorldAdapter | PackageAdapter | ApertureAdapter | ContinuityAdapter;
+  private readonly adapter: ChunkedWorldAdapter | MorphAdapter | PackageAdapter | ApertureAdapter | ContinuityAdapter;
   private trajectoryLease?: SurfaceLease;
   private readonly districtSurfaces?: Set<string>;
   private readonly surfaces = new UnifiedSurfaceQuery({
@@ -47,6 +49,7 @@ export class ImportedWorldAdapter implements RenderableWorld, SurfaceProvider {
   ) {
     this.motionCompatibility = district?.motion ?? motionCompatibility(manifest, forceLegacy);
     this.adapter = this.motionCompatibility.engine === 'legacy' ? new ChunkedWorldAdapter()
+      : this.motionCompatibility.engine === morphEngine ? new MorphAdapter()
       : district ? new ContinuityAdapter() : this.motionCompatibility.engine === 'jielliuq/0.4.0' ? new ApertureAdapter() : new PackageAdapter();
     this.settings = resolveWorldSettings({ seed: String(district?.manifest.seed ?? Number.parseInt(manifest.id.slice(0, 8), 16)) });
     const origin = { x: 0, y: 0, z: 0 };

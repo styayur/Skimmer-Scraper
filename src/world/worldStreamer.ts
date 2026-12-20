@@ -12,6 +12,7 @@ import * as THREE from 'three';
 import { CHUNK_SIZE, DENSE_GENERATOR_VERSION, type WorldSettings } from './worldConfig';
 import { chunkKey, type ChunkSource } from './chunkSource';
 import { CityWorkerSource, InlineChunkSource } from './chunkSource';
+import { ChunkedWorldAdapter as MorphAdapter } from '#jielliuq-morph/three';
 import { ChunkedWorldAdapter, type WorldAdapterStats } from './chunkedWorldAdapter';
 import { fingerprintValues } from './deterministic';
 import { terrainHeightAt } from './terrain';
@@ -171,8 +172,8 @@ const isActive = (record: ManagedChunk): boolean => record.state === 'ACTIVE';
 export class WorldStreamer implements RenderableWorld {
   private readonly leaseId = ++nextStreamerLease;
   public readonly root = new THREE.Group();
-  public readonly adapter = new ChunkedWorldAdapter();
-  private readonly surfaces = new UnifiedSurfaceQuery(this.adapter);
+  public readonly adapter: ChunkedWorldAdapter | MorphAdapter;
+  private readonly surfaces: UnifiedSurfaceQuery;
   private readonly detail?: RealmDetail;
   private readonly cityHorizon?: CityHorizon;
   private readonly forgeHorizon?: ForgeHorizon;
@@ -212,6 +213,8 @@ export class WorldStreamer implements RenderableWorld {
   private companionFootprint = '';
   private companionPositions: Array<{ x: number; y: number; z: number }> = [];
   private requestToken = 0;
+  private collisionGeneration = 0;
+  get collisionRevision() { return this.collisionGeneration; }
   private inFlight = 0;
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
   private generatedTotal = 0;
@@ -222,6 +225,9 @@ export class WorldStreamer implements RenderableWorld {
 
   public constructor(settings: WorldSettings, options: WorldStreamerOptions = {}) {
     this.settings = settings;
+    this.adapter = import.meta.env.MODE === 'morphogenesis' && isStreamTheme(settings.theme)
+      ? new MorphAdapter() : new ChunkedWorldAdapter();
+    this.surfaces = new UnifiedSurfaceQuery(this.adapter);
     this.horizon = new RealmHorizon(settings);
     this.root.add(this.horizon.group);
     if (!settings.theme || settings.theme === 'kinetic-city') {
@@ -270,7 +276,7 @@ export class WorldStreamer implements RenderableWorld {
       settings.config.streetSpacing,
       settings.config.islandFrequency,
       settings.config.terrainAmplitude,
-      ...(isStreamTheme(settings.theme) ? [recipe,settings.theme,settings.theme==='luminous-subterra'?'relief-2':'tideway-1'] : settings.theme === 'kinetic-city' ? [KINETIC_RECIPE, KINETIC_CATALOG_SHA256] :
+      ...(isStreamTheme(settings.theme) ? [recipe,settings.theme,import.meta.env.MODE === 'morphogenesis' ? 'rc7-morph' : settings.theme==='luminous-subterra'?'relief-2':'tideway-1'] : settings.theme === 'kinetic-city' ? [KINETIC_RECIPE, KINETIC_CATALOG_SHA256] :
         settings.theme === 'worldforge' ? ['worldforge-1'] : settings.theme === 'dragonspine' ? ['ascendant-2'] : []),
       ...(settings.dragonSpans ? ['canyon-span-1', KINETIC_CATALOG_SHA256] : []),
       ...(settings.generatedPassages ? ['generated-passage', PASSAGE_GRAMMAR_VERSION] : []),
@@ -414,6 +420,8 @@ export class WorldStreamer implements RenderableWorld {
   public isCollisionCovered(position: { x: number; y: number; z: number }): boolean {
     const centerX = Math.floor(position.x / CHUNK_SIZE);
     const centerZ = Math.floor(position.z / CHUNK_SIZE);
+    if (this.disposed || !Number.isFinite(position.y) || !Number.isSafeInteger(centerX) ||
+        !Number.isSafeInteger(centerZ)) return false;
     for (let dz = -this.collisionRadius; dz <= this.collisionRadius; dz += 1) {
       for (let dx = -this.collisionRadius; dx <= this.collisionRadius; dx += 1) {
         const record = this.chunks.get(chunkKey(centerX + dx, centerZ + dz));
@@ -467,6 +475,10 @@ export class WorldStreamer implements RenderableWorld {
     return this.surfaces.queryGlideAhead(position, range, seconds, includeObstacles);
   }
   public isGlideVolumeCovered(center: Vec3, radius: number) {
+    if (this.disposed || ![center.x,center.y,center.z,radius].every(Number.isFinite) || radius < 0 ||
+        radius > CHUNK_SIZE * this.maxLoadedChunks ||
+        !Number.isSafeInteger(Math.floor(Math.abs(center.x) / CHUNK_SIZE) + this.maxLoadedChunks) ||
+        !Number.isSafeInteger(Math.floor(Math.abs(center.z) / CHUNK_SIZE) + this.maxLoadedChunks)) return false;
     for (let x = Math.floor((center.x - radius) / CHUNK_SIZE); x <= Math.floor((center.x + radius) / CHUNK_SIZE); x++) {
       for (let z = Math.floor((center.z - radius) / CHUNK_SIZE); z <= Math.floor((center.z + radius) / CHUNK_SIZE); z++) {
         if (this.chunks.get(chunkKey(x, z))?.state !== 'ACTIVE') return false;
@@ -609,6 +621,7 @@ export class WorldStreamer implements RenderableWorld {
     for (const record of [...this.chunks.values()]) this.retireChunk(record);
     this.chunks.clear();
     this.adapter.dispose();
+    this.collisionGeneration++;
     this.architecture?.dispose();
     this.cityHorizon?.dispose();
     this.forgeHorizon?.dispose();
@@ -767,6 +780,7 @@ export class WorldStreamer implements RenderableWorld {
         this.root.add(generated.group);
         this.detail?.attach(generated.key,generated.group);
         record.state = 'ACTIVE';
+        this.collisionGeneration++;
         record.generated = generated;
         this.cityHorizon?.swap(record.key,true,record.revision);
         this.forgeHorizon?.swap(record.key,true);
@@ -810,6 +824,7 @@ export class WorldStreamer implements RenderableWorld {
     }
     if (record.generated) {
       this.adapter.removeChunk(record.generated.key);
+      this.collisionGeneration++;
       this.detail?.detach(record.generated.key);
       this.root.remove(record.generated.group);
       this.disposeGenerated(record.generated);
