@@ -6,7 +6,8 @@ import { isStreamTheme } from '#v2w-stream';
 import { enterFork, skyFork, routedWorld, type Destination } from './game/skyRoutes';
 import { t } from './i18n';
 import { advanceStreamMotion } from '#jielliuq-morph';
-import { packagedMotion, inspectActiveMotion, continuityEngine, morphTrial, morphEngine } from './flight/packagedMotion';
+import {MigrationDeck,loadMigrationDeck} from './world/migrationDeck';
+import {rigidEngine, packagedMotion, inspectActiveMotion, continuityEngine, morphTrial, morphEngine } from './flight/packagedMotion';
 import { importDistrict } from './world/hybrid/importDistrict';
 import { districts, clearDistrict, hybridEnabled, saveDistrict, startingDistrict, type District } from './world/hybrid/districts';
 import { surfaceFlowCue, surfaceSupported } from './game/surfaceFlowFeedback';
@@ -282,6 +283,10 @@ const bufferEvents = new BufferingEvents();
 let glide = freeGlide();
 let feedbackGlide = glide;
 function flightEngine(): string {
+  if (activeWorld instanceof MigrationDeck) return rigidEngine;
+  if (params.get('motion')==='kinematogenesis' && activeWorld instanceof ImportedWorldAdapter &&
+      !activeWorld.district && activeWorld.motionCompatibility.engine!=='legacy' &&
+      activeWorld.manifest.id==='af8e104b5bdc5ca998b012e511973b6a473268c9209a8f6ff22aa90114eaece9') return rigidEngine;
   if (morphTrial && activeWorld instanceof WorldStreamer && isStreamTheme(activeWorld.settings.theme) &&
       params.get('motion') !== 'legacy') return morphEngine;
   if (!(activeWorld instanceof ImportedWorldAdapter)) return 'legacy';
@@ -836,7 +841,18 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
   const context = { world: activeWorld, worldUp: activeWorld.root.up, bodyRadius: COLLISION_RADIUS, input, settings: controls, flow: activeWorld instanceof WorldStreamer };
   let free, candidate;
   let sweptImpact = false;
-  if (engine === morphEngine && activeWorld instanceof WorldStreamer) {
+  if(activeWorld instanceof MigrationDeck){
+    free=stepFlight(flightState,input,dt,controls);
+    const result=activeWorld.fly(flightState,free,packageCaptureRequested);
+    if(!result){
+      activeWorld.stepMotion(dt);
+      ui.showToast('Migration Deck · End of safe flight / 安全航段结束',true);
+      void returnToTitle();
+      return false;
+    }
+    document.documentElement.dataset.pilotDecision=result.decision;
+    candidate=result;
+  } else if (engine === morphEngine && activeWorld instanceof WorldStreamer) {
     const step = advanceStreamMotion(flightState, glide, input, context, holdPosition);
     if (step.status !== 'ready') {
       neededCoverage = flightState;
@@ -860,7 +876,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     candidate = stepGlide(glide, flightState, free, hit, dt, holdPosition ? undefined : context);
   }
   let nextState = candidate.flight;
-  if (holdPosition) {
+  if (holdPosition && !(activeWorld instanceof MigrationDeck)) {
     nextState = {
       ...nextState,
       position: { ...flightState.position },
@@ -1713,9 +1729,13 @@ const boot = async (): Promise<void> => {
   }
   let entry: District | undefined;
   try { entry = startingDistrict(params, localStorage); } catch {}
+  if(params.get('motion')==='kinematogenesis' && params.get('region')==='migration')entry=undefined;
   if (entry) {
     ui.setLoadingCopy(t('district.loading', {world: t(entry.name)}));
     try { await openDistrict(entry); } catch { ui.showToast(t('metropolis.failed'), true); }
+  } else if(params.get('motion')==='kinematogenesis' && params.get('region')==='migration'){
+    try {activateWorld(await loadMigrationDeck(),null);}
+    catch(error){console.warn('Migration Deck unavailable',error);ui.showToast('World unavailable / 场景不可用',true);}
   } else await worldPanel.restoreVisit();
   if (activeWorld instanceof WorldStreamer) worldCatalog.visit('builtin:' + (worldSettings.theme ?? 'city'));
   best = loadBest(runScoreContext(selectedRules));

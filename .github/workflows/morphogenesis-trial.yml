@@ -10,6 +10,9 @@ on:
     paths:
       - 'src-tauri/tauri.morphogenesis.conf.json'
       - 'vendor/jielliuq-0.6.0.tgz'
+      - 'vendor/jielliuq-0.7.0-dev.1.tgz'
+      - 'src/world/migrationDeck.ts'
+      - 'src/world/migration.json'
       - 'vendor/v2w-stream-0.7.0-rc.7.tgz'
       - '.github/workflows/morphogenesis-trial.yml'
 permissions:
@@ -51,6 +54,8 @@ jobs:
           if (!(Test-Path -LiteralPath $client)) { throw 'Installed flight client is missing' }
           node scripts/desktop-smoke.mjs $client acceptance/installed-smoke
           if ($LASTEXITCODE -ne 0) { throw 'Installed WebView2 smoke failed' }
+          node scripts/desktop-smoke.mjs $client acceptance/installed-smoke/rigid migration
+          if ($LASTEXITCODE -ne 0) { throw 'Migration Deck installed smoke failed' }
           Get-FileHash -Algorithm SHA256 $bundle[0].FullName,$client |
             Select-Object @{Name='File';Expression={Split-Path $_.Path -Leaf}},Hash |
             ConvertTo-Json | Set-Content acceptance/installed-smoke/hashes.json
