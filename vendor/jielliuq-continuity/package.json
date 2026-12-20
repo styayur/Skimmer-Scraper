@@ -1,0 +1,23 @@
+{
+  "version": "0.6.0-alpha.1",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "repository": "github:styayur/Jielliuq",
+  "dependencies": {
+    "three": "0.187.0",
+    "three-mesh-bvh": "0.10.0",
+    "@types/three": "0.187.0"
+  },
+  "name": "jielliuq-continuity",
+  "private": true,
+  "exports": {
+    ".": {
+      "types": "./runtime/dist/index.d.ts",
+      "import": "./runtime/dist/index.js"
+    },
+    "./three": {
+      "types": "./runtime/dist/three.d.ts",
+      "import": "./runtime/dist/three.js"
+    }
+  }
+}
