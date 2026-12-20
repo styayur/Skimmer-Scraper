@@ -128,7 +128,11 @@ try {
       await importPilot(page, pilot(records));
       console.log('Imported pilot through the historical client');
       await populateLibrary(page);
-      await page.locator('#local-world-builtin').evaluate(button => button.click());
+      // Newer catalog clients open the library first. Older clients switch directly.
+      const back = page.locator('#local-world-builtin');
+      const viaCatalog = await back.getAttribute('data-action') === 'world';
+      await back.evaluate(button => button.click());
+      if (viaCatalog) await page.locator('[data-world-id="builtin:city"]').click();
       await page.waitForFunction(() => window.__SKIMMER_SCRAPER__.snapshot().localWorld === null);
     }
     const expected = { ...records };
