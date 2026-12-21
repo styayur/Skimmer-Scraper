@@ -26,5 +26,8 @@ Real browser clock, Chromium on Windows with D3D11. The default build passed 434
 | Estuary turns and boost | 10007.31 | 109.57 | 432 | 398 |
 | Luminous Subterra shaft | 655.43 | 21.27 | 76 | 43 |
 
-The estuary uses the designed crossing lane. This does not qualify arbitrary relief, the complete Alpha world generator, automatic migration, mobile performance or production adoption. Independent review of both changes and explicit production enablement remain outstanding.
+The estuary uses the designed crossing lane. This does not qualify arbitrary relief, the complete Alpha world generator, automatic migration, mobile performance or production adoption.
 
+## Follow-up verification
+
+The review branch now includes the merged #142 worker and collision fixes. For a versioned stream, `motion=legacy` uses the legacy collision adapter and a separate score key and fingerprint in both builds. This switch leaves the generator, shared world URL and existing saved records intact. Run `npm test -- tests/unit/streamIdentity.test.ts tests/unit/streamWorker.test.ts` to check the rollback, old links and worker fault handling. The table above records the original build only.
