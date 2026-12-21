@@ -671,6 +671,10 @@ export class WorldStreamer implements RenderableWorld {
         collisionRing(centerX + dx, centerZ, .6);
         collisionRing(centerX, centerZ + dz, .6);
         collisionRing(centerX + dx, centerZ + dz, 1.2);
+      } else if (dx || dz) {
+        // A tight turn can cross one seam and return between forecast samples.
+        // Keep this strip behind the sampled route but ahead of scenery and followers.
+        collisionRing(centerX + dx, centerZ + dz, 4.2);
       }
     }
 

@@ -55,11 +55,19 @@ export class MorphChunkGenerator {
   assemble(packet: MorphPacket): GeneratedChunk {
     const { render, collision, morph, ...metadata } = packet;
     if (integrated(this.theme)) {
-      const a = render.attributes.find(item => item.name === 'position')?.array;
-      const b = collision.attributes.find(item => item.name === 'position')?.array;
+      const positions = (data: typeof render) => {
+        const attrs = data.attributes.filter(item => item.name === 'position');
+        return !data.index && attrs.length === 1 && attrs[0].itemSize === 3 &&
+          !attrs[0].normalized ? attrs[0].array : undefined;
+      };
+      const a = positions(render), b = positions(collision);
+      const { chunkX, chunkZ, revision, origin } = packet;
       if (packet.theme !== this.theme || packet.seed !== this.settings.seed ||
+          packet.key !== 'chunk:' + chunkX + ':' + chunkZ + ':r' + revision ||
+          origin.x !== chunkX * size || origin.y !== 0 || origin.z !== chunkZ * size ||
           !(a instanceof Float32Array) || !(b instanceof Float32Array) ||
           a.length !== b.length || a.length % 9 || !a.length ||
+          packet.stats.renderTriangles !== a.length / 9 || packet.stats.collisionTriangles !== a.length / 9 ||
           tileSignature(packet.seed, packet.chunkX, packet.chunkZ, a) !== packet.fingerprint ||
           (a !== b && a.some((v, i) => v !== b[i]))) throw Error('Invalid stream binding');
     }
