@@ -98,6 +98,7 @@ export interface ChunkStreamEvent {
 
 export interface WorldStreamerOptions {
   source?: ChunkSource;
+  legacyMotion?: boolean;
   maxLoadedChunks?: number;
   renderRadius?: number;
   collisionRadius?: number;
@@ -226,8 +227,10 @@ export class WorldStreamer implements RenderableWorld {
 
   public constructor(settings: WorldSettings, options: WorldStreamerOptions = {}) {
     this.settings = settings;
-    this.adapter = usesRigidStream(settings.theme) ? new RigidAdapter() : integrated(settings.theme) || (import.meta.env.MODE === 'morphogenesis' && isStreamTheme(settings.theme))
-      ? new MorphAdapter() : new ChunkedWorldAdapter();
+    const rollback = options.legacyMotion && integrated(settings.theme);
+    const rigid = !rollback && usesRigidStream(settings.theme);
+    const morph = integrated(settings.theme) || (import.meta.env.MODE === 'morphogenesis' && isStreamTheme(settings.theme));
+    this.adapter = rigid ? new RigidAdapter() : morph && !rollback ? new MorphAdapter() : new ChunkedWorldAdapter();
     this.surfaces = new UnifiedSurfaceQuery(this.adapter);
     this.horizon = new RealmHorizon(settings);
     this.root.add(this.horizon.group);
@@ -277,7 +280,10 @@ export class WorldStreamer implements RenderableWorld {
       settings.config.streetSpacing,
       settings.config.islandFrequency,
       settings.config.terrainAmplitude,
-      ...(isStreamTheme(settings.theme) ? [recipe,settings.theme,usesRigidStream(settings.theme) ? 'integration-091-rigid-070' : integrated(settings.theme) ? 'integration-091' : import.meta.env.MODE === 'morphogenesis' ? 'rc7-morph' : settings.theme==='luminous-subterra'?'relief-2':'tideway-1'] : settings.theme === 'kinetic-city' ? [KINETIC_RECIPE, KINETIC_CATALOG_SHA256] :
+      ...(isStreamTheme(settings.theme) ? [recipe, settings.theme,
+        rollback ? 'integration-091-legacy' : rigid ? 'integration-091-rigid-070' : integrated(settings.theme) ? 'integration-091' :
+        import.meta.env.MODE === 'morphogenesis' ? 'rc7-morph' : settings.theme === 'luminous-subterra' ? 'relief-2' : 'tideway-1'] :
+        settings.theme === 'kinetic-city' ? [KINETIC_RECIPE, KINETIC_CATALOG_SHA256] :
         settings.theme === 'worldforge' ? ['worldforge-1'] : settings.theme === 'dragonspine' ? ['ascendant-2'] : []),
       ...(settings.dragonSpans ? ['canyon-span-1', KINETIC_CATALOG_SHA256] : []),
       ...(settings.generatedPassages ? ['generated-passage', PASSAGE_GRAMMAR_VERSION] : []),

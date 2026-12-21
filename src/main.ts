@@ -231,6 +231,7 @@ declare global {
 }
 
 const params = new URLSearchParams(window.location.search);
+const legacyMotion = params.get('motion') === 'legacy';
 const initialSetup = loadFlightSetup(window.localStorage, false);
 let selectedRules = initialSetup.rules;
 let companionSettings = initialSetup.companions;
@@ -289,7 +290,7 @@ function flightEngine(): string {
       activeWorld.manifest.id==='af8e104b5bdc5ca998b012e511973b6a473268c9209a8f6ff22aa90114eaece9') return rigidEngine;
   if (activeWorld instanceof WorldStreamer && (integrated(activeWorld.settings.theme) ||
       (morphTrial && isStreamTheme(activeWorld.settings.theme))) &&
-      params.get('motion') !== 'legacy') {
+      !legacyMotion) {
     return usesRigidStream(activeWorld.settings.theme) ? rigidEngine : morphEngine;
   }
   if (!(activeWorld instanceof ImportedWorldAdapter)) return 'legacy';
@@ -317,7 +318,7 @@ let debugAdvancing = false;
 let lastFrameTime = performance.now();
 let muted = false;
 let qualityName: 'balanced' | 'high' = 'balanced';
-let best = loadBest(scoreContextFor(worldSettings, selectedRules));
+let best = loadBest(scoreContextFor(worldSettings, selectedRules, legacyMotion));
 let preferences: GamePreferences = loadPreferences();
 let proximityFeedback: ProximityFeedbackState = createProximityFeedback();
 let renderer: GameRenderer | null = null;
@@ -653,9 +654,9 @@ const syncHud = (): void => {
 
 const runScoreContext = (rules: RuleConfig = runRules.config) => activeWorld instanceof ImportedWorldAdapter
   ? { surfaceGlide: usedGlide, ...scoreContextFor(activeWorld.settings, rules), worldAsset: `${activeWorld.manifest.id}-${activeWorld.getFingerprint()}` }
-  : { surfaceGlide: usedGlide, ...scoreContextFor(baseWorldSettings, rules), journey: journey.worldIndex > 0 };
+  : { surfaceGlide: usedGlide, ...scoreContextFor(baseWorldSettings, rules, legacyMotion), journey: journey.worldIndex > 0 };
 const createStreamer = (settings:typeof worldSettings, history = revisionHistory):WorldStreamer => {
-  return new WorldStreamer(settings,{renderRadius:2,
+  return new WorldStreamer(settings,{renderRadius:2, legacyMotion,
     // A blocked departure may need two seconds of lookahead at 116 m/s.
     collisionRadius:integrated(settings.theme) || (morphTrial && isStreamTheme(settings.theme)) ? 2 : 1,maxLoadedChunks:41,
     previewRevision:history?(x,z)=>history.peekRevision(x,z):undefined,
