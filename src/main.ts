@@ -5,9 +5,9 @@ import { TouchFlight } from './ui/TouchFlight';
 import { integrated, isStreamTheme } from './world/integration';
 import { enterFork, skyFork, routedWorld, type Destination } from './game/skyRoutes';
 import { t } from './i18n';
-import { advanceStreamMotion } from '#jielliuq-morph';
+import { usesRigidStream } from './world/integration';
 import {MigrationDeck,loadMigrationDeck} from './world/migrationDeck';
-import {rigidEngine, packagedMotion, inspectActiveMotion, continuityEngine, morphTrial, morphEngine } from './flight/packagedMotion';
+import {advancePackagedStream, rigidEngine, packagedMotion, inspectActiveMotion, continuityEngine, morphTrial, morphEngine } from './flight/packagedMotion';
 import { importDistrict } from './world/hybrid/importDistrict';
 import { districts, clearDistrict, hybridEnabled, saveDistrict, startingDistrict, type District } from './world/hybrid/districts';
 import { surfaceFlowCue, surfaceSupported } from './game/surfaceFlowFeedback';
@@ -231,6 +231,7 @@ declare global {
 }
 
 const params = new URLSearchParams(window.location.search);
+const legacyMotion = params.get('motion') === 'legacy';
 const initialSetup = loadFlightSetup(window.localStorage, false);
 let selectedRules = initialSetup.rules;
 let companionSettings = initialSetup.companions;
@@ -289,7 +290,9 @@ function flightEngine(): string {
       activeWorld.manifest.id==='af8e104b5bdc5ca998b012e511973b6a473268c9209a8f6ff22aa90114eaece9') return rigidEngine;
   if (activeWorld instanceof WorldStreamer && (integrated(activeWorld.settings.theme) ||
       (morphTrial && isStreamTheme(activeWorld.settings.theme))) &&
-      params.get('motion') !== 'legacy') return morphEngine;
+      !legacyMotion) {
+    return usesRigidStream(activeWorld.settings.theme) ? rigidEngine : morphEngine;
+  }
   if (!(activeWorld instanceof ImportedWorldAdapter)) return 'legacy';
   if (activeWorld.district && (controls.profile !== DEFAULT_CONTROLS.profile ||
     controls.autoCoordinate !== DEFAULT_CONTROLS.autoCoordinate || controls.levelAssist !== DEFAULT_CONTROLS.levelAssist)) return 'legacy';
@@ -315,7 +318,7 @@ let debugAdvancing = false;
 let lastFrameTime = performance.now();
 let muted = false;
 let qualityName: 'balanced' | 'high' = 'balanced';
-let best = loadBest(scoreContextFor(worldSettings, selectedRules));
+let best = loadBest(scoreContextFor(worldSettings, selectedRules, legacyMotion));
 let preferences: GamePreferences = loadPreferences();
 let proximityFeedback: ProximityFeedbackState = createProximityFeedback();
 let renderer: GameRenderer | null = null;
@@ -651,9 +654,9 @@ const syncHud = (): void => {
 
 const runScoreContext = (rules: RuleConfig = runRules.config) => activeWorld instanceof ImportedWorldAdapter
   ? { surfaceGlide: usedGlide, ...scoreContextFor(activeWorld.settings, rules), worldAsset: `${activeWorld.manifest.id}-${activeWorld.getFingerprint()}` }
-  : { surfaceGlide: usedGlide, ...scoreContextFor(baseWorldSettings, rules), journey: journey.worldIndex > 0 };
+  : { surfaceGlide: usedGlide, ...scoreContextFor(baseWorldSettings, rules, legacyMotion), journey: journey.worldIndex > 0 };
 const createStreamer = (settings:typeof worldSettings, history = revisionHistory):WorldStreamer => {
-  return new WorldStreamer(settings,{renderRadius:2,
+  return new WorldStreamer(settings,{renderRadius:2, legacyMotion,
     // A blocked departure may need two seconds of lookahead at 116 m/s.
     collisionRadius:integrated(settings.theme) || (morphTrial && isStreamTheme(settings.theme)) ? 2 : 1,maxLoadedChunks:41,
     previewRevision:history?(x,z)=>history.peekRevision(x,z):undefined,
@@ -855,8 +858,8 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     }
     document.documentElement.dataset.pilotDecision=result.decision;
     candidate=result;
-  } else if (engine === morphEngine && activeWorld instanceof WorldStreamer) {
-    const step = advanceStreamMotion(flightState, glide, input, context, holdPosition);
+  } else if ((engine === morphEngine || engine === rigidEngine) && activeWorld instanceof WorldStreamer) {
+    const step = advancePackagedStream(engine, flightState, glide, input, context, holdPosition);
     if (step.status !== 'ready') {
       neededCoverage = flightState;
       syncWorldStreaming(flightState);
@@ -928,7 +931,8 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
       (candidate.state.phase === 'ATTACHING' || candidate.state.phase === 'GLIDING')) {
     symbiosis.flightReport(1, 'glide', 'notice');
   }
-  if ((engine === 'jielliuq/0.5.0' || engine === continuityEngine || engine === morphEngine) && shieldGlow === 0) {
+  if ((engine === 'jielliuq/0.5.0' || engine === continuityEngine || engine === morphEngine ||
+      (engine === rigidEngine && activeWorld instanceof WorldStreamer)) && shieldGlow === 0) {
     const cue = surfaceFlowCue(feedbackGlide, candidate.state);
     if (cue) {
       audio.surface(cue);
@@ -1694,10 +1698,12 @@ const frame = (now: number): void => {
         glide, flightState.speed);
       const flow = motion.engine==='legacy' && gliding && glide.normal
         ? {normal:glide.normal,turnRateRadps:glide.turnRate??0}
-        : (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine || motion.engine === morphEngine) && surfaceSupported(glide) && glide.normal
+        : (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine || motion.engine === morphEngine ||
+          (motion.engine === rigidEngine && activeWorld instanceof WorldStreamer)) && surfaceSupported(glide) && glide.normal
         ? { normal: glide.normal, turnRateRadps: motion.turnRateRadps } : undefined;
       audio.update(flightState.speed, flightState.boosting, proximityFeedback.intensity, gliding,
-        flow && (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine || motion.engine === morphEngine) ? motion.normalAccelerationMps2 / 230 : undefined);
+        flow && (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine || motion.engine === morphEngine ||
+          (motion.engine === rigidEngine && activeWorld instanceof WorldStreamer)) ? motion.normalAccelerationMps2 / 230 : undefined);
       if (!pendingWorldSwap) renderer.migration(toRenderFlightState(flightState),migration.snapshot());
       if (!pendingWorldSwap) renderer.crossing(toRenderFlightState(flightState),journey,now);
       if (!pendingWorldSwap) renderer.renderFlight(

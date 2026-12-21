@@ -12,6 +12,16 @@ if ((morph.VERSION !== '0.6.0' ||
 export const morphEngine = 'jielliuq/0.6.0' as const;
 export const continuityEngine = 'jielliuq/0.6.0-alpha.1' as const;
 
+export function advancePackagedStream(engine: typeof rigidEngine | typeof morphEngine,
+    ...args: Parameters<typeof morph.advanceStreamMotion>) {
+  if (engine === rigidEngine && rigid.VERSION === '0.7.0' &&
+      rigid.SOURCE === 'b115482756a571bd9aba412c862fcc5686e96726690babcaec1f1cd702f1f715') {
+    return rigid.advanceStreamMotion(...args);
+  }
+  if (engine === morphEngine) return morph.advanceStreamMotion(...args);
+  throw Error('Unqualified stream motion archive');
+}
+
 export function packagedMotion(engine: string) {
   if (engine === rigidEngine) return rigid;
   if (engine === morphEngine && morph.VERSION === '0.6.0') return morph;

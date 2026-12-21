@@ -16,6 +16,11 @@ export function integrated(value: unknown): value is Integrated {
 export function isStreamTheme(value: unknown): value is Theme {
   return legacy.isStreamTheme(value) || integrated(value);
 }
+// Use a separate build and identity for review. A share URL cannot
+// upgrade the kernel or change the world provider.
+export function usesRigidStream(theme: unknown, mode = import.meta.env.MODE) {
+  return mode === 'convergence' && integrated(theme);
+}
 export const recipe = legacy.recipe;
 export const size = legacy.size;
 export const nameOf = (key: Theme) => integrated(key) ? key.slice(prefix.length) as Name : key;

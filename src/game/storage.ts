@@ -6,7 +6,7 @@ import {
   type WorldSettings,
 } from '../world/worldConfig';
 import { normalizeRules, type RuleConfig } from './ruleConfig';
-import { isStreamTheme, recipe } from '../world/integration';
+import { integrated, usesRigidStream, isStreamTheme, recipe } from '../world/integration';
 import { KINETIC_WORLD_ID } from '../world/kinetic/recipe';
 
 const LEGACY_BEST_KEY = 'skimmer-scraper.best.v1';
@@ -30,10 +30,11 @@ export const defaultScoreContext: ScoreContext = Object.freeze({
   generatorVersion: LEGACY_GENERATOR_VERSION,
 });
 
-export const scoreContextFor = (settings: WorldSettings, rules?: RuleConfig): ScoreContext => ({
+export const scoreContextFor = (settings: WorldSettings, rules?: RuleConfig, legacyMotion = false): ScoreContext => ({
   // Keep the existing score key for the same terrain, including after a rollback.
   ...(isStreamTheme(settings.theme) ? { worldAsset: settings.theme + '-' + recipe.replace('/', '-') +
-      (import.meta.env.MODE === 'morphogenesis' ? '-rc7-morph' : '') } :
+      (legacyMotion && integrated(settings.theme) ? '-legacy' : usesRigidStream(settings.theme) ? '-rigid-070' :
+        import.meta.env.MODE === 'morphogenesis' ? '-rc7-morph' : '') } :
     settings.theme === 'kinetic-city' ? { worldAsset: KINETIC_WORLD_ID } :
     settings.theme === 'worldforge' ? { worldAsset: 'worldforge-1' } : settings.theme === 'dragonspine' ? { worldAsset: settings.dragonSpans ? 'dragonspine-spans-1' : 'ascendant' } :
     settings.generatedPassages ? { worldAsset: 'generated-passages-v1' } : {}),
