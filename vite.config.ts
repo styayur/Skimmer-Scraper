@@ -41,7 +41,8 @@ export default defineConfig(({ mode }) => ({
       for (const file of ['LICENSE', 'CREDITS.md', ...readdirSync('licenses').sort().map(name => `licenses/${name}`)]) {
         this.emitFile({ type: 'asset', fileName: file, source: readFileSync(file) });
       }
-      this.emitFile({ type: 'asset', fileName: 'build-info.json', source: `${JSON.stringify(mode === 'morphogenesis' ? {...buildInfo, experiment:mode} : buildInfo, null, 2)}\n` });
+      this.emitFile({ type: 'asset', fileName: 'build-info.json', source: `${JSON.stringify(mode === 'morphogenesis' ? {...buildInfo, experiment:mode} :
+        mode === 'convergence' ? {...buildInfo, experiment:mode, streamEngine:'jielliuq/0.7.0', provider:'v2w-stream/0.9.1'} : buildInfo, null, 2)}\n` });
     } },
   }],
   // The complete source is linked above. Asset modules can emit different

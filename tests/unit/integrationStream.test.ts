@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { worldSettingsFromSearch, buildWorldShareUrl } from '../../src/world/worldConfig';
 import { MorphChunkGenerator } from '../../src/world/morphChunk';
-import { integrated } from '../../src/world/integration';
+import { integrated, usesRigidStream } from '../../src/world/integration';
 
 it('pins the generator to the URL and rejects stale or divergent worker packets', () => {
   expect(integrated('v2w092-estuary')).toBe(false);
@@ -21,4 +21,14 @@ it('pins the generator to the URL and rejects stale or divergent worker packets'
     expect(() => gen.assemble(broken)).toThrow(/binding/);
     gen.dispose();
   }
+});
+
+it('isolates the rigid motion kernel to integrated worlds in the review build', () => {
+  for (const mode of ['production','development','test','morphogenesis']) {
+    expect(usesRigidStream('v2w091-estuary',mode)).toBe(false);
+  }
+  for (const other of ['estuary','v2w092-estuary','v2w091-invalid','sakura',null]) {
+    expect(usesRigidStream(other,'convergence')).toBe(false);
+  }
+  expect(usesRigidStream('v2w091-estuary','convergence')).toBe(true);
 });
