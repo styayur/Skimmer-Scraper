@@ -124,8 +124,27 @@ for asset in manifest['assets']:
         if asset.get('kind') == 'flight-evidence':
             worlds = {'city', 'kinetic-city', 'dragonspine', 'worldforge', 'silk-expanse',
                       'celestial-archipelago', 'luminous-subterra', 'vertical-core', 'verdant-abyss'}
-            missions = {'migration', 'expedition'} if manifest["version"] == "0.17.0" else set()
-            if {n for n in archive.namelist() if n.endswith('.webm')} != {w+'.webm' for w in worlds | missions}:
+            missions = {'migration', 'expedition'} if manifest["version"] in ("0.17.0", "0.18.0") else set()
+            expected_videos = {w+'.webm' for w in worlds | missions}
+            if manifest["version"] == "0.18.0":
+                from stream_evidence import ROUTES, route_summary, verify_build
+                installed = json.loads(archive.read("installed/stream-webview2.json"))
+                verify_build(installed["runtime"]["app"])
+                sample = installed["sample"]
+                if (not same_clean_source(revision, installed["runtime"]["app"])
+                        or installed["runtime"] != report["installed"]["runtime"]
+                        or sample["theme"] != "v2w091-estuary" or sample["step"] != "jielliuq/0.7.0"
+                        or sample["engine"] != sample["step"] or sample["time"] <= 0
+                        or not 0 < sample["active"] == sample["trees"] <= 41):
+                    raise SystemExit("Installed stream did not use the qualified engine")
+                for route, (trace_name, video_name) in ROUTES.items():
+                    prefix = "streams/" + route + "/"
+                    video = archive.read(prefix + video_name)
+                    data = json.loads(archive.read(prefix + trace_name))
+                    if route_summary(route, data, video, revision) != report["streamRoutes"][route]:
+                        raise SystemExit("Mismatched stream telemetry for " + route)
+                    expected_videos.add(prefix + video_name)
+            if {n for n in archive.namelist() if n.endswith('.webm')} != expected_videos:
                 raise SystemExit('Incomplete flight recordings')
             if missions:
                 observations = json.loads(archive.read('staged/luminance.json'))

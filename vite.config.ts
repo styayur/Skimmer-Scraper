@@ -42,7 +42,10 @@ export default defineConfig(({ mode }) => ({
         this.emitFile({ type: 'asset', fileName: file, source: readFileSync(file) });
       }
       this.emitFile({ type: 'asset', fileName: 'build-info.json', source: `${JSON.stringify(mode === 'morphogenesis' ? {...buildInfo, experiment:mode} :
-        mode === 'convergence' ? {...buildInfo, experiment:mode, streamEngine:'jielliuq/0.7.0', provider:'v2w-stream/0.9.1'} : buildInfo, null, 2)}\n` });
+        mode === 'convergence' || mode === 'production' ? {
+          ...buildInfo, ...(mode === 'convergence' ? { experiment: mode } : {}),
+          streamPrefix: 'v2w091-', streamEngine: 'jielliuq/0.7.0', provider: 'v2w-stream/0.9.1',
+        } : buildInfo, null, 2)}\n` });
     } },
   }],
   // The complete source is linked above. Asset modules can emit different

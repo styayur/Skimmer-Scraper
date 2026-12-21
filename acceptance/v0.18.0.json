@@ -1,0 +1,34 @@
+{
+  "version": "0.18.0",
+  "baseline": {
+    "tag": "v0.17.0",
+    "commit": "f00079fee95e728c41efec7fbfca545233f16d30"
+  },
+  "worlds": [
+    "city",
+    "kinetic-city",
+    "worldforge",
+    "dragonspine",
+    "celestial-archipelago",
+    "silk-expanse",
+    "luminous-subterra",
+    "vertical-core",
+    "verdant-abyss"
+  ],
+  "integratedStream": {
+    "prefix": "v2w091-",
+    "seed": 8131,
+    "sources": [
+      {
+        "archive": "v2w-stream-0.9.1.tgz",
+        "commit": "508e92edd41fd610b826201c77e24b2458c44d18",
+        "sha256": "d9b852dfb0ab954d0f26989598c4aae9654ba6296b80ef8bc10cc41974ef16ed"
+      },
+      {
+        "archive": "jielliuq-0.7.0.tgz",
+        "commit": "d10d99554a4ac9ae22b29079eea27da3694d90a4",
+        "sha256": "3a2c73156c78f20c372795fde536d48f267b0d2240b56b9d50b4dc5c72e2303d"
+      }
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-import { usesRigidStream, integrated, isStreamTheme, recipe, streamSpawn } from './integration';
+import { rigidStreamId, usesRigidStream, integrated, isStreamTheme, recipe, streamSpawn } from './integration';
 import { CityHorizon } from './cityHorizon';
 import { ForgeHorizon } from './procedural/forgeHorizon';
 import { CrownbackFlight } from './crownbackFlight';
@@ -281,7 +281,7 @@ export class WorldStreamer implements RenderableWorld {
       settings.config.islandFrequency,
       settings.config.terrainAmplitude,
       ...(isStreamTheme(settings.theme) ? [recipe, settings.theme,
-        rollback ? 'integration-091-legacy' : rigid ? 'integration-091-rigid-070' : integrated(settings.theme) ? 'integration-091' :
+        rollback ? 'integration-091-legacy' : rigid ? 'integration-091-' + rigidStreamId() : integrated(settings.theme) ? 'integration-091' :
         import.meta.env.MODE === 'morphogenesis' ? 'rc7-morph' : settings.theme === 'luminous-subterra' ? 'relief-2' : 'tideway-1'] :
         settings.theme === 'kinetic-city' ? [KINETIC_RECIPE, KINETIC_CATALOG_SHA256] :
         settings.theme === 'worldforge' ? ['worldforge-1'] : settings.theme === 'dragonspine' ? ['ascendant-2'] : []),

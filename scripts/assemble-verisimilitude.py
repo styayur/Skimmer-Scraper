@@ -46,13 +46,17 @@ installed = native / "acceptance/installed-smoke"
 smoke = read(installed / "desktop-smoke.json")
 hashes = {i["File"]: i["Hash"].lower() for i in read(installed / "hashes.json")}
 installer, = native.rglob("*setup.exe")
-check(same_clean_source(site, desktop) and site["version"] in ("0.16.0", "0.17.0"), "Unmatched builds")
+check(same_clean_source(site, desktop) and site["version"] in ("0.16.0", "0.17.0", "0.18.0"), "Unmatched builds")
 check(smoke["runtime"]["app"] == desktop and smoke["runtime"]["renderer"]
       and smoke["flight"]["companions"] == 3 and smoke["escapePause"]
       and smoke["fullscreenRoundTrip"] and not smoke["errors"], "Incomplete installed smoke")
 check(digest(installer) == hashes[installer.name]
       and hashes["skimmer-scraper.exe"] == smoke["executableSha256"].lower(), "Installer mismatch")
 
+if site["version"] == "0.18.0":
+    from stream_evidence import ROUTES, route_summary, verify_build
+    verify_build(site)
+    verify_build(desktop)
 tag = "v" + site["version"]
 report = read(src / "acceptance" / (tag + ".json"))
 check(report["version"] == site["version"] and len(report["worlds"]) == 9, "Wrong spatial report")
@@ -72,9 +76,20 @@ with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as evidence
         evidence.write(src / name, name)
     for name in ["desktop-smoke.json", "hashes.json", "city-webview2.png"]:
         evidence.write(installed / name, "installed/" + name)
-    if tag == "v0.17.0":
+    if tag in ("v0.17.0", "v0.18.0"):
         from emergence_evidence import add_emergence
         add_emergence(evidence, root, src, report, site, installed)
+    if tag == "v0.18.0":
+        report["streamRoutes"] = {}
+        evidence.write(src / "scripts/stream_evidence.py", "scripts/stream_evidence.py")
+        evidence.write(installed / "stream-webview2.json", "installed/stream-webview2.json")
+        for route, (trace_name, video_name) in ROUTES.items():
+            folder = root / "streams" / route
+            video = (folder / video_name).read_bytes()
+            data = read(folder / trace_name)
+            report["streamRoutes"][route] = route_summary(route, data, video, site)
+            evidence.write(folder / trace_name, "streams/" + route + "/" + trace_name)
+            evidence.writestr("streams/" + route + "/" + video_name, video)
     for world in report["worlds"]:
         flight = root / "flights" / world
         trace = read(flight.with_suffix(".json"))
@@ -88,7 +103,7 @@ with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as evidence
             browser=trace["before"]["ua"], sustainedGlide=trace["gliding"], wells=trace["wells"],
             debugInput=trace["before"]["debugInput"], impacts=max(s["shield"] for s in trace["trace"]))
         staged = root / "matrix" / (world + ".json")
-        if tag == "v0.17.0":
+        if tag in ("v0.17.0", "v0.18.0"):
             result = read(staged)
             check(result["build"] == site and not result["errors"] and result["flight"]["world"] == world
                   and result["checks"]["passage"]["world"] == result["checks"]["passage"]["approach"]["expected"]
@@ -100,7 +115,7 @@ with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as evidence
         for view in views:
             evidence.write(view, "staged/" + world + "/" + view.name)
 
-clip = root / "flights" / ("migration.webm" if tag == "v0.17.0" else "luminous-subterra.webm")
+clip = root / "flights" / ("migration.webm" if tag in ("v0.17.0", "v0.18.0") else "luminous-subterra.webm")
 for f, kind in [(installer, "windows-nsis"), (archive, "flight-evidence"), (clip, "flight-video")]:
     if f.parent != out:
         shutil.copyfile(f, out / f.name)

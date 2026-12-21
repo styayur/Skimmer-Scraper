@@ -1,5 +1,7 @@
 # Skimmer-Scraper · 掠面飞行
 
+0.18 版可以从[河口航道](https://styayur.github.io/Skimmer-Scraper/?theme=v2w091-estuary&seed=8131&gen=4)起飞。仅带 `v2w091-` 前缀的世界使用新流式接口。详见[航线与兼容性](release-notes/v0.18.0.md)。
+
 集成版在网址后加 `?motion=kinematogenesis&region=migration` 进入[迁移平台](acceptance/kinematogenesis/README.md)。K 存档、L 回放，移除参数恢复常规飞行。
 
 
