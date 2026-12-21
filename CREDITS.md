@@ -177,3 +177,15 @@ The KITE-07, KITE-W and KITE-S airframes and propulsion shaders are original pro
 
 * [V2W Stream 0.7.0-rc.6](https://github.com/styayur/V2Wpro/tree/37774889552adbe57819d9e9a801b6b5c24ffabe/stream) is distributed under MIT. The original notice is included in the vendored package and dependency inventory.
 The three stream themes and surface shaders are adapted from Skimmer-Scraper commit 60bb8a0.
+
+## Integration stream
+
+[V2Wpro](https://github.com/styayur/V2Wpro) by styayur, MIT. The pinned
+0.9.1 candidate archive includes its license. SHA-256
+`d9b852dfb0ab954d0f26989598c4aae9654ba6296b80ef8bc10cc41974ef16ed`.
+Use `?theme=v2w091-snowmelt&seed=66107` or `?theme=v2w091-estuary&seed=8131`
+for an open river viaduct. The prefix also selects the three 0.9.1 legacy
+themes. Unprefixed URLs keep the existing packages. External streams have
+no migration gates. Their water skin is omitted. The 0.6.0 stream solver is
+opt-in via these identifiers. Use `&motion=legacy` for comparisons. The
+client still checks static imports separately.

@@ -1,3 +1,4 @@
+import { integrated } from '../world/integration';
 import { topology } from '../world/spatialTopology';
 import { Propulsion } from './propulsion';
 import * as THREE from 'three';
@@ -328,7 +329,7 @@ export class GameRenderer {
   private applyRealmAtmosphere(world: RenderableWorld): void {
     const district=(world as RenderableWorld & {district?:DistrictAssets}).district;
     const id=district?.entry.key??world.settings.theme??'city';
-    this.sampleSpace=world.kind && !district ? undefined : topology(id,world.settings.seed);
+    this.sampleSpace=integrated(id) || (world.kind && !district) ? undefined : topology(id,world.settings.seed);
     this.sun.intensity=3.4;
     this.hemisphere.intensity=1.65;
     this.camera.far=3200;

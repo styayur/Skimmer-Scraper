@@ -1,4 +1,4 @@
-import { isStreamTheme } from '#v2w-stream';
+import { finish, isStreamTheme } from '../integration';
 import { MorphChunkGenerator } from '../morphChunk';
 import { surfaceDetail } from '../surfaceDetail';
 import { Group, Mesh, MeshStandardMaterial } from 'three';
@@ -19,7 +19,7 @@ export class ForgeHorizon {
   constructor(settings: WorldSettings) {
     if(isStreamTheme(settings.theme)){
       this.material.flatShading=true;
-      surfaceDetail(this.material, settings.theme);
+      surfaceDetail(this.material, finish(settings.theme));
       this.generator=new MorphChunkGenerator(settings);
     }else{
       surfaceDetail(this.material,'forge');

@@ -113,6 +113,14 @@
     "#v2w-stream-morph": {
       "types": "./vendor/v2w-stream-morph/runtime/index.d.ts",
       "import": "./vendor/v2w-stream-morph/runtime/index.js"
+    },
+    "#v2w-integration": {
+      "types": "./vendor/v2w-integration/runtime/index.d.ts",
+      "import": "./vendor/v2w-integration/runtime/index.js"
+    },
+    "#v2w-integration/flight": {
+      "types": "./vendor/v2w-integration/runtime/flight.d.ts",
+      "import": "./vendor/v2w-integration/runtime/flight.js"
     }
   }
 }

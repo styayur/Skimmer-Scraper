@@ -2,7 +2,7 @@ import { PilotMap } from './ui/PilotMap';
 import { FlywayAtlas } from './ui/FlywayAtlas';
 import { Migration } from './game/migration';
 import { TouchFlight } from './ui/TouchFlight';
-import { isStreamTheme } from '#v2w-stream';
+import { integrated, isStreamTheme } from './world/integration';
 import { enterFork, skyFork, routedWorld, type Destination } from './game/skyRoutes';
 import { t } from './i18n';
 import { advanceStreamMotion } from '#jielliuq-morph';
@@ -162,7 +162,7 @@ interface DebugSnapshot {
   render: RenderStats;
   seed: number;
   debugInput: boolean;
-  theme: Destination;
+  theme: Destination | import('./world/integration').Integrated;
   fork: ReturnType<typeof skyFork> | null;
   selectedAircraft: string;
   localModelCount: number;
@@ -266,7 +266,7 @@ const journey = new SkyJourney();
 let pendingWorldSwap: Promise<void> | null = null;
 let outbound:Destination|undefined;
 function currentSky():Destination{
-  return activeWorld instanceof ImportedWorldAdapter && activeWorld.district ? activeWorld.district.entry.key : worldSettings.theme??'city';
+  return activeWorld instanceof ImportedWorldAdapter && activeWorld.district ? activeWorld.district.entry.key : integrated(worldSettings.theme) ? 'city' : worldSettings.theme??'city';
 }
 const destinationName=(id:Destination)=>t(({'vertical-core':'metropolis.name','verdant-abyss':'verdant.name',city:'ui.sakuraMegacity','kinetic-city':'ui.kineticCity',worldforge:'ui.worldforge',dragonspine:'ui.dragonspine',
   'silk-expanse':'ui.silk','luminous-subterra':'ui.subterra','celestial-archipelago':'ui.celestial'} as const)[id]);
@@ -287,7 +287,8 @@ function flightEngine(): string {
   if (params.get('motion')==='kinematogenesis' && activeWorld instanceof ImportedWorldAdapter &&
       !activeWorld.district && activeWorld.motionCompatibility.engine!=='legacy' &&
       activeWorld.manifest.id==='af8e104b5bdc5ca998b012e511973b6a473268c9209a8f6ff22aa90114eaece9') return rigidEngine;
-  if (morphTrial && activeWorld instanceof WorldStreamer && isStreamTheme(activeWorld.settings.theme) &&
+  if (activeWorld instanceof WorldStreamer && (integrated(activeWorld.settings.theme) ||
+      (morphTrial && isStreamTheme(activeWorld.settings.theme))) &&
       params.get('motion') !== 'legacy') return morphEngine;
   if (!(activeWorld instanceof ImportedWorldAdapter)) return 'legacy';
   if (activeWorld.district && (controls.profile !== DEFAULT_CONTROLS.profile ||
@@ -654,7 +655,7 @@ const runScoreContext = (rules: RuleConfig = runRules.config) => activeWorld ins
 const createStreamer = (settings:typeof worldSettings, history = revisionHistory):WorldStreamer => {
   return new WorldStreamer(settings,{renderRadius:2,
     // A blocked departure may need two seconds of lookahead at 116 m/s.
-    collisionRadius:morphTrial && isStreamTheme(settings.theme) ? 2 : 1,maxLoadedChunks:41,
+    collisionRadius:integrated(settings.theme) || (morphTrial && isStreamTheme(settings.theme)) ? 2 : 1,maxLoadedChunks:41,
     previewRevision:history?(x,z)=>history.peekRevision(x,z):undefined,
     revisionProvider:history?(x,z)=>history.revisionFor(x,z):undefined,
     onChunkActivated:history?({chunkX,chunkZ,revision})=>history.markActive(chunkX,chunkZ,revision):undefined,
@@ -773,7 +774,7 @@ const beginSkySwap = (): void => {
 function enterFlightJournal() {
   if (!activeWorld) return;
   symbiosis.enterWorld({
-    realm: activeWorld instanceof ImportedWorldAdapter ? 'imported' : activeWorld.settings.theme ?? 'city',
+    realm: activeWorld instanceof ImportedWorldAdapter || integrated(activeWorld.settings.theme) ? 'imported' : activeWorld.settings.theme ?? 'city',
     seed: activeWorld.settings.seed, fingerprint: activeWorld.getFingerprint(),
   });
 }
@@ -1267,7 +1268,7 @@ const debugSnapshot = (): DebugSnapshot => {
     render: renderer.getStats(),
     seed:worldSettings.seed,
     debugInput: debugInputEnabled,
-    theme: currentSky(),
+    theme: integrated(worldSettings.theme) ? worldSettings.theme : currentSky(),
     fork: activeWorld && canCrossSky() ? skyFork(activeWorld.getDefaultSpawn().position,activeWorld.settings,activeWorld instanceof ImportedWorldAdapter?activeWorld.district?.entry.key:undefined) : null,
     selectedAircraft: aircraftLibrary.getSelectedId(),
     localModelCount: aircraftLibrary.options().filter(option => !isBuiltInAircraft(option.id)).length,
@@ -1588,7 +1589,7 @@ document.getElementById('library-panel')!.addEventListener('skimmer:open', refre
 keyboard.onAction(actionRouter.route);
 
 function canCrossSky() {
-  return activeWorld instanceof WorldStreamer ? true
+  return activeWorld instanceof WorldStreamer ? !integrated(activeWorld.settings.theme)
     : !!activeWorld?.district;
 }
 const courseCue=document.createElement('div');
@@ -1818,7 +1819,9 @@ const boot = async (): Promise<void> => {
     advance: debugAdvance,
   };
 
-  if (autoStart || debugInputEnabled) void startRun();
+  if (params.get('theme')?.startsWith('v2w') && !integrated(params.get('theme'))) {
+    ui.showToast('Unsupported V2W stream version or world · 不支持该生成器或世界', true, 9000);
+  } else if (autoStart || debugInputEnabled) void startRun();
 };
 
 const loseFocus = (): void => {

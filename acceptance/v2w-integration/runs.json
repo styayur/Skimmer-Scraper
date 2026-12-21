@@ -1,0 +1,1857 @@
+[
+  {
+    "name": "celestial-archipelago-16838",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "16838",
+    "theme": "celestial-archipelago",
+    "pass": false,
+    "errors": [
+      "The expression evaluated to a falsy value:\n\n  assert.ok(!misses&&released&&contact>=Number(goal))\n"
+    ],
+    "input": [
+      {
+        "t": 0.12499999999999999,
+        "k": "Space",
+        "action": "press"
+      },
+      {
+        "t": 20.483333333332812,
+        "k": "Space",
+        "action": "press"
+      }
+    ],
+    "phases": [
+      [
+        0.12499999999999999,
+        "ARMED"
+      ],
+      [
+        0.3166666666666668,
+        "ATTACHING"
+      ],
+      [
+        0.45000000000000057,
+        "GLIDING"
+      ],
+      [
+        8.083333333333515,
+        "REACQUIRE"
+      ],
+      [
+        8.175000000000177,
+        "GLIDING"
+      ],
+      [
+        20.541666666666142,
+        "DETACHING"
+      ],
+      [
+        20.783333333332795,
+        "FLIGHT"
+      ]
+    ],
+    "waitSamples": 0,
+    "samples": 217,
+    "contact": 1200.3096465423764,
+    "misses": 1,
+    "peakActive": 36,
+    "last": {
+      "t": 21.708333333332742,
+      "p": {
+        "x": 105.39036363667388,
+        "y": 72.59207769035008,
+        "z": -1244.0248320431451
+      },
+      "v": {
+        "x": 0.0024395725352026566,
+        "y": 3.434312152439361,
+        "z": -65.56556322085888
+      },
+      "speed": 65.65544597655511,
+      "mode": "running",
+      "engine": "jielliuq/0.6.0",
+      "phase": "FLIGHT",
+      "clearance": 6.839623730739552,
+      "impacts": 0,
+      "buffering": false,
+      "activeChunks": 32,
+      "generatedTotal": 95,
+      "retiredTotal": 63,
+      "bvhCount": 32,
+      "rebaseCount": 0,
+      "coverageComplete": true,
+      "maxLoadedChunks": 41,
+      "contact": 1200.3096465423764
+    }
+  },
+  {
+    "name": "celestial-archipelago-24757",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "24757",
+    "theme": "celestial-archipelago",
+    "pass": true,
+    "errors": [],
+    "input": [
+      {
+        "t": 0.14166666666666666,
+        "k": "Space",
+        "action": "press"
+      },
+      {
+        "t": 19.358333333332876,
+        "k": "Space",
+        "action": "press"
+      }
+    ],
+    "phases": [
+      [
+        0.14166666666666666,
+        "ARMED"
+      ],
+      [
+        0.24166666666666664,
+        "ATTACHING"
+      ],
+      [
+        0.3833333333333337,
+        "GLIDING"
+      ],
+      [
+        19.42499999999954,
+        "DETACHING"
+      ],
+      [
+        19.641666666666193,
+        "FLIGHT"
+      ]
+    ],
+    "waitSamples": 0,
+    "samples": 196,
+    "contact": 1252.633418156802,
+    "misses": 0,
+    "peakActive": 36,
+    "last": {
+      "t": 20.599999999999472,
+      "p": {
+        "x": 107.11602388074185,
+        "y": 126.40309967474947,
+        "z": -1167.192944257323
+      },
+      "v": {
+        "x": -0.0004505381138589815,
+        "y": -2.084543742438561,
+        "z": -66.21163402136848
+      },
+      "speed": 66.24443978627009,
+      "mode": "running",
+      "engine": "jielliuq/0.6.0",
+      "phase": "FLIGHT",
+      "clearance": 9.985728918915568,
+      "impacts": 0,
+      "buffering": false,
+      "activeChunks": 36,
+      "generatedTotal": 85,
+      "retiredTotal": 49,
+      "bvhCount": 36,
+      "rebaseCount": 0,
+      "coverageComplete": true,
+      "maxLoadedChunks": 41,
+      "contact": 1252.633418156802
+    }
+  },
+  {
+    "name": "diagonal4",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "16838",
+    "theme": "v2w091-celestial-archipelago",
+    "pass": false,
+    "errors": [
+      "Expected values to be strictly equal:\n\n1 !== 0\n"
+    ],
+    "input": [
+      {
+        "t": 0.26666666666666666,
+        "k": "s",
+        "act": "down"
+      }
+    ],
+    "phases": [
+      [
+        0.4666666666666673,
+        "FLIGHT"
+      ]
+    ],
+    "waitSamples": 0,
+    "samples": 29,
+    "peakActive": 34,
+    "last": {
+      "t": 5.241666666666717,
+      "x": 105.34641457602447,
+      "y": 111.9138520491406,
+      "z": 186.51808278045308,
+      "v": 43.5814301972305,
+      "phase": "FLIGHT",
+      "impacts": 1,
+      "mode": "running",
+      "yaw": 0,
+      "pitch": 0.8119973371086524,
+      "velocity": {
+        "x": 0,
+        "y": 31.625426567292237,
+        "z": -29.986221043554007
+      },
+      "engine": "jielliuq/0.6.0",
+      "buffering": false,
+      "activeChunks": 34,
+      "generatedTotal": 49,
+      "retiredTotal": 15,
+      "coverageComplete": true,
+      "bvhCount": 34,
+      "rebaseCount": 0,
+      "distance": 102.47338345809027
+    }
+  },
+  {
+    "name": "diagonal6",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "8131",
+    "theme": "v2w091-estuary",
+    "pass": true,
+    "errors": [],
+    "input": [
+      {
+        "t": 0.13333333333333333,
+        "k": "s",
+        "act": "down"
+      },
+      {
+        "t": 1.4999999999999971,
+        "k": "s",
+        "act": "up"
+      },
+      {
+        "t": 2.099999999999995,
+        "k": "Shift",
+        "act": "down"
+      },
+      {
+        "t": 3.9416666666666553,
+        "k": "w",
+        "act": "down"
+      },
+      {
+        "t": 6.016666666666755,
+        "k": "w",
+        "act": "up"
+      },
+      {
+        "t": 6.800000000000128,
+        "k": "e",
+        "act": "down"
+      },
+      {
+        "t": 7.675000000000171,
+        "k": "e",
+        "act": "up"
+      },
+      {
+        "t": 35.96666666666527,
+        "k": "q",
+        "act": "down"
+      },
+      {
+        "t": 37.791666666665165,
+        "k": "q",
+        "act": "up"
+      },
+      {
+        "t": 66.07499999999865,
+        "k": "Shift",
+        "act": "up"
+      },
+      {
+        "t": 90.00000000001769,
+        "k": "Shift",
+        "act": "down"
+      }
+    ],
+    "phases": [
+      [
+        0.13333333333333333,
+        "FLIGHT"
+      ]
+    ],
+    "waitSamples": 0,
+    "samples": 733,
+    "peakActive": 36,
+    "last": {
+      "t": 112.93333333336928,
+      "x": -1375.7119977589796,
+      "y": 1066.1990110343131,
+      "z": -9237.279622867933,
+      "v": 101.64574586081952,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "running",
+      "yaw": 0.3830399999999993,
+      "pitch": 0.05211979073039558,
+      "velocity": {
+        "x": -37.93768660164069,
+        "y": 5.295356794285532,
+        "z": -94.15173276864964
+      },
+      "engine": "jielliuq/0.6.0",
+      "buffering": false,
+      "activeChunks": 36,
+      "generatedTotal": 537,
+      "retiredTotal": 502,
+      "coverageComplete": true,
+      "bvhCount": 36,
+      "rebaseCount": 0,
+      "distance": 10204.240488838052
+    }
+  },
+  {
+    "name": "estuary-66107",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "66107",
+    "theme": "estuary",
+    "pass": true,
+    "errors": [],
+    "input": [
+      {
+        "t": 0.14166666666666666,
+        "k": "Space",
+        "action": "press"
+      },
+      {
+        "t": 21.38333333333276,
+        "k": "Space",
+        "action": "press"
+      }
+    ],
+    "phases": [
+      [
+        0.14166666666666666,
+        "ARMED"
+      ],
+      [
+        0.24166666666666664,
+        "ATTACHING"
+      ],
+      [
+        0.366666666666667,
+        "GLIDING"
+      ],
+      [
+        21.449999999999424,
+        "DETACHING"
+      ],
+      [
+        21.683333333332744,
+        "FLIGHT"
+      ]
+    ],
+    "waitSamples": 0,
+    "samples": 195,
+    "contact": 1194.2232360368014,
+    "misses": 0,
+    "peakActive": 36,
+    "last": {
+      "t": 22.566666666666027,
+      "p": {
+        "x": 110.09737916049085,
+        "y": 173.74322552008059,
+        "z": -1310.834934509323
+      },
+      "v": {
+        "x": 0,
+        "y": 0.6734535144705412,
+        "z": -65.92300153000883
+      },
+      "speed": 65.92644135975868,
+      "mode": "running",
+      "engine": "jielliuq/0.6.0",
+      "phase": "FLIGHT",
+      "clearance": 6.157018390035726,
+      "impacts": 0,
+      "buffering": false,
+      "activeChunks": 36,
+      "generatedTotal": 96,
+      "retiredTotal": 60,
+      "bvhCount": 36,
+      "rebaseCount": 0,
+      "coverageComplete": true,
+      "maxLoadedChunks": 41,
+      "contact": 1194.2232360368014
+    }
+  },
+  {
+    "name": "harbor4",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "8131",
+    "theme": "estuary",
+    "pass": true,
+    "errors": [],
+    "input": [
+      {
+        "t": 0.14166666666666666,
+        "k": "Space",
+        "action": "press"
+      },
+      {
+        "t": 18.708333333332913,
+        "k": "Space",
+        "action": "press"
+      }
+    ],
+    "phases": [
+      [
+        0.14166666666666666,
+        "ARMED"
+      ],
+      [
+        0.24166666666666664,
+        "ATTACHING"
+      ],
+      [
+        0.5250000000000006,
+        "GLIDING"
+      ],
+      [
+        18.75833333333291,
+        "DETACHING"
+      ],
+      [
+        18.99166666666623,
+        "FLIGHT"
+      ]
+    ],
+    "waitSamples": 0,
+    "samples": 256,
+    "contact": 1203.0780150813996,
+    "misses": 0,
+    "peakActive": 36,
+    "last": {
+      "t": 19.92499999999951,
+      "p": {
+        "x": 111.97743203826025,
+        "y": 171.64621650553653,
+        "z": -1138.741791814869
+      },
+      "v": {
+        "x": 0,
+        "y": -2.548028991040554,
+        "z": -66.18876212169874
+      },
+      "speed": 66.23778893458028,
+      "mode": "running",
+      "engine": "jielliuq/0.6.0",
+      "phase": "FLIGHT",
+      "clearance": 4.626675653790191,
+      "impacts": 0,
+      "buffering": false,
+      "activeChunks": 36,
+      "generatedTotal": 97,
+      "retiredTotal": 61,
+      "bvhCount": 36,
+      "rebaseCount": 0,
+      "coverageComplete": true,
+      "maxLoadedChunks": 41,
+      "contact": 1203.0780150813996
+    }
+  },
+  {
+    "name": "lateral1",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "66107",
+    "theme": "v2w091-estuary",
+    "pass": true,
+    "errors": [],
+    "input": [
+      {
+        "t": 0.13333333333333333,
+        "k": "s",
+        "act": "down"
+      },
+      {
+        "t": 1.0166666666666655,
+        "k": "s",
+        "act": "up"
+      },
+      {
+        "t": 2.116666666666662,
+        "k": "Shift",
+        "act": "down"
+      },
+      {
+        "t": 4.099999999999993,
+        "k": "w",
+        "act": "down"
+      },
+      {
+        "t": 5.333333333333388,
+        "k": "w",
+        "act": "up"
+      },
+      {
+        "t": 6.733333333333458,
+        "k": "e",
+        "act": "down"
+      },
+      {
+        "t": 10.708333333333366,
+        "k": "e",
+        "act": "up"
+      }
+    ],
+    "phases": [
+      [
+        0.13333333333333333,
+        "FLIGHT"
+      ]
+    ],
+    "waitSamples": 0,
+    "samples": 243,
+    "peakActive": 36,
+    "last": {
+      "t": 25.616666666665854,
+      "x": 1875.5487096100903,
+      "y": 532.4742942886312,
+      "z": -424.6767116836707,
+      "v": 101.76576177449226,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "running",
+      "yaw": -1.6045344000000077,
+      "pitch": 0.03445361383250069,
+      "velocity": {
+        "x": 101.6474891863386,
+        "y": 3.5055046257316684,
+        "z": 3.430692200542303
+      },
+      "engine": "jielliuq/0.6.0",
+      "buffering": false,
+      "activeChunks": 35,
+      "generatedTotal": 137,
+      "retiredTotal": 105,
+      "coverageComplete": true,
+      "bvhCount": 35,
+      "rebaseCount": 0,
+      "distance": 2313.5754914870586
+    }
+  },
+  {
+    "name": "luminous-subterra-16838",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "16838",
+    "theme": "luminous-subterra",
+    "pass": true,
+    "errors": [],
+    "input": [
+      {
+        "t": 0.14166666666666666,
+        "k": "Space",
+        "action": "press"
+      },
+      {
+        "t": 21.241666666666102,
+        "k": "Space",
+        "action": "press"
+      }
+    ],
+    "phases": [
+      [
+        0.14166666666666666,
+        "ARMED"
+      ],
+      [
+        0.29166666666666674,
+        "ATTACHING"
+      ],
+      [
+        0.4000000000000004,
+        "GLIDING"
+      ],
+      [
+        21.299999999999432,
+        "DETACHING"
+      ],
+      [
+        21.55833333333275,
+        "FLIGHT"
+      ]
+    ],
+    "waitSamples": 0,
+    "samples": 202,
+    "contact": 1200.9642316930692,
+    "misses": 0,
+    "peakActive": 36,
+    "last": {
+      "t": 22.449999999999367,
+      "p": {
+        "x": 105.34641457602447,
+        "y": 73.9310596736212,
+        "z": -1292.3667349315206
+      },
+      "v": {
+        "x": 0,
+        "y": 2.5935575116108436,
+        "z": -65.67119660736101
+      },
+      "speed": 65.72239043437706,
+      "mode": "running",
+      "engine": "jielliuq/0.6.0",
+      "phase": "FLIGHT",
+      "clearance": 7.6012778335042395,
+      "impacts": 0,
+      "buffering": false,
+      "activeChunks": 36,
+      "generatedTotal": 103,
+      "retiredTotal": 68,
+      "bvhCount": 36,
+      "rebaseCount": 0,
+      "coverageComplete": true,
+      "maxLoadedChunks": 41,
+      "contact": 1200.9642316930692
+    }
+  },
+  {
+    "name": "luminous-subterra-8131",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "8131",
+    "theme": "luminous-subterra",
+    "pass": true,
+    "errors": [],
+    "input": [
+      {
+        "t": 0.45000000000000057,
+        "k": "Space",
+        "action": "press"
+      },
+      {
+        "t": 21.55833333333275,
+        "k": "Space",
+        "action": "press"
+      }
+    ],
+    "phases": [
+      [
+        0.5583333333333338,
+        "ATTACHING"
+      ],
+      [
+        0.7416666666666665,
+        "GLIDING"
+      ],
+      [
+        21.608333333332748,
+        "DETACHING"
+      ],
+      [
+        21.833333333332735,
+        "FLIGHT"
+      ]
+    ],
+    "waitSamples": 0,
+    "samples": 194,
+    "contact": 1201.5872159162143,
+    "misses": 0,
+    "peakActive": 36,
+    "last": {
+      "t": 22.758333333332683,
+      "p": {
+        "x": 108.57452160682442,
+        "y": 98.21593216469759,
+        "z": -1310.3524676484465
+      },
+      "v": {
+        "x": 0,
+        "y": 3.65484544559123,
+        "z": -65.49185348256378
+      },
+      "speed": 65.59375555502795,
+      "mode": "running",
+      "engine": "jielliuq/0.6.0",
+      "phase": "FLIGHT",
+      "clearance": 8.255379514108933,
+      "impacts": 0,
+      "buffering": false,
+      "activeChunks": 36,
+      "generatedTotal": 94,
+      "retiredTotal": 61,
+      "bvhCount": 36,
+      "rebaseCount": 0,
+      "coverageComplete": true,
+      "maxLoadedChunks": 41,
+      "contact": 1201.5872159162143
+    }
+  },
+  {
+    "name": "port-long",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "8131",
+    "theme": "estuary",
+    "pass": true,
+    "errors": [],
+    "input": [
+      {
+        "t": 0.13333333333333333,
+        "k": "Space",
+        "action": "press"
+      },
+      {
+        "t": 157.30000000002127,
+        "k": "Space",
+        "action": "press"
+      }
+    ],
+    "phases": [
+      [
+        0.13333333333333333,
+        "ARMED"
+      ],
+      [
+        0.2333333333333333,
+        "ATTACHING"
+      ],
+      [
+        0.6000000000000003,
+        "GLIDING"
+      ],
+      [
+        157.3416666666879,
+        "DETACHING"
+      ],
+      [
+        157.55833333335437,
+        "FLIGHT"
+      ]
+    ],
+    "waitSamples": 0,
+    "samples": 1468,
+    "contact": 10104.64259058958,
+    "misses": 0,
+    "peakActive": 36,
+    "last": {
+      "t": 158.39166666668694,
+      "p": {
+        "x": 111.97743203826025,
+        "y": 179.9598160523868,
+        "z": -10273.49342812213
+      },
+      "v": {
+        "x": 0,
+        "y": -2.2251959074020236,
+        "z": -66.2425104602109
+      },
+      "speed": 66.27987393543737,
+      "mode": "running",
+      "engine": "jielliuq/0.6.0",
+      "phase": "FLIGHT",
+      "clearance": 6.596766894059145,
+      "impacts": 0,
+      "buffering": false,
+      "activeChunks": 36,
+      "generatedTotal": 506,
+      "retiredTotal": 476,
+      "bvhCount": 36,
+      "rebaseCount": 0,
+      "coverageComplete": true,
+      "maxLoadedChunks": 41,
+      "contact": 10104.64259058958
+    }
+  },
+  {
+    "name": "port1",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "8131",
+    "theme": "estuary",
+    "pass": false,
+    "errors": [
+      "page.waitForFunction: Timeout 90000ms exceeded."
+    ],
+    "input": [],
+    "phases": [],
+    "waitSamples": 0,
+    "samples": 0,
+    "peakActive": null
+  },
+  {
+    "name": "port2",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "8131",
+    "theme": "estuary",
+    "pass": true,
+    "errors": [],
+    "input": [
+      {
+        "t": 0.13333333333333333,
+        "k": "Space",
+        "action": "press"
+      },
+      {
+        "t": 18.44166666666626,
+        "k": "Space",
+        "action": "press"
+      }
+    ],
+    "phases": [
+      [
+        0.13333333333333333,
+        "ARMED"
+      ],
+      [
+        0.3166666666666668,
+        "ATTACHING"
+      ],
+      [
+        0.4000000000000004,
+        "GLIDING"
+      ],
+      [
+        18.483333333332926,
+        "DETACHING"
+      ],
+      [
+        18.716666666666246,
+        "FLIGHT"
+      ]
+    ],
+    "waitSamples": 0,
+    "samples": 247,
+    "contact": 1152.1588823894797,
+    "misses": 0,
+    "peakActive": 36,
+    "last": {
+      "t": 19.666666666666192,
+      "p": {
+        "x": 112.63657605101366,
+        "y": 167.44491414001726,
+        "z": -1119.9451944220061
+      },
+      "v": {
+        "x": 0,
+        "y": 1.5382603239192845,
+        "z": -65.82099019872956
+      },
+      "speed": 65.83896259484499,
+      "mode": "running",
+      "engine": "jielliuq/0.6.0",
+      "phase": "FLIGHT",
+      "clearance": 6.190421206229154,
+      "impacts": 0,
+      "buffering": false,
+      "activeChunks": 36,
+      "generatedTotal": 98,
+      "retiredTotal": 62,
+      "bvhCount": 36,
+      "rebaseCount": 0,
+      "coverageComplete": true,
+      "maxLoadedChunks": 41,
+      "contact": 1152.1588823894797
+    }
+  },
+  {
+    "name": "return1",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "16838",
+    "theme": "v2w091-luminous-subterra",
+    "pass": true,
+    "errors": [],
+    "input": [
+      {
+        "t": 0.14166666666666666,
+        "k": "s",
+        "act": "down"
+      },
+      {
+        "t": 1.524999999999997,
+        "k": "s",
+        "act": "up"
+      },
+      {
+        "t": 7.191666666666814,
+        "k": "w",
+        "act": "down"
+      },
+      {
+        "t": 8.758333333333477,
+        "k": "w",
+        "act": "up"
+      },
+      {
+        "t": 14.649999999999809,
+        "k": "w",
+        "act": "down"
+      },
+      {
+        "t": 15.824999999999742,
+        "k": "w",
+        "act": "up"
+      },
+      {
+        "t": 18.78333333333291,
+        "k": "s",
+        "act": "down"
+      },
+      {
+        "t": 20.27499999999949,
+        "k": "s",
+        "act": "up"
+      }
+    ],
+    "phases": [
+      [
+        0.14166666666666666,
+        "FLIGHT"
+      ]
+    ],
+    "waitSamples": 0,
+    "samples": 339,
+    "peakActive": 35,
+    "last": {
+      "t": 20.249999999999492,
+      "x": 105.34641457602447,
+      "y": 114.65769100643631,
+      "z": -359.46452991579207,
+      "v": 70.18894958984856,
+      "phase": "FLIGHT",
+      "impacts": 0,
+      "mode": "running",
+      "yaw": 0,
+      "pitch": -0.11359024224547168,
+      "velocity": {
+        "x": 0,
+        "y": -7.955645722815533,
+        "z": -69.73662126644328
+      },
+      "engine": "jielliuq/0.6.0",
+      "buffering": false,
+      "activeChunks": 35,
+      "generatedTotal": 75,
+      "retiredTotal": 40,
+      "coverageComplete": true,
+      "bvhCount": 35,
+      "rebaseCount": 0,
+      "distance": 676.3207790367946
+    }
+  },
+  {
+    "name": "silk-expanse-16838",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "16838",
+    "theme": "silk-expanse",
+    "pass": true,
+    "errors": [],
+    "input": [
+      {
+        "t": 0.12499999999999999,
+        "k": "Space",
+        "action": "press"
+      },
+      {
+        "t": 18.366666666666266,
+        "k": "Space",
+        "action": "press"
+      }
+    ],
+    "phases": [
+      [
+        0.12499999999999999,
+        "ARMED"
+      ],
+      [
+        0.22499999999999998,
+        "ATTACHING"
+      ],
+      [
+        0.39166666666666705,
+        "GLIDING"
+      ],
+      [
+        18.416666666666263,
+        "DETACHING"
+      ],
+      [
+        18.649999999999583,
+        "FLIGHT"
+      ]
+    ],
+    "waitSamples": 0,
+    "samples": 197,
+    "contact": 1150.4902921840612,
+    "misses": 0,
+    "peakActive": 30,
+    "last": {
+      "t": 19.583333333332863,
+      "p": {
+        "x": 74.54252979642708,
+        "y": 59.404630562508245,
+        "z": -1106.7105790248638
+      },
+      "v": {
+        "x": -3.0495024663765076,
+        "y": 7.314270590013361,
+        "z": -64.73940668452036
+      },
+      "speed": 65.22260955696338,
+      "mode": "running",
+      "engine": "jielliuq/0.6.0",
+      "phase": "FLIGHT",
+      "clearance": 9.688460141305825,
+      "impacts": 0,
+      "buffering": false,
+      "activeChunks": 29,
+      "generatedTotal": 62,
+      "retiredTotal": 33,
+      "bvhCount": 29,
+      "rebaseCount": 0,
+      "coverageComplete": true,
+      "maxLoadedChunks": 41,
+      "contact": 1150.4902921840612
+    }
+  },
+  {
+    "name": "silk-expanse-507816",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "507816",
+    "theme": "silk-expanse",
+    "pass": false,
+    "errors": [
+      "The expression evaluated to a falsy value:\n\n  assert.ok(!misses&&released&&contact>=Number(goal))\n"
+    ],
+    "input": [
+      {
+        "t": 0.13333333333333333,
+        "k": "Space",
+        "action": "press"
+      },
+      {
+        "t": 22.34166666666604,
+        "k": "Space",
+        "action": "press"
+      }
+    ],
+    "phases": [
+      [
+        0.13333333333333333,
+        "ARMED"
+      ],
+      [
+        0.2333333333333333,
+        "ATTACHING"
+      ],
+      [
+        0.41666666666666713,
+        "GLIDING"
+      ],
+      [
+        19.42499999999954,
+        "REACQUIRE"
+      ],
+      [
+        19.5416666666662,
+        "GLIDING"
+      ],
+      [
+        22.408333333332703,
+        "DETACHING"
+      ],
+      [
+        22.674999999999354,
+        "FLIGHT"
+      ]
+    ],
+    "waitSamples": 0,
+    "samples": 214,
+    "contact": 1205.6797037675367,
+    "misses": 1,
+    "peakActive": 36,
+    "last": {
+      "t": 23.549999999999304,
+      "p": {
+        "x": 118.23982133276377,
+        "y": 92.34089631449439,
+        "z": -1364.578523919839
+      },
+      "v": {
+        "x": -2.537410410906277,
+        "y": -4.159933771947161,
+        "z": -66.34468135057585
+      },
+      "speed": 66.52338118353433,
+      "mode": "running",
+      "engine": "jielliuq/0.6.0",
+      "phase": "FLIGHT",
+      "clearance": 5.4847381918264135,
+      "impacts": 0,
+      "buffering": false,
+      "activeChunks": 36,
+      "generatedTotal": 101,
+      "retiredTotal": 65,
+      "bvhCount": 36,
+      "rebaseCount": 0,
+      "coverageComplete": true,
+      "maxLoadedChunks": 41,
+      "contact": 1205.6797037675367
+    }
+  },
+  {
+    "name": "silk-turn-16838",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "16838",
+    "theme": "silk-expanse",
+    "pass": true,
+    "errors": [],
+    "input": [
+      {
+        "t": 0.13333333333333333,
+        "k": "Space",
+        "action": "press"
+      },
+      {
+        "t": 1.6749999999999965,
+        "k": "Shift",
+        "action": "down"
+      },
+      {
+        "t": 3.083333333333325,
+        "k": "e",
+        "action": "press",
+        "delay": 55
+      },
+      {
+        "t": 4.183333333333331,
+        "k": "q",
+        "action": "press",
+        "delay": 55
+      },
+      {
+        "t": 7.100000000000143,
+        "k": "Shift",
+        "action": "up"
+      },
+      {
+        "t": 14.474999999999818,
+        "k": "Space",
+        "action": "press"
+      }
+    ],
+    "phases": [
+      [
+        0.13333333333333333,
+        "ARMED"
+      ],
+      [
+        0.2333333333333333,
+        "ATTACHING"
+      ],
+      [
+        0.4666666666666673,
+        "GLIDING"
+      ],
+      [
+        14.541666666666481,
+        "DETACHING"
+      ],
+      [
+        14.791666666666467,
+        "FLIGHT"
+      ]
+    ],
+    "waitSamples": 0,
+    "samples": 132,
+    "contact": 1101.1396453506043,
+    "misses": 0,
+    "peakActive": 36,
+    "last": {
+      "t": 15.183333333333112,
+      "p": {
+        "x": 79.97578246296018,
+        "y": 47.37537818902702,
+        "z": -1012.3297185579547
+      },
+      "v": {
+        "x": 2.00687306387333,
+        "y": 8.47288879938615,
+        "z": -64.66530553690598
+      },
+      "speed": 65.24890132624967,
+      "mode": "running",
+      "engine": "jielliuq/0.6.0",
+      "phase": "FLIGHT",
+      "clearance": 4.78339011805211,
+      "impacts": 0,
+      "buffering": false,
+      "activeChunks": 33,
+      "generatedTotal": 81,
+      "retiredTotal": 48,
+      "bvhCount": 33,
+      "rebaseCount": 0,
+      "coverageComplete": true,
+      "maxLoadedChunks": 41,
+      "contact": 1101.1396453506043
+    }
+  },
+  {
+    "name": "silk-turn-507816",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "507816",
+    "theme": "silk-expanse",
+    "pass": true,
+    "errors": [],
+    "input": [
+      {
+        "t": 0.11666666666666665,
+        "k": "Space",
+        "action": "press"
+      },
+      {
+        "t": 1.7499999999999962,
+        "k": "Shift",
+        "action": "down"
+      },
+      {
+        "t": 3.049999999999992,
+        "k": "e",
+        "action": "press",
+        "delay": 55
+      },
+      {
+        "t": 4.208333333333332,
+        "k": "q",
+        "action": "press",
+        "delay": 55
+      },
+      {
+        "t": 7.083333333333475,
+        "k": "Shift",
+        "action": "up"
+      },
+      {
+        "t": 14.15833333333317,
+        "k": "Space",
+        "action": "press"
+      }
+    ],
+    "phases": [
+      [
+        0.11666666666666665,
+        "ARMED"
+      ],
+      [
+        0.29166666666666674,
+        "ATTACHING"
+      ],
+      [
+        0.41666666666666713,
+        "GLIDING"
+      ],
+      [
+        14.241666666666498,
+        "DETACHING"
+      ],
+      [
+        14.474999999999818,
+        "FLIGHT"
+      ]
+    ],
+    "waitSamples": 0,
+    "samples": 134,
+    "contact": 1100.1235264569093,
+    "misses": 0,
+    "peakActive": 35,
+    "last": {
+      "t": 15.241666666666442,
+      "p": {
+        "x": 111.56438180160441,
+        "y": 107.14074304673522,
+        "z": -1009.2246429856966
+      },
+      "v": {
+        "x": -0.26858960653812197,
+        "y": 7.81227904868331,
+        "z": -64.87775552463222
+      },
+      "speed": 65.34697396379715,
+      "mode": "running",
+      "engine": "jielliuq/0.6.0",
+      "phase": "FLIGHT",
+      "clearance": 8.731973353589837,
+      "impacts": 0,
+      "buffering": false,
+      "activeChunks": 32,
+      "generatedTotal": 75,
+      "retiredTotal": 43,
+      "bvhCount": 32,
+      "rebaseCount": 0,
+      "coverageComplete": true,
+      "maxLoadedChunks": 41,
+      "contact": 1100.1235264569093
+    }
+  },
+  {
+    "name": "snow1",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "66107",
+    "theme": "snowmelt",
+    "pass": false,
+    "errors": [
+      "page.waitForFunction: Timeout 90000ms exceeded."
+    ],
+    "input": [],
+    "phases": [],
+    "waitSamples": 0,
+    "samples": 0,
+    "peakActive": null
+  },
+  {
+    "name": "snow2",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "66107",
+    "theme": "snowmelt",
+    "pass": false,
+    "errors": [
+      "page.waitForFunction: Timeout 90000ms exceeded."
+    ],
+    "input": [],
+    "phases": [],
+    "waitSamples": 0,
+    "samples": 0,
+    "peakActive": null
+  },
+  {
+    "name": "snow3",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "66107",
+    "theme": "snowmelt",
+    "pass": false,
+    "errors": [
+      "The expression evaluated to a falsy value:\n\n  assert.ok(!misses&&released&&contact>=Number(goal))\n"
+    ],
+    "input": [
+      {
+        "t": 0.12499999999999999,
+        "k": "Space",
+        "action": "press"
+      }
+    ],
+    "phases": [
+      [
+        0.12499999999999999,
+        "ARMED"
+      ],
+      [
+        0.22499999999999998,
+        "ATTACHING"
+      ],
+      [
+        0.3583333333333336,
+        "GLIDING"
+      ],
+      [
+        3.8416666666666557,
+        "RECOVERY"
+      ],
+      [
+        3.9166666666666554,
+        "FLIGHT"
+      ]
+    ],
+    "waitSamples": 0,
+    "samples": 39,
+    "contact": 176.13390213559717,
+    "misses": 2,
+    "peakActive": 36,
+    "last": {
+      "t": 3.9166666666666554,
+      "p": {
+        "x": 110.58019494804755,
+        "y": 133.8701468701183,
+        "z": -81.03986400512296
+      },
+      "v": {
+        "x": 31.516363287244687,
+        "y": 3.793186104890431,
+        "z": -22.01692285290428
+      },
+      "speed": 38.631778467870944,
+      "mode": "running",
+      "engine": "jielliuq/0.6.0",
+      "phase": "FLIGHT",
+      "clearance": 3.548647205049183,
+      "impacts": 1,
+      "buffering": false,
+      "activeChunks": 33,
+      "generatedTotal": 45,
+      "retiredTotal": 12,
+      "bvhCount": 33,
+      "rebaseCount": 0,
+      "coverageComplete": true,
+      "maxLoadedChunks": 41,
+      "contact": 176.13390213559717
+    }
+  },
+  {
+    "name": "snowmelt-8131",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "8131",
+    "theme": "snowmelt",
+    "pass": true,
+    "errors": [],
+    "input": [
+      {
+        "t": 0.15,
+        "k": "Space",
+        "action": "press"
+      },
+      {
+        "t": 21.183333333332772,
+        "k": "Space",
+        "action": "press"
+      }
+    ],
+    "phases": [
+      [
+        0.15,
+        "ARMED"
+      ],
+      [
+        0.24999999999999997,
+        "ATTACHING"
+      ],
+      [
+        0.5833333333333337,
+        "GLIDING"
+      ],
+      [
+        21.224999999999437,
+        "DETACHING"
+      ],
+      [
+        21.483333333332755,
+        "FLIGHT"
+      ]
+    ],
+    "waitSamples": 0,
+    "samples": 207,
+    "contact": 1162.396315316004,
+    "misses": 0,
+    "peakActive": 36,
+    "last": {
+      "t": 22.39999999999937,
+      "p": {
+        "x": 114.31912787304212,
+        "y": 211.8466442823529,
+        "z": -1299.7929259591667
+      },
+      "v": {
+        "x": 0,
+        "y": 3.5771283227017796,
+        "z": -65.53285487842335
+      },
+      "speed": 65.6304115144311,
+      "mode": "running",
+      "engine": "jielliuq/0.6.0",
+      "phase": "FLIGHT",
+      "clearance": 6.15309236607352,
+      "impacts": 0,
+      "buffering": false,
+      "activeChunks": 36,
+      "generatedTotal": 103,
+      "retiredTotal": 67,
+      "bvhCount": 36,
+      "rebaseCount": 0,
+      "coverageComplete": true,
+      "maxLoadedChunks": 41,
+      "contact": 1162.396315316004
+    }
+  },
+  {
+    "name": "sweep5",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "16838",
+    "theme": "v2w091-celestial-archipelago",
+    "pass": false,
+    "errors": [
+      "Expected values to be strictly equal:\n\n1 !== 0\n"
+    ],
+    "input": [
+      {
+        "t": 0.14166666666666666,
+        "k": "s",
+        "act": "down"
+      },
+      {
+        "t": 1.058333333333332,
+        "k": "s",
+        "act": "up"
+      },
+      {
+        "t": 2.0583333333333287,
+        "k": "Shift",
+        "act": "down"
+      }
+    ],
+    "phases": [
+      [
+        0.14166666666666666,
+        "FLIGHT"
+      ]
+    ],
+    "waitSamples": 0,
+    "samples": 35,
+    "peakActive": 34,
+    "last": {
+      "t": 4.0333333333333234,
+      "x": 145.9712203721116,
+      "y": 288.92862261194125,
+      "z": 24.415806297136108,
+      "v": 85.82928278062292,
+      "phase": "FLIGHT",
+      "impacts": 1,
+      "mode": "running",
+      "yaw": -0.6923547234959495,
+      "pitch": 0.3284894123633224,
+      "velocity": {
+        "x": 51.85971067845445,
+        "y": 27.689692131559596,
+        "z": -62.53412780748268
+      },
+      "engine": "jielliuq/0.6.0",
+      "buffering": false,
+      "activeChunks": 34,
+      "generatedTotal": 38,
+      "retiredTotal": 4,
+      "coverageComplete": true,
+      "bvhCount": 34,
+      "rebaseCount": 0,
+      "distance": 182.27749271984328
+    }
+  },
+  {
+    "name": "valley4",
+    "build": {
+      "version": "0.17.0",
+      "sourceCommit": "f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "sourceCommitTime": "2026-12-21T01:12:37+08:00",
+      "dirty": true,
+      "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/f3851f59143f9f50c7cda7f846a391ea683c90c5",
+      "toolchain": {
+        "node": "v24.24.0",
+        "platform": "win32",
+        "architecture": "x64"
+      }
+    },
+    "seed": "66107",
+    "theme": "snowmelt",
+    "pass": true,
+    "errors": [],
+    "input": [
+      {
+        "t": 0.11666666666666665,
+        "k": "Space",
+        "action": "press"
+      },
+      {
+        "t": 18.158333333332944,
+        "k": "Space",
+        "action": "press"
+      }
+    ],
+    "phases": [
+      [
+        0.11666666666666665,
+        "ARMED"
+      ],
+      [
+        0.2833333333333334,
+        "GLIDING"
+      ],
+      [
+        18.191666666666276,
+        "DETACHING"
+      ],
+      [
+        18.43333333333293,
+        "FLIGHT"
+      ]
+    ],
+    "waitSamples": 0,
+    "samples": 251,
+    "contact": 1183.9299842237103,
+    "misses": 0,
+    "peakActive": 36,
+    "last": {
+      "t": 19.416666666666206,
+      "p": {
+        "x": 110.21269658738791,
+        "y": 160.2718188389022,
+        "z": -1105.0490473884483
+      },
+      "v": {
+        "x": 0,
+        "y": -2.665157704940237,
+        "z": -66.21821107440701
+      },
+      "speed": 66.27182314895917,
+      "mode": "running",
+      "engine": "jielliuq/0.6.0",
+      "phase": "FLIGHT",
+      "clearance": 6.119292781449107,
+      "impacts": 0,
+      "buffering": false,
+      "activeChunks": 36,
+      "generatedTotal": 98,
+      "retiredTotal": 62,
+      "bvhCount": 36,
+      "rebaseCount": 0,
+      "coverageComplete": true,
+      "maxLoadedChunks": 41,
+      "contact": 1183.9299842237103
+    }
+  }
+]

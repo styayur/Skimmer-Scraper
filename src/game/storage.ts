@@ -6,7 +6,7 @@ import {
   type WorldSettings,
 } from '../world/worldConfig';
 import { normalizeRules, type RuleConfig } from './ruleConfig';
-import { isStreamTheme, recipe } from '#v2w-stream';
+import { isStreamTheme, recipe } from '../world/integration';
 import { KINETIC_WORLD_ID } from '../world/kinetic/recipe';
 
 const LEGACY_BEST_KEY = 'skimmer-scraper.best.v1';

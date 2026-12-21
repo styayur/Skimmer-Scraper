@@ -1,4 +1,4 @@
-import { isStreamTheme, recipe, streamSpawn } from '#v2w-stream';
+import { integrated, isStreamTheme, recipe, streamSpawn } from './integration';
 import { CityHorizon } from './cityHorizon';
 import { ForgeHorizon } from './procedural/forgeHorizon';
 import { CrownbackFlight } from './crownbackFlight';
@@ -225,7 +225,7 @@ export class WorldStreamer implements RenderableWorld {
 
   public constructor(settings: WorldSettings, options: WorldStreamerOptions = {}) {
     this.settings = settings;
-    this.adapter = import.meta.env.MODE === 'morphogenesis' && isStreamTheme(settings.theme)
+    this.adapter = integrated(settings.theme) || (import.meta.env.MODE === 'morphogenesis' && isStreamTheme(settings.theme))
       ? new MorphAdapter() : new ChunkedWorldAdapter();
     this.surfaces = new UnifiedSurfaceQuery(this.adapter);
     this.horizon = new RealmHorizon(settings);
@@ -234,7 +234,7 @@ export class WorldStreamer implements RenderableWorld {
       this.cityHorizon = new CityHorizon(settings);
       this.root.add(this.cityHorizon.group);
     }
-    if (settings.theme === 'worldforge' || isStreamTheme(settings.theme)) {
+    if (settings.theme === 'worldforge' || (isStreamTheme(settings.theme) && !integrated(settings.theme))) {
       this.forgeHorizon = new ForgeHorizon(settings);
       this.root.add(this.forgeHorizon.group);
     }
@@ -276,7 +276,7 @@ export class WorldStreamer implements RenderableWorld {
       settings.config.streetSpacing,
       settings.config.islandFrequency,
       settings.config.terrainAmplitude,
-      ...(isStreamTheme(settings.theme) ? [recipe,settings.theme,import.meta.env.MODE === 'morphogenesis' ? 'rc7-morph' : settings.theme==='luminous-subterra'?'relief-2':'tideway-1'] : settings.theme === 'kinetic-city' ? [KINETIC_RECIPE, KINETIC_CATALOG_SHA256] :
+      ...(isStreamTheme(settings.theme) ? [recipe,settings.theme,integrated(settings.theme) ? 'integration-091' : import.meta.env.MODE === 'morphogenesis' ? 'rc7-morph' : settings.theme==='luminous-subterra'?'relief-2':'tideway-1'] : settings.theme === 'kinetic-city' ? [KINETIC_RECIPE, KINETIC_CATALOG_SHA256] :
         settings.theme === 'worldforge' ? ['worldforge-1'] : settings.theme === 'dragonspine' ? ['ascendant-2'] : []),
       ...(settings.dragonSpans ? ['canyon-span-1', KINETIC_CATALOG_SHA256] : []),
       ...(settings.generatedPassages ? ['generated-passage', PASSAGE_GRAMMAR_VERSION] : []),
@@ -657,6 +657,26 @@ export class WorldStreamer implements RenderableWorld {
       }
     };
     collisionRing(centerX, centerZ, 0);
+    // A forecast can jump across both seams between samples. The strips at
+    // the trailing corners of either intermediate ring are then absent.
+    // Reserve all crossing orders before spending any budget on scenery.
+    // For radius 2 this union is at most 6 x 6, within the 41-slot limit.
+    if (inFlight && this.maxLoadedChunks >= (2 * this.collisionRadius + 2) ** 2) {
+      const horizon = Math.min(1.35, .55 + 6 * this.activationP95Ms / 1000);
+      const next = (p: number, v: number, cell: number) =>
+        Math.sign(Math.floor((p + v * horizon) / CHUNK_SIZE) - cell);
+      const dx = next(position.x, velocity.x, centerX);
+      const dz = next(position.z, velocity.z, centerZ);
+      if (dx && dz) {
+        collisionRing(centerX + dx, centerZ, .6);
+        collisionRing(centerX, centerZ + dz, .6);
+        collisionRing(centerX + dx, centerZ + dz, 1.2);
+      } else if (dx || dz) {
+        // A tight turn can cross one seam and return between forecast samples.
+        // Keep this strip behind the sampled route but ahead of scenery and followers.
+        collisionRing(centerX + dx, centerZ + dz, 4.2);
+      }
+    }
 
     const speed = Math.hypot(velocity.x, velocity.z);
     const path = forecast?.samples ?? (speed > 1 ? [1, 2, 3, MAX_FORECAST_SECONDS].map(seconds => ({
@@ -670,6 +690,11 @@ export class WorldStreamer implements RenderableWorld {
       const x = Math.floor(sample.position.x / CHUNK_SIZE);
       const z = Math.floor(sample.position.z / CHUNK_SIZE);
       if (x === centerX && z === centerZ) continue;
+      if (sample.seconds <= lead && x !== centerX && z !== centerZ &&
+          Math.abs(x - centerX) === 1 && Math.abs(z - centerZ) === 1) {
+        collisionRing(x, centerZ, 2 + sample.seconds * .6);
+        collisionRing(centerX, z, 2 + sample.seconds * .6);
+      }
       if (sample.seconds <= lead) collisionRing(x, z, 2 + sample.seconds * 0.6);
       else collisionRing(x, z, 23 + sample.seconds);
     }

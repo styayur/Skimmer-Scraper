@@ -1,4 +1,4 @@
-import { isStreamTheme } from '#v2w-stream';
+import { integrated, isStreamTheme } from './integration';
 import { MorphChunkGenerator } from './morphChunk';
 import { ForgeChunkGenerator } from './procedural/forgeChunk';
 import { KineticChunkGenerator } from './kinetic/kineticChunk';
@@ -6,6 +6,7 @@ import { kineticLibrary } from './kinetic/sweep';
 import { DragonspineChunkGenerator } from './dragonspineChunk';
 import { ChunkGenerator } from './chunkGenerator';
 import { MeshBVH } from 'three-mesh-bvh';
+import { restoreStreamTree } from './streamCollision';
 import type { CityWorkerResult } from './cityChunk.worker';
 import type { GeneratedChunk } from './worldTypes';
 import type { WorldSettings } from './worldConfig';
@@ -27,7 +28,12 @@ export class CityWorkerSource implements ChunkSource {
   private worker: Worker | null = null;
   private workerReady = false;
   private readonly generator: ChunkGenerator | ForgeChunkGenerator | KineticChunkGenerator | MorphChunkGenerator;
-  private pending?: { resolve: (result: GeneratedChunk) => void; reject: (error: Error) => void };
+  private pending?: {
+    request: ChunkSourceRequest;
+    timeout: ReturnType<typeof setTimeout>;
+    resolve: (result: GeneratedChunk) => void;
+    reject: (error: Error) => void;
+  };
   private disposed = false;
 
   constructor(settings: WorldSettings) {
@@ -39,8 +45,13 @@ export class CityWorkerSource implements ChunkSource {
       this.worker.onerror = () => this.stopWorker(new Error('City geometry worker unavailable'));
       this.worker.onmessageerror = () => this.stopWorker(new Error('Invalid city geometry packet'));
       this.worker.onmessage = ({ data }: MessageEvent<'ready' | CityWorkerResult | { error: string }>) => {
+        if (!this.worker) return;
         if (data === 'ready') {
           this.workerReady = true;
+          return;
+        }
+        if (!data || typeof data !== 'object') {
+          this.stopWorker(new Error('Invalid city geometry packet'));
           return;
         }
         if ('error' in data) {
@@ -52,14 +63,20 @@ export class CityWorkerSource implements ChunkSource {
         try {
           const started = performance.now();
           const packet = data.packet;
+          const { chunkX, chunkZ, revision } = pending.request;
+          if (packet.chunkX !== chunkX || packet.chunkZ !== chunkZ || packet.revision !== revision)
+            throw new Error('Stale city geometry packet');
           const chunk = 'morph' in packet && this.generator instanceof MorphChunkGenerator ? this.generator.assemble(packet) :
             'kinetic' in packet && this.generator instanceof KineticChunkGenerator ? this.generator.assemble(packet) :
             'forge' in packet && this.generator instanceof ForgeChunkGenerator ? this.generator.assemble(packet) :
             'surfaces' in packet && this.generator instanceof ChunkGenerator ? this.generator.assemble(packet) : null;
           if (!chunk) throw new Error('Worker returned geometry for a different world');
-          chunk.collisionTree = MeshBVH.deserialize(data.collisionTree, chunk.collisionGeometry);
+          chunk.collisionTree = 'morph' in packet && integrated(packet.theme)
+            ? restoreStreamTree(data.collisionTree, chunk.collisionGeometry)
+            : MeshBVH.deserialize(data.collisionTree, chunk.collisionGeometry);
           chunk.workerBuildMs = data.workerBuildMs;
           chunk.synchronousBuildMs = performance.now() - started;
+          clearTimeout(pending.timeout);
           this.pending = undefined;
           pending.resolve(chunk);
         } catch (error) {
@@ -76,6 +93,7 @@ export class CityWorkerSource implements ChunkSource {
     this.worker?.terminate();
     this.worker = null;
     this.workerReady = false;
+    if (this.pending) clearTimeout(this.pending.timeout);
     this.pending?.reject(error);
     this.pending = undefined;
   }
@@ -87,7 +105,9 @@ export class CityWorkerSource implements ChunkSource {
     if (this.worker && this.workerReady) {
       try {
         return await new Promise<GeneratedChunk>((resolve, reject) => {
-          this.pending = { resolve, reject };
+          // A silent worker must not permanently occupy the only generation slot.
+          const timeout = setTimeout(() => this.stopWorker(new Error('City worker timed out')), 5_000);
+          this.pending = { request: { ...request }, timeout, resolve, reject };
           this.worker!.postMessage(request);
         });
       } catch (error) {
