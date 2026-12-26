@@ -37,10 +37,20 @@ test('local radio responds to text, changes a scout route and keeps concise mute
   expect((await snapshot(page)).cameraMode).toBe(before.cameraMode);
   expect((await snapshot(page)).mode).toBe('paused');
   await input.fill('二号去侦察左侧');
-  await input.press('Enter');
+  // Capture both fields on the same visible frame. The follow-up report replaces
+  // this acknowledgement while a slow browser driver is checking the order.
+  const [acknowledgement] = await Promise.all([
+    page.waitForFunction(() => {
+      const line = document.querySelector<HTMLElement>('#radio-subtitle');
+      if (!line?.checkVisibility({ visibilityProperty: true, opacityProperty: true })) return null;
+      return line.innerText.includes('收到，护航开始行动。') ? line.innerText : null;
+    }),
+    input.press('Enter'),
+  ]);
   await expect.poll(async () => (await snapshot(page)).cooperation.lastPlan?.orders[0]?.action).toBe('SCOUT');
-  await expect(page.locator('#radio-subtitle')).toContainText('护航员');
-  await expect(page.locator('#radio-subtitle')).toContainText('收到，护航开始行动。');
+  const subtitle = await acknowledgement.jsonValue();
+  expect(subtitle).toContain('护航员');
+  expect(subtitle).toContain('收到，护航开始行动。');
   mkdirSync(output, { recursive: true });
   await page.screenshot({ path: `${output}/radio-subtitle.png`, animations: 'disabled' });
   const after = await page.evaluate(() => window.__SKIMMER_SCRAPER__!.advance(2));
