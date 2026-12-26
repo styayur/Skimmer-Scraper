@@ -1,4 +1,5 @@
-import { t } from '../i18n';
+import { t, type MessageKey } from '../i18n';
+import { integrated, type Integrated } from '../world/integration';
 import type { WorldLibrary } from '../platform/worldLibrary';
 import { partnerWorlds } from '../platform/partnerWorlds';
 import { libraryPacks, nativePacksAvailable } from '../platform/worldPacks';
@@ -9,6 +10,14 @@ const generated = [
   ['dragonspine','ui.dragonspine'],['worldforge','ui.worldforge'],
   ['silk-expanse','ui.silk'],['luminous-subterra','ui.subterra'],['celestial-archipelago','ui.celestial'],
 ] as const;
+// Link-only destinations do not add cards or change the nine-sky atlas.
+const versioned = {
+  'v2w091-estuary': 'ui.estuary',
+  'v2w091-snowmelt': 'ui.snowmelt',
+  'v2w091-celestial-archipelago': 'ui.celestial',
+  'v2w091-silk-expanse': 'ui.silk',
+  'v2w091-luminous-subterra': 'ui.subterra',
+} as const satisfies Record<Integrated, MessageKey>;
 type Theme = typeof generated[number][0];
 interface Entry {
   id:string;
@@ -57,7 +66,9 @@ export class WorldCatalog {
     this.active=id;
     const label=generated.find(([theme])=>id==='builtin:'+theme)?.[1] ??
       districts.find(item=>id==='district:'+item.key)?.name;
-    document.getElementById('title-world-name')!.textContent=label?t(label):name;
+    const key = id.startsWith('builtin:') ? id.slice('builtin:'.length) : '';
+    document.getElementById('title-world-name')!.textContent = integrated(key)
+      ? t(versioned[key]) + ' · V2Wpro 0.9.1' : label ? t(label) : name;
     if(id==='builtin:dragonspine' && nativePacksAvailable())try{
       const key=localStorage.getItem('skimmer-scraper.active-pack');
       if(key && new URLSearchParams(location.search).get('theme')==='dragonspine')

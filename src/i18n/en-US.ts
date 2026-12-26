@@ -61,6 +61,8 @@ export const en = {
   "route.vertical-core": "Fly under the tower hull",
   "route.verdant-abyss": "Follow the falls downstream",
   "ui.celestial": "Celestial Archipelago",
+  "ui.estuary": "Copper Quays",
+  "ui.snowmelt": "Snowmelt Reach",
   "ui.silk": "Silk Expanse",
   "ui.subterra": "Luminous Subterra",
   "immersion.manage": "Advanced worlds",

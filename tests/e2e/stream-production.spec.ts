@@ -27,6 +27,9 @@ for (const [theme, engine, override] of [
     expect(result.active).toBeGreaterThan(0);
     expect(result.active).toBeLessThanOrEqual(41);
     expect(result.trees).toBe(result.active);
+    const name = theme === 'v2w091-estuary' ? '铜岸港 · V2Wpro 0.9.1'
+      : theme === 'v2w091-luminous-subterra' ? '光脉地窟 · V2Wpro 0.9.1' : '丝域';
+    await expect(page.locator('#title-world-name')).toHaveText(name);
     expect(errors).toEqual([]);
   });
 }

@@ -181,11 +181,16 @@ The three stream themes and surface shaders are adapted from Skimmer-Scraper com
 ## Integration stream
 
 [V2Wpro](https://github.com/styayur/V2Wpro) by styayur, MIT. The pinned
-0.9.1 candidate archive includes its license. SHA-256
+0.9.1 release archive includes its license. SHA-256
 `d9b852dfb0ab954d0f26989598c4aae9654ba6296b80ef8bc10cc41974ef16ed`.
 Use `?theme=v2w091-snowmelt&seed=66107` or `?theme=v2w091-estuary&seed=8131`
 for an open river viaduct. The prefix also selects the three 0.9.1 legacy
 themes. Unprefixed URLs keep the existing packages. External streams have
-no migration gates. Their water skin is omitted. The 0.6.0 stream solver is
-opt-in via these identifiers. Use `&motion=legacy` for comparisons. The
-client still checks static imports separately.
+no migration gates. Their water skin is omitted. Use `&motion=legacy` for
+comparisons. The client still checks static imports separately.
+
+[Jielliuq 0.7.0](https://github.com/styayur/Jielliuq/tree/d10d99554a4ac9ae22b29079eea27da3694d90a4)
+provides the motion solver for these versioned links in production and in the
+Convergence review build. The package includes its AGPL-3.0-only license.
+The SHA-256 of `vendor/jielliuq-0.7.0.tgz` is
+`3a2c73156c78f20c372795fde536d48f267b0d2240b56b9d50b4dc5c72e2303d`.
