@@ -66,3 +66,19 @@ The flight scripts measure two kinds of input. The Playwright passage tests inje
 Require successful merged-source CI, Windows desktop dispatch, an installed WebView2 smoke including the atlas, matching clean source stamps, and the Web flight checks. Assemble with `python scripts/assemble-verisimilitude.py STAGING --windows-run WINDOWS_RUN --ci-run CI_RUN`. The assembler expects extracted `web` and `windows` artifacts, `matrix` and `flights` output, the three `ui` screenshots and the reference and candidate samples in `baseline.json` and `candidate.json`. Verify the staged package, follow [the Pages procedure](DEPLOYMENT.md), and compare the live inventory to the staged Web tree before tagging.
 
 Keep the v0.16.0 static ZIP, checksums and installer available. While that version is latest, the deployment workflow can restore it with `restore_latest=true`. After a newer release is latest, revert the release changes through a protected PR, qualify the restored commit on main and redeploy. Do not move the historical tag. Save the pre-upgrade pilot export and local worlds separately. Earlier versions may reject an export containing the new atlas key.
+
+## Versioned stream worlds in v0.18.0
+
+Production uses Jielliuq 0.7.0 only for the explicit `v2w091-` links. An existing world URL keeps its original generator. Add `&motion=legacy` on the new links to return to the legacy solver. Production, review and rollback store separate scores. The integrated routes use seed 8131 and designed terrain. Their results give no collision guarantee for other paths or arbitrary edits.
+
+Keep all nine original surveys, both missions, the installed WebView2 checks and the frame comparison. For this release use v0.17.0 as the baseline and rollback version. In addition, check out [V2Wpro](https://github.com/styayur/V2Wpro/tree/5a49b6ae672bf5c99593f9b9e1ff0c6429c3ba19) at that revision with LF line endings and install its locked dependencies and Playwright Chromium. Put FFmpeg on PATH or set FFMPEG to its executable. Run these commands against the clean production site before assembly. Use a fresh output directory for each route.
+
+```powershell
+python scripts/record-stream.py ../V2Wpro STAGING/web STAGING/streams/contact contact
+python scripts/record-stream.py ../V2Wpro STAGING/web STAGING/streams/turns turns
+python scripts/record-stream.py ../V2Wpro STAGING/web STAGING/streams/shaft shaft
+```
+
+The verifier decodes the three recordings and recomputes distances from browser samples. Contact uses gliding distance in three dimensions. Turns and the vertical shaft use horizontal distance and exclude origin shifts. Inspect the shaft ascent and return separately. Retain any failed attempts outside the release directory.
+
+For v0.18.0 run `python scripts/verify-release-package.py DIRECTORY --published` on the final assets and the new download. This also requires the comparison sheet, the deployment evidence ZIP with `web-inventory.json` and `live/live-proof.json`, and matching file hashes for the CI build, static ZIP, Pages artifact and public responses. The pre-deployment assembly omits that flag.

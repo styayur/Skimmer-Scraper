@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.0
+
+- Open versioned V2Wpro 0.9.1 worlds with Jielliuq 0.7.0 in the production client. Existing worlds keep their previous motion rules and personal bests.
+- Preload both diagonal crossing orders and guard rapid reversals. Reject stale worker results and inconsistent collision trees.
+- [Flight links, limits and rollback](release-notes/v0.18.0.md)
+
 ## 0.17.0 · Emergence
 
 - The surface you skim and the manoeuvre you fly now open different crossings across nine skies. Accept a crossing or let it pass.

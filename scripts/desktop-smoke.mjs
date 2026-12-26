@@ -202,7 +202,7 @@ try {
     });
     assert.equal(flight.companions, 3);
     await page.screenshot({ path: path.join(output, 'city-webview2.png') });
-    if(runtime.app.version==='0.17.0'){
+    if(['0.17.0','0.18.0'].includes(runtime.app.version)){
       await page.waitForFunction(()=>!!window.__SKIMMER_SCRAPER__.snapshot().migration.flock);
       await page.keyboard.press('g');
       await page.locator('#atlas-toggle').click();
@@ -254,6 +254,25 @@ try {
     }
     const { checkDesktopDistrict } = await import('./desktop-district-check.mjs');
     await checkDesktopDistrict(page, output, runtime);
+    if (runtime.app.version === '0.18.0') {
+      await page.goto(runtime.origin + '/?autostart=1&theme=v2w091-estuary&seed=8131&gen=4');
+      const frame = await page.waitForFunction(() => {
+        const s = window.__SKIMMER_SCRAPER__?.snapshot();
+        if (s?.mode !== 'running' || s.runTime <= .5 || s.buffering || !s.streaming?.coverageComplete) return false;
+        return {theme:s.theme, engine:s.motion.engine, step:document.documentElement.dataset.motionEngine,
+          mode:s.mode, buffering:s.buffering, coverageComplete:s.streaming.coverageComplete,
+          active:s.streaming.activeChunks, trees:s.streaming.bvhCount, time:s.runTime};
+      }, null, {timeout: 90000});
+      const sample = await frame.jsonValue();
+      await frame.dispose();
+      assert(sample.mode === 'running' && sample.buffering === false && sample.coverageComplete === true && sample.time > .5);
+      assert.equal(sample.theme, 'v2w091-estuary');
+      assert.equal(sample.engine, 'jielliuq/0.7.0');
+      assert.equal(sample.step, sample.engine);
+      assert(sample.active > 0 && sample.active <= 41 && sample.active === sample.trees);
+      assert.deepEqual(errors, []);
+      await writeFile(path.join(output,'stream-webview2.json'), JSON.stringify({runtime,sample},null,2));
+    }
   }
 } finally {
   await browser?.close().catch(() => {});

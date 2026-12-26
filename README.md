@@ -1,5 +1,7 @@
 # Skimmer-Scraper
 
+Version 0.18 adds an [Estuary crossing](https://styayur.github.io/Skimmer-Scraper/?theme=v2w091-estuary&seed=8131&gen=4). Only worlds with the `v2w091-` prefix opt into the new stream. See [flight links and compatibility](release-notes/v0.18.0.md).
+
 In an integrated build, open [Migration Deck](acceptance/kinematogenesis/README.md) with `?motion=kinematogenesis&region=migration`. K saves, L replays. Clear the query for the normal flight path.
 
 

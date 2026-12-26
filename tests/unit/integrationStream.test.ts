@@ -23,12 +23,16 @@ it('pins the generator to the URL and rejects stale or divergent worker packets'
   }
 });
 
-it('isolates the rigid motion kernel to integrated worlds in the review build', () => {
-  for (const mode of ['production','development','test','morphogenesis']) {
+it('selects rigid motion only for the named provider in production and review', () => {
+  for (const mode of ['development','test','morphogenesis','preview']) {
     expect(usesRigidStream('v2w091-estuary',mode)).toBe(false);
   }
-  for (const other of ['estuary','v2w092-estuary','v2w091-invalid','sakura',null]) {
-    expect(usesRigidStream(other,'convergence')).toBe(false);
+  for (const mode of ['production','convergence']) {
+    for (const other of ['estuary','v2w092-estuary','v2w091-invalid','sakura',null]) {
+      expect(usesRigidStream(other,mode)).toBe(false);
+    }
+    for (const theme of ['snowmelt','estuary','celestial-archipelago','silk-expanse','luminous-subterra']) {
+      expect(usesRigidStream('v2w091-' + theme,mode)).toBe(true);
+    }
   }
-  expect(usesRigidStream('v2w091-estuary','convergence')).toBe(true);
 });

@@ -1,0 +1,47 @@
+{
+  "version": "0.18.0",
+  "baseline": {
+    "tag": "v0.17.0",
+    "commit": "f00079fee95e728c41efec7fbfca545233f16d30"
+  },
+  "worlds": [
+    "city",
+    "kinetic-city",
+    "worldforge",
+    "dragonspine",
+    "celestial-archipelago",
+    "silk-expanse",
+    "luminous-subterra",
+    "vertical-core",
+    "verdant-abyss"
+  ],
+  "integratedStream": {
+    "prefix": "v2w091-",
+    "seed": 8131,
+    "sources": [
+      {
+        "archive": "v2w-stream-0.9.1.tgz",
+        "commit": "508e92edd41fd610b826201c77e24b2458c44d18",
+        "sha256": "d9b852dfb0ab954d0f26989598c4aae9654ba6296b80ef8bc10cc41974ef16ed"
+      },
+      {
+        "archive": "jielliuq-0.7.0.tgz",
+        "commit": "d10d99554a4ac9ae22b29079eea27da3694d90a4",
+        "sha256": "3a2c73156c78f20c372795fde536d48f267b0d2240b56b9d50b4dc5c72e2303d"
+      }
+    ]
+  },
+  "development": {
+    "webSource": "33f236b41e2c1b22b23f6ab7876d80b13f086d48",
+    "tests": {
+      "unit": 459,
+      "skippedByDefault": 1,
+      "missionSuiteWithTimer": 36,
+      "chromium": 100,
+      "releaseChecks": 30
+    },
+    "releaseCheckSource": "dd7f4b5649408c010db4a5cda17b5a4f397910b8",
+    "snapshots": "evidence/v0.18.0/preflight/browser.json",
+    "scope": "Automated local preflight. Only versioned stream links opt into the new terrain and engine. Final release needs new recordings and installed Windows smoke on the same merged revision."
+  }
+}

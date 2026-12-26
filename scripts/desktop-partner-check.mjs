@@ -24,8 +24,26 @@ export async function checkDesktopCatalog(page, output, runtime) {
     const [source, sha256] = (await page.locator('#partner-world-pin').textContent()).split(' · SHA-256 ');
     assert.equal(new URL(source).origin, 'https://raw.githubusercontent.com');
     assert.deepEqual(requests, []);
-    await page.locator('#partner-world-import').click();
-    await page.locator('#local-world-config').waitFor({ timeout: 60000 });
+    const transfer = {};
+    const onResponse = response => {
+      if (response.url() === source) transfer.status = response.status();
+    };
+    const onFailure = request => {
+      if (request.url() === source) transfer.failure = request.failure()?.errorText;
+    };
+    page.on('response', onResponse);
+    page.on('requestfailed', onFailure);
+    try {
+      await page.locator('#partner-world-import').click();
+      await page.locator('#local-world-config').waitFor({ timeout: 60000 });
+    } catch (error) {
+      const status = await page.locator('#local-world-status').textContent({ timeout: 2000 }).catch(() => null);
+      console.error('Catalog import failed', { selected, transfer, requests: requests.length, status: status?.slice(0, 200) });
+      throw error;
+    } finally {
+      page.off('response', onResponse);
+      page.off('requestfailed', onFailure);
+    }
     await page.locator('#local-world-save').setChecked(selected === 'continuum');
     await page.locator('#local-world-apply').click();
     await page.waitForFunction(() => !!window.__SKIMMER_SCRAPER__.snapshot().localWorld);

@@ -63,6 +63,8 @@ export const zh = {
   "route.vertical-core": "从塔基下的潮道穿过",
   "route.verdant-abyss": "沿瀑布飞出裂谷",
   "ui.celestial": "天穹群岛",
+  "ui.estuary": "铜岸港",
+  "ui.snowmelt": "雪融长谷",
   "ui.silk": "丝域",
   "ui.subterra": "光脉地窟",
   "immersion.manage": "世界高级设置",
