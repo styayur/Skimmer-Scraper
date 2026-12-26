@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
-from stream_evidence import route_summary, verify_build
+from stream_evidence import decode, route_summary, validate_motion, verify_build
 
 
 class StreamEvidence(unittest.TestCase):
@@ -19,17 +19,22 @@ class StreamEvidence(unittest.TestCase):
                 verify_build({**self.site, **change})
 
     def test_rejects_incomplete_collision_coverage_and_wrong_engine(self):
+        with self.assertRaises(ValueError):
+            decode(bytes.fromhex('1a45dfa3'), 150)
+        with self.assertRaises(ValueError):
+            route_summary('contact', b'{}', b'', dict(self.site, sourceCommit='a'*40), {})
         rows = [dict(mode='running', coverageComplete=True, buffering=False, impacts=0, activeChunks=35, bvhCount=35,
-                     engine=self.site['streamEngine'], t=i, generatedTotal=85, retiredTotal=50, phase='FLIGHT') for i in range(15)]
-        rows[12]['phase'] = 'DETACHING'
-        record = dict(build=self.site, rows=rows, errors=[], seed='8131', world='estuary', contact=10001,
-                      released=12, misses=0)
+                     engine=self.site['streamEngine'], t=i/10, generatedTotal=85, retiredTotal=50, phase='GLIDING',
+                     rebaseCount=0, p=dict(x=0, y=5, z=-i*10), contact=min(i*10,10000)) for i in range(1003)]
+        rows[-2]['phase'] = 'DETACHING'
+        rows[-1]['phase'] = 'FLIGHT'
+        record = dict(build=self.site, rows=rows, entry=rows[0], errors=[], seed='8131', world='estuary',
+                      contact=10000, released=100, misses=0)
         record['pass'] = True
-        video = bytes.fromhex('1a45dfa3')
-        self.assertEqual(route_summary('contact', record, video, self.site)['peakChunks'], 35)
+        self.assertEqual(validate_motion('contact', record, self.site)['peakChunks'], 35)
         for change in [dict(buffering=True), dict(coverageComplete=False), dict(bvhCount=34), dict(impacts=1),
-                       dict(activeChunks=42, bvhCount=42), dict(engine='legacy'), dict(t=-1)]:
+                       dict(activeChunks=42, bvhCount=42), dict(engine='legacy'), dict(t=-1), dict(phase='FLIGHT'), dict(contact=10000)]:
             trial = rows.copy()
             trial[9] = {**trial[9], **change}
             with self.subTest(change=change), self.assertRaises(ValueError):
-                route_summary('contact', {**record, 'rows': trial}, video, self.site)
+                validate_motion('contact', {**record, 'rows': trial}, self.site)

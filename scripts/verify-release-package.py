@@ -140,10 +140,13 @@ for asset in manifest['assets']:
                 for route, (trace_name, video_name) in ROUTES.items():
                     prefix = "streams/" + route + "/"
                     video = archive.read(prefix + video_name)
-                    data = json.loads(archive.read(prefix + trace_name))
-                    if route_summary(route, data, video, revision) != report["streamRoutes"][route]:
+                    data = archive.read(prefix + trace_name)
+                    receipt = json.loads(archive.read(prefix + "receipt.json"))
+                    if route_summary(route, data, video, revision, receipt) != report["streamRoutes"][route]:
                         raise SystemExit("Mismatched stream telemetry for " + route)
                     expected_videos.add(prefix + video_name)
+                if len({item["recordingSha256"] for item in report["streamRoutes"].values()}) != len(ROUTES):
+                    raise SystemExit("Each stream route requires its own recording")
             if {n for n in archive.namelist() if n.endswith('.webm')} != expected_videos:
                 raise SystemExit('Incomplete flight recordings')
             if missions:

@@ -1,6 +1,12 @@
 """Validate the production provider, installed engine and three browser routes."""
 from hashlib import sha256
-from math import isfinite
+from math import hypot, isfinite
+import json
+import os
+import subprocess
+
+CONTACT = "e9cf4b5ed0741f44abac5639bea02ec438e3d45caf1c90c23c26ef77a122dacc"
+PILOT = "a680638010c07f3ac1c60619765154bebb29d195ebcca10439125949ed245651"
 
 ROUTES = {
     "contact": ("run.json", "flight.webm"),
@@ -20,11 +26,61 @@ def verify_build(site):
           and site.get("provider") == "v2w-stream/0.9.1", "provider or build identity")
 
 
-def route_summary(name, run, video, site):
+def measure(name, run):
+    """Recompute only the distance counted by the two pinned V2Wpro recorders."""
+    previous = run["entry"]
+    total = 0
+    contact = name == "contact"
+    phases = []
+    for row in run["rows"]:
+        dt = row["t"] - previous["t"]
+        check(0 <= dt < 5, "gap")
+        if contact and (not phases or phases[-1] != row["phase"]):
+            phases.append(row["phase"])
+        a, b = (row["p"], previous["p"]) if contact else (row, previous)
+        step = hypot(*(a[k] - b[k] for k in ("xyz" if contact else "xz")))
+        check(isfinite(step), "position")
+        if row["rebaseCount"] == previous["rebaseCount"]:
+            if contact:
+                if row["phase"] == previous["phase"] == "GLIDING" and 0 < dt < .6 and step <= dt * 125:
+                    total += step
+            elif step <= max(1, dt * 125):
+                total += step
+        check(abs(total - row["contact" if contact else "distance"]) < .001, "cumulative distance")
+        previous = row
+    if contact:
+        check(phases[-3:] == ["GLIDING", "DETACHING", "FLIGHT"] and phases.count("GLIDING") == 1
+              and abs(total - run["contact"]) < .001 and run["released"] < previous["t"], "glide sequence")
+    return total
+
+
+def decode(video, seconds):
+    check(len(video) > 1024 and video.startswith(bytes.fromhex("1a45dfa3")), "short recording")
+    proc = subprocess.run([os.environ.get("FFMPEG", "ffmpeg"), "-v", "error", "-xerror",
+                           "-protocol_whitelist", "pipe", "-threads", "1", "-f", "webm", "-i", "pipe:0",
+                           "-map", "0:v:0", "-an", "-progress", "pipe:1", "-f", "null", "-"],
+                          input=video, capture_output=True, timeout=300)
+    stats = dict(line.split("=", 1) for line in proc.stdout.decode().splitlines() if "=" in line)
+    check(proc.returncode == 0 and stats.get("progress") == "end" and int(stats["frame"]) > 10
+          and int(stats["out_time_us"]) / 1e6 + 1 >= seconds, "incomplete video")
+
+
+def route_summary(name, trace, video, site, receipt):
+    check(receipt == dict(route=name, sourceCommit=site["sourceCommit"],
+                          recorderSha256=CONTACT if name == "contact" else PILOT,
+                          traceSha256=sha256(trace).hexdigest(), recordingSha256=sha256(video).hexdigest()),
+          "recording receipt")
+    run = json.loads(trace)
+    summary = validate_motion(name, run, site)
+    decode(video, summary["seconds"])
+    return dict(**summary, **receipt)
+
+
+def validate_motion(name, run, site):
     verify_build(site)
     rows = run["rows"]
     check(run["build"] == site and run["pass"] is True and not run["errors"] and str(run["seed"]) == "8131"
-          and video.startswith(bytes.fromhex("1a45dfa3")), "provenance")
+          and run["entry"]["engine"] == site["streamEngine"], "provenance")
     check(len(rows) > 10 and all(r["mode"] == "running" and r["coverageComplete"] and not r["buffering"]
           and not r["impacts"] and 0 < r["activeChunks"] <= 41 and r["bvhCount"] == r["activeChunks"]
           and r["engine"] == site["streamEngine"] and isfinite(r["t"]) for r in rows), "coverage or motion")
@@ -46,6 +102,6 @@ def route_summary(name, run, video, site):
               and last["y"] < 200 and last["z"] < -320, "shaft exit and return")
     else:
         raise ValueError("Unknown stream route")
-    check(isfinite(distance) and distance > 0, "distance")
+    check(isfinite(distance) and distance > 0 and abs(measure(name, run) - distance) < .001, "distance")
     return dict(metres=distance, seconds=last["t"], samples=len(rows), peakChunks=max(r["activeChunks"] for r in rows),
-                generated=last["generatedTotal"], retired=last["retiredTotal"], recordingSha256=sha256(video).hexdigest())
+                generated=last["generatedTotal"], retired=last["retiredTotal"])

@@ -86,8 +86,10 @@ with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as evidence
         for route, (trace_name, video_name) in ROUTES.items():
             folder = root / "streams" / route
             video = (folder / video_name).read_bytes()
-            data = read(folder / trace_name)
-            report["streamRoutes"][route] = route_summary(route, data, video, site)
+            data = (folder / trace_name).read_bytes()
+            receipt = read(folder / "receipt.json")
+            report["streamRoutes"][route] = route_summary(route, data, video, site, receipt)
+            evidence.write(folder / "receipt.json", "streams/" + route + "/receipt.json")
             evidence.write(folder / trace_name, "streams/" + route + "/" + trace_name)
             evidence.writestr("streams/" + route + "/" + video_name, video)
     for world in report["worlds"]:
