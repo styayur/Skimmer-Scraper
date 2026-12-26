@@ -118,12 +118,15 @@ def validate_motion(name, run, site):
                 generated=last["generatedTotal"], retired=last["retiredTotal"])
 
 
-def delivery(assets, has_report):
+def delivery(assets, has_report, deployed=False):
     """The intermediate Web/source pair is never a complete v0.18.0 release."""
     named = [item["name"] for item in assets]
     parts = {item["kind"]: item["name"] for item in assets if item.get("kind")}
-    check(has_report and len(set(named)) == len(assets) == 5
-          and set(parts) == {"flight-evidence", "flight-video", "windows-nsis"}
+    required = {"flight-evidence", "flight-video", "windows-nsis"}
+    if deployed:
+        required.add("deployment-evidence")
+    check(has_report and len(set(named)) == len(assets) == 2 + len(required)
+          and set(parts) == required
           and all(sum(name.endswith(suffix) for name in named if name not in parts.values()) == 1
                   for suffix in ("-source.zip", "-static.zip")), "incomplete delivery")
     return parts
@@ -157,3 +160,18 @@ def verify_receipts(archive, report, installer, digest):
                   "frame statistics")
         check(report[name+"Frames"] == [{k: r[k] for k in ("world", "median", "p95", "renderer", "ua")}
                                         for r in records], "frame summary")
+
+def verify_deployment(report, proof, inventory, static):
+    """Check every static archive member against CI, Pages and the live responses."""
+    files = {n: sha256(static.read(n)).hexdigest() for n in sorted(static.namelist()) if not n.endswith("/")}
+    tree = sha256(json.dumps(files, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+    deployed = report["deployment"]
+    workflow = proof["workflow"]
+    check(workflow == deployed["workflow"] and workflow["headSha"] == report["sourceCommit"]
+          and workflow["headBranch"] == "main" and workflow["event"] == "workflow_dispatch"
+          and workflow["conclusion"] == "success" and proof["build"] == report["web"]
+          and proof["url"] == deployed["url"] == "https://styayur.github.io/Skimmer-Scraper/"
+          and inventory["source"] == report["sourceCommit"] and deployed["verifiedFiles"] == len(files)
+          and inventory["treeSha256"] == deployed["treeSha256"] == tree
+          and files == inventory["files"] == proof["files"]
+          == {k: v["sha256"] for k, v in proof["servedFiles"].items()}, "Pages inventory")

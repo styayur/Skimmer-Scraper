@@ -4,7 +4,7 @@ import json
 import sys
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
-from stream_evidence import delivery, verify_receipts, decode, route_summary, validate_motion, verify_build
+from stream_evidence import verify_deployment, delivery, verify_receipts, decode, route_summary, validate_motion, verify_build
 
 
 class StreamEvidence(unittest.TestCase):
@@ -88,6 +88,9 @@ class StreamEvidence(unittest.TestCase):
         assets.extend(dict(name=k, kind=k) for k in ['windows-nsis', 'flight-video', 'flight-evidence'])
         delivery(assets, True)
         with self.assertRaises(ValueError):
+            delivery(assets, True, deployed=True)
+        delivery(assets + [dict(name='verification.zip', kind='deployment-evidence')], True, deployed=True)
+        with self.assertRaises(ValueError):
             delivery(assets, False)
         for dropped in assets:
             with self.subTest(dropped=dropped), self.assertRaises(ValueError):
@@ -119,3 +122,27 @@ class StreamEvidence(unittest.TestCase):
         files['frames/baseline.json'][0]['ms'] = [100]
         with self.assertRaises(ValueError):
             verify_receipts(archive, report, 'setup.exe', 'def')
+
+    def test_published_archive_requires_live_bytes(self):
+        from hashlib import sha256
+        from unittest.mock import Mock
+        site = Mock()
+        site.namelist.return_value = ["index.html"]
+        site.read.return_value = b"test"
+        digest = sha256(b"test").hexdigest()
+        files = {"index.html":digest}
+        tree = sha256(json.dumps(files, separators=(",", ":")).encode()).hexdigest()
+        inventory = dict(files=files, source="sha", treeSha256=tree)
+        workflow = dict(headSha="sha", headBranch="main", event="workflow_dispatch", conclusion="success")
+        url = "https://styayur.github.io/Skimmer-Scraper/"
+        deployed = dict(workflow=workflow, verifiedFiles=1, url=url, treeSha256=tree)
+        report = dict(deployment=deployed, sourceCommit="sha", web=self.site)
+        proof = dict(workflow=workflow, url=url, build=self.site, files=files,
+                     servedFiles={"index.html":dict(sha256=digest)})
+        verify_deployment(report, proof, inventory, site)
+        for bad in [dict(servedFiles={}), dict(build={}), dict(files={})]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                verify_deployment(report, {**proof, **bad}, inventory, site)
+        site.read.return_value = b"other"
+        with self.assertRaises(ValueError):
+            verify_deployment(report, proof, inventory, site)

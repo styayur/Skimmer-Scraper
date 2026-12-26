@@ -80,3 +80,5 @@ python scripts/record-stream.py ../V2Wpro STAGING/web STAGING/streams/shaft shaf
 ```
 
 The verifier decodes the three recordings and recomputes distances from browser samples. Contact uses gliding distance in three dimensions. Turns and the vertical shaft use horizontal distance and exclude origin shifts. Inspect the shaft ascent and return separately. Retain any failed attempts outside the release directory.
+
+For v0.18.0 run `python scripts/verify-release-package.py DIRECTORY --published` on the final assets and the new download. This also requires the comparison sheet, the deployment evidence ZIP with `web-inventory.json` and `live/live-proof.json`, and matching file hashes for the CI build, static ZIP, Pages artifact and public responses. The pre-deployment assembly omits that flag.

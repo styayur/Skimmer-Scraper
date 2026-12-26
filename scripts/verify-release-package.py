@@ -43,7 +43,10 @@ if any(secret in (folder / name).read_bytes() for name in metadata_names for sec
 
 if manifest["version"] == "0.18.0":
     from stream_evidence import delivery, verify_build, verify_receipts
-    parts = delivery(manifest["assets"], report_name in checksums)
+    deployed = "--published" in sys.argv[2:] or (report_name in checksums and "deployment" in report)
+    parts = delivery(manifest["assets"], report_name in checksums, deployed)
+    if deployed and visual_name not in checksums:
+        raise SystemExit("Missing deployment comparison")
     verify_build(report["web"])
 
 if 'qualificationStage' in manifest:
@@ -128,6 +131,12 @@ for asset in manifest['assets']:
             hashlib.sha256(archive.read('package-lock.json')).hexdigest() != manifest['toolchain']['lockfileSha256']
         ):
             raise SystemExit('Source lockfile does not match the manifest')
+        if manifest["version"] == "0.18.0" and asset.get("kind") == "deployment-evidence":
+            from stream_evidence import verify_deployment
+            static, = (a["name"] for a in manifest["assets"] if a["name"].endswith("-static.zip"))
+            with zipfile.ZipFile(folder / static) as web:
+                verify_deployment(report, json.loads(archive.read("live/live-proof.json")),
+                                  json.loads(archive.read("web-inventory.json")), web)
         if asset.get('kind') == 'flight-evidence':
             worlds = {'city', 'kinetic-city', 'dragonspine', 'worldforge', 'silk-expanse',
                       'celestial-archipelago', 'luminous-subterra', 'vertical-core', 'verdant-abyss'}
