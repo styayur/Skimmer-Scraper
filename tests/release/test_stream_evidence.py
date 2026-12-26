@@ -4,7 +4,8 @@ import json
 import sys
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
-from stream_evidence import verify_deployment, delivery, verify_receipts, decode, route_summary, validate_motion, verify_build
+from stream_evidence import (decode, delivery, route_summary, validate_motion, verify_build,
+                             verify_deployment, verify_installed_sample, verify_receipts)
 
 
 class StreamEvidence(unittest.TestCase):
@@ -146,3 +147,12 @@ class StreamEvidence(unittest.TestCase):
         site.read.return_value = b"other"
         with self.assertRaises(ValueError):
             verify_deployment(report, proof, inventory, site)
+
+    def test_installed_sample_must_itself_have_running_coverage(self):
+        good = dict(mode='running', time=.51, buffering=False, coverageComplete=True, active=37, trees=37,
+                    theme='v2w091-estuary', engine='jielliuq/0.7.0', step='jielliuq/0.7.0')
+        verify_installed_sample(good)
+        for change in [dict(mode='paused'), dict(time=.5), dict(buffering=True), dict(coverageComplete=False),
+                       dict(step='legacy'), dict(active=42, trees=42), dict(trees=36)]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                verify_installed_sample({**good, **change})

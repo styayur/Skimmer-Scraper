@@ -143,17 +143,14 @@ for asset in manifest['assets']:
             missions = {'migration', 'expedition'} if manifest["version"] in ("0.17.0", "0.18.0") else set()
             expected_videos = {w+'.webm' for w in worlds | missions}
             if manifest["version"] == "0.18.0":
-                from stream_evidence import ROUTES, route_summary
+                from stream_evidence import ROUTES, route_summary, verify_installed_sample
                 installer = parts["windows-nsis"]
                 verify_receipts(archive, report, installer, checksums[installer])
                 installed = json.loads(archive.read("installed/stream-webview2.json"))
                 verify_build(installed["runtime"]["app"])
-                sample = installed["sample"]
+                verify_installed_sample(installed["sample"])
                 if (not same_clean_source(revision, installed["runtime"]["app"])
-                        or installed["runtime"] != report["installed"]["runtime"]
-                        or sample["theme"] != "v2w091-estuary" or sample["step"] != "jielliuq/0.7.0"
-                        or sample["engine"] != sample["step"] or sample["time"] <= 0
-                        or not 0 < sample["active"] == sample["trees"] <= 41):
+                        or installed["runtime"] != report["installed"]["runtime"]):
                     raise SystemExit("Installed stream did not use the qualified engine")
                 for route, (trace_name, video_name) in ROUTES.items():
                     prefix = "streams/" + route + "/"

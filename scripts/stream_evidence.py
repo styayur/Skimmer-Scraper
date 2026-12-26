@@ -175,3 +175,10 @@ def verify_deployment(report, proof, inventory, static):
           and inventory["treeSha256"] == deployed["treeSha256"] == tree
           and files == inventory["files"] == proof["files"]
           == {k: v["sha256"] for k, v in proof["servedFiles"].items()}, "Pages inventory")
+
+
+def verify_installed_sample(sample):
+    check(sample["theme"] == "v2w091-estuary" and sample["engine"] == sample["step"] == "jielliuq/0.7.0"
+          and sample["mode"] == "running" and sample["buffering"] is False and sample["coverageComplete"] is True
+          and isfinite(sample["time"]) and sample["time"] > .5
+          and 0 < sample["active"] == sample["trees"] <= 41, "installed flight snapshot")

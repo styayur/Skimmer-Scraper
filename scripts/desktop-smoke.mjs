@@ -256,15 +256,16 @@ try {
     await checkDesktopDistrict(page, output, runtime);
     if (runtime.app.version === '0.18.0') {
       await page.goto(runtime.origin + '/?autostart=1&theme=v2w091-estuary&seed=8131&gen=4');
-      await page.waitForFunction(() => {
+      const frame = await page.waitForFunction(() => {
         const s = window.__SKIMMER_SCRAPER__?.snapshot();
-        return s?.mode === 'running' && s.runTime > .5 && !s.buffering && s.streaming?.coverageComplete;
-      }, null, {timeout: 90000});
-      const sample = await page.evaluate(() => {
-        const s = window.__SKIMMER_SCRAPER__.snapshot();
+        if (s?.mode !== 'running' || s.runTime <= .5 || s.buffering || !s.streaming?.coverageComplete) return false;
         return {theme:s.theme, engine:s.motion.engine, step:document.documentElement.dataset.motionEngine,
+          mode:s.mode, buffering:s.buffering, coverageComplete:s.streaming.coverageComplete,
           active:s.streaming.activeChunks, trees:s.streaming.bvhCount, time:s.runTime};
-      });
+      }, null, {timeout: 90000});
+      const sample = await frame.jsonValue();
+      await frame.dispose();
+      assert(sample.mode === 'running' && sample.buffering === false && sample.coverageComplete === true && sample.time > .5);
       assert.equal(sample.theme, 'v2w091-estuary');
       assert.equal(sample.engine, 'jielliuq/0.7.0');
       assert.equal(sample.step, sample.engine);

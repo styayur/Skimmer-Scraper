@@ -11,18 +11,21 @@ for (const [theme, engine, override] of [
     const errors: string[] = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto('/?autostart=1&seed=8131&gen=4&theme=' + theme + override);
-    await page.waitForFunction(() => {
+    const frame = await page.waitForFunction(() => {
       const s = window.__SKIMMER_SCRAPER__?.snapshot();
-      return s && s.mode === 'running' && s.runTime > .3 && !s.buffering && s.streaming?.coverageComplete;
+      if (!s || s.mode !== 'running' || s.runTime <= .5 || s.buffering || !s.streaming?.coverageComplete) return false;
+      return {theme:s.theme, engine:s.motion.engine, step:document.documentElement.dataset.motionEngine,
+        mode:s.mode, buffering:s.buffering, coverageComplete:s.streaming.coverageComplete,
+        active:s.streaming.activeChunks, trees:s.streaming.bvhCount, time:s.runTime};
     }, null, {timeout: 100_000});
-    const result = await page.evaluate(async () => {
-      const build = await fetch('./build-info.json').then(r => r.json());
-      const s = window.__SKIMMER_SCRAPER__!.snapshot();
-      return {build, theme:s.theme, engine:s.motion.engine, step:document.documentElement.dataset.motionEngine,
-        active:s.streaming!.activeChunks, trees:s.streaming!.bvhCount};
-    });
-    expect(result.build).toMatchObject({streamEngine:'jielliuq/0.7.0',provider:'v2w-stream/0.9.1',streamPrefix:'v2w091-'});
-    expect(result.build).not.toHaveProperty('experiment');
+    const result = await frame.jsonValue();
+    await frame.dispose();
+    if (!result) throw Error('No running sample');
+    expect(result).toMatchObject({mode:'running', buffering:false, coverageComplete:true});
+    expect(result.time).toBeGreaterThan(.5);
+    const build = await page.evaluate(() => fetch('./build-info.json').then(r => r.json()));
+    expect(build).toMatchObject({streamEngine:'jielliuq/0.7.0',provider:'v2w-stream/0.9.1',streamPrefix:'v2w091-'});
+    expect(build).not.toHaveProperty('experiment');
     expect(result).toMatchObject({theme,engine,step:engine});
     expect(result.active).toBeGreaterThan(0);
     expect(result.active).toBeLessThanOrEqual(41);
