@@ -1,9 +1,10 @@
 """Production evidence must describe the exact source, runtime and route."""
 from pathlib import Path
+import json
 import sys
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
-from stream_evidence import decode, route_summary, validate_motion, verify_build
+from stream_evidence import delivery, verify_receipts, decode, route_summary, validate_motion, verify_build
 
 
 class StreamEvidence(unittest.TestCase):
@@ -32,9 +33,89 @@ class StreamEvidence(unittest.TestCase):
                       contact=10000, released=100, misses=0)
         record['pass'] = True
         self.assertEqual(validate_motion('contact', record, self.site)['peakChunks'], 35)
+        with self.assertRaises(ValueError):
+            validate_motion('contact', {**record, 'released': .01}, self.site)
         for change in [dict(buffering=True), dict(coverageComplete=False), dict(bvhCount=34), dict(impacts=1),
                        dict(activeChunks=42, bvhCount=42), dict(engine='legacy'), dict(t=-1), dict(phase='FLIGHT'), dict(contact=10000)]:
             trial = rows.copy()
             trial[9] = {**trial[9], **change}
             with self.subTest(change=change), self.assertRaises(ValueError):
                 validate_motion('contact', {**record, 'rows': trial}, self.site)
+
+    def trace(self, shaft=False, frozen=False):
+        rows = []
+        for i in range(201 if shaft else 101):
+            # 100 m/s total horizontal on the two headings. The shaft
+            # ascends 400 metres in ten seconds and then descends.
+            x = 0 if shaft else 28 * min(i, 60-i)
+            z = -2*i if shaft else -96*i
+            t = 0 if frozen else i/10 if shaft else i
+            y = 100+4*min(i,200-i) if shaft else 100
+            rows.append(dict(t=t, x=x, y=y, z=z, rebaseCount=0, mode='running', impacts=0,
+                             coverageComplete=True, buffering=False, activeChunks=30, bvhCount=30,
+                             engine=self.site['streamEngine'], generatedTotal=45, retiredTotal=15,
+                             yaw=-.25 if i<30 else .25, distance=(2 if shaft else 100)*i))
+        keys = [dict(k=k,act='down') for k in ['Shift','e','q']]
+        return {'build':self.site, 'pass':True, 'seed':'8131', 'rows':rows, 'entry':rows[0], 'keys':keys,
+                'errors':[], 'theme':'v2w091-luminous-subterra' if shaft else 'v2w091-estuary', 'shaft':shaft}
+
+    def test_nonzero_motion_requires_time_and_both_headings(self):
+        good = self.trace()
+        validate_motion('turns', good, self.site)
+        for row in good['rows']:
+            row.update(x=0, yaw=0, z=-row['distance'])
+        with self.assertRaises(ValueError):
+            validate_motion('turns', good, self.site)
+        frozen = self.trace(frozen=True)
+        frozen['rows'] = [dict(frozen['entry'], z=-i, distance=i) for i in range(10001)]
+        with self.assertRaises(ValueError):
+            validate_motion('turns', frozen, self.site)
+
+    def test_shaft_requires_continuous_ascent_and_return(self):
+        good = self.trace(shaft=True)
+        validate_motion('shaft', good, self.site)
+        for row in good['rows']:
+            row['y'] = 550 if row['t']==7 else 100
+        with self.assertRaises(ValueError):
+            validate_motion('shaft', good, self.site)
+        frozen = self.trace(shaft=True, frozen=True)
+        frozen['rows'] = [dict(frozen['entry'], z=-i/2, distance=i/2, y=550 if i==3 else 100) for i in range(801)]
+        with self.assertRaises(ValueError):
+            validate_motion('shaft', frozen, self.site)
+
+    def test_delivery_cannot_omit_installer_or_recordings(self):
+        assets = [dict(name='release-source.zip'), dict(name='release-static.zip')]
+        assets.extend(dict(name=k, kind=k) for k in ['windows-nsis', 'flight-video', 'flight-evidence'])
+        delivery(assets, True)
+        with self.assertRaises(ValueError):
+            delivery(assets, False)
+        for dropped in assets:
+            with self.subTest(dropped=dropped), self.assertRaises(ValueError):
+                delivery([a for a in assets if a != dropped], True)
+
+    def test_installer_and_frame_receipts(self):
+        from unittest.mock import Mock
+        smoke = dict(runtime=dict(renderer='test'), flight=dict(companions=3, chart=True),
+                     escapePause=True, fullscreenRoundTrip=True, errors=[], executableSha256='abc')
+        files = {'installed/desktop-smoke.json':smoke,
+                 'installed/hashes.json':[dict(File='setup.exe',Hash='DEF'), dict(File='skimmer-scraper.exe',Hash='ABC')]}
+        report = dict(installed=smoke, web=self.site, installerSha256='def', baseline=dict(commit='old'))
+        for group in ['candidate','baseline']:
+            items = [dict(world=w, median=15, p95=20, renderer='test', ua='test')
+                     for w in ['city','silk-expanse','celestial-archipelago','luminous-subterra']]
+            report[group+'Frames'] = items
+            build = self.site if group == 'candidate' else dict(sourceCommit='old')
+            files['frames/'+group+'.json'] = [dict(x, build=build, ms=[15, 10, 20]) for x in items]
+        archive = Mock()
+        archive.read.side_effect = lambda n: json.dumps(files[n])
+        verify_receipts(archive, report, 'setup.exe', 'def')
+        with self.assertRaises(ValueError):
+            verify_receipts(archive, report, 'setup.exe', 'new')
+        for name in list(files):
+            value = files.pop(name)
+            with self.subTest(name=name), self.assertRaises(KeyError):
+                verify_receipts(archive, report, 'setup.exe', 'def')
+            files[name] = value
+        files['frames/baseline.json'][0]['ms'] = [100]
+        with self.assertRaises(ValueError):
+            verify_receipts(archive, report, 'setup.exe', 'def')

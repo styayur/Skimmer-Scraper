@@ -41,6 +41,11 @@ if report_name in checksums:
 if any(secret in (folder / name).read_bytes() for name in metadata_names for secret in secrets):
     raise SystemExit('An operator credential matched release metadata')
 
+if manifest["version"] == "0.18.0":
+    from stream_evidence import delivery, verify_build, verify_receipts
+    parts = delivery(manifest["assets"], report_name in checksums)
+    verify_build(report["web"])
+
 if 'qualificationStage' in manifest:
     # A fresh download must bind both Windows products to the installer that was actually exercised.
     kinds = {a.get('kind'): a for a in manifest['assets'] if a.get('kind')}
@@ -117,6 +122,8 @@ for asset in manifest['assets']:
             revision[field] != manifest[field] for field in ('sourceCommit', 'version', 'sourceUrl')
         ):
             raise SystemExit('Archive revision metadata or license files do not match')
+        if manifest["version"] == "0.18.0" and revision != report["web"]:
+            raise SystemExit("Source, static distribution and evidence must have the same Web identity")
         if revision_name == 'SOURCE_REVISION.json' and (
             hashlib.sha256(archive.read('package-lock.json')).hexdigest() != manifest['toolchain']['lockfileSha256']
         ):
@@ -127,7 +134,9 @@ for asset in manifest['assets']:
             missions = {'migration', 'expedition'} if manifest["version"] in ("0.17.0", "0.18.0") else set()
             expected_videos = {w+'.webm' for w in worlds | missions}
             if manifest["version"] == "0.18.0":
-                from stream_evidence import ROUTES, route_summary, verify_build
+                from stream_evidence import ROUTES, route_summary
+                installer = parts["windows-nsis"]
+                verify_receipts(archive, report, installer, checksums[installer])
                 installed = json.loads(archive.read("installed/stream-webview2.json"))
                 verify_build(installed["runtime"]["app"])
                 sample = installed["sample"]

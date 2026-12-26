@@ -39,7 +39,10 @@ def measure(name, run):
             phases.append(row["phase"])
         a, b = (row["p"], previous["p"]) if contact else (row, previous)
         step = hypot(*(a[k] - b[k] for k in ("xyz" if contact else "xz")))
-        check(isfinite(step), "position")
+        # World positions remain absolute when the render origin moves.
+        displacement = hypot(*(a[k] - b[k] for k in "xyz"))
+        check(isfinite(displacement) and displacement <= dt * 125 + .00001, "implausible velocity")
+        check(row["rebaseCount"] - previous["rebaseCount"] in (0, 1), "origin sequence")
         if row["rebaseCount"] == previous["rebaseCount"]:
             if contact:
                 if row["phase"] == previous["phase"] == "GLIDING" and 0 < dt < .6 and step <= dt * 125:
@@ -48,7 +51,12 @@ def measure(name, run):
                 total += step
         check(abs(total - row["contact" if contact else "distance"]) < .001, "cumulative distance")
         previous = row
+    check(previous["t"] > run["entry"]["t"], "no elapsed time")
     if contact:
+        crossing = next((r for r in run["rows"] if r["contact"] >= 10000), None)
+        check(crossing and crossing["phase"] == "GLIDING" and crossing["t"] == run["released"]
+              and all(r["t"] >= run["released"] for r in run["rows"] if r["phase"] == "DETACHING"),
+              "release time")
         check(phases[-3:] == ["GLIDING", "DETACHING", "FLIGHT"] and phases.count("GLIDING") == 1
               and abs(total - run["contact"]) < .001 and run["released"] < previous["t"], "glide sequence")
     return total
@@ -94,6 +102,9 @@ def validate_motion(name, run, site):
               and last["phase"] == "FLIGHT" and any(r["phase"] == "DETACHING" for r in rows), "surface glide")
     elif name == "turns":
         distance = last["distance"]
+        right = next((r for r in rows if r["yaw"] < -.1 and r["x"] > run["entry"]["x"]), None)
+        check(right and any(r["t"] > right["t"] and r["yaw"] > .1 and r["x"] < right["x"] for r in rows),
+              "missing changes of direction")
         check(run["theme"] == "v2w091-estuary" and distance >= 10000
               and {"q", "e", "Shift"} <= {k["k"] for k in run["keys"] if k["act"] == "down"}, "steering")
     elif name == "shaft":
@@ -105,3 +116,44 @@ def validate_motion(name, run, site):
     check(isfinite(distance) and distance > 0 and abs(measure(name, run) - distance) < .001, "distance")
     return dict(metres=distance, seconds=last["t"], samples=len(rows), peakChunks=max(r["activeChunks"] for r in rows),
                 generated=last["generatedTotal"], retired=last["retiredTotal"])
+
+
+def delivery(assets, has_report):
+    """The intermediate Web/source pair is never a complete v0.18.0 release."""
+    named = [item["name"] for item in assets]
+    parts = {item["kind"]: item["name"] for item in assets if item.get("kind")}
+    check(has_report and len(set(named)) == len(assets) == 5
+          and set(parts) == {"flight-evidence", "flight-video", "windows-nsis"}
+          and all(sum(name.endswith(suffix) for name in named if name not in parts.values()) == 1
+                  for suffix in ("-source.zip", "-static.zip")), "incomplete delivery")
+    return parts
+
+
+def verify_receipts(archive, report, installer, digest):
+    def read(name):
+        return json.loads(archive.read(name))
+
+    smoke = read("installed/desktop-smoke.json")
+    lines = read("installed/hashes.json")
+    hashes = {r["File"]: r["Hash"].lower() for r in lines}
+    check(smoke == report["installed"] and smoke["runtime"]["renderer"] and not smoke["errors"]
+          and smoke["flight"]["chart"] and smoke["flight"]["companions"] == 3
+          and smoke["escapePause"] and smoke["fullscreenRoundTrip"]
+          and len(hashes) == len(lines)
+          and digest == report["installerSha256"] == hashes[installer]
+          and hashes["skimmer-scraper.exe"] == smoke["executableSha256"].lower(), "installation receipt")
+
+    worlds = ["city", "silk-expanse", "celestial-archipelago", "luminous-subterra"]
+    for name in ("baseline", "candidate"):
+        records = read("frames/" + name + ".json")
+        check([s["world"] for s in records] == worlds, "sample worlds")
+        for sample in records:
+            build = sample["build"]
+            check(build == report["web"] if name == "candidate"
+                  else build["sourceCommit"] == report["baseline"]["commit"], "frame source")
+            ms = sorted(sample["ms"])
+            check(ms and all(isfinite(t) and 0 <= t <= 5000 for t in ms)
+                  and sample["median"] == ms[len(ms)//2] and sample["p95"] == ms[int(len(ms)*.95)],
+                  "frame statistics")
+        check(report[name+"Frames"] == [{k: r[k] for k in ("world", "median", "p95", "renderer", "ua")}
+                                        for r in records], "frame summary")
