@@ -4,7 +4,7 @@ import {tidalSpawn} from '#v2w-tidal/tidal';
 import {TidalRun} from '../../src/game/tidalRun';
 
 const spawn=tidalSpawn('snowmelt',8131).position;
-const run=new TidalRun('snowmelt',8131,'jielliuq/0.10.0-dev.2',spawn);
+const run=new TidalRun('snowmelt',8131,'jielliuq/0.10.0',spawn);
 run.step(spawn,true,undefined,{target:spawn,envelope:'shield'});
 const trace=run.diagnostic();
 const hit={opening:0,status:'HIT',tick:1,fraction:.1,surface:'0,0',chord:'attempted',feature:'snowmelt.8131.tidal.0.1.0',editable:true} as const;

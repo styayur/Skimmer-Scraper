@@ -13,6 +13,28 @@ class StreamEvidence(unittest.TestCase):
         self.site = dict(version='0.18.0', dirty=False, provider='v2w-stream/0.9.1',
                          streamEngine='jielliuq/0.7.0', streamPrefix='v2w091-')
 
+
+    def test_both_tidal_routes_must_use_the_bound_installed_application(self):
+        from stream_evidence import verify_tidal
+        app = dict(self.site, version="0.21.0")
+        with self.assertRaises(ValueError):
+            verify_build(app)
+        app["tidal"] = dict(prefix="v2w013-", provider="v2w-stream/0.13.0", engine="jielliuq/0.10.0")
+        runtime = dict(app=app)
+        routes = [dict(theme="v2w013-" + name, seed=seed, engine="jielliuq/0.10.0", step="jielliuq/0.10.0",
+                       active=36, trees=36, coverageComplete=True, buffering=False, mode="running",
+                       time=1, decks=3, review="clear") for name, seed in (("snowmelt",8131), ("estuary",8207))]
+        smoke = dict(runtime=runtime, routes=routes, errors=[])
+        verify_tidal(smoke, runtime)
+        for change in [dict(step="jielliuq/0.7.0"), dict(trees=35), dict(coverageComplete=False),
+                       dict(review="unknown"), dict(decks=0), dict(seed=8131), dict(time=.5)]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                verify_tidal(dict(smoke, routes=[routes[0],dict(routes[1],**change)]), runtime)
+        with self.assertRaises(ValueError):
+            verify_tidal(dict(smoke, routes=routes[:1]), runtime)
+        with self.assertRaises(ValueError):
+            verify_tidal(smoke, dict(runtime, renderer="different"))
+
     def test_rejects_review_dirty_or_different_provider(self):
         verify_build(self.site)
         for change in [dict(dirty=True), dict(experiment='convergence'), dict(provider='v2w-stream/0.10.0-beta.1'),

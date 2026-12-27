@@ -55,7 +55,7 @@ try {
       await writeFile(dir+'/'+theme+'.json',JSON.stringify(report,null,2)+'\n');
       console.log(theme,data.engine,data.runTime,data.streaming.activeChunks,data.dynamicStructures?.length,errors);
       assert.equal(data.theme,theme);
-      assert.equal(data.engine,theme.startsWith('v2w013')?'jielliuq/0.10.0-dev.2':'jielliuq/0.7.0');
+      assert.equal(data.engine,theme.startsWith('v2w013')?'jielliuq/0.10.0':'jielliuq/0.7.0');
       assert.equal(data.step,data.engine);
       assert.equal(data.streaming.bvhCount,data.streaming.activeChunks);
       assert.equal(data.dynamicStructures.length,theme.startsWith('v2w013')?3:0);

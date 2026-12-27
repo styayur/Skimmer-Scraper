@@ -202,7 +202,7 @@ try {
     });
     assert.equal(flight.companions, 3);
     await page.screenshot({ path: path.join(output, 'city-webview2.png') });
-    if(['0.17.0','0.18.0'].includes(runtime.app.version)){
+    if(['0.17.0','0.18.0','0.21.0'].includes(runtime.app.version)){
       await page.waitForFunction(()=>!!window.__SKIMMER_SCRAPER__.snapshot().migration.flock);
       await page.keyboard.press('g');
       await page.locator('#atlas-toggle').click();
@@ -254,7 +254,7 @@ try {
     }
     const { checkDesktopDistrict } = await import('./desktop-district-check.mjs');
     await checkDesktopDistrict(page, output, runtime);
-    if (runtime.app.version === '0.18.0') {
+    if (['0.18.0','0.21.0'].includes(runtime.app.version)) {
       await page.goto(runtime.origin + '/?autostart=1&theme=v2w091-estuary&seed=8131&gen=4');
       const frame = await page.waitForFunction(() => {
         const s = window.__SKIMMER_SCRAPER__?.snapshot();
@@ -272,6 +272,38 @@ try {
       assert(sample.active > 0 && sample.active <= 41 && sample.active === sample.trees);
       assert.deepEqual(errors, []);
       await writeFile(path.join(output,'stream-webview2.json'), JSON.stringify({runtime,sample},null,2));
+    }
+    if (runtime.app.version === '0.21.0') {
+      assert.deepEqual(runtime.app.tidal,{prefix:'v2w013-',provider:'v2w-stream/0.13.0',engine:'jielliuq/0.10.0'});
+      const routes = [];
+      for (const [theme, seed] of [['v2w013-snowmelt',8131],['v2w013-estuary',8207]]) {
+        await page.goto(runtime.origin + '/?autostart=1&theme=' + theme + '&seed=' + seed + '&gen=4');
+        const handle = await page.waitForFunction(() => {
+          const s = window.__SKIMMER_SCRAPER__?.snapshot();
+          if (s?.mode !== 'running' || s.runTime <= .7 || s.buffering || !s.streaming?.coverageComplete) return false;
+          return {theme:s.theme, engine:s.motion.engine, step:document.documentElement.dataset.motionEngine,
+            active:s.streaming.activeChunks, trees:s.streaming.bvhCount, time:s.runTime,
+            mode:s.mode, coverageComplete:s.streaming.coverageComplete, buffering:s.buffering,
+            decks:s.dynamicStructures?.length};
+        }, null, {timeout:90000});
+        const sample = await handle.jsonValue();
+        await handle.dispose();
+        assert.equal(sample.theme,theme);
+        assert.equal(sample.decks,3);
+        assert.equal(sample.engine,runtime.app.tidal.engine);
+        assert.equal(sample.step,sample.engine);
+        assert(sample.active > 0 && sample.active <= 41 && sample.active === sample.trees);
+        await page.keyboard.press('i');
+        const review = page.locator('#tidal-study[data-result="clear"]');
+        await review.waitFor({state:'visible',timeout:45000});
+        assert.equal(await review.locator('a').count(),0);
+        routes.push({...sample, seed, review:await review.getAttribute('data-result')});
+        await page.keyboard.press('Escape');
+        await review.waitFor({state:'detached'});
+        await page.screenshot({path:path.join(output,theme+'-webview2.png')});
+        assert.deepEqual(errors,[]);
+      }
+      await writeFile(path.join(output,'tidal-webview2.json'),JSON.stringify({runtime,routes,errors},null,2));
     }
   }
 } finally {

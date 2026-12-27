@@ -1,6 +1,6 @@
 # Skimmer-Scraper · 掠面飞行
 
-[沉浸 II 开发航线](docs/TIDAL.md)提供随风变化的云层与水面、三座浮台、十二道潮门、短时摄影回看、按 **I** 在本机复查航线和航迹导出。请在开发构建中使用这些链接，已发布版本仍按原有航线运行。
+[沉浸 II · 0.21.0](docs/TIDAL.md)新增两条潮门航线、十二道拱门和三座浮台。按 **P** 回看最近四秒并拍照，按 **I** 在本机复查，按 **K** 保存首分钟航迹。下载见[已发行版本](https://github.com/styayur/Skimmer-Scraper/releases)。
 
 0.18 版可以从[河口航道](https://styayur.github.io/Skimmer-Scraper/?theme=v2w091-estuary&seed=8131&gen=4)起飞。仅带 `v2w091-` 前缀的世界使用新流式接口。详见[航线与兼容性](release-notes/v0.18.0.md)。
 

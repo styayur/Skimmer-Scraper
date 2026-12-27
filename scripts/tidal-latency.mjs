@@ -12,7 +12,7 @@ const beforeFix=new Set([
   'e94e6cb1fc9f632b52432b902aaa49887c8e5420','09b65a8f249b0f5fd6b3961ddc9f861163db8bee',
   'ed676793785aff594924e4f00eeeb4e8f5b845f4'
 ]);
-const expected=beforeFix.has(sourceCommit)?'jielliuq/0.10.0-dev.1':'jielliuq/0.10.0-dev.2';
+const expected=beforeFix.has(sourceCommit)?'jielliuq/0.10.0-dev.1':sourceCommit==='1dcc42c2edfd39477d162cac4d49cb54c82db50e'?'jielliuq/0.10.0-dev.2':'jielliuq/0.10.0';
 const percentile=(a,p)=>[...a].sort((x,y)=>x-y)[Math.ceil(a.length*p)-1];
 const describe=a=>({n:a.length,p50:percentile(a,.5),p95:percentile(a,.95),max:percentile(a,1),
   above33:a.filter(x=>x>33.33).length,above50:a.filter(x=>x>50).length});

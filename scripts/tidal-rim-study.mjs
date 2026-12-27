@@ -62,7 +62,7 @@ try{
       await writeFile(out,JSON.stringify(report,null,2)+'\n');
       console.log(letter,requests,data.crossings.length,data.waiting,peaks,errors);
       assert.equal(data.theme,'v2w013-snowmelt');
-      assert.equal(data.engine,report.sourceCommit==='ed676793785aff594924e4f00eeeb4e8f5b845f4'?'jielliuq/0.10.0-dev.1':'jielliuq/0.10.0-dev.2');
+      assert.equal(data.engine,report.sourceCommit==='ed676793785aff594924e4f00eeeb4e8f5b845f4'?'jielliuq/0.10.0-dev.1':report.sourceCommit==='1dcc42c2edfd39477d162cac4d49cb54c82db50e'?'jielliuq/0.10.0-dev.2':'jielliuq/0.10.0');
       assert.equal(data.crossings.length,3);
       assert(peaks.every(n=>Number.isFinite(n)&&n>0));
       assert(requests>0);

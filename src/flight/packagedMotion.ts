@@ -4,7 +4,7 @@ import * as continuity from '#jielliuq-continuity';
 import * as morph from '#jielliuq-morph';
 
 import * as frontier from '#jielliuq-frontier';
-export const frontierEngine = 'jielliuq/0.10.0-dev.2' as const;
+export const frontierEngine = 'jielliuq/0.10.0' as const;
 import * as rigid from '#jielliuq-rigid';
 export const rigidEngine = 'jielliuq/0.7.0' as const;
 export const morphTrial = import.meta.env.MODE === 'morphogenesis';
@@ -16,7 +16,7 @@ export const continuityEngine = 'jielliuq/0.6.0-alpha.1' as const;
 
 export function advancePackagedStream(engine: typeof rigidEngine | typeof morphEngine | typeof frontierEngine,
     ...args: Parameters<typeof morph.advanceStreamMotion>) {
-  if (engine === frontierEngine && frontier.VERSION === '0.10.0-dev.2' &&
+  if (engine === frontierEngine && frontier.VERSION === '0.10.0' &&
       frontier.SOURCE === 'ce21e0a98abc4c20c6c9dbffb4fab484e179f5e41cbb7e5bb4041c9441bfc73c') {
     return frontier.advanceStreamMotion(...args);
   }
