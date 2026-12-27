@@ -322,7 +322,7 @@ export class WorldStreamer implements RenderableWorld {
       this.synchronousBuildP95Ms ?? 0);
     this.cityHorizon?.cover(position, key=>this.chunks.get(key)?.state==='ACTIVE',this.previewRevision);
     this.forgeHorizon?.cover(position, key => this.chunks.get(key)?.state === 'ACTIVE', this.previewRevision);
-    this.horizon.cover(position,key=>this.chunks.get(key)?.state==='ACTIVE'||!!this.forgeHorizon?.resident(key));
+    this.horizon.cover(position,key=>this.chunks.get(key)?.state==='ACTIVE'||!!this.forgeHorizon?.resident(key),velocity);
     this.islands?.cover(position);
     const now = performance.now();
     const centerX = Math.floor(position.x / CHUNK_SIZE);

@@ -1,3 +1,4 @@
+import {openTidalStudy} from './tidalStudy';
 import type { TidalRun, CameraSample } from '../game/tidalRun';
 import type { GameRenderer } from '../render/GameRenderer';
 import { selectedLocale } from '../i18n';
@@ -11,8 +12,8 @@ const save=(blob:Blob,file:string)=>{
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 };
 
-export const tidalGuide=zh?'沿金边飞越十二道潮门　·　P 摄影　J / L 回看　K 导出航迹':
-  'Follow the gold edge through twelve arches   ·   P Photo   J / L Review   K Flight log';
+export const tidalGuide=zh?'沿金边飞越十二道潮门　·　P 摄影　J / L 回看　I 查航线　K 导出':
+  'Follow the gold edge through twelve arches   ·   P Photo   J / L Replay   I Inspect   K Log';
 
 export function tidalMessage(result:NonNullable<ReturnType<TidalRun['step']>>){
   const {passed,count,total,offset,seconds,score}=result;
@@ -31,6 +32,7 @@ export function bindTidalTools(host:{
   let yaw=0,pitch=0,zoom=1;
   let frame:CameraSample|undefined;
   let raf=0;
+  let dismissStudy:(()=>void)|undefined;
   function show(){
     if(frame)document.documentElement.dataset.reviewTick=String(frame.tick);
     else delete document.documentElement.dataset.reviewTick;
@@ -65,6 +67,8 @@ export function bindTidalTools(host:{
   function close(){
     if(!photo)return;
     stop();
+    dismissStudy?.();
+    dismissStudy=undefined;
     frame=undefined;
     host.preview(null);
     delete document.documentElement.dataset.reviewTick;
@@ -78,8 +82,15 @@ export function bindTidalTools(host:{
     if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.defaultPrevented||
        (event.target instanceof Element&&event.target.closest('input,select,textarea,[contenteditable]')))return;
     const run=host.active(),renderer=host.renderer();
-    if(!photo&&(!run||!renderer||!host.running()||!['KeyP','KeyK'].includes(event.code)))return;
+    if(!photo&&(!run||!renderer||!host.running()||!['KeyP','KeyK','KeyI'].includes(event.code)))return;
     const key=event.code;
+    if(dismissStudy){
+      if(key==='Tab'||key==='Enter'||key==='Space')return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if(!event.repeat&&['KeyI','Escape','KeyP'].includes(key))close();
+      return;
+    }
     event.preventDefault();
     event.stopImmediatePropagation();
     if(event.repeat&&!key.startsWith('Arrow')&&!['Minus','Equal'].includes(key))return;
@@ -93,6 +104,7 @@ export function bindTidalTools(host:{
       photo=renderer;
       yaw=pitch=0;zoom=1;
       document.documentElement.dataset.photo='tidal';
+      if(key==='KeyI'&&run)dismissStudy=openTidalStudy(run,close);
     }else if(key==='KeyP'||key==='Escape'){close();return}
     else if(key==='ArrowLeft')yaw-=.045;
     else if(key==='ArrowRight')yaw+=.045;

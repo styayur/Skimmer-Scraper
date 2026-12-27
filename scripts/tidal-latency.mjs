@@ -32,6 +32,8 @@ const rows=[A,B].map(theme=>{
   const all=runs.flat();
   const worst=all.reduce((a,b)=>Math.max(...a.samples.latency)>=Math.max(...b.samples.latency)?a:b);
   return {theme,latencyMs:describe(all.flatMap(c=>c.samples.latency)),framesMs:describe(all.flatMap(c=>c.samples.frames)),
+    longFrameOverlap:all.every(c=>c.samples.supported)?all.reduce((n,{samples:s})=>n+
+      s.edgeTimes.filter(([a,b])=>b-a>33.33&&s.longFrames.some(e=>a<e.startTime+e.duration&&b>e.startTime)).length,0):null,
     roundP95:runs.map(cs=>percentile(cs.flatMap(c=>c.samples.latency),.95)),
     worstCase:{number:all.indexOf(worst)+1,frameMs:describe(worst.samples.frames),stats:worst.stats}};
 });

@@ -6,7 +6,7 @@ Keep the gold tips on either side of the nose. A centre pass is scored within 18
 
 Press P to pause and compose. Use arrows to orbit, minus or equals for zoom, Enter for a PNG. J and L seek by a tenth of a second. Space plays recent poses at half speed, limited to four seconds and currently covered terrain. Press P or Escape to return. The photographic replay shows the recorded pilot, decks, swifts and weather. Wingmates and particles stay at pause time. It does not restore a previous game state.
 
-K downloads the first minute of local flight positions. Feed this to the [V2Wpro flight study](https://github.com/styayur/V2Wpro/blob/codex/frontier-autogenesis/docs/autogenesis.md). A revision may add -o8, -o16 or -o24 to the exact theme. Each variant retains its own world identity. Try the [wider crossing](http://127.0.0.1:53646/?autostart=1&gen=4&theme=v2w013-snowmelt-o16&seed=8131). Old links with v2w091 retain their previous generation and flight packages.
+Press I to inspect the current segment and review possible changes. K downloads the first minute of local flight positions. Feed this to the [V2Wpro flight study](https://github.com/styayur/V2Wpro/blob/codex/frontier-autogenesis/docs/autogenesis.md). A revision may add -o8, -o16 or -o24 to the exact theme. Each variant retains its own world identity. Try the [wider crossing](http://127.0.0.1:53646/?autostart=1&gen=4&theme=v2w013-snowmelt-o16&seed=8131). Old links with v2w091 retain their previous generation and flight packages.
 
 ## 玩法
 
@@ -14,7 +14,7 @@ K downloads the first minute of local flight positions. Feed this to the [V2Wpro
 
 按 P 进入摄影，方向键环绕，减号与等号缩放，回车导出 PNG。J 和 L 以 0.1 秒为单位前后移动，空格半速回看已加载区域内最近四秒的姿态，P 或 Escape 返回。回看重现飞机、浮台、鸟群、风、云和水面的光影，僚机与粒子保持暂停时的状态。
 
-K 导出首分钟航迹，交给 V2Wpro 检查。修订键与种子共同确定世界。链接末尾的开口参数改变中央列拱门，两侧区块保持原几何。旧航线仍可单独打开。
+按 I 检查当前航段并查看可选修订。K 导出首分钟航迹，交给 V2Wpro 检查。修订键与种子共同确定世界。链接末尾的开口参数改变中央列拱门，两侧区块保持原几何。旧航线仍可单独打开。
 
 ## Experiments
 
@@ -54,3 +54,19 @@ node scripts/tidal-latency.mjs acceptance/frontier/build-e94e6cb/response-e94-1.
 Three paired rounds of 384 events per route in total, after the browser suite, gave 18.5 and 17.8 ms p95. The largest Tidal delay of 108.3 ms was in a run with a 108.5 ms animation interval, 2.7 ms maximum fixed step and just the initial coverage wait. The trace cannot assign the delay to a particular rendering task. Load differs from both earlier experiments.
 
 融雪采用冷色薄雾，河口保留暖色暮光。云层、鸟群与水面反光随模拟时间变化，风只影响画面。V2Wpro 负责裁切岸线，水面不进入碰撞网格。旧构建的两条直飞轨迹都出现护盾接触，独立回读重现了两次。模拟键盘转向后，常速和加速在两条航线上均通过全部十二道门。这项试验不能代替玩家体验评估。
+
+## Route review
+
+Press I in flight on a Tidal route to pause and check your path locally. The native V2Wpro study runs in a disposable worker with the same Jielliuq adapter used in the game. If it can reproduce a hit on an arch, it tries the wider openings in order. The action opens a new route with the same seed. Press Escape to resume the old one instead. The first minute is the recording limit. The panel withholds revisions for incomplete recordings, unsupported tracks, other surfaces and ambiguous contacts. A cleared recording is no guarantee about the next flight.
+
+在潮门航线飞行时按 I 暂停并复查。程序只在本机逐段检查已飞过的路径。若能重现拱肋接触，程序会按开口由小到大复查。点「试飞新航线」用原种子重新起飞，按 Escape 则继续当前飞行。超过一分钟、证据不全、撞到其他表面或超出支持区域时保留原路线。修订结论只适用于已检查的记录。
+
+Run `node scripts/tidal-repair.mjs ../V2Wpro/tools/tidal-feedback.js NEW_FOLDER --panel` after building from a clean checkout. A keyboard controller aims 42 m to the right near the second arch. The script compares the local panel with the trusted CLI and actually clicks the new route. Both flights use the same steering policy. Aiming off centre is intentional so the second gate is not a scoring run. Omit `--panel` for earlier builds with CLI feedback only.
+
+The [first local study](../acceptance/frontier/build-e94e6cb/repair/repair.json) uses e94e6cb and the CLI. Both valleys produced a contact on the second arch and a recommendation of 8 m per side. The two fresh flights passed beyond the arch without contact. The compiler used unaltered keyboard-flight downloads in all four cases.
+
+## Distant geometry
+
+The first crossing of a tile edge in the [weather build](../acceptance/frontier/build-09b65a8/) coincided with a long animation frame. With `SKIMMER_TRACE_FRAMES=1`, 10 of 10 archived and 11 of 11 Tidal responses above 33.33 ms overlapped a long frame. In three concurrent rounds the 384-event p95 values were 19.4 and 20.7 ms. A development CPU profile located synchronous generation and normal computation while entering a new cell.
+
+Tidal now predicts the next row, column and corner using up to 1.65 s of current motion. A separate worker prepares the original distant meshes and transfers arrays. The cache holds at most 23 packets and 16 MiB of attribute and index buffers plus one pending job. A missed prediction takes the original path immediately. Neither cache nor worker owns collision coverage. Two whole rows of far geometry are compared to a fresh build in `tests/unit/tidalSurvey.test.ts`. A route change disposes the worker with its horizon.

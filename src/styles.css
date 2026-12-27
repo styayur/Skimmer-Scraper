@@ -664,3 +664,40 @@ kbd {
 
 #world-catalog-favorite[aria-pressed="true"] { color: var(--teal); }
 html[data-photo="tidal"] #app > :not(#game-canvas) { visibility: hidden !important; }
+
+#tidal-study {
+  position: fixed;
+  inset-inline-start: max(1rem, env(safe-area-inset-left));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 90;
+  width: min(24rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  background: rgb(12 24 35 / 92%);
+  padding: 1.25rem;
+  color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  font: 1rem/1.55 var(--body);
+  cursor: default;
+  pointer-events: auto;
+}
+#tidal-study small { color: var(--teal); font-variant-numeric: tabular-nums; white-space: pre-wrap; }
+#tidal-study h2 { font: 600 1.33rem/1.3 var(--display); margin: .625rem 0; }
+#tidal-study p { color: #cbd5df; margin: 0 0 1.125rem; font-size: .925rem; }
+#tidal-study div { display: flex; gap: .6rem; flex-wrap: wrap; }
+#tidal-study :is(a,button) {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  color: inherit;
+  font: 600 .875rem var(--body);
+  cursor: pointer;
+  min-height: 2.75rem;
+  border-radius: .5rem;
+  border: 1px solid var(--line-strong);
+  padding: .5rem .8rem;
+  text-decoration: none;
+}
+#tidal-study a { background: var(--teal); color: #0d1e29; }
+#tidal-study :is(a,button):is(:hover,:focus-visible) { outline: 2px solid var(--peach); outline-offset: 2px; }
