@@ -1,5 +1,5 @@
-import { t, type MessageKey } from '../i18n';
-import { integrated, type Integrated } from '../world/integration';
+import { t, selectedLocale, type MessageKey } from '../i18n';
+import { integrated, isTidal, tidalName, tidalOpening, type Tidal, type Integrated } from '../world/integration';
 import type { WorldLibrary } from '../platform/worldLibrary';
 import { partnerWorlds } from '../platform/partnerWorlds';
 import { libraryPacks, nativePacksAvailable } from '../platform/worldPacks';
@@ -17,7 +17,7 @@ const versioned = {
   'v2w091-celestial-archipelago': 'ui.celestial',
   'v2w091-silk-expanse': 'ui.silk',
   'v2w091-luminous-subterra': 'ui.subterra',
-} as const satisfies Record<Integrated, MessageKey>;
+} as const satisfies Record<Exclude<Integrated,Tidal>, MessageKey>;
 type Theme = typeof generated[number][0];
 interface Entry {
   id:string;
@@ -68,7 +68,11 @@ export class WorldCatalog {
       districts.find(item=>id==='district:'+item.key)?.name;
     const key = id.startsWith('builtin:') ? id.slice('builtin:'.length) : '';
     document.getElementById('title-world-name')!.textContent = integrated(key)
-      ? t(versioned[key]) + ' · V2Wpro 0.9.1' : label ? t(label) : name;
+      ? isTidal(key)
+        ? t(tidalName(key)==='estuary'?'ui.estuary':'ui.snowmelt') + (selectedLocale==='zh-CN'?' · 潮门':' · Tidal') +
+          (tidalOpening(key)?' +'+tidalOpening(key)+' m':'')
+        : t(versioned[key]) + ' · V2Wpro 0.9.1'
+      : label ? t(label) : name;
     if(id==='builtin:dragonspine' && nativePacksAvailable())try{
       const key=localStorage.getItem('skimmer-scraper.active-pack');
       if(key && new URLSearchParams(location.search).get('theme')==='dragonspine')

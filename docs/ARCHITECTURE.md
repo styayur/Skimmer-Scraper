@@ -1,5 +1,13 @@
 # Architecture
 
+## Tidal development routes
+
+[Route guide](TIDAL.md). An exact, versioned provider key selects the installed stream generator on the main thread and in workers. The generator owns the gate curves and poses of all three moving meshes. The flight package consumes its own streaming adapter and the registered moving surfaces. The host keeps input, presentation and gates. v2w091 continues to select its pinned package. The legacy switch remains available.
+
+The photographic ring holds at most 481 samples. It may only render a previous pose within current collision coverage. A temporary display transform never updates the collision registry or pilot clock. Each export has up to 7,201 positions, independently of the photographic ring. It describes sampled movement and cannot reproduce unrecorded controls.
+
+The visibility study isolates a resident WebGPU sphere buffer from physics. Verify all flags against a CPU reference before interpreting round-trip times. Normal rendering stays on WebGL2. Existing hybrid districts keep the splat visual pass separate from the mesh adapter.
+
 ## Streamed architecture
 
 Generator 4 compiles Blender loft profiles into flat-shaded geometry batches on

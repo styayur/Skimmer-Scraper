@@ -503,7 +503,56 @@ export class GameRenderer {
     }
   }
 
+  private photo:{yaw:number;pitch:number;zoom:number;frame?:import('../game/tidalRun').CameraSample}|null=null;
+  private saveFrame:((blob:Blob)=>void)|null=null;
+  public setPhoto(pose:typeof this.photo) {
+    this.photo=pose;
+    if(!pose)this.saveFrame=null;
+  }
+  public savePhoto(receive:(blob:Blob)=>void) {
+    if(this.photo)this.saveFrame=receive;
+  }
+  private renderPhoto(state:FlightState,now:number) {
+    const {yaw,pitch,zoom,frame}=this.photo!;
+    const c=this.camera, eye=c.position.clone(),rotation=c.quaternion.clone(),original=c.zoom;
+    const target=new THREE.Vector3().copy(frame?.position??state.position);
+    const offset=eye.clone().sub(state.position);
+    const visible=this.aircraftModelMount.visible;
+    try {
+      if(frame){
+        this.setAircraftTransform(frame.position,frame.attitude,false);
+        this.aircraftModelMount.visible=true;
+        // Match the orbit to the recorded attitude, independent of camera mode.
+        offset.set(0,4,Math.max(12,offset.length())).applyEuler(new THREE.Euler(
+          frame.attitude.pitch,frame.attitude.yaw,0,'YXZ'));
+      }
+      if(offset.length()>1) {
+        const orbit=new THREE.Spherical().setFromVector3(offset);
+        orbit.theta+=yaw;
+        orbit.phi=THREE.MathUtils.clamp(orbit.phi-pitch,.08,Math.PI-.08);
+        c.position.copy(target).add(offset.setFromSpherical(orbit));
+        c.lookAt(target);
+      }else {
+        c.rotateY(-yaw);c.rotateX(pitch);
+      }
+      c.zoom=zoom;c.updateProjectionMatrix();
+      this.draw(now);
+      const receive=this.saveFrame;
+      if(receive){
+        this.saveFrame=null;
+        this.renderer.domElement.toBlob(blob=>{if(blob)receive(blob)},'image/png');
+      }
+    }finally{
+      if(frame){
+        this.setAircraftTransform(state.position,state.attitude,state.boosting);
+        this.aircraftModelMount.visible=visible;
+      }
+      c.position.copy(eye);c.quaternion.copy(rotation);c.zoom=original;c.updateProjectionMatrix();
+    }
+  }
+
   public renderFlight(state: FlightState, dt: number, now: number, proximity = 0, gliding = false, flow?: import('./cameraRig').SurfaceFlowView): void {
+    if(this.photo)return this.renderPhoto(state,now);
     if (this.world?.settings.theme === 'dragonspine' && this.scene.fog instanceof THREE.FogExp2) {
       const altitude=state.position.y;
       const low=THREE.MathUtils.smoothstep(altitude,-110,420);

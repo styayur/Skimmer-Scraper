@@ -1,4 +1,6 @@
-import { rigidStreamId, usesRigidStream, integrated, isStreamTheme, recipe, streamSpawn } from './integration';
+import { TidalFleet } from './tidalFleet';
+import { ChunkedWorldAdapter as FrontierAdapter } from '#jielliuq-frontier/three';
+import { isTidal, tidalName, rigidStreamId, usesRigidStream, integrated, isStreamTheme, recipe, streamSpawn } from './integration';
 import { CityHorizon } from './cityHorizon';
 import { ForgeHorizon } from './procedural/forgeHorizon';
 import { CrownbackFlight } from './crownbackFlight';
@@ -174,14 +176,14 @@ const isActive = (record: ManagedChunk): boolean => record.state === 'ACTIVE';
 export class WorldStreamer implements RenderableWorld {
   private readonly leaseId = ++nextStreamerLease;
   public readonly root = new THREE.Group();
-  public readonly adapter: ChunkedWorldAdapter | MorphAdapter | RigidAdapter;
+  public readonly adapter: ChunkedWorldAdapter | MorphAdapter | RigidAdapter | FrontierAdapter;
   private readonly surfaces: UnifiedSurfaceQuery;
   private readonly detail?: RealmDetail;
   private readonly cityHorizon?: CityHorizon;
   private readonly forgeHorizon?: ForgeHorizon;
   private readonly horizon: RealmHorizon;
   private readonly islands?: IslandHorizon;
-  private readonly architecture: ProceduralArchitecture | CrownbackFlight | null;
+  private readonly architecture: ProceduralArchitecture | CrownbackFlight | TidalFleet | null;
   public readonly source: ChunkSource;
   public readonly settings: WorldSettings;
   public readonly fingerprint: number;
@@ -230,7 +232,7 @@ export class WorldStreamer implements RenderableWorld {
     const rollback = options.legacyMotion && integrated(settings.theme);
     const rigid = !rollback && usesRigidStream(settings.theme);
     const morph = integrated(settings.theme) || (import.meta.env.MODE === 'morphogenesis' && isStreamTheme(settings.theme));
-    this.adapter = rigid ? new RigidAdapter() : morph && !rollback ? new MorphAdapter() : new ChunkedWorldAdapter();
+    this.adapter = !rollback && isTidal(settings.theme) ? new FrontierAdapter() : rigid ? new RigidAdapter() : morph && !rollback ? new MorphAdapter() : new ChunkedWorldAdapter();
     this.surfaces = new UnifiedSurfaceQuery(this.adapter);
     this.horizon = new RealmHorizon(settings);
     this.root.add(this.horizon.group);
@@ -255,7 +257,9 @@ export class WorldStreamer implements RenderableWorld {
     this.onChunkActivated = options.onChunkActivated ?? (() => {});
     this.onChunkRetired = options.onChunkRetired ?? (() => {});
     this.root.name = `world-stream-${settings.seed}`;
-    this.architecture = settings.theme === 'dragonspine' ? new CrownbackFlight(settings.seed, this.surfaces.dynamic)
+    this.architecture = isTidal(settings.theme)
+      ? new TidalFleet(tidalName(settings.theme),settings.seed,this.surfaces.dynamic)
+      : settings.theme === 'dragonspine' ? new CrownbackFlight(settings.seed, this.surfaces.dynamic)
       : !settings.theme && settings.generatorVersion >= DENSE_GENERATOR_VERSION
       ? new ProceduralArchitecture(settings, this.surfaces.dynamic) : null;
     if (this.architecture) this.root.add(this.architecture.group);
@@ -281,6 +285,7 @@ export class WorldStreamer implements RenderableWorld {
       settings.config.islandFrequency,
       settings.config.terrainAmplitude,
       ...(isStreamTheme(settings.theme) ? [recipe, settings.theme,
+        isTidal(settings.theme) ? (rollback ? 'tidal-1-legacy' : 'tidal-1-geometric-dev1') :
         rollback ? 'integration-091-legacy' : rigid ? 'integration-091-' + rigidStreamId() : integrated(settings.theme) ? 'integration-091' :
         import.meta.env.MODE === 'morphogenesis' ? 'rc7-morph' : settings.theme === 'luminous-subterra' ? 'relief-2' : 'tideway-1'] :
         settings.theme === 'kinetic-city' ? [KINETIC_RECIPE, KINETIC_CATALOG_SHA256] :
@@ -507,6 +512,9 @@ export class WorldStreamer implements RenderableWorld {
     this.detail?.observeRender(frameMs, gpuMs, forward);
   }
   public stepMotion(dt: number): void { this.architecture?.step(dt); }
+  public previewTidalFrame(tick:number|null):void {
+    if(this.architecture instanceof TidalFleet)this.architecture.preview(tick);
+  }
   public resetMotion(): void { this.architecture?.reset(); }
   public getDynamicSnapshot() { return this.architecture?.snapshot() ?? []; }
   /** Agents require their swept envelope and 35 m prediction horizon, not a second 3x3 world. */

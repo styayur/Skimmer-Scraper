@@ -663,3 +663,4 @@ kbd {
 #metropolis-skyline { accent-color: var(--teal); }
 
 #world-catalog-favorite[aria-pressed="true"] { color: var(--teal); }
+html[data-photo="tidal"] #app > :not(#game-canvas) { visibility: hidden !important; }
