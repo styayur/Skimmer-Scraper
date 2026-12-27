@@ -1,0 +1,147 @@
+{
+  "sourceCommit": "ed676793785aff594924e4f00eeeb4e8f5b845f4",
+  "browser": "160.0.8195.19",
+  "load": "Tidal horizon prefetch in parallel with browser suite, other workstation activity uncontrolled",
+  "rows": [
+    {
+      "theme": "v2w091-snowmelt",
+      "latencyMs": {
+        "n": 384,
+        "p50": 11.800000011920929,
+        "p95": 28.599999964237213,
+        "max": 137.60000002384186,
+        "above33": 16,
+        "above50": 13
+      },
+      "framesMs": {
+        "n": 4356,
+        "p50": 8.399999999999636,
+        "p95": 16.800000000000182,
+        "max": 133.60000000000036,
+        "above33": 28,
+        "above50": 21
+      },
+      "longFrameOverlap": 14,
+      "roundP95": [
+        21.399999976158142,
+        27,
+        29.400000035762787
+      ],
+      "worstCase": {
+        "number": 10,
+        "frameMs": {
+          "n": 331,
+          "p50": 8.400000000000546,
+          "p95": 16.899999999999636,
+          "max": 133.60000000000036,
+          "above33": 4,
+          "above50": 3
+        },
+        "stats": {
+          "runTime": 5.316666666666721,
+          "cpu": {
+            "fixedStep": {
+              "calls": 638,
+              "totalMs": 263.099999666214,
+              "maxMs": 8
+            },
+            "surfaceQuery": {
+              "calls": 641,
+              "totalMs": 31.29999941587448,
+              "maxMs": 4.100000023841858
+            }
+          },
+          "impacts": 0,
+          "buffers": {
+            "entries": 1,
+            "completedMs": 534.6000000238419,
+            "currentMs": 0,
+            "totalMs": 534.6000000238419,
+            "recent": [
+              {
+                "atMs": 2012.199999988079,
+                "buffering": true
+              },
+              {
+                "atMs": 2546.800000011921,
+                "buffering": false
+              }
+            ]
+          },
+          "active": 35,
+          "bvhs": 35
+        }
+      }
+    },
+    {
+      "theme": "v2w013-snowmelt",
+      "latencyMs": {
+        "n": 384,
+        "p50": 13.199999988079071,
+        "p95": 24.600000023841858,
+        "max": 48.80000001192093,
+        "above33": 7,
+        "above50": 0
+      },
+      "framesMs": {
+        "n": 4626,
+        "p50": 8.400000000000546,
+        "p95": 16.80000000000109,
+        "max": 75.09999999999945,
+        "above33": 13,
+        "above50": 2
+      },
+      "longFrameOverlap": 0,
+      "roundP95": [
+        22.19999998807907,
+        25.80000001192093,
+        24.5
+      ],
+      "worstCase": {
+        "number": 2,
+        "frameMs": {
+          "n": 397,
+          "p50": 8.399999999999636,
+          "p95": 16.899999999999636,
+          "max": 33.19999999999982,
+          "above33": 0,
+          "above50": 0
+        },
+        "stats": {
+          "runTime": 5.5500000000000655,
+          "cpu": {
+            "fixedStep": {
+              "calls": 666,
+              "totalMs": 403.099999666214,
+              "maxMs": 15
+            },
+            "surfaceQuery": {
+              "calls": 669,
+              "totalMs": 30.800000190734863,
+              "maxMs": 7.5
+            }
+          },
+          "impacts": 0,
+          "buffers": {
+            "entries": 1,
+            "completedMs": 520.5,
+            "currentMs": 0,
+            "totalMs": 520.5,
+            "recent": [
+              {
+                "atMs": 1461.699999988079,
+                "buffering": true
+              },
+              {
+                "atMs": 1982.199999988079,
+                "buffering": false
+              }
+            ]
+          },
+          "active": 32,
+          "bvhs": 32
+        }
+      }
+    }
+  ]
+}

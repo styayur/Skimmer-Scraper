@@ -97,7 +97,7 @@ try{
       await writeFile(out+'/'+name+'.json',JSON.stringify(summary,null,2)+'\n');
       console.log(theme,summary.ticks,events.length,events.filter(e=>e.passed).length,impacts.length,samples.at(-1),errors);
       assert.deepEqual(errors,[]);
-      assert.equal(engine,'jielliuq/0.10.0-dev.1');
+      assert.equal(engine,'jielliuq/0.10.0-dev.2');
       assert.equal(samples.at(-1).mode,'running');
       assert.ok(samples.at(-1).seconds>=50||samples.at(-1).position.z<=-2450);
     }finally{await page.close()}

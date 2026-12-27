@@ -12,7 +12,7 @@ test('Tidal gates, local flight diagnostic, camera freeze and return',async({pag
   },null,{timeout:115000});
   const state=()=>page.evaluate(()=>window.__SKIMMER_SCRAPER__!.snapshot());
   const s=await state();
-  expect(s.motion.engine).toBe('jielliuq/0.10.0-dev.1');
+  expect(s.motion.engine).toBe('jielliuq/0.10.0-dev.2');
   expect(s.dynamicStructures).toHaveLength(3);
   const pending=page.waitForEvent('download');
   await page.keyboard.press('k');

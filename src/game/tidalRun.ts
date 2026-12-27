@@ -53,7 +53,7 @@ export class TidalRun {
       seconds:(this.ticks-1+u)/120,offset};
   }
   diagnostic(){
-    return structuredClone({format:'v2w-tidal-flight/1',world:tidalVersion,generator:'v2w-stream/0.13.0-dev.2',
+    return structuredClone({format:'v2w-tidal-flight/1',world:tidalVersion,generator:'v2w-stream/0.13.0-dev.3',
       engine:this.engine,hz:120,seed:this.seed,theme:this.theme,opening:this.opening,positions:this.positions,impacts:this.impacts,attempts:this.attempts,
       events:this.events.filter(e=>e.tick<=7200),truncated:this.ticks>7200});
   }

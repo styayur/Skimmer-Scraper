@@ -20,7 +20,7 @@ test('local flight review pauses, checks the recorded segment and releases its w
   await expect(panel).toHaveAttribute('data-result','clear',{timeout:30_000});
   const at=await page.evaluate(()=>window.__SKIMMER_SCRAPER__!.snapshot());
   expect(at.mode).toBe('paused');
-  expect(at.motion.engine).toBe('jielliuq/0.10.0-dev.1');
+  expect(at.motion.engine).toBe('jielliuq/0.10.0-dev.2');
   expect(at.streaming?.bvhCount).toBe(at.streaming?.activeChunks);
   await expect(panel.locator('a')).toHaveCount(0);
   await expect.poll(()=>[...workers].filter(name=>name.includes('tidalStudy.worker'))).toHaveLength(0);

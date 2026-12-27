@@ -2,7 +2,7 @@
 
 ## Tidal development routes
 
-The opt-in routes include [V2Wpro stream 0.13.0-dev.2](https://github.com/styayur/V2Wpro/tree/fcecfc0ab6e125c135706f0ba2897b1651da9c4c/stream) under MIT and [Jielliuq 0.10.0-dev.1](https://github.com/styayur/Jielliuq/tree/a0f0fa2d27d6384d4f6f03864cbf7a123e92b252) under AGPL-3.0-only. Each source archive carries its own notices. See vendor/pins.json for exact package integrity and licenses/DEPENDENCIES.json for runtime notices. Arch profiles, flock geometry and camera controls were authored for this experiment. No external game assets, model checkpoints or new recordings are included.
+The opt-in routes include [V2Wpro stream 0.13.0-dev.3](https://github.com/styayur/V2Wpro/tree/81040a70b66d227fe92e1bc49b74ff22a8f2ffd9/stream) under MIT and [Jielliuq 0.10.0-dev.2](https://github.com/styayur/Jielliuq/tree/708200b51ac592746b4adf874ec22162eb9dca12) under AGPL-3.0-only. Each source archive carries its own notices. See vendor/pins.json for exact package integrity and licenses/DEPENDENCIES.json for runtime notices. Arch profiles, flock geometry and camera controls were authored for this experiment. No external game assets, model checkpoints or new recordings are included.
 
 Candidate static distributions include the complete project AGPL license,
 historical MIT notice, the runtime/font notices and lockfile dependency inventory.

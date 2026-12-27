@@ -88,6 +88,68 @@
       "uncontrolledContacts": 2,
       "reproducedContacts": 2,
       "compiler": "72a32c75d06fb068a8758b1f3f0860528bf9f0ff"
+    },
+    {
+      "commit": "09b65a8f249b0f5fd6b3961ddc9f861163db8bee",
+      "dirty": false,
+      "ci": "offline",
+      "typecheck": true,
+      "build": true,
+      "unitPassed": 473,
+      "unitFailed": 0,
+      "browserPassed": 100,
+      "browserFailed": 1,
+      "failedTest": "voice-radio.spec.ts:80 timeout and teardown exceeded 160 seconds. Fresh same-build standalone retry passed in 11.3 seconds. Full remote CI 52149335089 passed.",
+      "evidence": "build-09b65a8",
+      "inputsPerRoute": 384,
+      "load": "Concurrent browser tests",
+      "p95ObservationMs": {
+        "archived": 19.4,
+        "tidal": 20.7
+      },
+      "maxObservationMs": {
+        "archived": 84.3,
+        "tidal": 70.6
+      }
+    },
+    {
+      "commit": "ed676793785aff594924e4f00eeeb4e8f5b845f4",
+      "dirty": false,
+      "ci": "offline",
+      "typecheck": true,
+      "build": true,
+      "unitPassed": 478,
+      "unitFailed": 0,
+      "browserPassed": 102,
+      "browserFailed": 0,
+      "evidence": "build-ed67679",
+      "inputsPerRoute": 384,
+      "load": "Concurrent browser suites and other host activity",
+      "p95ObservationMs": {
+        "archived": 28.6,
+        "tidal": 24.6
+      },
+      "maxObservationMs": {
+        "archived": 137.6,
+        "tidal": 48.8
+      },
+      "reflight": "build-ed67679/refly/repair.json",
+      "compiler": "fcecfc0ab6e125c135706f0ba2897b1651da9c4c",
+      "rimStudy": {
+        "design": "ABBA BAAB same 8131 seed, same browser, survey worker deliberately unavailable in A. Worst RAF interval near each of three cell boundaries per flight.",
+        "synchronous": {
+          "n": 12,
+          "medianMs": 104.2,
+          "maxMs": 133.3
+        },
+        "prefetch": {
+          "n": 12,
+          "medianMs": 24.95,
+          "maxMs": 33.4
+        },
+        "coverageWaits": 0,
+        "impacts": 0
+      }
     }
   ],
   "scopeOfLatency": "DOM key timestamp to first animation frame observing boost state. Concurrent browser suite on the first two builds. Hardware latency unknown.",
