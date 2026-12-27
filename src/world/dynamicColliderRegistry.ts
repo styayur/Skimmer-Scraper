@@ -76,6 +76,32 @@ export class DynamicColliderRegistry {
     });
   }
 
+  /** A translation has exact axis-aligned swept bounds and a single velocity.
+   * Keep the general path when the previous pose included rotation or scale. */
+  public setTranslation(id:string,position:Vector3,tickSeconds:number):void {
+    const collider=this.colliders.get(id);
+    if(!collider)return;
+    const {bounds,previous,current,inverse,currentBounds,sweptBounds}=collider;
+    const a=current.elements;
+    if(!(Number.isFinite(position.x)&&Number.isFinite(position.y)&&Number.isFinite(position.z)&&
+      Number.isFinite(tickSeconds)&&tickSeconds>=0))throw RangeError('Invalid translation');
+    if(a[0]!==1||a[5]!==1||a[10]!==1||a[15]!==1||a[1]||a[2]||a[3]||a[4]||a[6]||a[7]||a[8]||a[9]||a[11]){
+      this.setTransform(id,this.composed.makeTranslation(position),tickSeconds);
+      return;
+    }
+    const {x,y,z}=position;
+    collider.displacement=tickSeconds?Math.hypot(x-a[12],y-a[13],z-a[14]):0;
+    collider.curved=false;
+    collider.tickSeconds=tickSeconds;
+    previous.copy(current);
+    sweptBounds.copy(currentBounds);
+    current.makeTranslation(x,y,z);
+    inverse.makeTranslation(-x,-y,-z);
+    currentBounds.copy(bounds).translate(position);
+    if(tickSeconds)sweptBounds.union(currentBounds);
+    else {previous.copy(current);sweptBounds.copy(currentBounds)}
+  }
+
   public setTransform(id: string, matrix: Matrix4, tickSeconds: number): void {
     const collider = this.colliders.get(id);
     if (!collider) return;

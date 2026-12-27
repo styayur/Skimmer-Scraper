@@ -1125,6 +1125,7 @@ const startRun = async (): Promise<void> => {
   playerDiagnostic.reset();
   if(activeWorld instanceof WorldStreamer&&isTidal(activeWorld.settings.theme)&&flightEngine()===frontierEngine)
     tidalRun=new TidalRun(tidalName(activeWorld.settings.theme),activeWorld.settings.seed,frontierEngine,flightState.position,tidalOpening(activeWorld.settings.theme));
+  keyboard.setTapCapture(!!tidalRun);
   recordImportedFlight();
   enterFlightJournal();
   symbiosis.flightReport(1, 'launch', 'notice');

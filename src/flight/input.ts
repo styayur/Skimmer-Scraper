@@ -55,6 +55,15 @@ const keyAxis = (pressed: Set<string>, positive: string[], negative: string[]): 
 
 export class KeyboardInputSource implements InputSource {
   private readonly pressed = new Set<string>();
+  // Capture a press and release delivered in one frame, even while streaming.
+  // At most one sample per flight key can be pending. No wall clock in flight.
+  private readonly pending = new Set<string>();
+  private captureTaps=false;
+
+  public setTapCapture(enabled:boolean):void {
+    this.captureTaps=enabled;
+    this.pending.clear();
+  }
   private enabled = true;
   private voiceHeld = false;
   private actionListener?: (action: GameAction) => boolean;
@@ -72,6 +81,7 @@ export class KeyboardInputSource implements InputSource {
 
   public reset = (): void => {
     this.pressed.clear();
+    this.pending.clear();
     if (this.voiceHeld) {
       this.voiceHeld = false;
       this.actionListener?.('voice-cancel');
@@ -81,11 +91,13 @@ export class KeyboardInputSource implements InputSource {
   public sample(): FlightInput {
     if (!this.enabled) return { ...NEUTRAL_INPUT };
 
+    const effective=this.pending.size?new Set([...this.pressed,...this.pending]):this.pressed;
+    this.pending.clear();
     return {
-      pitch: keyAxis(this.pressed, ['KeyS', 'ArrowDown'], ['KeyW', 'ArrowUp']),
-      roll: keyAxis(this.pressed, ['KeyA', 'ArrowLeft'], ['KeyD', 'ArrowRight']),
-      yaw: keyAxis(this.pressed, ['KeyQ'], ['KeyE']),
-      boost: this.pressed.has('ShiftLeft') || this.pressed.has('ShiftRight'),
+      pitch: keyAxis(effective, ['KeyS', 'ArrowDown'], ['KeyW', 'ArrowUp']),
+      roll: keyAxis(effective, ['KeyA', 'ArrowLeft'], ['KeyD', 'ArrowRight']),
+      yaw: keyAxis(effective, ['KeyQ'], ['KeyE']),
+      boost: effective.has('ShiftLeft') || effective.has('ShiftRight'),
     };
   }
 
@@ -112,7 +124,10 @@ export class KeyboardInputSource implements InputSource {
       event.preventDefault();
     } else if (this.enabled && flightCodes.has(event.code)) {
       event.preventDefault();
-      if (!event.repeat) this.pressed.add(event.code);
+      if (!event.repeat) {
+        this.pressed.add(event.code);
+        if(this.captureTaps)this.pending.add(event.code);
+      }
     }
   };
 

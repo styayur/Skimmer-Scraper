@@ -38,7 +38,7 @@ export class TidalFleet {
     for(const {id,mesh,pose} of this.decks) {
       mesh.position.copy(pose(this.tick));
       mesh.updateMatrix();
-      this.registry.setTransform(id,mesh.matrix,dt);
+      this.registry.setTranslation(id,mesh.position,dt);
     }
     this.swifts.update(this.tick,this.decks);
   }

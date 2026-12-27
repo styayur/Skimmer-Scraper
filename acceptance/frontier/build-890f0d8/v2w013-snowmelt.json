@@ -1,0 +1,82 @@
+{
+  "browser": "160.0.8195.19",
+  "sourceCommit": "890f0d8e77daa18704d92eca5cb579cb7acf63ea",
+  "dirty": false,
+  "seed": 8131,
+  "theme": "v2w013-snowmelt",
+  "step": "jielliuq/0.10.0-dev.1",
+  "engine": "jielliuq/0.10.0-dev.1",
+  "streaming": {
+    "stateCounts": {
+      "UNLOADED": 0,
+      "QUEUED": 0,
+      "GENERATING": 0,
+      "READY": 0,
+      "ACTIVE": 36,
+      "RETIRING": 0,
+      "DISPOSED": 0
+    },
+    "loadedChunks": 36,
+    "activeChunks": 36,
+    "queuedChunks": 0,
+    "generatingChunks": 0,
+    "generatedTotal": 41,
+    "retiredTotal": 5,
+    "disposedGeometryCount": 10,
+    "bvhCount": 36,
+    "dynamicBvhCount": 3,
+    "renderObjectCount": 36,
+    "estimatedCpuGeometryBytes": 21890280,
+    "generationAvgMs": 51.88048780691333,
+    "generationP95Ms": 52.5,
+    "generationMinMs": 2.400000035762787,
+    "generationMaxMs": 1512.800000011921,
+    "generationSampleCount": 41,
+    "synchronousBuildP95Ms": 3.099999964237213,
+    "workerBuildP95Ms": 29.899999976158142,
+    "activationP95Ms": 55,
+    "maxLoadedChunks": 41,
+    "coverageComplete": true,
+    "rebaseCount": 0
+  },
+  "dynamicStructures": [
+    {
+      "id": "v2w-tidal/1.snowmelt.8131.0",
+      "type": "tidal",
+      "position": {
+        "x": 23.84814446096857,
+        "y": 184.42192379477308,
+        "z": -3.5133215303331866
+      },
+      "yaw": 0
+    },
+    {
+      "id": "v2w-tidal/1.snowmelt.8131.1",
+      "type": "tidal",
+      "position": {
+        "x": 185.4053880279409,
+        "y": 182.83362150343922,
+        "z": -294.014949635842
+      },
+      "yaw": 0
+    },
+    {
+      "id": "v2w-tidal/1.snowmelt.8131.2",
+      "type": "tidal",
+      "position": {
+        "x": 17.500128114589344,
+        "y": 173.6342674489459,
+        "z": -583.450936063741
+      },
+      "yaw": 0
+    }
+  ],
+  "runTime": 2.1916666666666615,
+  "position": {
+    "x": 114.31912787304212,
+    "y": 192.4684304850916,
+    "z": 35.27339664533448
+  },
+  "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "errors": []
+}
