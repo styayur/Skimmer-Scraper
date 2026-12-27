@@ -2,12 +2,14 @@ import { PilotMap } from './ui/PilotMap';
 import { FlywayAtlas } from './ui/FlywayAtlas';
 import { Migration } from './game/migration';
 import { TouchFlight } from './ui/TouchFlight';
-import { integrated, isStreamTheme } from './world/integration';
+import { TidalRun } from './game/tidalRun';
+import { bindTidalTools, tidalGuide, tidalMessage } from './ui/tidalTools';
+import { integrated, isStreamTheme, isTidal, tidalName, tidalOpening } from './world/integration';
 import { enterFork, skyFork, routedWorld, type Destination } from './game/skyRoutes';
 import { t } from './i18n';
 import { usesRigidStream } from './world/integration';
 import {MigrationDeck,loadMigrationDeck} from './world/migrationDeck';
-import {advancePackagedStream, rigidEngine, packagedMotion, inspectActiveMotion, continuityEngine, morphTrial, morphEngine } from './flight/packagedMotion';
+import {advancePackagedStream, frontierEngine, rigidEngine, packagedMotion, inspectActiveMotion, continuityEngine, morphTrial, morphEngine } from './flight/packagedMotion';
 import { importDistrict } from './world/hybrid/importDistrict';
 import { districts, clearDistrict, hybridEnabled, saveDistrict, startingDistrict, type District } from './world/hybrid/districts';
 import { surfaceFlowCue, surfaceSupported } from './game/surfaceFlowFeedback';
@@ -291,6 +293,7 @@ function flightEngine(): string {
   if (activeWorld instanceof WorldStreamer && (integrated(activeWorld.settings.theme) ||
       (morphTrial && isStreamTheme(activeWorld.settings.theme))) &&
       !legacyMotion) {
+    if (isTidal(activeWorld.settings.theme)) return frontierEngine;
     return usesRigidStream(activeWorld.settings.theme) ? rigidEngine : morphEngine;
   }
   if (!(activeWorld instanceof ImportedWorldAdapter)) return 'legacy';
@@ -330,6 +333,7 @@ let modelLoadVersion = 0;
 
 const stepRunner = new FixedStepRunner(FLIGHT.fixedDt, 12);
 const playerDiagnostic = new PlayerFlightDiagnostic();
+let tidalRun:TidalRun|null=null;
 
 function recordImportedFlight(): void {
   if (!(activeWorld instanceof ImportedWorldAdapter) || !flightState || !playerDiagnostic.due(flightState.boosting)) return;
@@ -836,7 +840,8 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
 
   const saved=activeWorld instanceof MigrationDeck?activeWorld.tape.command:undefined;
   if(saved){replay=saved.input;packageCaptureRequested=saved.requested;}
-  const keys = replay ?? inputSource.sample(flightState.elapsed);
+  const stagedKeyboard = !!tidalRun && !replay && inputSource === keyboard;
+  const keys = replay ?? (stagedKeyboard ? keyboard.peek() : inputSource.sample(flightState.elapsed));
   const keyboardActive = keys.boost || Math.abs(keys.pitch) + Math.abs(keys.roll) + Math.abs(keys.yaw) > 0;
   const pad=touch.sample();
   const touching=pad.boost||pad.pitch||pad.roll||pad.yaw;
@@ -858,7 +863,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     }
     document.documentElement.dataset.pilotDecision=result.decision;
     candidate=result;
-  } else if ((engine === morphEngine || engine === rigidEngine) && activeWorld instanceof WorldStreamer) {
+  } else if ((engine === frontierEngine || engine === morphEngine || engine === rigidEngine) && activeWorld instanceof WorldStreamer) {
     const step = advancePackagedStream(engine, flightState, glide, input, context, holdPosition);
     if (step.status !== 'ready') {
       neededCoverage = flightState;
@@ -898,6 +903,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     return false;
   }
 
+  if (stagedKeyboard) keyboard.accept();
   setBuffering(false);
   neededCoverage = null;
   // Holding an already tangent path can require zero correction on a flat face.
@@ -910,6 +916,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
   activeWorld.stepMotion(dt);
   shieldCooldown = Math.max(0, shieldCooldown - dt);
   shieldGlow = Math.max(0, shieldGlow - dt * 3);
+  const attemptedPosition=nextState.position;
   let struck=false;
   if (runRules.config.shield) {
     const contact = resolveShield(flightState, nextState, activeWorld);
@@ -932,7 +939,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     symbiosis.flightReport(1, 'glide', 'notice');
   }
   if ((engine === 'jielliuq/0.5.0' || engine === continuityEngine || engine === morphEngine ||
-      (engine === rigidEngine && activeWorld instanceof WorldStreamer)) && shieldGlow === 0) {
+      ((engine === rigidEngine || engine === frontierEngine) && activeWorld instanceof WorldStreamer)) && shieldGlow === 0) {
     const cue = surfaceFlowCue(feedbackGlide, candidate.state);
     if (cue) {
       audio.surface(cue);
@@ -955,6 +962,15 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
       return false;
     }
     if(check==='verified')ui.showToast('Verified · Take control / 回放一致 · 已交还控制');
+  }
+  if (tidalRun) {
+    const impact=struck||collisionDistance===COLLISION_RADIUS;
+    const event=tidalRun.step(flightState.position,impact,flightState.attitude,
+      impact?{target:attemptedPosition,envelope:struck?'shield':'hull'}:undefined);
+    if(event){
+      const text=tidalMessage(event);
+      if(text)ui.showToast(text,false,1250);
+    }
   }
   const previousSurface = lastSurfaceHit;
   lastSurfaceHit = queryFlightSurface(activeWorld, flightState.position, SURFACE_QUERY_RANGE);
@@ -1037,6 +1053,7 @@ const resetFlightState = (): void => {
   if (!renderer || !activeWorld) return;
   motionPreview = false;
   pendingRadio = null;
+  tidalRun=null;
   activeWorld.resetMotion();
   if(activeWorld instanceof MigrationDeck){
     activeWorld.tape.reset([version,controls,selectedRules,companionSettings.count]);
@@ -1111,6 +1128,9 @@ const startRun = async (): Promise<void> => {
   lastFrameTime = performance.now();
   mode = 'running';
   playerDiagnostic.reset();
+  if(activeWorld instanceof WorldStreamer&&isTidal(activeWorld.settings.theme)&&flightEngine()===frontierEngine)
+    tidalRun=new TidalRun(tidalName(activeWorld.settings.theme),activeWorld.settings.seed,frontierEngine,flightState.position,tidalOpening(activeWorld.settings.theme));
+  keyboard.setTapCapture(!!tidalRun);
   recordImportedFlight();
   enterFlightJournal();
   symbiosis.flightReport(1, 'launch', 'notice');
@@ -1119,6 +1139,7 @@ const startRun = async (): Promise<void> => {
   audio.setMuted(muted);
   ui.finishLoading();
   ui.showFlight();
+  if(tidalRun)ui.showToast(tidalGuide,false,3500);
   if(activeWorld instanceof MigrationDeck)ui.showToast('K Save · L Replay / K 存档 · L 回放');
   syncHud();
   renderer.snapCamera(toRenderFlightState(flightState));
@@ -1175,7 +1196,17 @@ const debugResume = (): boolean => {
   return true;
 };
 
+bindTidalTools({active:()=>tidalRun,renderer:()=>renderer,
+  preview:frame=>{
+    if(!(activeWorld instanceof WorldStreamer))return null;
+    if(frame&&!activeWorld.isCollisionCovered(frame.position))return null;
+    activeWorld.previewTidalFrame(frame?.tick??null);
+    return frame?{...frame,position:activeWorld.getLocalPosition(frame.position)}:null;
+  },
+  running:()=>mode==='running',pause:debugPause,resume:debugResume});
+
 const returnToTitle = async (): Promise<void> => {
+  tidalRun=null;
   runGeneration++;
   const transition = ++worldTransition;
   actionRouter.clear();
@@ -1699,11 +1730,11 @@ const frame = (now: number): void => {
       const flow = motion.engine==='legacy' && gliding && glide.normal
         ? {normal:glide.normal,turnRateRadps:glide.turnRate??0}
         : (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine || motion.engine === morphEngine ||
-          (motion.engine === rigidEngine && activeWorld instanceof WorldStreamer)) && surfaceSupported(glide) && glide.normal
+          ((motion.engine === rigidEngine || motion.engine === frontierEngine) && activeWorld instanceof WorldStreamer)) && surfaceSupported(glide) && glide.normal
         ? { normal: glide.normal, turnRateRadps: motion.turnRateRadps } : undefined;
       audio.update(flightState.speed, flightState.boosting, proximityFeedback.intensity, gliding,
         flow && (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine || motion.engine === morphEngine ||
-          (motion.engine === rigidEngine && activeWorld instanceof WorldStreamer)) ? motion.normalAccelerationMps2 / 230 : undefined);
+          ((motion.engine === rigidEngine || motion.engine === frontierEngine) && activeWorld instanceof WorldStreamer)) ? motion.normalAccelerationMps2 / 230 : undefined);
       if (!pendingWorldSwap) renderer.migration(toRenderFlightState(flightState),migration.snapshot());
       if (!pendingWorldSwap) renderer.crossing(toRenderFlightState(flightState),journey,now);
       if (!pendingWorldSwap) renderer.renderFlight(

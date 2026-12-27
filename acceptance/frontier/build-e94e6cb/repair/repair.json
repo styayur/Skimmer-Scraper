@@ -1,0 +1,120 @@
+{
+  "scope": "Headless path-following at fixed offset. Same policy, independent browser inputs. No trace perturbation.",
+  "sourceCommit": "e94e6cb1fc9f632b52432b902aaa49887c8e5420",
+  "rows": [
+    {
+      "name": "snowmelt",
+      "seed": 8131,
+      "offset": 42,
+      "before": {
+        "key": "v2w013-snowmelt",
+        "impacts": [
+          589
+        ],
+        "ticks": 591,
+        "end": {
+          "x": 140.77772540036088,
+          "y": 180.75870264893726,
+          "z": -139.9047377731737
+        },
+        "openings": [
+          0,
+          8
+        ],
+        "first": {
+          "opening": 0,
+          "status": "HIT",
+          "tick": 589,
+          "fraction": 0.007534006752598024,
+          "surface": "0,-1",
+          "chord": "attempted",
+          "feature": "snowmelt.8131.tidal.-1.1.0",
+          "editable": true
+        },
+        "revision": {
+          "theme": "v2w013-snowmelt-o8",
+          "seed": 8131
+        }
+      },
+      "after": {
+        "key": "v2w013-snowmelt-o8",
+        "impacts": [],
+        "ticks": 757,
+        "end": {
+          "x": 139.6579298558187,
+          "y": 182.6211891747525,
+          "z": -233.34350618515637
+        },
+        "openings": [
+          8
+        ],
+        "first": {
+          "opening": 8,
+          "status": "NO_CONTACT",
+          "ticks": 757
+        },
+        "revision": {
+          "theme": "v2w013-snowmelt-o8",
+          "seed": 8131
+        }
+      }
+    },
+    {
+      "name": "estuary",
+      "seed": 8207,
+      "offset": 42,
+      "before": {
+        "key": "v2w013-estuary",
+        "impacts": [
+          593
+        ],
+        "ticks": 594,
+        "end": {
+          "x": 148.23121997075484,
+          "y": 162.27386346478704,
+          "z": -140.32915618587703
+        },
+        "openings": [
+          0,
+          8
+        ],
+        "first": {
+          "opening": 0,
+          "status": "HIT",
+          "tick": 593,
+          "fraction": 0.4485613258551875,
+          "surface": "0,-1",
+          "chord": "attempted",
+          "feature": "estuary.8207.tidal.-1.1.0",
+          "editable": true
+        },
+        "revision": {
+          "theme": "v2w013-estuary-o8",
+          "seed": 8207
+        }
+      },
+      "after": {
+        "key": "v2w013-estuary-o8",
+        "impacts": [],
+        "ticks": 760,
+        "end": {
+          "x": 149.31791773294478,
+          "y": 161.7940728905215,
+          "z": -232.99149314810276
+        },
+        "openings": [
+          8
+        ],
+        "first": {
+          "opening": 8,
+          "status": "NO_CONTACT",
+          "ticks": 760
+        },
+        "revision": {
+          "theme": "v2w013-estuary-o8",
+          "seed": 8207
+        }
+      }
+    }
+  ]
+}

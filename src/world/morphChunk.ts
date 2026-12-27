@@ -1,6 +1,7 @@
 import { landscape, terrainGrid, type Stratum } from './landscape';
 import { BufferAttribute, BufferGeometry, DoubleSide, Group, Mesh, MeshStandardMaterial } from 'three';
-import { integrated, finish, tileSignature, generateTile, isStreamTheme, size, type Theme } from './integration';
+import { integrated, isTidal, finish, tileSignature, generateTile, isStreamTheme, size, type Theme } from './integration';
+import { tidalWater } from '../render/tidalWeather';
 import { surfaceDetail } from './surfaceDetail';
 import { packGeometry, unpackGeometry } from './packedGeometry';
 import { CHUNK_SIZE, type WorldSettings } from './worldConfig';
@@ -9,6 +10,7 @@ import type { GeneratedChunk } from './worldTypes';
 /** Single geometric authority. The worker may permute the BVH index but never the render vertices. */
 export class MorphChunkGenerator {
   private readonly bed:Stratum[];
+  private readonly water: ReturnType<typeof tidalWater> | null;
   private readonly theme: Theme;
   private readonly material = new MeshStandardMaterial({
     flatShading: true, vertexColors: true, side: DoubleSide, roughness: .82, metalness: .04,
@@ -18,7 +20,8 @@ export class MorphChunkGenerator {
     if (size !== CHUNK_SIZE || !isStreamTheme(settings.theme)) throw Error('Invalid stream recipe');
     this.theme = settings.theme;
     this.bed=this.theme==='luminous-subterra'?[]:landscape(settings);
-    surfaceDetail(this.material, finish(this.theme));
+    this.water = isTidal(this.theme) ? tidalWater() : null;
+    surfaceDetail(this.material, this.water ? 'tidal' : finish(this.theme));
   }
 
   prepare(chunkX: number, chunkZ: number, revision: number) {
@@ -36,6 +39,8 @@ export class MorphChunkGenerator {
         id:this.theme+'.'+this.settings.seed+'.basin'});
     }
     if (integrated(this.theme)) tile.fingerprint = tileSignature(this.settings.seed, chunkX, chunkZ, tile.positions);
+    const liquid = this.water && 'liquid' in tile && tile.liquid instanceof Float32Array ? tile.liquid : null;
+    const liquidFingerprint = liquid?.length ? tileSignature(this.settings.seed, chunkX, chunkZ, liquid) : null;
     const position = new BufferAttribute(tile.positions, 3);
     const collision = new BufferGeometry().setAttribute('position', position);
     const render = new BufferGeometry().setAttribute('position', position)
@@ -47,13 +52,18 @@ export class MorphChunkGenerator {
       chunkX, chunkZ, revision, origin: { x: chunkX * size, y: 0, z: chunkZ * size },
       render: packGeometry(render), collision: packGeometry(collision), topology: { layout, hints: hints.map(h =>
         ({ ...h, kind: h.kind === 'path' ? 'route' as const : h.kind })) },
-      fingerprint, surfaceSpans: spans,
+      fingerprint, liquid, liquidFingerprint, surfaceSpans: spans,
       stats: { bridges, islands, buildings, renderTriangles: triangles, collisionTriangles: triangles },
     };
   }
 
   assemble(packet: MorphPacket): GeneratedChunk {
-    const { render, collision, morph, ...metadata } = packet;
+    const { render, collision, morph, liquid, liquidFingerprint, ...metadata } = packet;
+    if ((this.water ? !(liquid instanceof Float32Array) : liquid !== null) ||
+        (liquid?.length ? (liquid.length % 9 || liquid.length > 9 * 32768 ||
+          liquid.some((v,i) => !Number.isFinite(v) || (i%3===1 ? Math.abs(v)>10000 : v<-.001 || v>size+.001)) ||
+          tileSignature(packet.seed, packet.chunkX, packet.chunkZ, liquid) !== liquidFingerprint)
+          : liquidFingerprint !== null)) throw Error('Invalid tidal water');
     if (integrated(this.theme)) {
       const positions = (data: typeof render) => {
         const attrs = data.attributes.filter(item => item.name === 'position');
@@ -77,6 +87,12 @@ export class MorphChunkGenerator {
     mesh.castShadow = true;
     mesh.receiveShadow = mesh.castShadow;
     group.add(mesh);
+    if (liquid?.length && this.water) {
+      const water = new Mesh(new BufferGeometry().setAttribute('position', new BufferAttribute(liquid, 3)), this.water);
+      water.name = 'tidal-water';
+      group.add(water);
+      metadata.stats = { ...metadata.stats, renderTriangles: metadata.stats.renderTriangles + liquid.length / 9 };
+    }
     group.position.copy(metadata.origin);
     const collisionGeometry = unpackGeometry(collision);
     collisionGeometry.computeBoundingBox();
@@ -86,6 +102,6 @@ export class MorphChunkGenerator {
   generate(x: number, z: number, revision: number) {
     return this.assemble(this.prepare(x, z, revision));
   }
-  dispose() { this.material.dispose(); }
+  dispose() { this.material.dispose(); this.water?.dispose(); }
 }
 export type MorphPacket = ReturnType<MorphChunkGenerator['prepare']>;

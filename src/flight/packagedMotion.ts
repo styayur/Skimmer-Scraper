@@ -3,6 +3,8 @@ import * as aperture from '#jielliuq-aperture';
 import * as continuity from '#jielliuq-continuity';
 import * as morph from '#jielliuq-morph';
 
+import * as frontier from '#jielliuq-frontier';
+export const frontierEngine = 'jielliuq/0.10.0' as const;
 import * as rigid from '#jielliuq-rigid';
 export const rigidEngine = 'jielliuq/0.7.0' as const;
 export const morphTrial = import.meta.env.MODE === 'morphogenesis';
@@ -12,8 +14,12 @@ if ((morph.VERSION !== '0.6.0' ||
 export const morphEngine = 'jielliuq/0.6.0' as const;
 export const continuityEngine = 'jielliuq/0.6.0-alpha.1' as const;
 
-export function advancePackagedStream(engine: typeof rigidEngine | typeof morphEngine,
+export function advancePackagedStream(engine: typeof rigidEngine | typeof morphEngine | typeof frontierEngine,
     ...args: Parameters<typeof morph.advanceStreamMotion>) {
+  if (engine === frontierEngine && frontier.VERSION === '0.10.0' &&
+      frontier.SOURCE === 'ce21e0a98abc4c20c6c9dbffb4fab484e179f5e41cbb7e5bb4041c9441bfc73c') {
+    return frontier.advanceStreamMotion(...args);
+  }
   if (engine === rigidEngine && rigid.VERSION === '0.7.0' &&
       rigid.SOURCE === 'b115482756a571bd9aba412c862fcc5686e96726690babcaec1f1cd702f1f715') {
     return rigid.advanceStreamMotion(...args);
@@ -23,6 +29,7 @@ export function advancePackagedStream(engine: typeof rigidEngine | typeof morphE
 }
 
 export function packagedMotion(engine: string) {
+  if (engine === frontierEngine) return frontier;
   if (engine === rigidEngine) return rigid;
   if (engine === morphEngine && morph.VERSION === '0.6.0') return morph;
   if (engine === continuityEngine) return continuity;
@@ -32,6 +39,7 @@ export function packagedMotion(engine: string) {
 }
 
 export function inspectActiveMotion(engine: string, state: surfaceFlow.GlideState, speed: number) {
+  if (engine === frontierEngine) return {engine:frontierEngine,...frontier.inspectMotionState(state,speed)};
   if (engine === rigidEngine) return {engine:rigidEngine,...rigid.inspectMotionState(state,speed)};
   if (engine === morphEngine) return {engine:morphEngine, ...morph.inspectMotionState(state,speed)};
   if (engine === continuityEngine) return {engine:continuityEngine, ...continuity.inspectMotionState(state,speed)};

@@ -1,0 +1,82 @@
+{
+  "browser": "160.0.8195.19",
+  "sourceCommit": "890f0d8e77daa18704d92eca5cb579cb7acf63ea",
+  "dirty": false,
+  "seed": 8207,
+  "theme": "v2w013-estuary",
+  "step": "jielliuq/0.10.0-dev.1",
+  "engine": "jielliuq/0.10.0-dev.1",
+  "streaming": {
+    "stateCounts": {
+      "UNLOADED": 0,
+      "QUEUED": 0,
+      "GENERATING": 1,
+      "READY": 0,
+      "ACTIVE": 31,
+      "RETIRING": 0,
+      "DISPOSED": 0
+    },
+    "loadedChunks": 31,
+    "activeChunks": 31,
+    "queuedChunks": 0,
+    "generatingChunks": 1,
+    "generatedTotal": 41,
+    "retiredTotal": 10,
+    "disposedGeometryCount": 20,
+    "bvhCount": 31,
+    "dynamicBvhCount": 3,
+    "renderObjectCount": 31,
+    "estimatedCpuGeometryBytes": 17674560,
+    "generationAvgMs": 36.69512195267328,
+    "generationP95Ms": 86.5,
+    "generationMinMs": 5.800000011920929,
+    "generationMaxMs": 458.69999998807907,
+    "generationSampleCount": 41,
+    "synchronousBuildP95Ms": 16.200000047683716,
+    "workerBuildP95Ms": 43.80000001192093,
+    "activationP95Ms": 87,
+    "maxLoadedChunks": 41,
+    "coverageComplete": true,
+    "rebaseCount": 0
+  },
+  "dynamicStructures": [
+    {
+      "id": "v2w-tidal/1.estuary.8207.0",
+      "type": "tidal",
+      "position": {
+        "x": 25.987476466010094,
+        "y": 163.83480638553633,
+        "z": -3.108051129608395
+      },
+      "yaw": 0
+    },
+    {
+      "id": "v2w-tidal/1.estuary.8207.1",
+      "type": "tidal",
+      "position": {
+        "x": 194.31921627685207,
+        "y": 163.27978684326402,
+        "z": -293.3286279367745
+      },
+      "yaw": 0
+    },
+    {
+      "id": "v2w-tidal/1.estuary.8207.2",
+      "type": "tidal",
+      "position": {
+        "x": 22.500590543052922,
+        "y": 161.45390112724928,
+        "z": -582.6515985545686
+      },
+      "yaw": 0
+    }
+  ],
+  "runTime": 2.0583333333333287,
+  "position": {
+    "x": 115.34345208591257,
+    "y": 159.81157147641872,
+    "z": 44.07995807645944
+  },
+  "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "errors": []
+}

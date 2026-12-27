@@ -1,0 +1,42 @@
+import {expect,test} from '@playwright/test';
+import {readFile} from 'node:fs/promises';
+
+test('Tidal gates, local flight diagnostic, camera freeze and return',async({page})=>{
+  test.setTimeout(160000);
+  const errors:string[]=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('/?theme=v2w013-snowmelt&seed=8131&autostart=1&gen=4');
+  await page.waitForFunction(()=>{
+    const s=window.__SKIMMER_SCRAPER__?.snapshot();
+    return s?.mode==='running'&&s.runTime>1.95&&s.streaming?.coverageComplete&&!s.buffering;
+  },null,{timeout:115000});
+  const state=()=>page.evaluate(()=>window.__SKIMMER_SCRAPER__!.snapshot());
+  const s=await state();
+  expect(s.motion.engine).toBe('jielliuq/0.10.0');
+  expect(s.dynamicStructures).toHaveLength(3);
+  const pending=page.waitForEvent('download');
+  await page.keyboard.press('k');
+  const log=JSON.parse(await readFile(await (await pending).path(),'utf8'));
+  expect(log.events[0]).toMatchObject({id:'arch.0',passed:true,tick:211});
+  expect(log.engine).toBe(s.motion.engine);
+  await page.keyboard.press('p');
+  const freeze=await state();
+  expect(freeze.mode).toBe('paused');
+  await page.keyboard.press('j');
+  const tick=Number(await page.locator('html').getAttribute('data-review-tick'));
+  expect(tick).toBeGreaterThan(0);
+  expect((await state()).dynamicStructures).toEqual(freeze.dynamicStructures);
+  await page.keyboard.press('l');
+  expect(Number(await page.locator('html').getAttribute('data-review-tick'))).toBe(tick+12);
+  await page.keyboard.press('Space');
+  await page.waitForFunction(end=>Number(document.documentElement.dataset.reviewTick)<end,tick);
+  await page.keyboard.press('ArrowRight');
+  const photo=page.waitForEvent('download');
+  await page.keyboard.press('Enter');
+  const bytes=await readFile(await (await photo).path());
+  expect(bytes.subarray(1,4).toString()).toBe('PNG');
+  expect((await state()).runTime).toBe(freeze.runTime);
+  await page.keyboard.press('p');
+  expect((await state()).mode).toBe('running');
+  expect(errors).toEqual([]);
+});

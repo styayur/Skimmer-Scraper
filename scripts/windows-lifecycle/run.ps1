@@ -114,7 +114,7 @@ try {
     }
     # Reopen the re-upgraded binary once more without reinstalling or reseeding it.
     node "$PSScriptRoot/witness.mjs" $exe $out 'relaunch' (Get-DisplayVersion $target) $releases[$target].source $scope
-    if ($CandidateSha -and $From -eq '0.17.0') {
+    if ($CandidateSha -and $From -in @('0.17.0', '0.18.0')) {
         # Restore the pre-rollback snapshot on a clean profile and read it
         # through the installed public build. Keep the displaced test profile.
         $receipt.restoreInstall = Install-Version $From

@@ -21,9 +21,23 @@ def check(condition, detail):
 
 
 def verify_build(site):
-    check(site.get("dirty") is False and "experiment" not in site and site["version"] == "0.18.0"
+    check(site.get("dirty") is False and "experiment" not in site and site["version"] in ("0.18.0", "0.21.0")
           and site.get("streamEngine") == "jielliuq/0.7.0" and site.get("streamPrefix") == "v2w091-"
           and site.get("provider") == "v2w-stream/0.9.1", "provider or build identity")
+    if site["version"] == "0.21.0":
+        check(site.get("tidal") == dict(prefix="v2w013-", provider="v2w-stream/0.13.0", engine="jielliuq/0.10.0"),
+              "Tidal package identity")
+
+
+def verify_tidal(smoke, runtime):
+    verify_build(runtime["app"])
+    check(runtime["app"]["version"] == "0.21.0" and smoke["runtime"] == runtime
+          and smoke["errors"] == [] and len(smoke["routes"]) == 2, "Tidal install")
+    for row, (name, seed) in zip(smoke["routes"], (("v2w013-snowmelt", 8131), ("v2w013-estuary", 8207))):
+        check(row["theme"] == name and row["seed"] == seed and row["step"] == row["engine"] == "jielliuq/0.10.0"
+              and row["mode"] == "running" and row["buffering"] is False and row["coverageComplete"] is True
+              and isfinite(row["time"]) and row["time"] > .7 and row["review"] == "clear"
+              and row["decks"] == 3 and 0 < row["active"] == row["trees"] <= 41, "Tidal motion or review")
 
 
 def measure(name, run):
@@ -119,7 +133,7 @@ def validate_motion(name, run, site):
 
 
 def delivery(assets, has_report, deployed=False):
-    """The intermediate Web/source pair is never a complete v0.18.0 release."""
+    """The intermediate Web/source pair is never a complete release."""
     named = [item["name"] for item in assets]
     parts = {item["kind"]: item["name"] for item in assets if item.get("kind")}
     required = {"flight-evidence", "flight-video", "windows-nsis"}

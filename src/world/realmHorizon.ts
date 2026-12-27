@@ -1,27 +1,14 @@
-import { generateOutlook, isStreamTheme, type Theme } from './integration';
+import { generateOutlook, isTidal, isStreamTheme, type Theme } from './integration';
 import { BufferAttribute, BufferGeometry, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshLambertMaterial } from 'three';
 import type { Vec3 } from '../core/math';
 import { landscape, terrainGrid, type Stratum } from './landscape';
 import { CHUNK_SIZE as size, type WorldSettings } from './worldConfig';
 
 
-// A cap can collapse to a line after conversion to Float32. It has no
-// visible area, but rasterizer rounding can still emit a fragment with a
-// zero normal. Keep the original packet and collision indices untouched.
-export function surveyNormals(geometry:BufferGeometry){
-  geometry.computeVertexNormals();
-  const n=geometry.getAttribute('normal').array;
-  let indices:number[]|undefined;
-  for(let i=0;i<n.length;i+=9){
-    if(n[i] || n[i+1] || n[i+2]){
-      if(indices)indices.push(i/3,i/3+1,i/3+2);
-    }else if(!indices){
-      indices=[];
-      for(let j=0;j<i/3;j++)indices.push(j);
-    }
-  }
-  if(indices)geometry.setIndex(indices);
-}
+import {surveyNormals} from './surveyNormals';
+export {surveyNormals} from './surveyNormals';
+import {TidalSurvey} from './tidalSurvey';
+import {unpackGeometry} from './packedGeometry';
 
 /** Ground ownership passes directly from a survey tile to its rendered
  * replacement. No depth bias, missing frame or double floor at handoff. */
@@ -33,6 +20,7 @@ export class RealmHorizon {
   private readonly material=new MeshLambertMaterial({vertexColors:true,side:DoubleSide});
   private readonly tiles=new Map<string,Mesh>();
   private rim?:Mesh;
+  private readonly ahead?:TidalSurvey;
   private readonly outlook?:Theme;
   private readonly seed:number;
   private center='';
@@ -45,6 +33,8 @@ export class RealmHorizon {
     this.divisions=settings.theme==='worldforge'||settings.theme==='dragonspine'||settings.theme==='luminous-subterra'
       ?16:settings.theme==='silk-expanse'||settings.theme==='celestial-archipelago'?8:settings.config.terrainAmplitude?6:1;
     this.group.name='continuous-landscape';
+    if(isTidal(settings.theme)&&this.layers.length===0)
+      this.ahead=new TidalSurvey(settings.theme,this.seed,this.radius);
   }
   private outskirts(cx:number,cz:number){
     // All four strips sample the same corners. A progressively wider spacing
@@ -81,7 +71,25 @@ export class RealmHorizon {
     mesh.position.set(cx,0,cz);
     return mesh;
   }
-  cover(p:Vec3, occupied:(key:string)=>boolean){
+  private survey(i:number,j:number,key:string){
+    const packet=this.ahead?.take(key);
+    if(packet)return unpackGeometry(packet);
+    const base=this.outlook==='luminous-subterra' ? [] : this.layers;
+    const grid=terrainGrid(base,i,j,this.divisions);
+    const far=this.outlook && generateOutlook(this.outlook,this.seed,i,j);
+    const field=(name:'positions'|'colors')=>{
+      const values=grid[name];
+      if(!far)return new Float32BufferAttribute(values,3);
+      if(!values.length)return new BufferAttribute(far[name],3);
+      const data=new Float32Array(values.length+far[name].length);
+      data.set(values);data.set(far[name],values.length);
+      return new BufferAttribute(data,3);
+    };
+    const g=new BufferGeometry().setAttribute('position',field('positions')).setAttribute('color',field('colors'));
+    surveyNormals(g);
+    return g;
+  }
+  cover(p:Vec3, occupied:(key:string)=>boolean,velocity?:Vec3){
     const radius=this.radius;
     const x=Math.floor(p.x/size),z=Math.floor(p.z/size);
     if(this.center!==x+':'+z){
@@ -91,20 +99,7 @@ export class RealmHorizon {
         const key=i+':'+j;
         keep.add(key);
         if(this.tiles.has(key))continue;
-        const base=this.outlook==='luminous-subterra' ? [] : this.layers;
-        const grid=terrainGrid(base,i,j,this.divisions);
-        const far=this.outlook && generateOutlook(this.outlook,this.seed,i,j);
-        const field=(name:'positions'|'colors')=>{
-          const values=grid[name];
-          if(!far)return new Float32BufferAttribute(values,3);
-          if(!values.length)return new BufferAttribute(far[name],3);
-          const data=new Float32Array(values.length+far[name].length);
-          data.set(values);data.set(far[name],values.length);
-          return new BufferAttribute(data,3);
-        };
-        const g=new BufferGeometry().setAttribute('position',field('positions')).setAttribute('color',field('colors'));
-        surveyNormals(g);
-        const tile=new Mesh(g,this.material);
+        const tile=new Mesh(this.survey(i,j,key),this.material);
         tile.position.set(i*size,0,j*size);
         tile.name='survey-'+key;
         this.tiles.set(key,tile);
@@ -118,6 +113,7 @@ export class RealmHorizon {
       this.rim=this.outskirts((x+.5)*size,(z+.5)*size);
       this.group.add(this.rim);
     }
+    if(velocity)this.ahead?.anticipate(p,velocity);
     for(const [key,tile] of this.tiles)tile.visible=!occupied(key);
   }
   swap(key:string,occupied:boolean){
@@ -126,6 +122,7 @@ export class RealmHorizon {
   }
   shiftOrigin(p:Vec3){this.group.position.set(-p.x,-p.y,-p.z);}
   dispose(){
+    this.ahead?.dispose();
     for(const tile of this.tiles.values())tile.geometry.dispose();
     this.tiles.clear();
     this.rim?.geometry.dispose();

@@ -41,13 +41,15 @@ if report_name in checksums:
 if any(secret in (folder / name).read_bytes() for name in metadata_names for secret in secrets):
     raise SystemExit('An operator credential matched release metadata')
 
-if manifest["version"] == "0.18.0":
+if manifest["version"] in ("0.18.0", "0.21.0"):
     from stream_evidence import delivery, verify_build, verify_receipts
     deployed = "--published" in sys.argv[2:] or (report_name in checksums and "deployment" in report)
     parts = delivery(manifest["assets"], report_name in checksums, deployed)
     if deployed and visual_name not in checksums:
         raise SystemExit("Missing deployment comparison")
     verify_build(report["web"])
+    if report["web"]["version"] != manifest["version"]:
+        raise SystemExit("Inconsistent source and package versions")
 
 if 'qualificationStage' in manifest:
     # A fresh download must bind both Windows products to the installer that was actually exercised.
@@ -125,13 +127,13 @@ for asset in manifest['assets']:
             revision[field] != manifest[field] for field in ('sourceCommit', 'version', 'sourceUrl')
         ):
             raise SystemExit('Archive revision metadata or license files do not match')
-        if manifest["version"] == "0.18.0" and revision != report["web"]:
+        if manifest["version"] in ("0.18.0", "0.21.0") and revision != report["web"]:
             raise SystemExit("Source, static distribution and evidence must have the same Web identity")
         if revision_name == 'SOURCE_REVISION.json' and (
             hashlib.sha256(archive.read('package-lock.json')).hexdigest() != manifest['toolchain']['lockfileSha256']
         ):
             raise SystemExit('Source lockfile does not match the manifest')
-        if manifest["version"] == "0.18.0" and asset.get("kind") == "deployment-evidence":
+        if manifest["version"] in ("0.18.0", "0.21.0") and asset.get("kind") == "deployment-evidence":
             from stream_evidence import verify_deployment
             static, = (a["name"] for a in manifest["assets"] if a["name"].endswith("-static.zip"))
             with zipfile.ZipFile(folder / static) as web:
@@ -140,15 +142,18 @@ for asset in manifest['assets']:
         if asset.get('kind') == 'flight-evidence':
             worlds = {'city', 'kinetic-city', 'dragonspine', 'worldforge', 'silk-expanse',
                       'celestial-archipelago', 'luminous-subterra', 'vertical-core', 'verdant-abyss'}
-            missions = {'migration', 'expedition'} if manifest["version"] in ("0.17.0", "0.18.0") else set()
+            missions = {'migration', 'expedition'} if manifest["version"] in ("0.17.0", "0.18.0", "0.21.0") else set()
             expected_videos = {w+'.webm' for w in worlds | missions}
-            if manifest["version"] == "0.18.0":
+            if manifest["version"] in ("0.18.0", "0.21.0"):
                 from stream_evidence import ROUTES, route_summary, verify_installed_sample
                 installer = parts["windows-nsis"]
                 verify_receipts(archive, report, installer, checksums[installer])
                 installed = json.loads(archive.read("installed/stream-webview2.json"))
                 verify_build(installed["runtime"]["app"])
                 verify_installed_sample(installed["sample"])
+                if manifest["version"] == "0.21.0":
+                    from stream_evidence import verify_tidal
+                    verify_tidal(json.loads(archive.read("installed/tidal-webview2.json")), report["installed"]["runtime"])
                 if (not same_clean_source(revision, installed["runtime"]["app"])
                         or installed["runtime"] != report["installed"]["runtime"]):
                     raise SystemExit("Installed stream did not use the qualified engine")

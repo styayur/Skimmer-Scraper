@@ -18,3 +18,6 @@ tests/fixtures/verdant-schedules.json -text -whitespace
 public/contracts/continuum.manifest.json text eol=lf
 
 src/world/migration.json -text
+
+# Rechecked flight downloads are byte-bound to a compiler receipt.
+acceptance/frontier/**/*-flight.json -text

@@ -45,6 +45,7 @@ export default defineConfig(({ mode }) => ({
         mode === 'convergence' || mode === 'production' ? {
           ...buildInfo, ...(mode === 'convergence' ? { experiment: mode } : {}),
           streamPrefix: 'v2w091-', streamEngine: 'jielliuq/0.7.0', provider: 'v2w-stream/0.9.1',
+          tidal: { prefix: 'v2w013-', provider: 'v2w-stream/0.13.0', engine: 'jielliuq/0.10.0' },
         } : buildInfo, null, 2)}\n` });
     } },
   }],

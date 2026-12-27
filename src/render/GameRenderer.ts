@@ -1,4 +1,5 @@
-import { integrated } from '../world/integration';
+import { integrated, isTidal, tidalName } from '../world/integration';
+import { tidalAir } from './tidalWeather';
 import { topology } from '../world/spatialTopology';
 import { Propulsion } from './propulsion';
 import * as THREE from 'three';
@@ -348,6 +349,20 @@ export class GameRenderer {
     this.bloomPass.strength = abyss ? .085 : .19;
     const theme=world.settings.theme;
     this.atmosphere.setSilk(theme==='silk-expanse',0);
+    this.atmosphere.setClouds(0,0,0,false);
+    delete this.scene.userData.tidalAir;
+    if(isTidal(theme)){
+      const cold=tidalName(theme)==='snowmelt';
+      if(cold)this.atmosphere.palette(0x253757,0x78a2b9,0xffdfba);
+      else this.atmosphere.palette(0x3b3761,0xad6876,0xffbc8c);
+      this.atmosphere.setMirrorGround(null);
+      this.scene.fog=new THREE.FogExp2(cold?0xa8c3cb:0xdba495,.00092);
+      this.sun.color.setHex(cold?0xffe5c6:0xffd1a0);
+      this.hemisphere.color.setHex(cold?0xd5f0ff:0xffeee2);
+      this.hemisphere.groundColor.setHex(cold?0x8e8ea4:0xaa7b83);
+      this.bloomPass.strength=.125;
+      this.petals.points.visible=this.mirrorSky.group.visible=false;
+    }
     const palettes = {
       'celestial-archipelago': [0x183678, 0x66bcdd, 0xffe1b2, 0x9dccdf, .00095, 0xffeed0, 0xbfefff, 0x826e96],
       'silk-expanse': [0x130f3e, 0x544483, 0xffaf90, 0x65528c, .00105, 0xffddc9, 0xb0dfff, 0x905386],
@@ -435,6 +450,7 @@ export class GameRenderer {
     this.atmosphere.update(now);
     const spawn = this.world.getSpawn();
     this.lightSpace(spawn.position);
+    this.tidalLight(spawn.position,0);
     this.cameraRig.updateAttract(now, spawn.position, this.narrowEntrance);
     const bob = Math.sin(now * 0.0012) * 0.35;
     this.setAircraftTransform(
@@ -450,6 +466,19 @@ export class GameRenderer {
     this.propulsion.update(.016,now,false,this.visualScale,this.camera,false);
     this.speedRibbons.hide();
     this.draw(now);
+  }
+
+  private tidalLight(p:Vec3,t:number) {
+    if(!this.world||!isTidal(this.world.settings.theme))return;
+    const origin=this.world.getRenderOrigin?.();
+    const x=p.x+(origin?.x??0),z=p.z+(origin?.z??0);
+    const air=tidalAir(this.world.settings.seed,t,x,z);
+    this.scene.userData.tidalAir=air;
+    this.atmosphere.setClouds((x-air.driftX)/850,(z-air.driftZ)/850,air.cover,true);
+    this.sun.intensity=3.35-1.16*air.cover;
+    this.hemisphere.intensity=1.7+.23*air.cover;
+    if(this.scene.fog instanceof THREE.FogExp2)
+      this.scene.fog.density=(.00075+.0005*air.cover)*(1-.42*THREE.MathUtils.smoothstep(p.y,240,1200));
   }
 
   private lightSpace(p:Vec3){
@@ -503,7 +532,57 @@ export class GameRenderer {
     }
   }
 
+  private photo:{yaw:number;pitch:number;zoom:number;frame?:import('../game/tidalRun').CameraSample}|null=null;
+  private saveFrame:((blob:Blob)=>void)|null=null;
+  public setPhoto(pose:typeof this.photo) {
+    this.photo=pose;
+    if(!pose)this.saveFrame=null;
+  }
+  public savePhoto(receive:(blob:Blob)=>void) {
+    if(this.photo)this.saveFrame=receive;
+  }
+  private renderPhoto(state:FlightState,now:number) {
+    const {yaw,pitch,zoom,frame}=this.photo!;
+    const c=this.camera, eye=c.position.clone(),rotation=c.quaternion.clone(),original=c.zoom;
+    const target=new THREE.Vector3().copy(frame?.position??state.position);
+    this.tidalLight(target,frame?frame.tick/120:state.elapsed);
+    const offset=eye.clone().sub(state.position);
+    const visible=this.aircraftModelMount.visible;
+    try {
+      if(frame){
+        this.setAircraftTransform(frame.position,frame.attitude,false);
+        this.aircraftModelMount.visible=true;
+        // Match the orbit to the recorded attitude, independent of camera mode.
+        offset.set(0,4,Math.max(12,offset.length())).applyEuler(new THREE.Euler(
+          frame.attitude.pitch,frame.attitude.yaw,0,'YXZ'));
+      }
+      if(offset.length()>1) {
+        const orbit=new THREE.Spherical().setFromVector3(offset);
+        orbit.theta+=yaw;
+        orbit.phi=THREE.MathUtils.clamp(orbit.phi-pitch,.08,Math.PI-.08);
+        c.position.copy(target).add(offset.setFromSpherical(orbit));
+        c.lookAt(target);
+      }else {
+        c.rotateY(-yaw);c.rotateX(pitch);
+      }
+      c.zoom=zoom;c.updateProjectionMatrix();
+      this.draw(now);
+      const receive=this.saveFrame;
+      if(receive){
+        this.saveFrame=null;
+        this.renderer.domElement.toBlob(blob=>{if(blob)receive(blob)},'image/png');
+      }
+    }finally{
+      if(frame){
+        this.setAircraftTransform(state.position,state.attitude,state.boosting);
+        this.aircraftModelMount.visible=visible;
+      }
+      c.position.copy(eye);c.quaternion.copy(rotation);c.zoom=original;c.updateProjectionMatrix();
+    }
+  }
+
   public renderFlight(state: FlightState, dt: number, now: number, proximity = 0, gliding = false, flow?: import('./cameraRig').SurfaceFlowView): void {
+    if(this.photo)return this.renderPhoto(state,now);
     if (this.world?.settings.theme === 'dragonspine' && this.scene.fog instanceof THREE.FogExp2) {
       const altitude=state.position.y;
       const low=THREE.MathUtils.smoothstep(altitude,-110,420);
@@ -514,6 +593,7 @@ export class GameRenderer {
     this.aircraftModelMount.visible = this.cameraRig.getMode() === 'chase' && this.cameraRig.getSnapshot().blend < 0.96;
     this.atmosphere.update(now);
     this.lightSpace(state.position);
+    this.tidalLight(state.position,state.elapsed);
     this.cameraRig.update(dt, state, proximity, this.visualScale, flow);
     this.clearChaseView(state.position);
     if(this.inversion)this.camera.rotateZ(this.inversion);

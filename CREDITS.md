@@ -1,5 +1,9 @@
 # Credits and licenses
 
+## Tidal routes
+
+The opt-in routes use [V2Wpro stream 0.13.0](https://github.com/styayur/V2Wpro/tree/11e8bef40df19f3df9321e08be0724216d8cce42/stream) under MIT and [Jielliuq 0.10.0](https://github.com/styayur/Jielliuq/tree/871ab2206e43310d8b810cc2cb6e66d64d6d3181) under AGPL-3.0-only. Each archive carries its own notices. See vendor/pins.json for package integrity and licenses/DEPENDENCIES.json for runtime notices. The arch profiles, flock geometry and camera controls are original. No external game assets, model checkpoints or new recordings are included.
+
 Candidate static distributions include the complete project AGPL license,
 historical MIT notice, the runtime/font notices and lockfile dependency inventory.
 The source link is pinned to the actual build commit; third-party notices and

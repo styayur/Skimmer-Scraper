@@ -1,0 +1,94 @@
+{
+  "sourceCommit": "e94e6cb1fc9f632b52432b902aaa49887c8e5420",
+  "scope": "two seeds, no steering vs scripted keyboard, headless Chromium",
+  "rows": [
+    {
+      "run": "cruise2",
+      "theme": "snowmelt",
+      "seed": 8131,
+      "ticks": 5187,
+      "hits": 4,
+      "impacts": [
+        1847
+      ],
+      "worstOffsetM": 599.3487645218006,
+      "lastGateSeconds": 41.59166666666667,
+      "bufferedEntries": 1,
+      "visibleCoverageSamples": 16,
+      "samples": 16,
+      "witness": "HIT"
+    },
+    {
+      "run": "cruise2",
+      "theme": "estuary",
+      "seed": 8207,
+      "ticks": 5101,
+      "hits": 3,
+      "impacts": [
+        1232
+      ],
+      "worstOffsetM": 554.4185087165406,
+      "lastGateSeconds": 40.96666666666667,
+      "bufferedEntries": 1,
+      "visibleCoverageSamples": 16,
+      "samples": 16,
+      "witness": "HIT"
+    },
+    {
+      "run": "follow",
+      "theme": "snowmelt",
+      "seed": 8131,
+      "ticks": 4830,
+      "hits": 12,
+      "impacts": [],
+      "worstOffsetM": 1.7706269421760368,
+      "lastGateSeconds": 38.53333333333333,
+      "bufferedEntries": 1,
+      "visibleCoverageSamples": 15,
+      "samples": 15,
+      "witness": "NO_CONTACT"
+    },
+    {
+      "run": "follow",
+      "theme": "estuary",
+      "seed": 8207,
+      "ticks": 4805,
+      "hits": 12,
+      "impacts": [],
+      "worstOffsetM": 3.747663631428115,
+      "lastGateSeconds": 38.46666666666667,
+      "bufferedEntries": 1,
+      "visibleCoverageSamples": 15,
+      "samples": 15,
+      "witness": "NO_CONTACT"
+    },
+    {
+      "run": "boost",
+      "theme": "snowmelt",
+      "seed": 8131,
+      "ticks": 3201,
+      "hits": 12,
+      "impacts": [],
+      "worstOffsetM": 2.1993241517883,
+      "lastGateSeconds": 25.658333333333335,
+      "bufferedEntries": 1,
+      "visibleCoverageSamples": 10,
+      "samples": 10,
+      "witness": "NO_CONTACT"
+    },
+    {
+      "run": "boost",
+      "theme": "estuary",
+      "seed": 8207,
+      "ticks": 3195,
+      "hits": 12,
+      "impacts": [],
+      "worstOffsetM": 1.1916890626932883,
+      "lastGateSeconds": 25.55,
+      "bufferedEntries": 1,
+      "visibleCoverageSamples": 10,
+      "samples": 10,
+      "witness": "NO_CONTACT"
+    }
+  ]
+}
