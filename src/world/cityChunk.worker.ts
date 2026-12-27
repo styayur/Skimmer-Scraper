@@ -29,6 +29,7 @@ async function generate(data: WorldSettings | ChunkSourceRequest) {
   const bvh = new MeshBVH(unpackGeometry(packet.collision), collisionBvhOptions);
   const collisionTree = MeshBVH.serialize(bvh, { cloneBuffers: false });
   const buffers = new Set<ArrayBuffer>(collisionTree.roots);
+  if ('morph' in packet && packet.liquid?.length) buffers.add(packet.liquid.buffer as ArrayBuffer);
   if (collisionTree.index) buffers.add(collisionTree.index.buffer as ArrayBuffer);
   const geometryPackets = 'kinetic' in packet ? [packet.collision, packet.render, packet.road, packet.distantRoad]
     : ('forge' in packet || 'morph' in packet) ? [packet.collision, packet.render]

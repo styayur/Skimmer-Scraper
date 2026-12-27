@@ -8,6 +8,7 @@ export interface SkyAtmosphere {
   follow(camera: THREE.Camera, ground?: THREE.Color): void;
   palette(top:number,mid:number,horizon:number):void;
   setSilk(value:boolean,cycle:number):void;
+  setClouds(x:number,z:number,cover:number,active:boolean):void;
   setMirrorGround(palette: MirrorGroundPalette | null): void;
   dispose(): void;
 }
@@ -26,6 +27,7 @@ export const createSkyAtmosphere = (): SkyAtmosphere => {
       uSilk: { value: false },
       uCycle: { value: 0 },
       uSunDirection: { value: sunDirection },
+      uClouds: { value: new THREE.Vector4() },
       uTop: { value: new THREE.Color(0x21152e) },
       uMid: { value: new THREE.Color(0x9f4f66) },
       uGroundLight: { value: new THREE.Color(0x6f4152) },
@@ -51,6 +53,7 @@ export const createSkyAtmosphere = (): SkyAtmosphere => {
       precision highp float;
       uniform float uTime;
       uniform bool uSilk;
+      uniform vec4 uClouds;
       uniform float uCycle;
       uniform vec3 uSunDirection;
       uniform vec3 uTop;
@@ -65,6 +68,17 @@ export const createSkyAtmosphere = (): SkyAtmosphere => {
       uniform vec3 uGroundHaze;
       varying vec3 vWorldPosition;
 
+      float cloudCell(vec2 p){
+        vec3 h=fract(p.xyx*vec3(.1031,.1030,.0973));
+        h+=dot(h,h.yzx+33.33);
+        return fract((h.x+h.y)*h.z);
+      }
+      float vapour(vec2 p){
+        vec2 a=floor(p),b=fract(p);
+        b=b*b*(3.-2.*b);
+        return mix(mix(cloudCell(a),cloudCell(a+vec2(1,0)),b.x),
+                   mix(cloudCell(a+vec2(0,1)),cloudCell(a+vec2(1)),b.x),b.y);
+      }
       void main() {
         vec3 direction = normalize(vWorldPosition - cameraPosition);
         float height = clamp(direction.y * 0.5 + 0.5, 0.0, 1.0);
@@ -77,6 +91,17 @@ export const createSkyAtmosphere = (): SkyAtmosphere => {
         vec3 haze = uSun * (sunGlow * 0.42 + sunCore * 2.8);
         color += haze;
         color = mix(color, uHorizon, (1.0 - horizonBand) * 0.1);
+        if(uClouds.w>.5 && direction.y>.015){
+          // Two sheared strata, projected onto a plane in absolute coordinates.
+          vec2 u=uClouds.xy+direction.xz*(.91/max(.037,direction.y));
+          vec2 st=vec2(u.x*.83+u.y*.25,u.y*2.);
+          float h=vapour(st)*.65+vapour(st*2.61)*.25+vapour(st*6.71)*.1;
+          float front=h+.24*uClouds.z;
+          float cover=smoothstep(.51,.665,front)*smoothstep(.015,.089,direction.y);
+          float rim=1.-smoothstep(.55,.73,front);
+          vec3 cloud=mix(uMid*.86+uTop*.26,uHorizon*1.17,rim*.78+.14);
+          color=mix(color,cloud+.65*haze,cover*(.42+.23*uClouds.z));
+        }
         if(uSilk){
           // A partial eclipse and luminous folds over the loom. Band phase
           // follows travel in metres, including floating-origin rebases.
@@ -141,6 +166,9 @@ export const createSkyAtmosphere = (): SkyAtmosphere => {
       (skyMaterial.uniforms.uTop!.value as THREE.Color).setHex(top);
       (skyMaterial.uniforms.uMid!.value as THREE.Color).setHex(mid);
       (skyMaterial.uniforms.uHorizon!.value as THREE.Color).setHex(horizon);
+    },
+    setClouds:(x,z,cover,active)=>{
+      (skyMaterial.uniforms.uClouds!.value as THREE.Vector4).set(x,z,cover,active?1:0);
     },
     setSilk:(value,cycle)=>{
       skyMaterial.uniforms.uSilk!.value=value;

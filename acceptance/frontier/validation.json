@@ -39,7 +39,8 @@
       "p95ObservationMs": {
         "archived": 21.8,
         "tidal": 28.3
-      }
+      },
+      "inputsPerRoute": 128
     },
     {
       "commit": "bb6e29f0920a433f67af8606401cd8faa7f24065",
@@ -56,11 +57,40 @@
         "archived": 20.6,
         "tidal": 25.4
       },
-      "cruise": "No controls, two shield impacts. Compiler initially missed the first under post-correction-only replay. The revised study returns UNKNOWN for both older records."
+      "cruise": "No controls, two shield impacts. Compiler initially missed the first under post-correction-only replay. The revised study returns UNKNOWN for both older records.",
+      "inputsPerRoute": 128
+    },
+    {
+      "commit": "e94e6cb1fc9f632b52432b902aaa49887c8e5420",
+      "dirty": false,
+      "ci": "offline",
+      "typecheck": true,
+      "build": true,
+      "unitPassed": 469,
+      "unitFailed": 0,
+      "browserPassed": 101,
+      "browserFailed": 0,
+      "evidence": "build-e94e6cb",
+      "inputsPerRoute": 384,
+      "load": "Single flight after browser suite. Workstation activity uncontrolled.",
+      "p95ObservationMs": {
+        "archived": 18.5,
+        "tidal": 17.8
+      },
+      "maxObservationMs": {
+        "archived": 73.3,
+        "tidal": 108.3
+      },
+      "flights": "build-e94e6cb/flights-read.json",
+      "controlledGates": 48,
+      "controlledContacts": 0,
+      "controlledSegments": 16031,
+      "uncontrolledContacts": 2,
+      "reproducedContacts": 2,
+      "compiler": "72a32c75d06fb068a8758b1f3f0860528bf9f0ff"
     }
   ],
-  "inputsPerRoutePerBuild": 128,
-  "scopeOfLatency": "DOM event to first animation frame observing boost state. Concurrent browser suite, no physical input-to-photon measurement.",
+  "scopeOfLatency": "DOM key timestamp to first animation frame observing boost state. Concurrent browser suite on the first two builds. Hardware latency unknown.",
   "device": "NOT_VERIFIED",
   "release": "NOT_VERIFIED"
 }

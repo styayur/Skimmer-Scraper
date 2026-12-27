@@ -4,7 +4,7 @@ Run `npm ci`, `npm run build` and `npm run preview -- --port 53646 --strictPort`
 
 Keep the gold tips on either side of the nose. A centre pass is scored within 18 metres of a gate, without impact on the crossing step. Keep flying after the twelfth gate. The moving decks support gliding. Swifts are decorative and fly in three formations.
 
-Press P to pause and compose. Use arrows to orbit, minus or equals for zoom, Enter for a PNG. J and L seek by a tenth of a second. Space plays recent poses at half speed, limited to four seconds and currently covered terrain. Press P or Escape to return. The photographic replay shows the recorded pilot and deck transforms. Wingmates, particles and sky lighting stay at pause time. It does not restore a previous game state.
+Press P to pause and compose. Use arrows to orbit, minus or equals for zoom, Enter for a PNG. J and L seek by a tenth of a second. Space plays recent poses at half speed, limited to four seconds and currently covered terrain. Press P or Escape to return. The photographic replay shows the recorded pilot, decks, swifts and weather. Wingmates and particles stay at pause time. It does not restore a previous game state.
 
 K downloads the first minute of local flight positions. Feed this to the [V2Wpro flight study](https://github.com/styayur/V2Wpro/blob/codex/frontier-autogenesis/docs/autogenesis.md). A revision may add -o8, -o16 or -o24 to the exact theme. Each variant retains its own world identity. Try the [wider crossing](http://127.0.0.1:53646/?autostart=1&gen=4&theme=v2w013-snowmelt-o16&seed=8131). Old links with v2w091 retain their previous generation and flight packages.
 
@@ -12,7 +12,7 @@ K downloads the first minute of local flight positions. Feed this to the [V2Wpro
 
 按上方命令启动开发构建，选择融雪或河口。将机头保持在两侧金色尖顶之间。无碰撞地穿过门心附近 18 米以内可得分，十二道门之后继续自由飞行。浮台可滑行，鸟群只参与画面。
 
-按 P 进入摄影，方向键环绕，减号与等号缩放，回车导出 PNG。J 和 L 以 0.1 秒为单位前后移动，空格半速回看已加载区域内最近四秒的姿态，P 或 Escape 返回。回看只重现飞机、浮台和鸟群，僚机、粒子和天空光照保持暂停时状态。
+按 P 进入摄影，方向键环绕，减号与等号缩放，回车导出 PNG。J 和 L 以 0.1 秒为单位前后移动，空格半速回看已加载区域内最近四秒的姿态，P 或 Escape 返回。回看重现飞机、浮台、鸟群、风、云和水面的光影，僚机与粒子保持暂停时的状态。
 
 K 导出首分钟航迹，交给 V2Wpro 检查。修订键与种子共同确定世界。链接末尾的开口参数改变中央列拱门，两侧区块保持原几何。旧航线仍可单独打开。
 
@@ -35,3 +35,22 @@ On this branch the Tidal pilot can press and release a flight key between two si
 With a clean build served at port 53661, run `node scripts/tidal-response.mjs http://127.0.0.1:53661/ result.json --paired`. The measurement spans a browser event timestamp and the first animation frame showing a matching boost control. It includes polling delay. Paired headless keyboard runs on build 890f0d8 showed 21.8 ms p95 on the archived route and 28.3 ms on the new route. The follow-up on bb6e29f measured 20.6 ms and 25.4 ms respectively. Each route received 128 events per build. Both trials were run concurrently with browser tests. The new route still showed a higher p95. The measurements do not establish a hardware or end-to-end latency improvement.
 
 `node scripts/deck-cost.mjs costs.json` times only a pose and its collider update. The optimized path is restricted to pure translations. Each distance, contact and glide query still operates on geometry. A change from a non-translating pose uses full transform handling. See tests/unit/deckMotion.test.ts and acceptance/frontier/deck-cost.json.
+
+## Two valleys
+
+Snowmelt has cool, high haze. Estuary catches the last warm light. Wind advects a cloud field and water highlights, changes the light through cloud cover and shifts the swifts around the decks. These effects use elapsed simulation seconds or the chosen replay tick. Wind exerts no force on the pilot. The producer clips a second mesh at the shoreline. Only the original solid triangles reach the collision index. A malformed liquid packet is rejected.
+
+## Repeating the flight study
+
+Start the clean preview on port 53661. The cruise script takes a base URL, a **new** output folder and optionally `--follow` or `--boost`. Use the folders `cruise2`, `follow` and `boost` respectively. The two controlled runs use the public crossing path and browser key events, without modifying the simulation. The compiler CLI accepts the path of the locked Jielliuq Three adapter and a downloaded flight file. Save its output as `<valley>-audit.json` beside the flight. Use trusted checkouts for the executable arguments.
+
+```sh
+node scripts/tidal-recheck.mjs ../V2Wpro/tools/tidal-feedback.js acceptance/frontier/build-e94e6cb
+node scripts/tidal-latency.mjs acceptance/frontier/build-e94e6cb/response-e94-1.json acceptance/frontier/build-e94e6cb/response-e94-2.json acceptance/frontier/build-e94e6cb/response-e94-3.json
+```
+
+[Six flights](../acceptance/frontier/build-e94e6cb/flights-read.json) on e94e6cb predate the weather change. The two straight flights scored 4 and 3 gates and each hit one crossing. All four controlled flights cleared 12 gates each. The compiler checked 16,031 controlled chords and reproduced both attempted contacts on the straight flights. This covers two seeds with a scripted controller.
+
+Three paired rounds of 384 events per route in total, after the browser suite, gave 18.5 and 17.8 ms p95. The largest Tidal delay of 108.3 ms was in a run with a 108.5 ms animation interval, 2.7 ms maximum fixed step and just the initial coverage wait. The trace cannot assign the delay to a particular rendering task. Load differs from both earlier experiments.
+
+融雪采用冷色薄雾，河口保留暖色暮光。云层、鸟群与水面反光随模拟时间变化，风只影响画面。V2Wpro 负责裁切岸线，水面不进入碰撞网格。旧构建的两条直飞轨迹都出现护盾接触，独立回读重现了两次。模拟键盘转向后，常速和加速在两条航线上均通过全部十二道门。这项试验不能代替玩家体验评估。

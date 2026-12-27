@@ -1,6 +1,6 @@
 import type { MeshStandardMaterial } from 'three';
 
-type Surface = 'celestial-archipelago'|'silk-expanse'|'luminous-subterra'|'forge'|'kinetic'|'dragon'|'limestone'|'bay'|'river'|'strata';
+type Surface = 'celestial-archipelago'|'silk-expanse'|'luminous-subterra'|'forge'|'kinetic'|'dragon'|'limestone'|'bay'|'tidal'|'river'|'strata';
 const patterns: Record<Surface,string> = {
   'silk-expanse': `
     float fold = sin(p.x*.57119866 + sin(p.z*.11423973)*1.9 + .04*p.y);
@@ -56,6 +56,15 @@ const patterns: Record<Surface,string> = {
     float lit = smoothstep(.77,.95,fract(sin(dot(bay,vec2(21.42,9.76))+tier*4.13)*492.87));
     totalEmissiveRadiance += vec3(.42,.23,.075)*lit*closeDetail;
     diffuseColor.rgb *= .86 + .12*sin(.26*p.y);`,
+  tidal: `
+    float amber = smoothstep(.10,.34,diffuseColor.r-diffuseColor.b);
+    float line = abs(fract(p.z/11.+.5)-.5);
+    float footprint = fwidth(p.z)/11.;
+    float rib = (1.-smoothstep(.003,.011+footprint,line))*(1.-smoothstep(.025,.12,footprint));
+    float patina = cos(p.y*.45+1.4*sin(p.z*.0571198664)+.0856798*p.x);
+    diffuseColor.rgb *= 1.+closeDetail*(.055*patina-.15*rib);
+    totalEmissiveRadiance += vec3(.012,.05,.052)*rib*closeDetail;
+    totalEmissiveRadiance += vec3(.17,.082,.028)*amber*(.7+.3*cos(p.z*.57119866));`,
   river: `
     float bend = sin(.105*p.z + .03*p.x) + .5*cos(.055*p.z-.15*p.x);
     float eddy = sin(p.x*1.4+4.*bend + .28*p.y);
