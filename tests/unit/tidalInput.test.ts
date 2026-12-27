@@ -13,6 +13,11 @@ it('keeps a short pulse during a missed frame for a single accepted flight tick'
     tap('ShiftLeft');
     expect(keys.sample().boost).toBe(false);
     keys.setTapCapture(true);
+    tap('ShiftLeft');
+    expect(keys.peek().boost).toBe(true);
+    expect(keys.peek().boost).toBe(true);
+    keys.accept();
+    expect(keys.peek().boost).toBe(false);
     const sim=new FixedStepRunner(1/120,12);
     for(const gap of [1/120,.05,.25,3]){
       sim.reset();

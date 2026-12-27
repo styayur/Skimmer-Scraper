@@ -840,7 +840,8 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
 
   const saved=activeWorld instanceof MigrationDeck?activeWorld.tape.command:undefined;
   if(saved){replay=saved.input;packageCaptureRequested=saved.requested;}
-  const keys = replay ?? inputSource.sample(flightState.elapsed);
+  const stagedKeyboard = !!tidalRun && !replay && inputSource === keyboard;
+  const keys = replay ?? (stagedKeyboard ? keyboard.peek() : inputSource.sample(flightState.elapsed));
   const keyboardActive = keys.boost || Math.abs(keys.pitch) + Math.abs(keys.roll) + Math.abs(keys.yaw) > 0;
   const pad=touch.sample();
   const touching=pad.boost||pad.pitch||pad.roll||pad.yaw;
@@ -902,6 +903,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     return false;
   }
 
+  if (stagedKeyboard) keyboard.accept();
   setBuffering(false);
   neededCoverage = null;
   // Holding an already tangent path can require zero correction on a flat face.
@@ -914,6 +916,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
   activeWorld.stepMotion(dt);
   shieldCooldown = Math.max(0, shieldCooldown - dt);
   shieldGlow = Math.max(0, shieldGlow - dt * 3);
+  const attemptedPosition=nextState.position;
   let struck=false;
   if (runRules.config.shield) {
     const contact = resolveShield(flightState, nextState, activeWorld);
@@ -961,7 +964,9 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     if(check==='verified')ui.showToast('Verified · Take control / 回放一致 · 已交还控制');
   }
   if (tidalRun) {
-    const event=tidalRun.step(flightState.position,struck||collisionDistance===COLLISION_RADIUS,flightState.attitude);
+    const impact=struck||collisionDistance===COLLISION_RADIUS;
+    const event=tidalRun.step(flightState.position,impact,flightState.attitude,
+      impact?{target:attemptedPosition,envelope:struck?'shield':'hull'}:undefined);
     if(event){
       const text=tidalMessage(event);
       if(text)ui.showToast(text,false,1250);

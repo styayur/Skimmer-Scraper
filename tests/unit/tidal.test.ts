@@ -74,6 +74,22 @@ it('scores swept gate crossings once and bounds the in-memory trajectory',()=>{
   expect(challenge.diagnostic().positions[0]).toEqual(spawn);
 });
 
+it('retains shield targets separately from resolved poses and bounds the payload',()=>{
+  const spawn=tidalSpawn('snowmelt',8131).position;
+  const run=new TidalRun('snowmelt',8131,frontierEngine,spawn);
+  const target={...spawn,y:spawn.y-1};
+  for(let i=0;i<7201;i++)run.step(spawn,true,undefined,{target,envelope:'shield'});
+  target.x=999;
+  const log=run.diagnostic();
+  expect(log.impacts).toHaveLength(7200);
+  expect(log.attempts).toHaveLength(256);
+  expect(log.attempts[0]).toEqual({tick:1,target:{...spawn,y:spawn.y-1},envelope:'shield'});
+  expect(log.positions[1]).toEqual(spawn);
+  expect(JSON.stringify(log).length).toBeLessThan(1500000);
+  log.attempts[0].target.x=0;
+  expect(run.diagnostic().attempts[0].target.x).toEqual(spawn.x);
+});
+
 it('keeps only four seconds of photographic poses and never shares mutable snapshots',()=>{
   const spawn=tidalSpawn('snowmelt',8131).position;
   const run=new TidalRun('snowmelt',8131,frontierEngine,spawn);

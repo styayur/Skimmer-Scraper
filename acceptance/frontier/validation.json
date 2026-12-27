@@ -1,0 +1,66 @@
+{
+  "scope": "Windows development, Node 24.24.0, headless Playwright Chromium with D3D11. Separate from production and physical performance qualification.",
+  "base": "2de63391af87535e1068ff553feb0f05a7b8a67e",
+  "historicalFailures": [
+    {
+      "worktree": "Development source, tracked changes and concurrent I/O",
+      "unitPassed": 465,
+      "browserPassed": 93,
+      "browserFailed": 8,
+      "records": [
+        34,
+        35,
+        36,
+        38,
+        39,
+        77,
+        100,
+        101
+      ],
+      "details": "Localization and metropolis timeouts, dirty distribution provenance, both world variant cases. Kept the original log and generated evidence outside the development checkout."
+    },
+    {
+      "worktree": "Partial mirror",
+      "details": "Missing historical inputs in an initial copy. Later 100/101 passed with a failed clean source provenance check."
+    }
+  ],
+  "builds": [
+    {
+      "commit": "890f0d8e77daa18704d92eca5cb579cb7acf63ea",
+      "dirty": false,
+      "ci": "offline",
+      "typecheck": true,
+      "build": true,
+      "unitPassed": 466,
+      "unitFailed": 0,
+      "browserPassed": 101,
+      "browserFailed": 0,
+      "evidence": "build-890f0d8",
+      "p95ObservationMs": {
+        "archived": 21.8,
+        "tidal": 28.3
+      }
+    },
+    {
+      "commit": "bb6e29f0920a433f67af8606401cd8faa7f24065",
+      "dirty": false,
+      "ci": "offline",
+      "typecheck": true,
+      "build": true,
+      "unitPassed": 468,
+      "unitFailed": 0,
+      "browserPassed": 101,
+      "browserFailed": 0,
+      "evidence": "build-bb6e29f",
+      "p95ObservationMs": {
+        "archived": 20.6,
+        "tidal": 25.4
+      },
+      "cruise": "No controls, two shield impacts. Compiler initially missed the first under post-correction-only replay. The revised study returns UNKNOWN for both older records."
+    }
+  ],
+  "inputsPerRoutePerBuild": 128,
+  "scopeOfLatency": "DOM event to first animation frame observing boost state. Concurrent browser suite, no physical input-to-photon measurement.",
+  "device": "NOT_VERIFIED",
+  "release": "NOT_VERIFIED"
+}

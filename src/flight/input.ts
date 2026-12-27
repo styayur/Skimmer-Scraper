@@ -89,10 +89,17 @@ export class KeyboardInputSource implements InputSource {
   };
 
   public sample(): FlightInput {
-    if (!this.enabled) return { ...NEUTRAL_INPUT };
+    const value=this.peek();
+    this.accept();
+    return value;
+  }
 
+  public accept(): void { this.pending.clear(); }
+
+  // A coverage miss may reject the proposed step after controls are read.
+  public peek(): FlightInput {
+    if (!this.enabled) return { ...NEUTRAL_INPUT };
     const effective=this.pending.size?new Set([...this.pressed,...this.pending]):this.pressed;
-    this.pending.clear();
     return {
       pitch: keyAxis(effective, ['KeyS', 'ArrowDown'], ['KeyW', 'ArrowUp']),
       roll: keyAxis(effective, ['KeyA', 'ArrowLeft'], ['KeyD', 'ArrowRight']),
