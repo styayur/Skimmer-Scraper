@@ -165,7 +165,7 @@ jobs:
       - name: Production build
         run: npm run build
 
-      - uses: styayur/portfolio-governance/actions/build-receipt@78607e42d125af76dce2f88b5925d9794cb28e0a
+      - uses: styayur/pfgav/actions/build-receipt@78607e42d125af76dce2f88b5925d9794cb28e0a
         if: matrix.shard == 1
         with:
           directory: dist
