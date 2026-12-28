@@ -76,6 +76,13 @@ jobs:
           Get-FileHash -Algorithm SHA256 $bundle[0].FullName,$client |
             Select-Object @{Name='File';Expression={Split-Path $_.Path -Leaf}},Hash |
             ConvertTo-Json | Set-Content acceptance/installed-smoke/hashes.json
+      - uses: styayur/portfolio-governance/actions/build-receipt@78607e42d125af76dce2f88b5925d9794cb28e0a
+        with:
+          directory: src-tauri/target/release/bundle/nsis
+          inputs: |
+            package-lock.json
+            src-tauri/Cargo.lock
+            LICENSE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # originally v4, v4.6.2
         with:
           name: windows-x64-${{ github.sha }}
