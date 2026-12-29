@@ -1,12 +1,5 @@
 # Skimmer-Scraper · 掠面飞行
 
-[沉浸 II · 0.21.0](docs/TIDAL.md)新增两条潮门航线、十二道拱门和三座浮台。按 **P** 回看最近四秒并拍照，按 **I** 在本机复查，按 **K** 保存首分钟航迹。下载见[已发行版本](https://github.com/styayur/Skimmer-Scraper/releases)。
-
-0.18 版可以从[河口航道](https://styayur.github.io/Skimmer-Scraper/?theme=v2w091-estuary&seed=8131&gen=4)起飞。仅带 `v2w091-` 前缀的世界使用新流式接口。详见[航线与兼容性](release-notes/v0.18.0.md)。
-
-集成版在网址后加 `?motion=kinematogenesis&region=migration` 进入[迁移平台](acceptance/kinematogenesis/README.md)。K 存档、L 回放，移除参数恢复常规飞行。
-
-
 贴着屋顶飞行，俯冲穿过桥洞，跟随风群探索九片相连的天空。可以独自上路，也可以带上最多三架伴机。无需账号。
 
 **[在线游玩](https://styayur.github.io/Skimmer-Scraper/)** · [Windows x64 下载](https://github.com/styayur/Skimmer-Scraper/releases/latest) · [穿越实录](https://github.com/styayur/Skimmer-Scraper/releases/download/v0.17.0/migration.webm) · [English](README.md)
@@ -35,6 +28,14 @@
 在机库导入 [GLB 飞机](docs/MODELS.md)。要重飞同一布局的[自定义世界](docs/WORLD-IMPORT.md)，请同时保存原始 GLB 和种子。模型留在本机。[Windows 客户端](docs/windows-desktop.md)还支持[世界包](docs/world-pack-v1.md)。
 
 本地伴机无需密钥。可选的云端[电台](docs/RADIO.md)和[语音服务](docs/VOICE.md)可能向服务商发送消息、飞行信息、录音或朗读文本，并产生费用。密钥仅保存在页面内存中。麦克风输入默认关闭，启用后按住 **V** 录音，松开发送。
+
+## 潮门与旧航线
+
+[沉浸 II · 0.21.0](docs/TIDAL.md)新增两条潮门航线、十二道拱门和三座浮台。按 **P** 回看最近四秒并拍照，按 **I** 在本机复查，按 **K** 保存首分钟航迹。下载见[已发行版本](https://github.com/styayur/Skimmer-Scraper/releases)。
+
+0.18 版可以从[河口航道](https://styayur.github.io/Skimmer-Scraper/?theme=v2w091-estuary&seed=8131&gen=4)起飞。仅带 `v2w091-` 前缀的世界使用当时的流式接口。详见[航线与兼容性](release-notes/v0.18.0.md)。
+
+集成版在网址后加 `?motion=kinematogenesis&region=migration` 进入[迁移平台](acceptance/kinematogenesis/README.md)。K 存档、L 回放，移除参数恢复常规飞行。
 
 ## 本地运行
 

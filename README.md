@@ -1,12 +1,5 @@
 # Skimmer-Scraper
 
-[Immersion II · 0.21.0](docs/TIDAL.md) adds two Tidal routes, twelve arches and three moving decks. Press **P** to photograph your last four seconds, **I** to inspect a flight locally and **K** to save the first minute of positions. See [published builds](https://github.com/styayur/Skimmer-Scraper/releases).
-
-Version 0.18 adds an [Estuary crossing](https://styayur.github.io/Skimmer-Scraper/?theme=v2w091-estuary&seed=8131&gen=4). Only worlds with the `v2w091-` prefix opt into the new stream. See [flight links and compatibility](release-notes/v0.18.0.md).
-
-In an integrated build, open [Migration Deck](acceptance/kinematogenesis/README.md) with `?motion=kinematogenesis&region=migration`. K saves, L replays. Clear the query for the normal flight path.
-
-
 Skim rooftops, dive under bridges and follow flocks through nine connected skies. Fly solo or bring up to three wingmates. No account required.
 
 **[Play in your browser](https://styayur.github.io/Skimmer-Scraper/)** · [Windows x64](https://github.com/styayur/Skimmer-Scraper/releases/latest) · [Title screen](docs/game-off/en-US-title.png) · [Watch a crossing](https://github.com/styayur/Skimmer-Scraper/releases/download/v0.17.0/migration.webm) · [简体中文](README.zh-CN.md)
@@ -35,6 +28,14 @@ The shield absorbs impacts by default. For a timed run, choose **Challenge**. St
 Open the hangar to import a [GLB aircraft](docs/MODELS.md). For a [custom world](docs/WORLD-IMPORT.md), keep the original GLB alongside the seed to fly the same layout again. Models stay on your device. The [Windows client](docs/windows-desktop.md) also supports [world packs](docs/world-pack-v1.md).
 
 Local wingmates need no key. Optional cloud [radio](docs/RADIO.md) and [voice](docs/VOICE.md) services can send messages, flight context, audio or speech text to your provider and incur charges. Keys stay in page memory. Microphone input starts off. Once enabled, hold **V** to record and release to send.
+
+## Tidal routes and earlier flights
+
+[Immersion II · 0.21.0](docs/TIDAL.md) adds two Tidal routes, twelve arches and three moving decks. Press **P** to photograph your last four seconds, **I** to inspect a flight locally and **K** to save the first minute of positions. See [published builds](https://github.com/styayur/Skimmer-Scraper/releases).
+
+Version 0.18 adds an [Estuary crossing](https://styayur.github.io/Skimmer-Scraper/?theme=v2w091-estuary&seed=8131&gen=4). Only worlds with the `v2w091-` prefix use that version of the stream. See [flight links and compatibility](release-notes/v0.18.0.md).
+
+In an integrated build, open [Migration Deck](acceptance/kinematogenesis/README.md) with `?motion=kinematogenesis&region=migration`. K saves, L replays. Clear the query for the normal flight path.
 
 ## Run locally
 
