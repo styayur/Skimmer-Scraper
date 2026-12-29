@@ -6,7 +6,7 @@ Keep the gold tips on either side of the nose. A centre pass is scored within 18
 
 Press P to pause and compose. Use arrows to orbit, minus or equals for zoom, Enter for a PNG. J and L seek by a tenth of a second. Space plays recent poses at half speed, limited to four seconds and currently covered terrain. Press P or Escape to return. The photographic replay shows the recorded pilot, decks, swifts and weather. Wingmates and particles stay at pause time. It does not restore a previous game state.
 
-Press I to inspect the current segment and review possible changes. K downloads the first minute of local flight positions. Feed this to the [V2Wpro flight study](https://github.com/styayur/V2Wpro/blob/codex/frontier-autogenesis/docs/autogenesis.md). A revision may add -o8, -o16 or -o24 to the exact theme. Each variant retains its own world identity. Try the [wider crossing](http://127.0.0.1:53646/?autostart=1&gen=4&theme=v2w013-snowmelt-o16&seed=8131). Old links with v2w091 retain their previous generation and flight packages.
+Press I to inspect the current segment and review possible changes. K downloads the first minute of local flight positions. Feed this to the [V2Wpro flight study](https://github.com/styayur/V2Wpro/blob/v0.13.0/docs/autogenesis.md). A revision may add -o8, -o16 or -o24 to the exact theme. Each variant retains its own world identity. Try the [wider crossing](http://127.0.0.1:53646/?autostart=1&gen=4&theme=v2w013-snowmelt-o16&seed=8131). Old links with v2w091 retain their previous generation and flight packages.
 
 ## 玩法
 
@@ -14,7 +14,7 @@ Press I to inspect the current segment and review possible changes. K downloads 
 
 按 P 进入摄影，方向键环绕，减号与等号缩放，回车导出 PNG。J 和 L 以 0.1 秒为单位前后移动，空格半速回看已加载区域内最近四秒的姿态，P 或 Escape 返回。回看重现飞机、浮台、鸟群、风、云和水面的光影，僚机与粒子保持暂停时的状态。
 
-按 I 检查当前航段并查看可选修订。K 导出首分钟航迹，交给 V2Wpro 检查。修订键与种子共同确定世界。链接末尾的开口参数改变中央列拱门，两侧区块保持原几何。旧航线仍可单独打开。
+按 I 检查当前航段并查看可选修订。K 导出首分钟航迹，交给 [V2Wpro](https://github.com/styayur/V2Wpro/blob/v0.13.0/docs/autogenesis.md) 检查。修订键与种子共同确定世界。链接末尾的开口参数改变中央列拱门，两侧区块保持原几何。旧航线仍可单独打开。
 
 ## Experiments
 
