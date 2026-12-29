@@ -61,8 +61,8 @@ with sync_playwright() as p:
         def ready():
             page.wait_for_function(game + "?.snapshot().ready", timeout=90000)
         def library():
-            if not page.locator("#world-panel").is_visible():
-                page.keyboard.press("g")
+            if not page.locator("#local-world-library").is_visible():
+                page.keyboard.press("u" if page.locator("#advanced-panel").count() else "g")
             panel = page.locator("#local-world-library")
             if not panel.evaluate("e=>e.open"):
                 panel.locator(":scope > summary").click()
@@ -223,6 +223,11 @@ with sync_playwright() as p:
             page.screenshot(path=str(args.report.with_suffix(".png")))
         library()
         page.locator("#local-world-builtin").click()
+        # Older builds restored the city immediately. The current picker
+        # requires an explicit selection before unloading the local mesh.
+        city = page.locator('[data-world-id="builtin:city"]')
+        if city.is_visible():
+            city.click()
         page.wait_for_function(game + ".snapshot().localWorld === null")
         report["returnedToBuiltin"] = True
         phases = {r["phase"] for r in report["trace"]}

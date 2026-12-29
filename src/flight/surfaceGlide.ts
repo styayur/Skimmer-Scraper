@@ -102,7 +102,8 @@ function clearDeparture(phase: GlideState, sample: FlightState, free: FlightStat
   for (let seconds = 0; seconds < horizon;) {
     const interval = seconds === 0 ? dt : FLIGHT.fixedDt;
     const pilot = seconds === 0 ? free : stepFlight(sample, input, interval, ctx.settings);
-    const next = phase.phase === 'DETACHING' ? advanceRelease(phase, sample, pilot, interval, ctx, seconds) :
+    const next = phase.phase === 'DETACHING' || phase.phase === 'RECOVERY'
+      ? advanceRelease(phase, sample, pilot, interval, ctx, seconds) :
       { flight: pilot, state: phase };
     if (!clearChord(ctx, vector(sample.position), vector(next.flight.position),
       seconds, seconds + interval, releaseAcceleration)) return false;
@@ -231,7 +232,20 @@ export function stepGlide(state: GlideState, previous: FlightState, free: Flight
           flight: { ...previous, elapsed: free.elapsed, position: end } };
       }
     }
-    return releaseSurface({ phase: 'RECOVERY', time: 0, normal: state.normal }, previous, free, dt, ctx);
+    // A continuous, swept coast already spent time moving off the last patch.
+    // Credit at most one planning interval, never an earlier gap or a moving
+    // deck. The pilot handoff still requires velocity and attitude alignment.
+    const recovery: GlideState = { phase: 'RECOVERY', time: 0, normal: state.normal };
+    if (ctx && state.phase === 'REACQUIRE' && state.coast?.last === previous.elapsed &&
+        state.surfaceVelocity && vector(state.surfaceVelocity).lengthSq() === 0) {
+      const option = { ...recovery, time: Math.min(state.time, 1 / glideTuning.planningHz) };
+      // Sweep the shorter recovery and the first two planning intervals of
+      // pilot flight. Retain the full handoff on an obstructed or unknown path.
+      if (clearDeparture(option, previous, free, dt, ctx, handoffSeconds + 2 / glideTuning.planningHz)) {
+        return advanceRelease(option, previous, free, dt, ctx);
+      }
+    }
+    return releaseSurface(recovery, previous, free, dt, ctx);
   };
   if (state.awaitingPlan && !mayPlan) return loseContact(true);
   if (ctx) hit = continuationContact(state, previous.position, hit, dt, ctx);

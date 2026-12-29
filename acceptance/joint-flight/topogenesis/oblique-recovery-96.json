@@ -1,0 +1,643 @@
+{
+  "issue": 96,
+  "controller": "9a1a1a8eeda3d73f0c8a6545f897f701c50892a1",
+  "entrySha256": "cb264b84ca1a9a51c60d03edec2f3f5e3fb01e8e8cd21f702d8a583dd76f2c25",
+  "base": "8350b92246f13d8eab30663e5fa87039761b67d2",
+  "producer": "6522b42c9a020c96712a523e3492d8fc2377340a",
+  "fixedHz": 120,
+  "deadlineStep": 276,
+  "secondLbStep": 277,
+  "phaseRows": "Step and phase on transitions or second LB. The second pulse after automatic exit arms a fresh approach.",
+  "minimum": "Conservative lower bound on swept centre clearance in metres over every physics chord, 14 bisections on decreases.",
+  "before": [
+    {
+      "axis": 0.45,
+      "phases": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          84,
+          "GLIDING"
+        ],
+        [
+          239,
+          "REACQUIRE"
+        ],
+        [
+          249,
+          "RECOVERY"
+        ],
+        [
+          277,
+          "RECOVERY"
+        ],
+        [
+          279,
+          "FLIGHT"
+        ]
+      ],
+      "minimum": 5.670204632077752,
+      "release": "RECOVERY",
+      "collisions": 0,
+      "impacts": 0
+    },
+    {
+      "axis": 0.4,
+      "phases": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          84,
+          "GLIDING"
+        ],
+        [
+          239,
+          "REACQUIRE"
+        ],
+        [
+          249,
+          "RECOVERY"
+        ],
+        [
+          277,
+          "RECOVERY"
+        ],
+        [
+          279,
+          "FLIGHT"
+        ]
+      ],
+      "minimum": 5.63741934072274,
+      "release": "RECOVERY",
+      "collisions": 0,
+      "impacts": 0
+    },
+    {
+      "axis": 0.425,
+      "phases": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          84,
+          "GLIDING"
+        ],
+        [
+          239,
+          "REACQUIRE"
+        ],
+        [
+          249,
+          "RECOVERY"
+        ],
+        [
+          277,
+          "RECOVERY"
+        ],
+        [
+          279,
+          "FLIGHT"
+        ]
+      ],
+      "minimum": 5.652565542051508,
+      "release": "RECOVERY",
+      "collisions": 0,
+      "impacts": 0
+    },
+    {
+      "axis": 0.475,
+      "phases": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          84,
+          "GLIDING"
+        ],
+        [
+          231,
+          "REACQUIRE"
+        ],
+        [
+          241,
+          "RECOVERY"
+        ],
+        [
+          271,
+          "FLIGHT"
+        ],
+        [
+          277,
+          "ARMED"
+        ],
+        [
+          289,
+          "GLIDING"
+        ]
+      ],
+      "minimum": 5.596427941603348,
+      "release": "FLIGHT",
+      "collisions": 0,
+      "impacts": 0
+    },
+    {
+      "axis": 0.5,
+      "phases": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          84,
+          "GLIDING"
+        ],
+        [
+          231,
+          "REACQUIRE"
+        ],
+        [
+          241,
+          "RECOVERY"
+        ],
+        [
+          271,
+          "FLIGHT"
+        ],
+        [
+          277,
+          "ARMED"
+        ],
+        [
+          293,
+          "GLIDING"
+        ]
+      ],
+      "minimum": 5.62214461941565,
+      "release": "FLIGHT",
+      "collisions": 0,
+      "impacts": 0
+    }
+  ],
+  "after": [
+    {
+      "axis": 0.45,
+      "phases": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          84,
+          "GLIDING"
+        ],
+        [
+          239,
+          "REACQUIRE"
+        ],
+        [
+          249,
+          "RECOVERY"
+        ],
+        [
+          271,
+          "FLIGHT"
+        ],
+        [
+          277,
+          "ARMED"
+        ],
+        [
+          286,
+          "GLIDING"
+        ]
+      ],
+      "minimum": 5.670204632077752,
+      "release": "FLIGHT",
+      "collisions": 0,
+      "impacts": 0
+    },
+    {
+      "axis": 0.4,
+      "phases": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          84,
+          "GLIDING"
+        ],
+        [
+          239,
+          "REACQUIRE"
+        ],
+        [
+          249,
+          "RECOVERY"
+        ],
+        [
+          271,
+          "FLIGHT"
+        ],
+        [
+          277,
+          "ARMED"
+        ],
+        [
+          278,
+          "GLIDING"
+        ]
+      ],
+      "minimum": 5.63741934072274,
+      "release": "FLIGHT",
+      "collisions": 0,
+      "impacts": 0
+    },
+    {
+      "axis": 0.425,
+      "phases": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          84,
+          "GLIDING"
+        ],
+        [
+          239,
+          "REACQUIRE"
+        ],
+        [
+          249,
+          "RECOVERY"
+        ],
+        [
+          271,
+          "FLIGHT"
+        ],
+        [
+          277,
+          "ARMED"
+        ],
+        [
+          282,
+          "GLIDING"
+        ]
+      ],
+      "minimum": 5.652565542051508,
+      "release": "FLIGHT",
+      "collisions": 0,
+      "impacts": 0
+    },
+    {
+      "axis": 0.475,
+      "phases": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          84,
+          "GLIDING"
+        ],
+        [
+          231,
+          "REACQUIRE"
+        ],
+        [
+          241,
+          "RECOVERY"
+        ],
+        [
+          263,
+          "FLIGHT"
+        ],
+        [
+          277,
+          "ARMED"
+        ],
+        [
+          289,
+          "GLIDING"
+        ]
+      ],
+      "minimum": 5.596427941603348,
+      "release": "FLIGHT",
+      "collisions": 0,
+      "impacts": 0
+    },
+    {
+      "axis": 0.5,
+      "phases": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          84,
+          "GLIDING"
+        ],
+        [
+          231,
+          "REACQUIRE"
+        ],
+        [
+          241,
+          "RECOVERY"
+        ],
+        [
+          263,
+          "FLIGHT"
+        ],
+        [
+          277,
+          "ARMED"
+        ],
+        [
+          293,
+          "GLIDING"
+        ]
+      ],
+      "minimum": 5.62214461941565,
+      "release": "FLIGHT",
+      "collisions": 0,
+      "impacts": 0
+    }
+  ],
+  "browser": "161.0.8219.4",
+  "renderer": "Chromium headless with SwiftShader requested",
+  "panel": "Known third holdout replay, two wingmates for the oblique case. Sampled distances are distinct from the fixed-step bounds.",
+  "cases": [
+    {
+      "case": {
+        "module": "helix",
+        "seed": 699134824,
+        "profile": "boost",
+        "ruleRevision": 2,
+        "inputId": "lb4-release56-boost",
+        "disposition": "may-reject",
+        "approach": "entry",
+        "wingmates": 1
+      },
+      "schedule": {
+        "captureTick": 4,
+        "releaseTick": 56,
+        "releasePulse": true,
+        "postReleaseTicks": 16,
+        "yawAxis": 0,
+        "wingmates": 1,
+        "launchFrameOffsetMs": 0
+      },
+      "sha256": "46008b178a2473e40733146cf1bc5ac53838ea081080f04d89ffb152c863350b",
+      "outcome": "contact-lost",
+      "metrics": {
+        "captured": true,
+        "continuousPass": false,
+        "activeRelease": false,
+        "safeRejection": false,
+        "safeExit": true,
+        "shieldImpacts": 0,
+        "sampledHullIntrusion": false,
+        "minimumSampledSolidDistanceM": 5.889560889283626,
+        "minimumSampledGlideClearanceM": 5.889560889283626,
+        "sampledGlideM": 133.59761279835442,
+        "longestSampledGlideM": 120.90156775455618,
+        "contactLossesBeforeRelease": 1,
+        "releaseSpeedRetention": null,
+        "peakSampledAccelerationMps2": 196.61459886999867,
+        "flightDistanceM": 449.48722165733426,
+        "approachesPerKm": 2.224757349748083,
+        "completed": true,
+        "meetsDisposition": true
+      },
+      "atRelease": "FLIGHT"
+    },
+    {
+      "case": {
+        "module": "ribbon-bridge",
+        "seed": 1360618348,
+        "profile": "boost",
+        "ruleRevision": 2,
+        "inputId": "lb4-release48-boost",
+        "disposition": "must-succeed",
+        "approach": "entry",
+        "wingmates": 1
+      },
+      "schedule": {
+        "captureTick": 4,
+        "releaseTick": 48,
+        "releasePulse": true,
+        "postReleaseTicks": 16,
+        "yawAxis": 0,
+        "wingmates": 1,
+        "launchFrameOffsetMs": 0
+      },
+      "sha256": "0ce151c82478da2ab5f467dd994ac3e2699e577a9c3b13167483732b5ee4da33",
+      "outcome": "glide-and-release",
+      "metrics": {
+        "captured": true,
+        "continuousPass": true,
+        "activeRelease": true,
+        "safeRejection": false,
+        "safeExit": false,
+        "shieldImpacts": 0,
+        "sampledHullIntrusion": false,
+        "minimumSampledSolidDistanceM": 4.357898727474734,
+        "minimumSampledGlideClearanceM": 5.199611635761763,
+        "sampledGlideM": 183.6727756494435,
+        "longestSampledGlideM": 183.6727756494435,
+        "contactLossesBeforeRelease": 0,
+        "releaseSpeedRetention": 1.2750275813839085,
+        "peakSampledAccelerationMps2": 143.44558744414635,
+        "flightDistanceM": 330.5253210051189,
+        "approachesPerKm": 3.0254868128076424,
+        "completed": true,
+        "meetsDisposition": true
+      },
+      "atRelease": "GLIDING"
+    },
+    {
+      "case": {
+        "module": "ribbon-bridge",
+        "seed": 1566703471,
+        "profile": "boost",
+        "ruleRevision": 2,
+        "inputId": "lb4-release48-boost",
+        "disposition": "must-succeed",
+        "approach": "entry",
+        "wingmates": 3
+      },
+      "schedule": {
+        "captureTick": 4,
+        "releaseTick": 48,
+        "releasePulse": true,
+        "postReleaseTicks": 16,
+        "yawAxis": 0,
+        "wingmates": 3,
+        "launchFrameOffsetMs": 0
+      },
+      "sha256": "e85ab213a40a7975deef2260c1dedb0e02dc3e4e4d3e3ba3c0ad9378d156dcd8",
+      "outcome": "glide-and-release",
+      "metrics": {
+        "captured": true,
+        "continuousPass": true,
+        "activeRelease": true,
+        "safeRejection": false,
+        "safeExit": false,
+        "shieldImpacts": 0,
+        "sampledHullIntrusion": false,
+        "minimumSampledSolidDistanceM": 5.19609323956426,
+        "minimumSampledGlideClearanceM": 5.19609323956426,
+        "sampledGlideM": 181.60298014214956,
+        "longestSampledGlideM": 181.60298014214956,
+        "contactLossesBeforeRelease": 0,
+        "releaseSpeedRetention": 1.3250521550592962,
+        "peakSampledAccelerationMps2": 143.44558744414635,
+        "flightDistanceM": 326.2068351669056,
+        "approachesPerKm": 3.0655396889165254,
+        "completed": true,
+        "meetsDisposition": true
+      },
+      "atRelease": "GLIDING"
+    },
+    {
+      "case": {
+        "module": "ribbon-bridge",
+        "seed": 2146666385,
+        "profile": "boost",
+        "ruleRevision": 2,
+        "inputId": "lb4-release36-boost",
+        "disposition": "must-succeed",
+        "approach": "entry",
+        "wingmates": 0
+      },
+      "schedule": {
+        "captureTick": 4,
+        "releaseTick": 36,
+        "releasePulse": true,
+        "postReleaseTicks": 16,
+        "yawAxis": 0,
+        "wingmates": 0,
+        "launchFrameOffsetMs": 0
+      },
+      "sha256": "f61244a1f52c751c6ebf2d7788e4c246fd813c285a8fb5a3f71e5d22c1569100",
+      "outcome": "glide-and-release",
+      "metrics": {
+        "captured": true,
+        "continuousPass": true,
+        "activeRelease": true,
+        "safeRejection": false,
+        "safeExit": false,
+        "shieldImpacts": 0,
+        "sampledHullIntrusion": false,
+        "minimumSampledSolidDistanceM": 5.252293607868598,
+        "minimumSampledGlideClearanceM": 5.252293607868598,
+        "sampledGlideM": 133.50137805675342,
+        "longestSampledGlideM": 133.50137805675342,
+        "contactLossesBeforeRelease": 0,
+        "releaseSpeedRetention": 1.2807481920170343,
+        "peakSampledAccelerationMps2": 143.44558744414635,
+        "flightDistanceM": 280.1725458927955,
+        "approachesPerKm": 3.569229086359652,
+        "completed": true,
+        "meetsDisposition": true
+      },
+      "atRelease": "GLIDING"
+    },
+    {
+      "case": {
+        "module": "s-curve",
+        "seed": 661077278,
+        "profile": "cruise",
+        "ruleRevision": 2,
+        "inputId": "lb4-release36-cruise-yaw",
+        "disposition": "may-reject",
+        "approach": "yaw",
+        "wingmates": 2
+      },
+      "schedule": {
+        "captureTick": 4,
+        "releaseTick": 36,
+        "releasePulse": true,
+        "postReleaseTicks": 16,
+        "yawAxis": 0.45,
+        "wingmates": 2,
+        "launchFrameOffsetMs": 0
+      },
+      "sha256": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
+      "outcome": "contact-lost",
+      "metrics": {
+        "captured": true,
+        "continuousPass": false,
+        "activeRelease": false,
+        "safeRejection": false,
+        "safeExit": true,
+        "shieldImpacts": 0,
+        "sampledHullIntrusion": false,
+        "minimumSampledSolidDistanceM": 5.955505850276897,
+        "minimumSampledGlideClearanceM": 5.973742560559377,
+        "sampledGlideM": 152.9015067578527,
+        "longestSampledGlideM": 92.79329366023708,
+        "contactLossesBeforeRelease": 1,
+        "releaseSpeedRetention": null,
+        "peakSampledAccelerationMps2": 139.0306714930794,
+        "flightDistanceM": 233.05174572619072,
+        "approachesPerKm": 4.29089255214113,
+        "completed": true,
+        "meetsDisposition": true
+      },
+      "atRelease": "FLIGHT"
+    },
+    {
+      "case": {
+        "module": "sky-arch",
+        "seed": 1173553645,
+        "profile": "cruise",
+        "ruleRevision": 2,
+        "inputId": "lb4-release48-cruise-open-air",
+        "disposition": "must-reject",
+        "approach": "open-air",
+        "wingmates": 0
+      },
+      "schedule": {
+        "captureTick": 4,
+        "releaseTick": 48,
+        "releasePulse": false,
+        "postReleaseTicks": 16,
+        "yawAxis": 0,
+        "wingmates": 0,
+        "launchFrameOffsetMs": 0
+      },
+      "sha256": "4816a6075fd02be41e674d32fd0e834dae78e70e6ab7bd5f9821e690b88820bb",
+      "outcome": "capture-missed",
+      "metrics": {
+        "captured": false,
+        "continuousPass": false,
+        "activeRelease": false,
+        "safeRejection": true,
+        "safeExit": false,
+        "shieldImpacts": 0,
+        "sampledHullIntrusion": false,
+        "minimumSampledSolidDistanceM": null,
+        "minimumSampledGlideClearanceM": null,
+        "sampledGlideM": 0.0,
+        "longestSampledGlideM": 0.0,
+        "contactLossesBeforeRelease": 0,
+        "releaseSpeedRetention": null,
+        "peakSampledAccelerationMps2": 0.0,
+        "flightDistanceM": 270.05000000000246,
+        "approachesPerKm": 3.7030179596370707,
+        "completed": true,
+        "meetsDisposition": true
+      },
+      "atRelease": "FLIGHT"
+    }
+  ]
+}
