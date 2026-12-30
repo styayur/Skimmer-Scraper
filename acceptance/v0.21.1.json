@@ -1,0 +1,57 @@
+{
+  "version": "0.21.1",
+  "baseline": {
+    "tag": "v0.21.0",
+    "commit": "3d72916e7e28c8bada1f271912b401885bbda649"
+  },
+  "worlds": [
+    "city",
+    "kinetic-city",
+    "worldforge",
+    "dragonspine",
+    "celestial-archipelago",
+    "silk-expanse",
+    "luminous-subterra",
+    "vertical-core",
+    "verdant-abyss"
+  ],
+  "integratedStream": {
+    "prefix": "v2w091-",
+    "seed": 8131,
+    "sources": [
+      {
+        "archive": "v2w-stream-0.9.1.tgz",
+        "commit": "508e92edd41fd610b826201c77e24b2458c44d18",
+        "sha256": "d9b852dfb0ab954d0f26989598c4aae9654ba6296b80ef8bc10cc41974ef16ed"
+      },
+      {
+        "archive": "jielliuq-0.7.0.tgz",
+        "commit": "d10d99554a4ac9ae22b29079eea27da3694d90a4",
+        "sha256": "3a2c73156c78f20c372795fde536d48f267b0d2240b56b9d50b4dc5c72e2303d"
+      }
+    ]
+  },
+  "tidal": {
+    "prefix": "v2w013-",
+    "sources": [
+      {
+        "archive": "v2w-stream-0.13.0.tgz",
+        "commit": "1b8a61777cb0303027787ca4971aeededda2ca27",
+        "sha256": "847b2b6bc0314461cb88add66c2ad38e96e40e2f318719e75eb2b6e2435fd6b0"
+      },
+      {
+        "archive": "jielliuq-0.10.0.tgz",
+        "commit": "847298a3a1bf596ac365c2e660f11be40d5c17f5",
+        "sha256": "dc804447056c5bec1afcb1a8009cbf300f9776c48abf1bb7b01907856f755694"
+      }
+    ]
+  },
+  "regression": {
+    "issue": 96,
+    "fix": "a580b19741f7c9200e5f87c883b471de0901b0a8",
+    "seed": 661077278,
+    "deadlineStep": 276,
+    "fixedHz": 120,
+    "fixture": "acceptance/joint-flight/topogenesis/oblique-recovery-96.json"
+  }
+}

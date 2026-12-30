@@ -8,6 +8,10 @@ import subprocess
 CONTACT = "e9cf4b5ed0741f44abac5639bea02ec438e3d45caf1c90c23c26ef77a122dacc"
 PILOT = "a680638010c07f3ac1c60619765154bebb29d195ebcca10439125949ed245651"
 
+TIDAL_VERSIONS = ("0.21.0", "0.21.1")
+STREAM_VERSIONS = ("0.18.0", *TIDAL_VERSIONS)
+MISSION_VERSIONS = ("0.17.0", *STREAM_VERSIONS)
+
 ROUTES = {
     "contact": ("run.json", "flight.webm"),
     "turns": ("observation.json", "run.webm"),
@@ -21,17 +25,17 @@ def check(condition, detail):
 
 
 def verify_build(site):
-    check(site.get("dirty") is False and "experiment" not in site and site["version"] in ("0.18.0", "0.21.0")
+    check(site.get("dirty") is False and "experiment" not in site and site["version"] in STREAM_VERSIONS
           and site.get("streamEngine") == "jielliuq/0.7.0" and site.get("streamPrefix") == "v2w091-"
           and site.get("provider") == "v2w-stream/0.9.1", "provider or build identity")
-    if site["version"] == "0.21.0":
+    if site["version"] in TIDAL_VERSIONS:
         check(site.get("tidal") == dict(prefix="v2w013-", provider="v2w-stream/0.13.0", engine="jielliuq/0.10.0"),
               "Tidal package identity")
 
 
 def verify_tidal(smoke, runtime):
     verify_build(runtime["app"])
-    check(runtime["app"]["version"] == "0.21.0" and smoke["runtime"] == runtime
+    check(runtime["app"]["version"] in TIDAL_VERSIONS and smoke["runtime"] == runtime
           and smoke["errors"] == [] and len(smoke["routes"]) == 2, "Tidal install")
     for row, (name, seed) in zip(smoke["routes"], (("v2w013-snowmelt", 8131), ("v2w013-estuary", 8207))):
         check(row["theme"] == name and row["seed"] == seed and row["step"] == row["engine"] == "jielliuq/0.10.0"
