@@ -9,6 +9,8 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
+      - name: Check out both packages with the recorded LF bytes
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: 07e8c372c1a8423020021ce6568de22f1512263c
@@ -28,9 +30,10 @@ jobs:
           npm ci
           npm run build
           cd producer
-          git -c core.autocrlf=false checkout-index --all --force
+          git status --short --untracked-files=no
           sha256sum tools/stream-{pilot,contact}.js
           npm ci
+          git status --short --untracked-files=no
           npx playwright install chromium
       - shell: bash
         run: |
