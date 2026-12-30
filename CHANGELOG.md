@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.21.1
+
+- Fix delayed recovery when a surface glide loses contact on an oblique approach. The next LB press can start a new approach. [Reproduction and tests](https://github.com/styayur/Skimmer-Scraper/issues/96#issuecomment-8195013235)
+- Keep route seeds, flight records and local worlds compatible with 0.21.0.
+
 ## 0.18.0
 
 - Open versioned V2Wpro 0.9.1 worlds with Jielliuq 0.7.0 in the production client. Existing worlds keep their previous motion rules and personal bests.

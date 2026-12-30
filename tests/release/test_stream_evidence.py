@@ -15,8 +15,13 @@ class StreamEvidence(unittest.TestCase):
 
 
     def test_both_tidal_routes_must_use_the_bound_installed_application(self):
+        for version in ("0.21.0", "0.21.1"):
+            with self.subTest(version=version):
+                self.check_tidal_routes(version)
+
+    def check_tidal_routes(self, version):
         from stream_evidence import verify_tidal
-        app = dict(self.site, version="0.21.0")
+        app = dict(self.site, version=version)
         with self.assertRaises(ValueError):
             verify_build(app)
         app["tidal"] = dict(prefix="v2w013-", provider="v2w-stream/0.13.0", engine="jielliuq/0.10.0")
@@ -37,7 +42,7 @@ class StreamEvidence(unittest.TestCase):
 
     def test_rejects_review_dirty_or_different_provider(self):
         verify_build(self.site)
-        for change in [dict(dirty=True), dict(experiment='convergence'), dict(provider='v2w-stream/0.10.0-beta.1'),
+        for change in [dict(version='0.21.2'), dict(dirty=True), dict(experiment='convergence'), dict(provider='v2w-stream/0.10.0-beta.1'),
                        dict(streamEngine='jielliuq/0.6.0'), dict(streamPrefix='')]:
             with self.subTest(change=change), self.assertRaises(ValueError):
                 verify_build({**self.site, **change})
