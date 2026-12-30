@@ -1,5 +1,9 @@
 # Credits and licenses
 
+## Horizons
+
+The coastal routes use [V2Wpro stream 0.14.0](https://github.com/styayur/V2Wpro/tree/eb3a8cc58e59c6514fc5266b9d0024a0a5677ff8/stream) under MIT and [Jielliuq 0.11.0](https://github.com/styayur/Jielliuq/tree/029d77a9b480b379e1ca9b95bdff6e15d969b53d) under AGPL-3.0-only. [Archive hashes](acceptance/v0.22.0.json), [integrity pins](vendor/pins.json) and [generated notices](licenses/DEPENDENCIES.json) identify the exact inputs. The ferries, channel lights, deck shader and game captures are original. No external game models, recordings or textures are bundled with these routes.
+
 ## Tidal routes
 
 The opt-in routes use [V2Wpro stream 0.13.0](https://github.com/styayur/V2Wpro/tree/11e8bef40df19f3df9321e08be0724216d8cce42/stream) under MIT and [Jielliuq 0.10.0](https://github.com/styayur/Jielliuq/tree/871ab2206e43310d8b810cc2cb6e66d64d6d3181) under AGPL-3.0-only. Each archive carries its own notices. See vendor/pins.json for package integrity and licenses/DEPENDENCIES.json for runtime notices. The arch profiles, flock geometry and camera controls are original. No external game assets, model checkpoints or new recordings are included.

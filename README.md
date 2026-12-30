@@ -23,6 +23,10 @@ The shield absorbs impacts by default. For a timed run, choose **Challenge**. St
 | Flight settings · [atlas](docs/EMERGENCE.md) · worlds · hangar | F · G · U · M |
 | Flight guide · radio | H · T |
 
+## Horizons · 0.22.0
+
+Press **G** to choose **Ember Shipyard**, **Turbine Strait** or **Cloudrail Harbor**. The sixteen pairs of lights mark a route above a winding deck. In Free Flight, press **J** to follow it, hold **Shift** to try the bend speed guide, then steer to take over. Challenge leaves the controls with you. The three coasts have their own seeds and records alongside the nine-sky atlas. [Flight guide, direct links and tests](docs/HORIZONS.md)
+
 ## Your aircraft and worlds
 
 Open the hangar to import a [GLB aircraft](docs/MODELS.md). For a [custom world](docs/WORLD-IMPORT.md), keep the original GLB alongside the seed to fly the same layout again. Models stay on your device. The [Windows client](docs/windows-desktop.md) also supports [world packs](docs/world-pack-v1.md).
