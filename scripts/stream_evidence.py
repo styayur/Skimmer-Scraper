@@ -8,7 +8,8 @@ import subprocess
 CONTACT = "e9cf4b5ed0741f44abac5639bea02ec438e3d45caf1c90c23c26ef77a122dacc"
 PILOT = "a680638010c07f3ac1c60619765154bebb29d195ebcca10439125949ed245651"
 
-TIDAL_VERSIONS = ("0.21.0", "0.21.1")
+HORIZONS_VERSIONS = ("0.22.0",)
+TIDAL_VERSIONS = ("0.21.0", "0.21.1", *HORIZONS_VERSIONS)
 STREAM_VERSIONS = ("0.18.0", *TIDAL_VERSIONS)
 MISSION_VERSIONS = ("0.17.0", *STREAM_VERSIONS)
 
@@ -31,6 +32,25 @@ def verify_build(site):
     if site["version"] in TIDAL_VERSIONS:
         check(site.get("tidal") == dict(prefix="v2w013-", provider="v2w-stream/0.13.0", engine="jielliuq/0.10.0"),
               "Tidal package identity")
+
+    if site["version"] in HORIZONS_VERSIONS:
+        check(site.get("horizons") == dict(prefix="v2w014-", provider="v2w-stream/0.14.0", engine="jielliuq/0.11.0"),
+              "Horizons package identity")
+
+
+def verify_horizons(smoke, runtime):
+    verify_build(runtime["app"])
+    names = ("shipyard", "strait", "highport")
+    check(runtime["app"]["version"] in HORIZONS_VERSIONS and smoke["runtime"] == runtime
+          and smoke["errors"] == [] and len(smoke["routes"]) == len(names), "Horizons install")
+    for row, name in zip(smoke["routes"], names):
+        check(row["theme"] == "v2w014-" + name and row["seed"] == 8131
+              and row["step"] == row["engine"] == runtime["app"]["horizons"]["engine"]
+              and row["mode"] == "running" and row["buffering"] is False and row["coverageComplete"] is True
+              and isfinite(row["time"]) and row["time"] >= 1.5 and row["decks"] == 3
+              and type(row["gates"]) is int and row["gates"] >= 1
+              and type(row["impacts"]) is int and row["impacts"] == 0
+              and 0 < row["active"] == row["trees"] <= 41, "Horizons flight or gate")
 
 
 def verify_tidal(smoke, runtime):

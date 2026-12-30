@@ -40,6 +40,29 @@ class StreamEvidence(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_tidal(smoke, dict(runtime, renderer="different"))
 
+    def test_installed_horizons_require_all_three_clear_crossings(self):
+        from stream_evidence import verify_horizons
+        app = dict(self.site, version="0.22.0",
+                   tidal=dict(prefix="v2w013-", provider="v2w-stream/0.13.0", engine="jielliuq/0.10.0"))
+        with self.assertRaises(ValueError):
+            verify_build(app)
+        app["horizons"] = dict(prefix="v2w014-", provider="v2w-stream/0.14.0", engine="jielliuq/0.11.0")
+        runtime = dict(app=app, renderer="WebView2")
+        routes = [dict(theme="v2w014-" + region, seed=8131, engine="jielliuq/0.11.0", step="jielliuq/0.11.0",
+                       active=36, trees=36, coverageComplete=True, buffering=False, mode="running",
+                       time=1.5, decks=3, gates=1, impacts=0) for region in ("shipyard", "strait", "highport")]
+        smoke = dict(runtime=runtime, routes=routes, errors=[])
+        verify_horizons(smoke, runtime)
+        for change in [dict(step="jielliuq/0.10.0"), dict(trees=35), dict(coverageComplete=False),
+                       dict(buffering=True), dict(decks=0), dict(seed=8207), dict(time=1.4), dict(gates=True),
+                       dict(impacts=1), dict(gates=0), dict(theme="v2w014-shipyard")]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                verify_horizons(dict(smoke, routes=[*routes[:2], dict(routes[2], **change)]), runtime)
+        with self.assertRaises(ValueError):
+            verify_horizons(dict(smoke, routes=routes[:2]), runtime)
+        with self.assertRaises(ValueError):
+            verify_horizons(smoke, dict(runtime, renderer="different"))
+
     def test_rejects_review_dirty_or_different_provider(self):
         verify_build(self.site)
         for change in [dict(version='0.21.2'), dict(dirty=True), dict(experiment='convergence'), dict(provider='v2w-stream/0.10.0-beta.1'),
