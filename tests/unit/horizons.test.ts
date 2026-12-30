@@ -105,6 +105,7 @@ it('waits for the streamed deck and captures its real triangle surface without c
   try{
     expect(propose().status).toBe('uncovered');
     await world.prime();
+    if(!('sweepSphere' in world.adapter))throw Error('Missing Geodesia sweep');
     let touches=0;
     for(let tick=0;tick<180;tick++){
       const step=propose();
