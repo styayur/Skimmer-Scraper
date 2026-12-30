@@ -2,14 +2,15 @@ import { PilotMap } from './ui/PilotMap';
 import { FlywayAtlas } from './ui/FlywayAtlas';
 import { Migration } from './game/migration';
 import { TouchFlight } from './ui/TouchFlight';
+import { HorizonRun } from './game/horizonRun';
 import { TidalRun } from './game/tidalRun';
 import { bindTidalTools, tidalGuide, tidalMessage } from './ui/tidalTools';
-import { integrated, isStreamTheme, isTidal, tidalName, tidalOpening } from './world/integration';
+import { integrated, isCosmos, cosmosName, isStreamTheme, isTidal, tidalName, tidalOpening } from './world/integration';
 import { enterFork, skyFork, routedWorld, type Destination } from './game/skyRoutes';
 import { t } from './i18n';
 import { usesRigidStream } from './world/integration';
 import {MigrationDeck,loadMigrationDeck} from './world/migrationDeck';
-import {advancePackagedStream, frontierEngine, rigidEngine, packagedMotion, inspectActiveMotion, continuityEngine, morphTrial, morphEngine } from './flight/packagedMotion';
+import {advancePackagedStream, geodesiaEngine, frontierEngine, rigidEngine, packagedMotion, inspectActiveMotion, continuityEngine, morphTrial, morphEngine } from './flight/packagedMotion';
 import { importDistrict } from './world/hybrid/importDistrict';
 import { districts, clearDistrict, hybridEnabled, saveDistrict, startingDistrict, type District } from './world/hybrid/districts';
 import { surfaceFlowCue, surfaceSupported } from './game/surfaceFlowFeedback';
@@ -132,6 +133,7 @@ interface DebugSnapshot {
   localWorld: { manifest: WorldManifest; spawn: Vec3; collisionVisible: boolean } | null;
   worldReleases: Array<{seed:number;bvhBefore:number;bvhAfter:number;dynamicBvhBefore:number;dynamicBvhAfter:number;rootChildrenAfter:number;disposedGeometryCount:number}>;
   dynamicStructures: ReturnType<WorldStreamer['getDynamicSnapshot']> | ReturnType<ImportedWorldAdapter['getDynamicSnapshot']>;
+  horizons: ReturnType<HorizonRun['snapshot']> | null;
   migration: ReturnType<Migration['snapshot']>;
   journey: ReturnType<SkyJourney['snapshot']> & ReturnType<JourneyHud['snapshot']>;
   cooperation: ReturnType<SymbiosisRuntime['snapshot']>;
@@ -293,6 +295,7 @@ function flightEngine(): string {
   if (activeWorld instanceof WorldStreamer && (integrated(activeWorld.settings.theme) ||
       (morphTrial && isStreamTheme(activeWorld.settings.theme))) &&
       !legacyMotion) {
+    if (isCosmos(activeWorld.settings.theme)) return geodesiaEngine;
     if (isTidal(activeWorld.settings.theme)) return frontierEngine;
     return usesRigidStream(activeWorld.settings.theme) ? rigidEngine : morphEngine;
   }
@@ -334,6 +337,7 @@ let modelLoadVersion = 0;
 const stepRunner = new FixedStepRunner(FLIGHT.fixedDt, 12);
 const playerDiagnostic = new PlayerFlightDiagnostic();
 let tidalRun:TidalRun|null=null;
+let horizonRun:HorizonRun|null=null;
 
 function recordImportedFlight(): void {
   if (!(activeWorld instanceof ImportedWorldAdapter) || !flightState || !playerDiagnostic.due(flightState.boosting)) return;
@@ -840,16 +844,19 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
 
   const saved=activeWorld instanceof MigrationDeck?activeWorld.tape.command:undefined;
   if(saved){replay=saved.input;packageCaptureRequested=saved.requested;}
-  const stagedKeyboard = !!tidalRun && !replay && inputSource === keyboard;
+  const stagedKeyboard = !!(tidalRun || horizonRun) && !replay && inputSource === keyboard;
   const keys = replay ?? (stagedKeyboard ? keyboard.peek() : inputSource.sample(flightState.elapsed));
   const keyboardActive = keys.boost || Math.abs(keys.pitch) + Math.abs(keys.roll) + Math.abs(keys.yaw) > 0;
   const pad=touch.sample();
   const touching=pad.boost||pad.pitch||pad.roll||pad.yaw;
-  const input = debugInputEnabled || replay ? keys : keyboardActive ? shapeInput(keys,controls)
+  const manual = debugInputEnabled || replay ? keys : keyboardActive ? shapeInput(keys,controls)
     : touching ? shapeInput(pad,controls,true) : gamepad.sample(controls);
+  const guide=horizonRun?.following && !holdPosition && glide.phase==='FLIGHT'
+    ? horizonRun.guide.propose(flightState,manual,controls) : undefined;
+  const input=guide?.input??manual;
   const engine = flightEngine();
   if (document.documentElement.dataset.motionEngine !== engine) document.documentElement.dataset.motionEngine = engine;
-  const context = { world: activeWorld, worldUp: activeWorld.root.up, bodyRadius: COLLISION_RADIUS, input, settings: controls, flow: activeWorld instanceof WorldStreamer };
+  const context = { world: activeWorld, worldUp: activeWorld.root.up, bodyRadius: COLLISION_RADIUS, input, settings: guide?.settings??controls, flow: activeWorld instanceof WorldStreamer };
   let free, candidate;
   let sweptImpact = false;
   if(activeWorld instanceof MigrationDeck){
@@ -863,7 +870,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     }
     document.documentElement.dataset.pilotDecision=result.decision;
     candidate=result;
-  } else if ((engine === frontierEngine || engine === morphEngine || engine === rigidEngine) && activeWorld instanceof WorldStreamer) {
+  } else if ((engine === geodesiaEngine || engine === frontierEngine || engine === morphEngine || engine === rigidEngine) && activeWorld instanceof WorldStreamer) {
     const step = advancePackagedStream(engine, flightState, glide, input, context, holdPosition);
     if (step.status !== 'ready') {
       neededCoverage = flightState;
@@ -939,7 +946,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     symbiosis.flightReport(1, 'glide', 'notice');
   }
   if ((engine === 'jielliuq/0.5.0' || engine === continuityEngine || engine === morphEngine ||
-      ((engine === rigidEngine || engine === frontierEngine) && activeWorld instanceof WorldStreamer)) && shieldGlow === 0) {
+      ((engine === rigidEngine || engine === frontierEngine || engine === geodesiaEngine) && activeWorld instanceof WorldStreamer)) && shieldGlow === 0) {
     const cue = surfaceFlowCue(feedbackGlide, candidate.state);
     if (cue) {
       audio.surface(cue);
@@ -962,6 +969,16 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
       return false;
     }
     if(check==='verified')ui.showToast('Verified · Take control / 回放一致 · 已交还控制');
+  }
+  if (horizonRun) {
+    const gate=horizonRun.step(from,flightState.position,struck||collisionDistance===COLLISION_RADIUS,guide?.cap);
+    if(gate){
+      document.documentElement.dataset.horizonGates=String(gate.passed);
+      if(gate.crossed===gate.total)ui.showToast(t('horizons.finish',{
+        score:gate.passed,total:gate.total,streak:gate.bestStreak,
+      }),false,4000);
+      else if(gate.through)audio.sweep(555,830,.19,.045);
+    }
   }
   if (tidalRun) {
     const impact=struck||collisionDistance===COLLISION_RADIUS;
@@ -1054,6 +1071,8 @@ const resetFlightState = (): void => {
   motionPreview = false;
   pendingRadio = null;
   tidalRun=null;
+  horizonRun=null;
+  delete document.documentElement.dataset.horizonGates;
   activeWorld.resetMotion();
   if(activeWorld instanceof MigrationDeck){
     activeWorld.tape.reset([version,controls,selectedRules,companionSettings.count]);
@@ -1130,7 +1149,11 @@ const startRun = async (): Promise<void> => {
   playerDiagnostic.reset();
   if(activeWorld instanceof WorldStreamer&&isTidal(activeWorld.settings.theme)&&flightEngine()===frontierEngine)
     tidalRun=new TidalRun(tidalName(activeWorld.settings.theme),activeWorld.settings.seed,frontierEngine,flightState.position,tidalOpening(activeWorld.settings.theme));
-  keyboard.setTapCapture(!!tidalRun);
+  if(activeWorld instanceof WorldStreamer&&isCosmos(activeWorld.settings.theme)&&flightEngine()===geodesiaEngine){
+    horizonRun=new HorizonRun(cosmosName(activeWorld.settings.theme),activeWorld.settings.seed,runRules.config.mode==='free');
+    document.documentElement.dataset.horizonGates='0';
+  }
+  keyboard.setTapCapture(!!(tidalRun||horizonRun));
   recordImportedFlight();
   enterFlightJournal();
   symbiosis.flightReport(1, 'launch', 'notice');
@@ -1139,6 +1162,7 @@ const startRun = async (): Promise<void> => {
   audio.setMuted(muted);
   ui.finishLoading();
   ui.showFlight();
+  if(horizonRun)ui.showToast(t(horizonRun.optionalAssist?'horizons.guide':'horizons.challenge'),false,3600);
   if(tidalRun)ui.showToast(tidalGuide,false,3500);
   if(activeWorld instanceof MigrationDeck)ui.showToast('K Save · L Replay / K 存档 · L 回放');
   syncHud();
@@ -1207,6 +1231,8 @@ bindTidalTools({active:()=>tidalRun,renderer:()=>renderer,
 
 const returnToTitle = async (): Promise<void> => {
   tidalRun=null;
+  horizonRun=null;
+  delete document.documentElement.dataset.horizonGates;
   runGeneration++;
   const transition = ++worldTransition;
   actionRouter.clear();
@@ -1264,6 +1290,7 @@ const debugSnapshot = (): DebugSnapshot => {
     cpuTimings: profileFlight ? { fixedStep: { ...cpuTimings.fixedStep }, surfaceQuery: { ...cpuTimings.surfaceQuery } } : null,
     dynamicStructures: activeWorld?.getDynamicSnapshot() ?? [],
     worldReleases:worldReleases.map(item=>({...item})),
+    horizons:horizonRun?.snapshot()??null,
     migration:migration.snapshot(),
     journey: {...journey.snapshot(),...journeyHud.snapshot()},
     cooperation: symbiosis.snapshot(),
@@ -1479,9 +1506,17 @@ const actionRouter = new ActionRouter(overlays, {
   title: () => { void returnToTitle(); },
   camera: toggleCameraMode,
   hud: key => hudSettings.toggle(key),
-  migrate: () => !journey.active && migration.request(),
+  migrate: () => {
+    if(!horizonRun)return !journey.active && migration.request();
+    if(!horizonRun.optionalAssist||!flightState)return false;
+    const active=horizonRun.following;
+    if(glide.phase!=='FLIGHT'||(!horizonRun.toggle(flightState)&&!active))
+      ui.showToast(t('horizons.join'),false,1800);
+    return true;
+  },
   glide: () => {
     if (journey.active) return false;
+    if(horizonRun)horizonRun.following=false;
     const engine = flightEngine();
     if (engine !== 'legacy') {
       packageCaptureRequested = !packageCaptureRequested;
@@ -1631,6 +1666,13 @@ const courseCue=document.createElement('div');
 courseCue.className='course-cue';
 courseCue.hidden=true;
 document.getElementById('app')!.appendChild(courseCue);
+const channelButton=document.createElement('button');
+channelButton.type='button';
+channelButton.id='channel-guide';
+channelButton.dataset.action='migrate';
+channelButton.addEventListener('click',()=>channelButton.blur());
+channelButton.hidden=true;
+document.getElementById('app')!.append(channelButton);
 function updateCourseCue(){
   const view=mode==='running'&&!journey.active?migration.snapshot():undefined;
   let label='';
@@ -1648,6 +1690,18 @@ function updateCourseCue(){
     if(!label&&!view?.flock&&needsGlideContact(glide)){
       const turn=glide.turnRate??0;
       label=(glide.phase==='ARMED'?'◌  ':turn>.12?'‹  ':turn<-.12?'›  ':'◆  ')+t('immersion.assist');
+    }
+  }
+  const channel=mode==='running'&&horizonRun?.optionalAssist;
+  if(channelButton.hidden===!!channel)channelButton.hidden=!channel;
+  if(horizonRun && mode==='running'){
+    const {passed,total,crossed,following,speedCap}=horizonRun.snapshot();
+    if(crossed<total)label='◇ '+passed+' / '+total+(label?'   ·   '+label:'');
+    if(channel){
+      const cue=following?t('horizons.following')+(speedCap?'  '+Math.round(speedCap)+' m/s':''):t('horizons.follow');
+      if(channelButton.textContent!==cue)channelButton.textContent=cue;
+      if(channelButton.getAttribute('aria-pressed')!==String(following))
+        channelButton.setAttribute('aria-pressed',String(following));
     }
   }
   pilotMap.update(!!view);
@@ -1730,11 +1784,11 @@ const frame = (now: number): void => {
       const flow = motion.engine==='legacy' && gliding && glide.normal
         ? {normal:glide.normal,turnRateRadps:glide.turnRate??0}
         : (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine || motion.engine === morphEngine ||
-          ((motion.engine === rigidEngine || motion.engine === frontierEngine) && activeWorld instanceof WorldStreamer)) && surfaceSupported(glide) && glide.normal
+          ((motion.engine === rigidEngine || motion.engine === frontierEngine || motion.engine === geodesiaEngine) && activeWorld instanceof WorldStreamer)) && surfaceSupported(glide) && glide.normal
         ? { normal: glide.normal, turnRateRadps: motion.turnRateRadps } : undefined;
       audio.update(flightState.speed, flightState.boosting, proximityFeedback.intensity, gliding,
         flow && (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine || motion.engine === morphEngine ||
-          ((motion.engine === rigidEngine || motion.engine === frontierEngine) && activeWorld instanceof WorldStreamer)) ? motion.normalAccelerationMps2 / 230 : undefined);
+          ((motion.engine === rigidEngine || motion.engine === frontierEngine || motion.engine === geodesiaEngine) && activeWorld instanceof WorldStreamer)) ? motion.normalAccelerationMps2 / 230 : undefined);
       if (!pendingWorldSwap) renderer.migration(toRenderFlightState(flightState),migration.snapshot());
       if (!pendingWorldSwap) renderer.crossing(toRenderFlightState(flightState),journey,now);
       if (!pendingWorldSwap) renderer.renderFlight(

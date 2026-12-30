@@ -6,7 +6,7 @@ import {
   type WorldSettings,
 } from '../world/worldConfig';
 import { normalizeRules, type RuleConfig } from './ruleConfig';
-import { integrated, rigidStreamId, usesRigidStream, isStreamTheme, recipe } from '../world/integration';
+import { isCosmos, integrated, rigidStreamId, usesRigidStream, isStreamTheme, recipe } from '../world/integration';
 import { KINETIC_WORLD_ID } from '../world/kinetic/recipe';
 
 const LEGACY_BEST_KEY = 'skimmer-scraper.best.v1';
@@ -32,7 +32,7 @@ export const defaultScoreContext: ScoreContext = Object.freeze({
 
 export const scoreContextFor = (settings: WorldSettings, rules?: RuleConfig, legacyMotion = false): ScoreContext => ({
   // Keep the existing score key for the same terrain, including after a rollback.
-  ...(isStreamTheme(settings.theme) ? { worldAsset: settings.theme + '-' + recipe.replace('/', '-') +
+  ...(isStreamTheme(settings.theme) ? { worldAsset: settings.theme + '-' + (isCosmos(settings.theme) ? 'cosmos-1' : recipe.replace('/', '-')) +
       (legacyMotion && integrated(settings.theme) ? '-legacy' : usesRigidStream(settings.theme) ? '-' + rigidStreamId() :
         import.meta.env.MODE === 'morphogenesis' ? '-rc7-morph' : '') } :
     settings.theme === 'kinetic-city' ? { worldAsset: KINETIC_WORLD_ID } :

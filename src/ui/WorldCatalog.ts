@@ -1,11 +1,12 @@
 import { t, selectedLocale, type MessageKey } from '../i18n';
-import { integrated, isTidal, tidalName, tidalOpening, type Tidal, type Integrated } from '../world/integration';
+import { cosmosName, isCosmos, type Cosmos, integrated, isTidal, tidalName, tidalOpening, type Tidal, type Integrated } from '../world/integration';
 import type { WorldLibrary } from '../platform/worldLibrary';
 import { partnerWorlds } from '../platform/partnerWorlds';
 import { libraryPacks, nativePacksAvailable } from '../platform/worldPacks';
 import { districts, type District } from '../world/hybrid/districts';
 
 const generated = [
+  ['v2w014-shipyard','ui.shipyard'],['v2w014-strait','ui.strait'],['v2w014-highport','ui.highport'],
   ['city','ui.sakuraMegacity'],['kinetic-city','ui.kineticCity'],
   ['dragonspine','ui.dragonspine'],['worldforge','ui.worldforge'],
   ['silk-expanse','ui.silk'],['luminous-subterra','ui.subterra'],['celestial-archipelago','ui.celestial'],
@@ -17,7 +18,7 @@ const versioned = {
   'v2w091-celestial-archipelago': 'ui.celestial',
   'v2w091-silk-expanse': 'ui.silk',
   'v2w091-luminous-subterra': 'ui.subterra',
-} as const satisfies Record<Exclude<Integrated,Tidal>, MessageKey>;
+} as const satisfies Record<Exclude<Integrated,Tidal|Cosmos>, MessageKey>;
 type Theme = typeof generated[number][0];
 interface Entry {
   id:string;
@@ -68,7 +69,8 @@ export class WorldCatalog {
       districts.find(item=>id==='district:'+item.key)?.name;
     const key = id.startsWith('builtin:') ? id.slice('builtin:'.length) : '';
     document.getElementById('title-world-name')!.textContent = integrated(key)
-      ? isTidal(key)
+      ? isCosmos(key) ? t(`ui.${cosmosName(key)}`)
+      : isTidal(key)
         ? t(tidalName(key)==='estuary'?'ui.estuary':'ui.snowmelt') + (selectedLocale==='zh-CN'?' · 潮门':' · Tidal') +
           (tidalOpening(key)?' +'+tidalOpening(key)+' m':'')
         : t(versioned[key]) + ' · V2Wpro 0.9.1'

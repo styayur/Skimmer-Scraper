@@ -9,8 +9,8 @@ test('world catalog preserves favorites, visits and local import management acro
   await page.waitForFunction(() => window.__SKIMMER_SCRAPER__?.snapshot().ready);
   await page.keyboard.press('g');
   const catalog=page.locator('#world-cards');
-  await expect(catalog.locator('button')).toHaveCount(9);
-  await expect(catalog.locator('img')).toHaveCount(9);
+  await expect(catalog.locator('button')).toHaveCount(12);
+  await expect(catalog.locator('img')).toHaveCount(12);
   await expect(page.locator('#world-panel :is(form,select,input,details)')).toHaveCount(0);
   await expect(catalog.locator('[aria-pressed=true]')).toHaveAttribute('data-world-id','builtin:city');
   await page.keyboard.press('u');

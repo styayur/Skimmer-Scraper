@@ -1,4 +1,4 @@
-import { generateOutlook, isTidal, isStreamTheme, type Theme } from './integration';
+import { generateOutlook, isTidal, isCosmos, isStreamTheme, type Theme } from './integration';
 import { BufferAttribute, BufferGeometry, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshLambertMaterial } from 'three';
 import type { Vec3 } from '../core/math';
 import { landscape, terrainGrid, type Stratum } from './landscape';
@@ -33,7 +33,7 @@ export class RealmHorizon {
     this.divisions=settings.theme==='worldforge'||settings.theme==='dragonspine'||settings.theme==='luminous-subterra'
       ?16:settings.theme==='silk-expanse'||settings.theme==='celestial-archipelago'?8:settings.config.terrainAmplitude?6:1;
     this.group.name='continuous-landscape';
-    if(isTidal(settings.theme)&&this.layers.length===0)
+    if((isTidal(settings.theme)||isCosmos(settings.theme))&&this.layers.length===0)
       this.ahead=new TidalSurvey(settings.theme,this.seed,this.radius);
   }
   private outskirts(cx:number,cz:number){

@@ -1,6 +1,6 @@
 import type { MeshStandardMaterial } from 'three';
 
-type Surface = 'celestial-archipelago'|'silk-expanse'|'luminous-subterra'|'forge'|'kinetic'|'dragon'|'limestone'|'bay'|'tidal'|'river'|'strata';
+type Surface = 'horizons'|'celestial-archipelago'|'silk-expanse'|'luminous-subterra'|'forge'|'kinetic'|'dragon'|'limestone'|'bay'|'tidal'|'river'|'strata';
 const patterns: Record<Surface,string> = {
   'silk-expanse': `
     float fold = sin(p.x*.57119866 + sin(p.z*.11423973)*1.9 + .04*p.y);
@@ -56,6 +56,34 @@ const patterns: Record<Surface,string> = {
     float lit = smoothstep(.77,.95,fract(sin(dot(bay,vec2(21.42,9.76))+tier*4.13)*492.87));
     totalEmissiveRadiance += vec3(.42,.23,.075)*lit*closeDetail;
     diffuseColor.rgb *= .86 + .12*sin(.26*p.y);`,
+  horizons: `
+    // Metre-spaced expansion joints, portholes and warm window strips.
+    // Periods along a seam divide the 220 m local tile width.
+    float facades = smoothstep(.12,.35,1.-abs(normalize(cross(dFdx(p),dFdy(p))).y));
+    float amber = smoothstep(.12,.34,diffuseColor.r-diffuseColor.b);
+    float metal = 1.-smoothstep(.035,.16,diffuseColor.g-diffuseColor.b);
+    vec2 cell = vec2((p.x+p.z)*.25, p.y*.21);
+    vec2 blur = max(fwidth(cell),vec2(.001));
+    vec2 pane = 1.-smoothstep(vec2(.35,.24),vec2(.375,.26)+blur,abs(fract(cell)-.5));
+    float cutoff = 1.-smoothstep(.1,.40,max(blur.x,blur.y));
+    float lamps = pane.x * pane.y * cutoff * facades * metal * step(vChannel,-99.);
+    float occupied = step(.58,fract(sin(dot(floor(cell),vec2(1.239,61.1)))*4358.5453));
+    float joint = abs(fract(p.z/11.+.5)-.5);
+    float seam = (1.-smoothstep(.002,.007+fwidth(p.z)/11.,joint))*(1.-smoothstep(.1,.8,fwidth(p.z)));
+    diffuseColor.rgb *= 1.-.19*closeDetail*seam-.36*lamps;
+    totalEmissiveRadiance += vec3(.54,.25,.09)*lamps*occupied;
+
+    // Brass inlays and pairs of low, directional approach lamps.
+    float lane = abs(vChannel);
+    float verge = 1.-smoothstep(.088,.13+fwidth(lane),abs(lane-11.8));
+    float paint = 1.-smoothstep(.063,.11+fwidth(lane),abs(lane-5.4));
+    float interval = abs(fract((p.z+lane*.53)/22.+.5)-.5);
+    float dashes = 1.-smoothstep(.21,.25+fwidth(interval),interval);
+    float markers = smoothstep(10.,11.,lane)*(1.-smoothstep(13.,13.5,lane));
+    float flare = markers*(1.-smoothstep(.015,.033+fwidth(interval),interval));
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.6,.67,.56), closeDetail*(.49*paint*dashes+.64*verge));
+    totalEmissiveRadiance += vec3(1.,.53,.11)*closeDetail*flare;
+    totalEmissiveRadiance += vec3(.34,.15,.035)*amber*(.28+.72*seam);`,
   tidal: `
     float amber = smoothstep(.10,.34,diffuseColor.r-diffuseColor.b);
     float line = abs(fract(p.z/11.+.5)-.5);
@@ -98,9 +126,11 @@ const patterns: Record<Surface,string> = {
 export function surfaceDetail(material:MeshStandardMaterial,kind:Surface) {
   material.customProgramCacheKey=()=>kind;
   material.onBeforeCompile=shader=>{
-    shader.vertexShader='varying vec3 vRelief;\n'+shader.vertexShader.replace(
-      '#include <begin_vertex>','#include <begin_vertex>\n vRelief = position;');
-    shader.fragmentShader='varying vec3 vRelief;\n'+shader.fragmentShader.replace(
+    const channel=kind==='horizons';
+    shader.vertexShader=(channel?'attribute float channelOffset; varying float vChannel;\n':'')+
+      'varying vec3 vRelief;\n'+shader.vertexShader.replace(
+      '#include <begin_vertex>','#include <begin_vertex>\n vRelief = position;'+(channel?' vChannel=channelOffset;':''));
+    shader.fragmentShader=(channel?'varying float vChannel;\n':'')+'varying vec3 vRelief;\n'+shader.fragmentShader.replace(
       '#include <emissivemap_fragment>',`#include <emissivemap_fragment>
       {
         vec3 p = vRelief;

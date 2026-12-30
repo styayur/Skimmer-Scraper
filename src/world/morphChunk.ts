@@ -1,6 +1,7 @@
 import { landscape, terrainGrid, type Stratum } from './landscape';
 import { BufferAttribute, BufferGeometry, DoubleSide, Group, Mesh, MeshStandardMaterial } from 'three';
-import { integrated, isTidal, finish, tileSignature, generateTile, isStreamTheme, size, type Theme } from './integration';
+import { cosmosPath } from '#v2w-cosmo/cosmos';
+import { integrated, cosmosName, isCosmos, isTidal, finish, tileSignature, generateTile, isStreamTheme, size, type Theme } from './integration';
 import { tidalWater } from '../render/tidalWeather';
 import { surfaceDetail } from './surfaceDetail';
 import { packGeometry, unpackGeometry } from './packedGeometry';
@@ -20,8 +21,14 @@ export class MorphChunkGenerator {
     if (size !== CHUNK_SIZE || !isStreamTheme(settings.theme)) throw Error('Invalid stream recipe');
     this.theme = settings.theme;
     this.bed=this.theme==='luminous-subterra'?[]:landscape(settings);
-    this.water = isTidal(this.theme) ? tidalWater() : null;
-    surfaceDetail(this.material, this.water ? 'tidal' : finish(this.theme));
+    this.water = isTidal(this.theme) || isCosmos(this.theme) ? tidalWater() : null;
+    if (this.water && isCosmos(this.theme)) {
+      const waterColors = {'v2w014-shipyard': 0x185260, 'v2w014-strait': 0x247983, 'v2w014-highport': 0x304c63};
+      this.water.color.setHex(waterColors[this.theme]);
+      this.water.roughness=.51;
+      this.water.metalness=.09;
+    }
+    surfaceDetail(this.material, isTidal(this.theme) ? 'tidal' : finish(this.theme));
   }
 
   prepare(chunkX: number, chunkZ: number, revision: number) {
@@ -82,7 +89,26 @@ export class MorphChunkGenerator {
           (a !== b && a.some((v, i) => v !== b[i]))) throw Error('Invalid stream binding');
     }
     const group = new Group();
-    const mesh = new Mesh(unpackGeometry(render), this.material);
+    const visual=unpackGeometry(render);
+    if (isCosmos(this.theme)) {
+      // Signed distance to the loft centre in metres. Interpolation on the
+      // generated triangles keeps markings on the deck through every bend.
+      const vertex=visual.getAttribute('position');
+      const lateral=new Float32Array(vertex.count).fill(100);
+      const path=cosmosPath(cosmosName(this.theme),this.settings.seed);
+      for(const span of metadata.surfaceSpans){
+        if(!span.id.includes('.deck.')){
+          if(/\.(quay|foundry|terrace|village)\./.test(span.id))lateral.fill(-100,span.first,span.end);
+          continue;
+        }
+        for(let i=span.first;i<span.end;i++){
+          const [x]=path(metadata.origin.z+vertex.getZ(i));
+          lateral[i]=metadata.origin.x+vertex.getX(i)-x;
+        }
+      }
+      visual.setAttribute('channelOffset',new BufferAttribute(lateral,1));
+    }
+    const mesh = new Mesh(visual, this.material);
     mesh.name = this.theme;
     mesh.castShadow = true;
     mesh.receiveShadow = mesh.castShadow;

@@ -47,6 +47,7 @@ export const chapters = {
   ],
   'guide-world': [
     "World generation, seeds and memory",
+    "In Ember Shipyard, Turbine Strait and Cloudrail Harbor, pass between the paired channel lights for sixteen crossings. In Free Flight, align with the deck and press J or gamepad Confirm to follow the channel. Hold boost to try the bend speed guide. Steering, an impact or Surface Glide returns control to you. Try the ferries on your left. The water reflects light and has no collision surface.",
     "Climb toward the split sails ahead of takeoff. Watch for destination names and fly through the left or right side to follow the current into another world. Fly around the sails to stay here. High altitude inversion still works above the cities.",
     "Press G to select a preview. Press U to enter a number or text seed, or generate a random seed. Copy seed saves the input to your clipboard. Select Generate and reload to apply it. WorldForge builds rock passages from the seed. The hangar includes the KITE-W wingsuit and KITE-S micro aircraft. Legacy links restore their seed, world mode and generator.",
     "Choose Stable world to repeat a route. In an Ephemeral world, parts of the city change after a chunk unloads completely. The page remembers the last 256 unloaded chunks. Reloading starts a fresh session.",
