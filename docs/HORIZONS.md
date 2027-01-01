@@ -97,6 +97,10 @@ Use `node scripts/horizons-flight.mjs test-results/shores.json --remix` for the 
 
 ¹ The [previous centre-ray approach](https://github.com/styayur/Skimmer-Scraper/blob/9e8b74c/acceptance/continuum-remix.json) improved 134 of 144 cases. The revised visit weight and area estimate together improved 136 cases over the SDK proposal. Eight exploration cases became worse. Shipyard 8207 at station −16 still moved from 0.5703 to 0.5320 against a target of 0.58. The proposal often leaves later stations untouched. This is a landscape response comparison on synthetic histories. It does not measure pilot preference or safety.
 
+[![Approach at Amber Heights with a pilot cue](../acceptance/continuum/wharf-aim.png)](https://github.com/styayur/Skimmer-Scraper/actions/runs/53104354538)
+
+[After the first gate, back under manual control](../acceptance/continuum/amber-flight.png). Linux Chromium software rendering at 720 × 352 pixels. The small cyan hexagon shows a suggested position. The amber diamond marks a view. Neither steers the aircraft.
+
 After building, run `npm run test:e2e -- living-coasts.spec.ts` to try the menu, file import, **J**, manual yaw and export in Chromium. Its [fixture](../tests/fixtures/wharf-highport-66107.json) contains the three retained policies from two rounds of V2Wpro wharf search in Highport 66107. The client selects the +67 m policy and carries all three records through export, including the −71 m impact. The installed Windows smoke flies all three routes on the ordinary clock, switches the director, checks local memory and opens a remixed copy. Its single rendering sample per crossing is diagnostic only. The installation and upgrade checks run separately from software WebGL tests.
 
 ### 连续世界

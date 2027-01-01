@@ -101,6 +101,27 @@
     "remix": "acceptance/continuum-remix.json",
     "replayRun": 53103089141,
     "replaySource": "69860732550dd70bfafe0fe7742824a2cc622adf",
-    "touch": "acceptance/continuum/touch/check.json"
+    "touch": "acceptance/continuum/touch/check.json",
+    "browser": {
+      "run": 53104354538,
+      "source": "e70bdebe2574353639f3168f84385975d3d27fe8",
+      "platform": "Linux Chromium SwiftShader",
+      "hardware": false,
+      "fixture": "tests/fixtures/wharf-highport-66107.json",
+      "checks": [
+        "import",
+        "cue",
+        "guidance",
+        "manual takeover",
+        "export",
+        "cancel survey",
+        "remix and undo",
+        "Tidal GLB restore"
+      ],
+      "images": {
+        "acceptance/continuum/amber-flight.png": "74c39b4e67b487f12f883cd418c313bf2185011a05fe98d2f49f0d71180ab97a",
+        "acceptance/continuum/wharf-aim.png": "d7f9b1a5dedaa879c10f05883b3b424da56307053ab58c4188f8f0f196b77a6a"
+      }
+    }
   }
 }
