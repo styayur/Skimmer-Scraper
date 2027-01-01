@@ -6,43 +6,44 @@ permissions:
   contents: read
 jobs:
   pilot:
-    runs-on: windows-latest
-    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [turns, shaft, contact]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
-      - name: Check out both packages with the recorded LF bytes
+      - name: Configure LF before materializing either tree
         run: git config --global core.autocrlf false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 07e8c372c1a8423020021ce6568de22f1512263c
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: styayur/V2Wpro
-          ref: 5a49b6ae672bf5c99593f9b9e1ff0c6429c3ba19
+          ref: 4890758bdcd78f90f2597b4fff0b4a3df470f81f
           path: producer
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          node-version: 24
+          node-version: 24.24.0
           cache: npm
-      - shell: bash
-        run: |
+      - run: |
           npm ci
           npm run build
           cd producer
-          git status --short --untracked-files=no
-          sha256sum tools/stream-{pilot,contact}.js
           npm ci
-          git status --short --untracked-files=no
-          npx playwright install chromium
-      - shell: bash
-        run: |
-          python -m pip install imageio-ffmpeg==0.8.1
-          export FFMPEG="$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')"
-          python scripts/record-stream.py producer dist capture/turns turns
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y ffmpeg
+      - name: Fly, measure the route again and decode the recording
+        env:
+          ROUTE: ${{ matrix.route }}
+        run: python scripts/record-stream.py producer dist "capture/$ROUTE" "$ROUTE"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: rehearsal-flight
-          path: capture
+          name: rehearsal-${{ matrix.route }}
+          path: |
+            capture/**/*.json
+            capture/**/*.webm
           if-no-files-found: ignore

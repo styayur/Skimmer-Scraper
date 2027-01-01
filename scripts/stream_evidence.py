@@ -8,6 +8,8 @@ import subprocess
 CONTACT = "e9cf4b5ed0741f44abac5639bea02ec438e3d45caf1c90c23c26ef77a122dacc"
 PILOT = "a680638010c07f3ac1c60619765154bebb29d195ebcca10439125949ed245651"
 
+FRAME_RECORDER = "d0dca5a017dbc7917273fc3be7fef07783b9eb649e60a89cf6e624ceab094f45"
+FRAME_SOURCE = "4890758bdcd78f90f2597b4fff0b4a3df470f81f"
 HORIZONS_VERSIONS = ("0.22.0",)
 TIDAL_VERSIONS = ("0.21.0", "0.21.1", *HORIZONS_VERSIONS)
 STREAM_VERSIONS = ("0.18.0", *TIDAL_VERSIONS)
@@ -111,9 +113,15 @@ def decode(video, seconds):
           and int(stats["out_time_us"]) / 1e6 + 1 >= seconds, "incomplete video")
 
 
+def recorder_hash(name, site):
+    if site["version"] in HORIZONS_VERSIONS:
+        return FRAME_RECORDER
+    return CONTACT if name == "contact" else PILOT
+
+
 def route_summary(name, trace, video, site, receipt):
     check(receipt == dict(route=name, sourceCommit=site["sourceCommit"],
-                          recorderSha256=CONTACT if name == "contact" else PILOT,
+                          recorderSha256=recorder_hash(name, site),
                           traceSha256=sha256(trace).hexdigest(), recordingSha256=sha256(video).hexdigest()),
           "recording receipt")
     run = json.loads(trace)
@@ -130,6 +138,10 @@ def validate_motion(name, run, site):
     check(len(rows) > 10 and all(r["mode"] == "running" and r["coverageComplete"] and not r["buffering"]
           and not r["impacts"] and 0 < r["activeChunks"] <= 41 and r["bvhCount"] == r["activeChunks"]
           and r["engine"] == site["streamEngine"] and isfinite(r["t"]) for r in rows), "coverage or motion")
+    if site["version"] in HORIZONS_VERSIONS:
+        check(run.get("renderer") and run.get("reason") == "landed" and
+              all(b["t"] - a["t"] <= .5 for a, b in zip([run["entry"], *rows], rows)),
+              "missing frame observations")
     last = rows[-1]
     check(0 < last["retiredTotal"] < last["generatedTotal"] and all(
         0 <= a["t"] <= b["t"] and a["generatedTotal"] <= b["generatedTotal"]
