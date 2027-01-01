@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: styayur/V2Wpro
-          ref: 4890758bdcd78f90f2597b4fff0b4a3df470f81f
+          ref: c600ff04396fe9fc57070580867e5d2199ce4044
           path: producer
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -47,3 +47,35 @@ jobs:
             capture/**/*.json
             capture/**/*.webm
           if-no-files-found: ignore
+  windows-checkout:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: styayur/V2Wpro
+          ref: 5a49b6ae672bf5c99593f9b9e1ff0c6429c3ba19
+          path: historical
+          persist-credentials: false
+      - shell: bash
+        working-directory: historical
+        run: |
+          git status --porcelain --untracked-files=no
+          git -c core.autocrlf=false checkout-index --all --force
+          git status --porcelain --untracked-files=no
+          git ls-files --eol tools/stream-pilot.js test/convergence-recovery.test.js
+          sha256sum tools/stream-pilot.js
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: styayur/V2Wpro
+          ref: c600ff04396fe9fc57070580867e5d2199ce4044
+          path: corrected
+          persist-credentials: false
+      - shell: bash
+        working-directory: corrected
+        run: |
+          npm ci
+          git status --porcelain --untracked-files=no
+          test -z "$(git status --porcelain --untracked-files=no)"
+          echo 'af7203ce5346668c71d51bcffbda3cdaf3b1ef84f2980914e870de759975cab0  tools/stream-flight.js' | sha256sum --check
