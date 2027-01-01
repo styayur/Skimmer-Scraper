@@ -190,3 +190,20 @@ it('targets a repeatedly visited inland district well past the last gate and pre
   expect(atlasSurvey(branch.atlas,110,80)).toEqual(atlasSurvey(inland,110,80));
   expect(atlasIdentity(reviseAtlas(branch.atlas,{kind:'undo'}))).toEqual(atlasIdentity(inland));
 });
+
+it('retains a near-target watershed when industry saturates on the return to Shipyard',()=>{
+  let prior=coastAtlas('v2w015-shipyard',8207);
+  for(let i=0;i<8;i++)prior=reviseAtlas(prior,{kind:'visit',x:0,z:-16,tick:i*120});
+  const trial=reviseAtlas(prior,{kind:'flight',flight:{
+    theme:'shipyard',seed:8207,strategy:'manual',samples:1800,elapsed:15,distance:1000,
+    meanSpeed:67,peakBank:.22,nearFraction:.91,impacts:0,passed:2,peakHeight:30}});
+  const choice=remixCoast(trial);
+  expect(choice.saturated).toBe(true);
+  expect(choice.terrain).not.toBe(choice.atlas);
+  expect(choice.style).toMatchObject({verticality:1.23,x:0,z:-16});
+  for(const k of ['watershed','season','uplift','industry'])expect(choice.style).not.toHaveProperty(k);
+  for(const dx of [-190,135])for(const z of [-15.78,-15.42]){
+    expect(atlasSurvey(choice.atlas,110+dx,z*220)).toEqual(atlasSurvey(trial,110+dx,z*220));
+  }
+  expect(atlasIdentity(reviseAtlas(choice.atlas,{kind:'undo'}))).toEqual(atlasIdentity(prior));
+});

@@ -149,14 +149,17 @@ try {
         assert.equal(proposal.reason,branch.reason);
         assert.equal(atlasIdentity(reviseAtlas(branch.atlas,{kind:'undo'})),atlasIdentity(base));
         rows.push({theme,seed,visited,impacts,target:impacts ? .18 : .58,station:branch.station,
-          original,proposal:density(proposal.atlas),site:density(branch.initial),adjusted:density(branch.atlas)});
+          original,proposal:density(proposal.atlas),site:density(branch.initial),
+          terrain:density(branch.terrain),saturated:branch.saturated,preserved:branch.terrain!==branch.atlas,
+          adjusted:density(branch.atlas)});
       }
     }
     for(const impacts of [0,1]){
       const sample=rows.filter(r=>r.impacts===impacts);
       const error=(r,key)=>Math.abs(r[key]-r.target);
       const mae=key=>sample.reduce((sum,r)=>sum+error(r,key),0)/sample.length;
-      console.log({impacts,n:sample.length,proposal:mae('proposal'),site:mae('site'),adjusted:mae('adjusted'),
+      console.log({impacts,n:sample.length,proposal:mae('proposal'),site:mae('site'),terrain:mae('terrain'),adjusted:mae('adjusted'),
+        saturated:sample.filter(r=>r.saturated).length,preserved:sample.filter(r=>r.preserved).length,
         reduced:sample.filter(r=>error(r,'adjusted')<error(r,'proposal')).length,
         increased:sample.filter(r=>error(r,'adjusted')>error(r,'proposal')).length});
     }

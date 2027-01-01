@@ -90,12 +90,14 @@ Run `node scripts/horizons-flight.mjs test-results/coasts.json --continuum` with
 
 Use `node scripts/horizons-flight.mjs test-results/shores.json --remix` for the [synthetic map comparison](../acceptance/continuum-remix.json). Across three coasts, six seeds and four stations, each history has eight visits and one low pass. At eight separate shore points we measured the mean of `0.7 × pressure + 0.3 × clamp(height/110, 0, 1)`. The table gives mean absolute error from a design target, using the same points after each edit.
 
-| Prior low pass | Target | Mnemosyne proposal | Site and profile | Centre-ray adjustment¹ | Area adjustment |
-| --- | --- | --- | --- | --- | --- |
-| Clear | 0.58 | 0.1431 | 0.0749 | 0.0426 | 0.0359 |
-| Impact | 0.18 | 0.2577 | 0.1237 | 0.0484 | 0.0442 |
+| Prior low pass | Target | Mnemosyne proposal | Site and profile | Centre-ray adjustment¹ | Area adjustment | Preserve terrain if useful |
+| --- | --- | --- | --- | --- | --- | --- |
+| Clear | 0.58 | 0.1431 | 0.0749 | 0.0426 | 0.0359 | 0.0337 |
+| Impact | 0.18 | 0.2577 | 0.1237 | 0.0484 | 0.0442 | 0.0440 |
 
-¹ The [previous centre-ray approach](https://github.com/styayur/Skimmer-Scraper/blob/9e8b74c/acceptance/continuum-remix.json) improved 134 of 144 cases. The revised visit weight and area estimate together improved 136 cases over the SDK proposal. Eight exploration cases became worse. Shipyard 8207 at station −16 still moved from 0.5703 to 0.5320 against a target of 0.58. The proposal often leaves later stations untouched. This is a landscape response comparison on synthetic histories. It does not measure pilot preference or safety.
+¹ The [previous centre-ray approach](https://github.com/styayur/Skimmer-Scraper/blob/9e8b74c/acceptance/continuum-remix.json) improved 134 of 144 cases. The revised visit weight and area estimate together improved 136 cases over the SDK proposal. Eight exploration cases became worse. In Shipyard 8207 at station −16 the full intervention moved from 0.5703 to 0.5320 against a target of 0.58.
+
+When industry reaches the relevant limit with absolute error over 0.01, try the same architecture and weather on the existing watershed, first retaining the industry limit, then omitting the industry override. Each alternative must reduce the current estimated error by more than 0.01. This costs sixteen more surveys in 59 of the 144 histories. Seven histories chose an alternative. The final profiles improved 137, tied once and worsened six against the SDK proposal. Shipyard 8207 kept its local pressure and height with new architecture and canopy. Highport 8207 at station −3 still changed 0.5793 to 0.5558. The proposal often leaves later stations untouched. This is a landscape response comparison on synthetic histories. It does not measure pilot preference or safety.
 
 [![Approach at Amber Heights with a pilot cue](../acceptance/continuum/wharf-aim.png)](https://github.com/styayur/Skimmer-Scraper/actions/runs/53104354538)
 
@@ -111,4 +113,4 @@ After building, run `npm run test:e2e -- living-coasts.spec.ts` to try the menu,
 
 运动估计每秒采样八次，用七点三次最小二乘拟合同时求加速度、加加速度和四阶导数，估计延迟为 375 毫秒。接触护盾会重置窗口。短期与持续负荷、航灯连击、停留时间和历史结果共同调整视野目标。五个方位共 25 次地形采样分散到连续的模拟步中，选景时兼顾遮挡、转向代价和陌生程度。它是可调的景观提示，实际体感仍需玩家评估。
 
-用 `--remix` 可重现上表的合成历史对照。八个检查点与择址、求积点均分开，误差表示两岸开发压力及地形起伏的加权值与设定目标的距离。144 例中，旧版中线取样有 134 例改善。更新重访权重并改用面积估算后，相对原始建议有 136 例改善，8 例变差，全部发生在探索模式。后段部分站位不在原建议的影响范围内。该对照只衡量具体地点的景观调整幅度，不能推断玩家偏好或碰撞概率。
+用 `--remix` 可重现上表的合成历史对照。八个检查点与择址、求积点均分开，误差表示两岸开发压力及地形起伏的加权值与设定目标的距离。144 例中，旧版中线取样有 134 例改善。更新重访权重并改用面积估算后，相对原始建议有 136 例改善，8 例变差，全部发生在探索模式。开发强度触及边界而误差仍超过 0.01 时，保留原流域并比较两种改造。先保留开发强度边界值，再只改建筑、植被和天气。每种方案都要使估算误差再减小 0.01 以上才会采纳。59 例各补测 16 点，7 例采用新方案。独立检查点上最终 137 例改善，1 例持平，6 例变差。后段部分站位不在原建议的影响范围内。该对照只衡量具体地点的景观调整幅度，不能推断玩家偏好或碰撞概率。

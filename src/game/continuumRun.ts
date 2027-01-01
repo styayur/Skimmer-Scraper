@@ -299,11 +299,11 @@ export function remixCoast(a:Atlas) {
   // Pressure clips at dense ports and an explicit district can override
   // the brush. Estimate the local response with one bounded secant, then
   // resample. Every trial starts from the same parent to preserve undo.
+  const [lo,hi]=recovery ? [.02,.4] : [.4,1];
   const {industry}=site.style;
   const error=target-site.mean;
   let chosen=site;
   if(industry!==undefined&&Math.abs(error)>.01){
-    const [lo,hi]=recovery ? [.02,.4] : [.4,1];
     const limit=error<0 ? lo : hi;
     const edge=measure({...site.style,industry:limit});
     const response=edge.mean-site.mean;
@@ -313,5 +313,23 @@ export function remixCoast(a:Atlas) {
       if(Math.abs(target-corrected.mean)+.01<Math.abs(error))chosen=corrected;
     }
   }
-  return {...proposal,...chosen,initial:site.atlas};
+  const terrain=chosen;
+  let saturated=false;
+  // At saturation, test the opposite intervention on the same site.
+  // Omit the terrain controls to keep the local watershed, then vary
+  // architecture and weather. Every candidate starts at the same parent.
+  const limit=terrain.mean<target ? hi : lo;
+  if(terrain.style.industry===limit&&Math.abs(terrain.mean-target)>.01){
+    saturated=true;
+    const light={...terrain.style};
+    delete light.watershed;
+    delete light.season;
+    delete light.uplift;
+    const alternative=measure({...light});
+    if(Math.abs(alternative.mean-target)+.01<Math.abs(chosen.mean-target))chosen=alternative;
+    delete light.industry;
+    const unchanged=measure(light);
+    if(Math.abs(unchanged.mean-target)+.01<Math.abs(chosen.mean-target))chosen=unchanged;
+  }
+  return {...proposal,...chosen,initial:site.atlas,terrain:terrain.atlas,saturated};
 }
