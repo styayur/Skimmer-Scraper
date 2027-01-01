@@ -1,0 +1,38 @@
+name: Check merged flight evidence and installed Windows distribution
+on:
+  push:
+    branches: [codex/demiurge-delivery]
+    paths: [.delivery/stage.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: .delivery
+      - id: input
+        run: echo "sha=$(jq -re .sha .delivery/stage.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.input.outputs.sha }}
+          persist-credentials: false
+          path: game
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.24.0
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .delivery/stage.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: qualified-${{ steps.input.outputs.sha }}
+          path: stage/release
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14

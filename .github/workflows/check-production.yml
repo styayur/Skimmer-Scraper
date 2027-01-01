@@ -1,0 +1,73 @@
+name: Compare deployed routes with CI and rebuild the full source archive
+on:
+  push:
+    branches: [codex/demiurge-delivery]
+    paths: [.delivery/site.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: .delivery
+      - id: input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(jq -re .sha .delivery/stage.json)
+          [[ $sha =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          run=$(jq -re .assembled .delivery/site.json)
+          ref=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq 'select(.conclusion=="success" and .path==".github/workflows/assemble.yml" and .head_branch=="codex/demiurge-delivery") | .head_sha')
+          [[ $ref =~ ^[0-9a-f]{40}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/contents/.delivery/stage.json?ref=$ref" --jq .content | base64 -d | cmp - .delivery/stage.json
+          gh run download "$run" --name "qualified-$sha" --dir stage/release
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.input.outputs.sha }}
+          persist-credentials: false
+          path: game
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.24.0
+      - name: Rebuild independently and compare every file
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          python game/scripts/verify-release-package.py stage/release
+          unzip -q stage/release/*-static.zip -d stage/web
+          unzip -q stage/release/*-source.zip -d rebuilt
+          (cd rebuilt && npm ci && npm run build)
+          python game/scripts/verify-source-rebuild.py stage/release/*-static.zip rebuilt/dist rebuild.json
+      - name: Compare the complete Pages artifact with anonymous HTTP responses
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python game/scripts/verify-pages-release.py "$(jq -re .pages .delivery/site.json)" "$(git -C game rev-parse HEAD)" live
+      - name: Fly the public client on all six requested routes
+        run: |
+          (cd game && npm ci && npx playwright install --with-deps chromium)
+          node .delivery/live.mjs
+          python .delivery/finish.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: public-packet-${{ steps.input.outputs.sha }}
+          path: stage/release
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: public-verification
+          path: |
+            live/browser
+            live/visual-comparison.jpg
+            live/live-proof.json
+            rebuild.json
+            stage/release/SHA256SUMS.txt
+            stage/release/v*.json

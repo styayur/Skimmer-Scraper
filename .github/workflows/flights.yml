@@ -1,0 +1,135 @@
+name: Fly the exact merged browser artifact
+on:
+  push:
+    branches: [codex/demiurge-delivery]
+    paths: [.delivery/flights.json]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  identity:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.inputs.outputs.sha }}
+      ci: ${{ steps.inputs.outputs.ci }}
+      recorder: ${{ steps.inputs.outputs.recorder }}
+      tasks: ${{ steps.inputs.outputs.tasks }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .delivery
+            scripts
+      - id: inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cfg=.delivery/flights.json
+          sha=$(jq -er .sha "$cfg")
+          ci=$(jq -er .ci "$cfg")
+          [[ $sha =~ ^[0-9a-f]{40}$ && $ci =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&head_sha=$sha" |
+            python scripts/verify-main-ci.py --source "$sha" --repository "$GITHUB_REPOSITORY" |
+            jq -e --arg id "$ci" '(.id|tostring)==$id'
+          recorder=$(python -c 'from scripts.stream_evidence import FRAME_SOURCE;print(FRAME_SOURCE)')
+          echo "recorder=$recorder" >> "$GITHUB_OUTPUT"
+          echo "ci=$ci" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "tasks=$(jq -cer '.tasks' "$cfg")" >> "$GITHUB_OUTPUT"
+  flights:
+    runs-on: ubuntu-latest
+    needs: identity
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        role: ${{ fromJSON(needs.identity.outputs.tasks) }}
+    timeout-minutes: 55
+    env:
+      SHA: ${{ needs.identity.outputs.sha }}
+      RUN: ${{ needs.identity.outputs.ci }}
+      ROLE: ${{ matrix.role }}
+      SKIMMER_SPATIAL_REPORT: ${{ github.workspace }}/staging/matrix
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ needs.identity.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: contains(fromJSON('["shaft","turns","contact"]'),matrix.role)
+        with:
+          repository: styayur/V2Wpro
+          ref: ${{ needs.identity.outputs.recorder }}
+          persist-credentials: false
+          path: producer
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - name: Acquire a clean web distribution by main CI run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$RUN" --name "release-web-$SHA" --dir dist
+          jq -e --arg sha "$SHA" '.sourceCommit==$sha and .dirty==false and has("experiment")==false' dist/build-info.json
+      - name: Install locked dependencies and codecs
+        run: |
+          if test -d producer; then cd producer; fi
+          npm ci
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y ffmpeg
+      - name: Revisit every route and retain the raw observations
+        run: |
+          mkdir -p staging
+          if test -d producer; then
+            python scripts/record-stream.py producer dist "staging/streams/$ROLE" "$ROLE"
+            exit
+          fi
+          python -m http.server 5168 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/http.log" 2>&1 &
+          export BASE=http://127.0.0.1:5168/ OUT=$PWD/staging/flights
+          case "$ROLE" in
+            migration|expedition) node scripts/fly-emergence.mjs "$ROLE" ;;
+            underground) node scripts/fly-verisimilitude.mjs luminous-subterra dragonspine ;;
+            district) node scripts/fly-verisimilitude.mjs vertical-core verdant-abyss worldforge ;;
+            skies) node scripts/fly-verisimilitude.mjs city kinetic-city silk-expanse celestial-archipelago ;;
+            spatial)
+              mkdir -p "$SKIMMER_SPATIAL_REPORT" staging/ui
+              npm run test:e2e -- verisimilitude.spec.ts emergence.spec.ts
+              for file in discovery atlas atlas-mobile; do
+                cp "$(find test-results -type f -name "$file.png" | head -1)" staging/ui/
+              done
+              node scripts/survey-verisimilitude.mjs ;;
+            frames)
+              version=$(jq -er .version dist/build-info.json)
+              tag=$(jq -er .baseline.tag "acceptance/v$version.json")
+              [[ $tag =~ ^v0\.[0-9]+\.[0-9]+$ ]]
+              base="https://github.com/$GITHUB_REPOSITORY/releases/download/$tag"
+              file="skimmer-scraper-$tag-static.zip"
+              curl -fsSL --retry 3 -o "$file" "$base/$file"
+              curl -fsSL --retry 3 "$base/SHA256SUMS.txt" | grep "  $file$" | sha256sum -c
+              unzip -q "$file" -d baseline
+              python -m http.server 5169 --bind 127.0.0.1 --directory baseline > "$RUNNER_TEMP/baseline.log" 2>&1 &
+              BASE=http://127.0.0.1:5169/ OUT=staging/baseline.json node scripts/sample-emergence.mjs
+              OUT=staging/candidate.json node scripts/sample-emergence.mjs ;;
+            *) exit 1 ;;
+          esac
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: success()
+        with:
+          name: staged-${{ matrix.role }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            staging/
+            !staging/**/*.mp4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: failure()
+        with:
+          name: diagnostic-${{ matrix.role }}
+          if-no-files-found: ignore
+          retention-days: 3
+          path: |
+            staging/**/*.json
+            test-results/**/*.png
