@@ -1673,7 +1673,7 @@ skylineToggle.addEventListener('change', () => {
   rememberDistrict(false);
 });
 document.getElementById('metropolis-save')!.addEventListener('click', () => rememberDistrict(true));
-bindPatchPanel(baseWorldSettings.repair,message=>ui.showToast(message,true));
+bindPatchPanel(baseWorldSettings.repair,message=>ui.showToast(message,true),()=>worldPanel.clearVisit());
 if(invalidPatch)ui.showToast(t('continuum.badPatch'),true);
 const coastPanel=bindContinuum(coasts,{
   current:()=>activeWorld?.settings.atlas ? continuumRun?.export()??coasts.current : undefined,
@@ -1807,8 +1807,10 @@ const frame = (now: number): void => {
   const delta = Math.min(0.1, Math.max(0, (now - lastFrameTime) / 1000));
   lastFrameTime = now;
 
-  // The veil holds the last rendered view while the old world is being replaced.
-  if (journey.phase === 'WORLD_SWAP') {
+  // Hold the last frame under the loading screen. Rendering the old scene
+  // while workers refill the spawn ring can stall their main-thread uploads.
+  const loadingSpawn = mode === 'title' && streamPreparationCount > 0 && !ui.canInteract;
+  if (journey.phase === 'WORLD_SWAP' || loadingSpawn) {
     requestAnimationFrame(frame);
     return;
   }

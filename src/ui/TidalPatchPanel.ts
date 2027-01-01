@@ -2,7 +2,7 @@ import {patchFromFile,patchUrl} from '../world/tidalPatch';
 import type {TidalRepair} from '#v2w-mnemosyne/repair-tile';
 import {t} from '../i18n';
 
-export function bindPatchPanel(active:TidalRepair|undefined,notify:(message:string)=>void) {
+export function bindPatchPanel(active:TidalRepair|undefined,notify:(message:string)=>void,clearVisit:()=>void) {
   const file=document.querySelector<HTMLInputElement>('#tidal-import')!;
   const original=document.querySelector<HTMLAnchorElement>('#tidal-original')!;
   const retry=document.querySelector<HTMLAnchorElement>('#tidal-retry')!;
@@ -10,8 +10,19 @@ export function bindPatchPanel(active:TidalRepair|undefined,notify:(message:stri
   // then skips boot, leaving the previous collision world behind the new URL.
   // Cover ordinary links and history navigation, including a pasted revision.
   window.addEventListener('hashchange',event=>{
-    if([event.oldURL,event.newURL].some(url=>new URL(url).hash.startsWith('#repair=')))location.reload();
+    if(![event.oldURL,event.newURL].some(url=>new URL(url).hash.startsWith('#repair=')))return;
+    // A saved GLB visit may be bound to the URL we are returning to.
+    // Discard only its reload hint. The local library remains unchanged.
+    clearVisit();
+    location.reload();
   });
+  retry.onclick=event=>{
+    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||retry.href!==location.href)return;
+    // Reopening an identical plan produces no hashchange event.
+    event.preventDefault();
+    clearVisit();
+    location.reload();
+  };
   if(active){
     original.href=patchUrl(location.href,active,true);
     original.hidden=false;
