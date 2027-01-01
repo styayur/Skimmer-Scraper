@@ -29,14 +29,17 @@ try{
       return s.mode==='running'&&!s.buffering&&s.streaming.coverageComplete&&s.runTime>=1.1;
     },null,{timeout:120000});
     if(j)await p.keyboard.press('j');
-    await p.waitForFunction(()=>window.__SKIMMER_SCRAPER__.snapshot().runTime>=2,null,{timeout:90000});
+    await p.waitForFunction(contemporary=>{
+      const s=window.__SKIMMER_SCRAPER__.snapshot();
+      return s.runTime>=2&&(!contemporary||(s.horizons?.following&&s.horizons.passed>=1));
+    },Boolean(j),{timeout:90000});
     const sample=await p.evaluate(()=>{
       const s=window.__SKIMMER_SCRAPER__.snapshot();
       const gl=document.querySelector('#game-canvas').getContext('webgl2');
       return {theme:s.theme,seed:s.seed,time:s.runTime,engine:s.motion.engine,coverage:s.streaming.coverageComplete,
         active:s.streaming.activeChunks,trees:s.streaming.bvhCount,impacts:s.shieldImpacts,
         mode:s.mode,renderer:gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL),
-        fingerprint:s.worldFingerprint,debug:s.debugInput,boats:s.dynamicStructures?.length};
+        fingerprint:s.worldFingerprint,debug:s.debugInput,boats:s.dynamicStructures?.length,channel:s.horizons};
     });
     assert.equal(sample.theme,theme);
     assert.equal(sample.seed,seeds[i]);
@@ -48,6 +51,15 @@ try{
     const label=theme+' · '+seeds[i];
     const image=await p.screenshot({type:'jpeg',quality:92,path:'live/browser/'+theme+'.jpg'});
     const visible=await checkFrame(p,image,label);
+    if(j){
+      assert(sample.channel.following&&sample.channel.passed>=1);
+      await p.keyboard.down('q');
+      try{
+        await p.waitForFunction(()=>window.__SKIMMER_SCRAPER__.snapshot().horizons?.following===false);
+        sample.manual=await p.evaluate(()=>window.__SKIMMER_SCRAPER__.snapshot().horizons);
+      }finally{await p.keyboard.up('q')}
+      assert.equal(sample.manual.following,false);
+    }
     assert.deepEqual(errors,[]);
     logs.push({url,...sample,visible,errors});
     shots.push({label,data:'data:image/jpeg;base64,'+image.toString('base64')});
