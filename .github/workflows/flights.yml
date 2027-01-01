@@ -96,10 +96,9 @@ jobs:
             python scripts/record-stream.py producer dist "staging/streams/$ROLE" "$ROLE"
             exit
           fi
-          if [[ $ROLE == frames && $RUNNER_OS == Windows ]]; then
-            RUNNER_TEMP=$(cygpath -u "$RUNNER_TEMP")
+          if [[ $ROLE != frames ]]; then
+            python -m http.server 5168 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/http.log" 2>&1 &
           fi
-          python -m http.server 5168 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/http.log" 2>&1 &
           export BASE=http://127.0.0.1:5168/ OUT=$PWD/staging/flights
           case "$ROLE" in
             migration|expedition) node scripts/fly-emergence.mjs "$ROLE" ;;
@@ -122,9 +121,30 @@ jobs:
               curl -fsSL --retry 3 -o "$file" "$base/$file"
               curl -fsSL --retry 3 "$base/SHA256SUMS.txt" | grep "  $file$" | sha256sum -c
               python -m zipfile -e "$file" baseline
-              python -m http.server 5169 --bind 127.0.0.1 --directory baseline > "$RUNNER_TEMP/baseline.log" 2>&1 &
-              BASE=http://127.0.0.1:5169/ OUT=staging/baseline.json node scripts/sample-emergence.mjs
-              OUT=staging/candidate.json node scripts/sample-emergence.mjs ;;
+              python - <<'PYTHON'
+          from functools import partial
+          from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+          import os, subprocess, threading, urllib.request
+          from pathlib import Path
+          from contextlib import ExitStack
+          class Assets(SimpleHTTPRequestHandler):
+              def log_message(self,*args): pass
+          sites={}
+          with ExitStack() as stack:
+              for version,folder in [('baseline','baseline'),('candidate','dist')]:
+                  host=stack.enter_context(ThreadingHTTPServer(('127.0.0.1',0),partial(Assets,directory=folder)))
+                  threading.Thread(target=host.serve_forever,daemon=True).start()
+                  stack.callback(host.shutdown)
+                  url=f'http://127.0.0.1:{host.server_port}/'
+                  with urllib.request.urlopen(url+'build-info.json',timeout=15) as r:
+                      assert r.read()==Path(folder,'build-info.json').read_bytes()
+                  print(version,url,flush=True)
+                  sites[version]=url
+              for name,url in sites.items():
+                  subprocess.run(['node','scripts/sample-emergence.mjs'],check=True,
+                                 env=dict(os.environ,BASE=url,OUT=f'staging/{name}.json'))
+          PYTHON
+              ;;
             *) exit 1 ;;
           esac
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
