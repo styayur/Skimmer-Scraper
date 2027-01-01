@@ -1,5 +1,9 @@
 # Credits and licenses
 
+## Continuum
+
+The living coasts use [V2Wpro stream 0.15.0](https://github.com/styayur/V2Wpro/tree/27bc2b05be037c080b7af819d9d7372ed6c5e00e/stream) under MIT and [Jielliuq 0.12.0](https://github.com/styayur/Jielliuq/tree/86778255fba6597afb4f4bfb89e437efbc257093) under AGPL-3.0-only. See the [archive hashes and flight evidence](acceptance/v0.23.0.json), [integrity pins](vendor/pins.json) and [generated notices](licenses/DEPENDENCIES.json). The coast director and lighting are original. Earlier links retain their original providers.
+
 ## Horizons
 
 The coastal routes use [V2Wpro stream 0.14.0](https://github.com/styayur/V2Wpro/tree/aa98bd37a0ef642953277437382f01c00a86656f/stream) under MIT and [Jielliuq 0.11.0](https://github.com/styayur/Jielliuq/tree/a2d9eb0f73b909858edd257b03fe08afc692e17d) under AGPL-3.0-only. [Archive hashes](acceptance/v0.22.0.json), [integrity pins](vendor/pins.json) and [generated notices](licenses/DEPENDENCIES.json) identify the exact inputs. The ferries, channel lights, deck shader and game captures are original. No external game models, recordings or textures are bundled with these routes.
