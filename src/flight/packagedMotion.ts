@@ -3,6 +3,11 @@ import * as aperture from '#jielliuq-aperture';
 import * as continuity from '#jielliuq-continuity';
 import * as morph from '#jielliuq-morph';
 
+import * as dynamis from '#jielliuq-dynamis';
+export const dynamisEngine = 'jielliuq/0.12.0' as const;
+if (dynamis.VERSION !== '0.12.0' ||
+    dynamis.SOURCE !== '181e1562bdf255486804d6356372825402822ce34c71e139b7b2e95ab7f145d8')
+  throw Error('Unqualified Dynamis archive');
 import * as geodesia from '#jielliuq-geodesia';
 export const geodesiaEngine = 'jielliuq/0.11.0' as const;
 if (geodesia.VERSION !== '0.11.0' ||
@@ -19,8 +24,9 @@ if ((morph.VERSION !== '0.6.0' ||
 export const morphEngine = 'jielliuq/0.6.0' as const;
 export const continuityEngine = 'jielliuq/0.6.0-alpha.1' as const;
 
-export function advancePackagedStream(engine: typeof rigidEngine | typeof morphEngine | typeof frontierEngine | typeof geodesiaEngine,
+export function advancePackagedStream(engine: typeof rigidEngine | typeof morphEngine | typeof frontierEngine | typeof geodesiaEngine | typeof dynamisEngine,
     ...args: Parameters<typeof morph.advanceStreamMotion>) {
+  if (engine === dynamisEngine) return dynamis.advanceStreamMotion(...args);
   if (engine === geodesiaEngine) return geodesia.advanceStreamMotion(...args);
   if (engine === frontierEngine && frontier.VERSION === '0.10.0' &&
       frontier.SOURCE === 'ce21e0a98abc4c20c6c9dbffb4fab484e179f5e41cbb7e5bb4041c9441bfc73c') {
@@ -35,6 +41,7 @@ export function advancePackagedStream(engine: typeof rigidEngine | typeof morphE
 }
 
 export function packagedMotion(engine: string) {
+  if (engine === dynamisEngine) return dynamis;
   if (engine === geodesiaEngine) return geodesia;
   if (engine === frontierEngine) return frontier;
   if (engine === rigidEngine) return rigid;
@@ -46,6 +53,7 @@ export function packagedMotion(engine: string) {
 }
 
 export function inspectActiveMotion(engine: string, state: surfaceFlow.GlideState, speed: number) {
+  if (engine === dynamisEngine) return {engine:dynamisEngine,...dynamis.inspectMotionState(state,speed)};
   if (engine === geodesiaEngine) return {engine:geodesiaEngine,...geodesia.inspectMotionState(state,speed)};
   if (engine === frontierEngine) return {engine:frontierEngine,...frontier.inspectMotionState(state,speed)};
   if (engine === rigidEngine) return {engine:rigidEngine,...rigid.inspectMotionState(state,speed)};

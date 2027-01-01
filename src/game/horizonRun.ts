@@ -1,4 +1,6 @@
 import {cosmosPath,cosmosRoute,type CosmosTheme} from '#v2w-cosmo/cosmos';
+import {atlasPath,atlasRoute,type Atlas} from '#v2w-mnemosyne/memory';
+import {planSurfaceRoute} from '#jielliuq-dynamis';
 import {ChannelGuide} from '../flight/channelGuide';
 import type {FlightState} from '../flight/flightModel';
 import type {Vec3} from '../core/math';
@@ -13,9 +15,10 @@ export class HorizonRun {
   following=false;
   speedCap?:number;
 
-  constructor(theme:CosmosTheme,seed:number,readonly optionalAssist:boolean) {
-    this.guide=new ChannelGuide(cosmosPath(theme,seed));
-    this.gates=cosmosRoute(theme,seed);
+  constructor(theme:CosmosTheme,seed:number,readonly optionalAssist:boolean,atlas?:Atlas) {
+    this.guide=atlas ? new ChannelGuide(atlasPath(atlas),planSurfaceRoute,atlas.rules.designSpeed)
+      : new ChannelGuide(cosmosPath(theme,seed));
+    this.gates=atlas ? atlasRoute(atlas) : cosmosRoute(theme,seed);
   }
 
   toggle(flight:FlightState) {

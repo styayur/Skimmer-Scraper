@@ -281,3 +281,16 @@
 @media(max-width:740px){
   #channel-guide { top:max(13vh,4rem);right:1rem }
 }
+
+#app .coast-choices {margin: .6rem 0 1rem}
+#app .coast-choices h3 {margin: 0 0 .55rem; font-size:.92rem; font-weight:560; color:var(--mint)}
+.coast-choices > div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.42rem}
+#app .coast-choices button {
+  min-width:0;min-height:2.75rem;padding:.5rem .16rem;border:1px solid #fff3;border-radius:.7rem;
+  background:linear-gradient(150deg,#673a35,#30232a);font:550 .87rem var(--body);color:#fff8ee;cursor:pointer;
+}
+#app .coast-choices button:nth-child(2){background:linear-gradient(150deg,#135a60,#242a39)}
+#app .coast-choices button:nth-child(3){background:linear-gradient(150deg,#584166,#312940)}
+#app .coast-choices button:is(:hover,:focus-visible,[aria-pressed=true]) {border-color:var(--mint);color:var(--mint)}
+#app #coast-options {margin:.55rem 0;border-block:1px solid var(--line)}
+#coast-options :is(select,input[type=file]) {max-width:100%;padding:.4rem;border:1px solid var(--line);background:var(--void);color:var(--paper)}

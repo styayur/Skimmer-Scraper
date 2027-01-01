@@ -1,0 +1,213 @@
+import { atlasSurvey, pilotTarget, readAtlas, reviseAtlas, type Atlas, type Flight } from '#v2w-mnemosyne/memory';
+import { clamp, damp, distance, type Vec3 } from '../core/math';
+import type { FlightInput, FlightState } from '../flight/flightModel';
+import { sighting } from '../flight/continuumProbe';
+import { CHUNK_SIZE } from '../world/worldConfig';
+
+const unit=(x:number)=>clamp(x,0,1);
+const period=1/8;
+const size=CHUNK_SIZE;
+const empty={acceleration:0,jerk:0,snap:0,curvature:0};
+
+/** Least-squares cubic on seven uniformly spaced velocity samples. Derivatives
+ * are simultaneous at the centre of the window. The 375 ms delay is for
+ * presentation only. A shield correction starts a fresh window. */
+export function motionLoad(v:readonly Vec3[]) {
+  if(v.length!==7)return empty;
+  function derivative(c:number[],denominator:number){
+    const s={x:0,y:0,z:0};
+    for(let i=0;i<7;i++){
+      s.x+=c[i]*v[i].x/denominator;
+      s.y+=c[i]*v[i].y/denominator;
+      s.z+=c[i]*v[i].z/denominator;
+    }
+    return s;
+  }
+  const a=derivative([22,-67,-58,0,58,67,-22],252*period);
+  const j=derivative([5,0,-3,-4,-3,0,5],42*period**2);
+  const s=derivative([-1,1,1,0,-1,-1,1],6*period**3);
+  const {x,y,z}=v[3];
+  const curvature=Math.hypot(y*a.z-z*a.y,z*a.x-x*a.z,x*a.y-y*a.x)/Math.max(1,Math.hypot(x,y,z)**3);
+  return {acceleration:Math.hypot(a.x,a.y,a.z),jerk:Math.hypot(j.x,j.y,j.z),snap:Math.hypot(s.x,s.y,s.z),curvature};
+}
+
+type Scene='water'|'ridge'|'harbour'|'estuary';
+interface Vista {
+  position:Vec3;
+  scene:Scene;
+  openness:number;
+  novelty:number;
+  score:number;
+}
+export interface CoastView {
+  emphasis:number;
+  reveal:number;
+  focus:Vista|null;
+  cue:Vec3|null;
+}
+
+function views(atlas:Atlas,state:FlightState,previous:Scene|undefined,relief:number) {
+  const {position:p,attitude:{yaw}}=state;
+  const range=clamp(state.speed*6,300,610);
+  const candidates:Vista[]=[];
+  for(const delta of [0,-.33,.33,-.67,.67]){
+    const dx=-Math.sin(yaw+delta)*range,dz=-Math.cos(yaw+delta)*range;
+    const x=p.x+dx,z=p.z+dz;
+    const s=atlasSurvey(atlas,x,z);
+    const scene=s.height>68?'ridge':s.height<0?'water':s.runoff>.25?'estuary':'harbour';
+    const y=Math.max(8,s.height+14+36*s.pressure);
+    let visible=0;
+    // Terrain occlusion proxy. The depth buffer additionally hides the
+    // visual marker behind actual structures. This is no passage test.
+    for(const t of [.2,.4,.6,.8]){
+      const h=atlasSurvey(atlas,p.x+t*dx,p.z+t*dz);
+      visible+=unit((p.y+(y-p.y)*t-h.height-22*h.pressure+10)/35)/4;
+    }
+    const visit=atlas.visits.find(v=>v.x===Math.floor(x/size)&&v.z===Math.floor(z/size));
+    const novelty=(previous===scene ? .45 : 1)/Math.sqrt(1+(visit?.count??0));
+    const open=visible*(1-.42*s.pressure);
+    const turn=Math.abs(delta);
+    const score=.36*visible+.28*novelty+.36*(1-Math.abs(open-relief))-(.08+.32*relief)*turn;
+    candidates.push({position:{x,y,z},scene,openness:open,novelty,score});
+  }
+  const best=candidates.reduce((a,b)=>a.score>=b.score?a:b);
+  return {best,openness:candidates.reduce((sum,x)=>sum+x.openness,0)/candidates.length};
+}
+
+/** Consume accepted 120 Hz observations only. This class cannot replace
+ * tiles, command the pilot or alter the physics clock. */
+export class ContinuumRun {
+  private memory:Atlas;
+  private readonly pilot;
+  private tick=0;
+  private cell='';
+  private dwell=0;
+  private near=0;
+  private speedSum=0;
+  private totalDistance=0;
+  private height=-Infinity;
+  private bank=0;
+  private guided=0;
+  private gliding=0;
+  private impacts=0;
+  private passed=0;
+  private corrections=0;
+  private lastImpact=-100;
+  private lastControl?:FlightInput;
+  private velocities:Vec3[]=[];
+  private load=empty;
+  private fast=0;
+  private slow=0;
+  private strain=0;
+  private eyesight=1;
+  private abundance=0;
+  private event=0;
+  private recovery=0;
+  private previousScene?:Scene;
+  private readonly view:CoastView={emphasis:0,reveal:0,focus:null,cue:null};
+  constructor(private readonly base:Atlas,private readonly free:boolean,history:Atlas=base) {
+    this.memory=readAtlas(history);
+    this.pilot=this.memory.archive.filter(f=>f.pilot&&!f.impacts&&f.pilot.speed<=base.rules.designSpeed)
+      .sort((a,b)=>b.passed-a.passed||b.distance-a.distance)[0]?.pilot;
+    const attempts=this.memory.archive.filter(f=>f.distance>20);
+    this.strain=attempts.filter(f=>f.impacts>0).length/(attempts.length+2);
+  }
+
+  observe(from:Vec3,state:FlightState,input:FlightInput,range:number|null,hit:boolean,passed:number,
+    guiding:boolean,gliding:boolean,level:number,showPilot:boolean,world:Parameters<typeof sighting>[0]) {
+    const {position:p,speed}=state;
+    this.tick++;
+    this.near+=Number(range!==null&&range<=24);
+    this.speedSum+=speed;
+    this.totalDistance+=distance(p,from);
+    this.height=Math.max(this.height,p.y);
+    this.bank=Math.max(this.bank,Math.abs(state.attitude.roll));
+    this.guided+=Number(guiding);
+    this.gliding+=Number(gliding);
+    if(hit){
+      if(this.tick-this.lastImpact>24){
+        this.impacts++;
+        this.recovery=Math.min(1,this.recovery+.73);
+      }
+      this.lastImpact=this.tick;
+      this.velocities.length=0;
+      this.view.cue=null;
+    }
+    if(passed>this.passed)this.event=1;
+    this.passed=passed;
+    const old=this.lastControl;
+    if(old)this.corrections+=Math.hypot(input.pitch-old.pitch,input.yaw-old.yaw,input.roll-old.roll)+.35*Number(input.boost!==old.boost);
+    this.lastControl=input;
+    if(this.tick%15!==0)return;
+    const x=Math.floor(p.x/size),z=Math.floor(p.z/size);
+    if(this.cell!==x+','+z){
+      this.cell=x+','+z;
+      this.dwell=0;
+      this.memory=reviseAtlas(this.memory,{kind:'visit',x,z,tick:this.base.tick+this.tick});
+    }
+    this.dwell+=period;
+    this.velocities.push({...state.velocity});
+    if(this.velocities.length>7)this.velocities.shift();
+    this.load=motionLoad(this.velocities);
+    const m=this.load;
+    const physical=.1*unit(speed/100)+.1*unit(m.acceleration/45)+.1*unit(m.jerk/135)
+      +.07*unit(m.snap/620)+.13*unit(m.curvature*speed/.62);
+    const burden=physical+.18*unit(this.corrections/.8)+.16*unit(1-(range??90)/22)
+      +.1*(1-this.eyesight)+.06*unit(1-p.y/90);
+    this.corrections=0;
+    this.fast=damp(this.fast,burden,1/1.5,period);
+    this.slow=damp(this.slow,this.fast,1/15,period);
+    this.recovery*=Math.exp(-period/8);
+    this.event*=Math.exp(-period/3);
+    const strength=this.free?unit(level):0;
+    if(!strength){
+      this.view.emphasis=this.view.reveal=0;
+      this.view.cue=this.view.focus=null;
+      return;
+    }
+    const rhythm=.5-.5*Math.cos(this.totalDistance/440);
+    const relief=unit(.15+.55*this.fast+.52*this.slow+.45*this.strain
+      +this.recovery+.22*this.event+.14*rhythm-.18*unit(this.dwell/12));
+    const view=this.view;
+    view.emphasis=strength;
+    if(!view.focus||this.tick%120===0){
+      const v=views(this.memory,state,this.previousScene,relief);
+      this.eyesight=v.openness;
+      const active=view.focus;
+      // Retain the selected physical landmark through a reveal. A hard
+      // turn, arrival, or an occluded sighting permits replacement.
+      const d=active?distance(active.position,p):0;
+      const target=active?.position;
+      const ahead=target?((target.x-p.x)*state.velocity.x+(target.z-p.z)*state.velocity.z)/Math.max(1,speed):0;
+      if(!active||d<135||ahead<.58*d||v.best.score>active.score+.19){
+        this.previousScene=active?.scene;
+        view.focus=v.best;
+      }
+      this.abundance=v.best.novelty;
+    }
+    view.reveal=damp(view.reveal,strength*clamp((relief-.45)*1.7+.25*this.abundance,-.4,1),1/3.4,period);
+    if(this.tick%60===0&&showPilot&&this.pilot&&!guiding&&!gliding&&p.z<=180&&p.z>=-1140&&state.velocity.z<-.9*speed){
+      const z=p.z-this.pilot.lead*this.pilot.speed;
+      const [x,y]=pilotTarget(this.base,z,this.pilot);
+      // Convert the editor's variable look-ahead to a one-second local
+      // reference. Dynamis may find a different acceleration or refuse.
+      view.cue=sighting(world,state,{x,y,z:p.z+state.velocity.z});
+    } else if(!showPilot||guiding||gliding||this.tick%60===0)view.cue=null;
+  }
+
+  direction(){return this.view}
+  snapshot(){
+    return {tick:this.tick,visits:this.memory.visits.length,impacts:this.impacts,history:this.strain,
+      recent:this.fast,sustained:this.slow,load:{...this.load},openness:this.eyesight,
+      dwell:this.dwell,hasPilot:!!this.pilot,...this.view};
+  }
+  export(){
+    if(!this.tick)return this.memory;
+    const {theme,seed,traffic}=this.base;
+    const flight:Flight={theme,seed,strategy:this.gliding>this.tick/2?'glide':this.guided>this.tick/2?'guide':'manual',
+      samples:this.tick,elapsed:this.tick/120,distance:this.totalDistance,meanSpeed:this.speedSum/this.tick,
+      peakBank:this.bank,nearFraction:this.near/this.tick,impacts:this.impacts,passed:this.passed,peakHeight:this.height};
+    const result=reviseAtlas(this.memory,{kind:'clock',tick:this.base.tick+this.tick,traffic});
+    return reviseAtlas(result,{kind:'flight',flight});
+  }
+}

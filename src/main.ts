@@ -2,15 +2,19 @@ import { PilotMap } from './ui/PilotMap';
 import { FlywayAtlas } from './ui/FlywayAtlas';
 import { Migration } from './game/migration';
 import { TouchFlight } from './ui/TouchFlight';
+import { ContinuumRun } from './game/continuumRun';
+import { ContinuumLibrary } from './platform/continuumLibrary';
+import { bindContinuum } from './ui/ContinuumPanel';
+import { isContinuum } from './world/continuum';
 import { HorizonRun } from './game/horizonRun';
 import { TidalRun } from './game/tidalRun';
 import { bindTidalTools, tidalGuide, tidalMessage } from './ui/tidalTools';
-import { integrated, isCosmos, cosmosName, isStreamTheme, isTidal, tidalName, tidalOpening } from './world/integration';
+import { integrated, isCoast, isCosmos, cosmosName, isStreamTheme, isTidal, tidalName, tidalOpening } from './world/integration';
 import { enterFork, skyFork, routedWorld, type Destination } from './game/skyRoutes';
 import { t } from './i18n';
 import { usesRigidStream } from './world/integration';
 import {MigrationDeck,loadMigrationDeck} from './world/migrationDeck';
-import {advancePackagedStream, geodesiaEngine, frontierEngine, rigidEngine, packagedMotion, inspectActiveMotion, continuityEngine, morphTrial, morphEngine } from './flight/packagedMotion';
+import {advancePackagedStream, dynamisEngine, geodesiaEngine, frontierEngine, rigidEngine, packagedMotion, inspectActiveMotion, continuityEngine, morphTrial, morphEngine } from './flight/packagedMotion';
 import { importDistrict } from './world/hybrid/importDistrict';
 import { districts, clearDistrict, hybridEnabled, saveDistrict, startingDistrict, type District } from './world/hybrid/districts';
 import { surfaceFlowCue, surfaceSupported } from './game/surfaceFlowFeedback';
@@ -133,6 +137,7 @@ interface DebugSnapshot {
   localWorld: { manifest: WorldManifest; spawn: Vec3; collisionVisible: boolean } | null;
   worldReleases: Array<{seed:number;bvhBefore:number;bvhAfter:number;dynamicBvhBefore:number;dynamicBvhAfter:number;rootChildrenAfter:number;disposedGeometryCount:number}>;
   dynamicStructures: ReturnType<WorldStreamer['getDynamicSnapshot']> | ReturnType<ImportedWorldAdapter['getDynamicSnapshot']>;
+  continuum: ReturnType<ContinuumRun['snapshot']> | null;
   horizons: ReturnType<HorizonRun['snapshot']> | null;
   migration: ReturnType<Migration['snapshot']>;
   journey: ReturnType<SkyJourney['snapshot']> & ReturnType<JourneyHud['snapshot']>;
@@ -250,6 +255,8 @@ let shieldCooldown = 0;
 const debugInputEnabled = params.has('debug');
 const autoStart = params.get('autostart') === '1';
 const baseWorldSettings = worldSettingsFromSearch(window.location.search);
+const coasts = new ContinuumLibrary(baseWorldSettings.atlas,params.get('atlas'));
+if(coasts.current)baseWorldSettings.atlas=coasts.current;
 let worldSettings = journeyWorld(baseWorldSettings,0);
 let revisionHistory = worldSettings.mode === 'ephemeral'
   ? new ChunkRevisionHistory(DEFAULT_REVISION_HISTORY_SIZE)
@@ -295,6 +302,7 @@ function flightEngine(): string {
   if (activeWorld instanceof WorldStreamer && (integrated(activeWorld.settings.theme) ||
       (morphTrial && isStreamTheme(activeWorld.settings.theme))) &&
       !legacyMotion) {
+    if (isContinuum(activeWorld.settings.theme)) return dynamisEngine;
     if (isCosmos(activeWorld.settings.theme)) return geodesiaEngine;
     if (isTidal(activeWorld.settings.theme)) return frontierEngine;
     return usesRigidStream(activeWorld.settings.theme) ? rigidEngine : morphEngine;
@@ -338,6 +346,13 @@ const stepRunner = new FixedStepRunner(FLIGHT.fixedDt, 12);
 const playerDiagnostic = new PlayerFlightDiagnostic();
 let tidalRun:TidalRun|null=null;
 let horizonRun:HorizonRun|null=null;
+let continuumRun:ContinuumRun|null=null;
+function rememberCoast(close=false){
+  if(!continuumRun)return;
+  try{coasts.save(continuumRun.export())}
+  catch{ui.showToast(t('continuum.unsaved'),true)}
+  if(close)continuumRun=null;
+}
 
 function recordImportedFlight(): void {
   if (!(activeWorld instanceof ImportedWorldAdapter) || !flightState || !playerDiagnostic.due(flightState.boosting)) return;
@@ -673,6 +688,7 @@ const createStreamer = (settings:typeof worldSettings, history = revisionHistory
     onChunkRetired:history?({chunkX,chunkZ,revision})=>history.markRetired(chunkX,chunkZ,revision):undefined});
 };
 const releaseActiveWorld = (): void => {
+  rememberCoast(true);
   districtLoad?.abort();
   renderer?.releaseWorld();
   packageCaptureRequested = false;
@@ -870,7 +886,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     }
     document.documentElement.dataset.pilotDecision=result.decision;
     candidate=result;
-  } else if ((engine === geodesiaEngine || engine === frontierEngine || engine === morphEngine || engine === rigidEngine) && activeWorld instanceof WorldStreamer) {
+  } else if ((engine === dynamisEngine || engine === geodesiaEngine || engine === frontierEngine || engine === morphEngine || engine === rigidEngine) && activeWorld instanceof WorldStreamer) {
     const step = advancePackagedStream(engine, flightState, glide, input, context, holdPosition);
     if (step.status !== 'ready') {
       neededCoverage = flightState;
@@ -946,7 +962,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
     symbiosis.flightReport(1, 'glide', 'notice');
   }
   if ((engine === 'jielliuq/0.5.0' || engine === continuityEngine || engine === morphEngine ||
-      ((engine === rigidEngine || engine === frontierEngine || engine === geodesiaEngine) && activeWorld instanceof WorldStreamer)) && shieldGlow === 0) {
+      ((engine === rigidEngine || engine === frontierEngine || engine === geodesiaEngine || engine === dynamisEngine) && activeWorld instanceof WorldStreamer)) && shieldGlow === 0) {
     const cue = surfaceFlowCue(feedbackGlide, candidate.state);
     if (cue) {
       audio.surface(cue);
@@ -992,6 +1008,10 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
   const previousSurface = lastSurfaceHit;
   lastSurfaceHit = queryFlightSurface(activeWorld, flightState.position, SURFACE_QUERY_RANGE);
   runRules = updateRunRules(runRules, { distance: lastSurfaceHit?.distance ?? null, collisionDistance }, dt);
+  if (continuumRun && horizonRun && activeWorld instanceof WorldStreamer) {
+    continuumRun.observe(from,flightState,manual,lastSurfaceHit?.distance??null,struck||collisionDistance===COLLISION_RADIUS,
+      horizonRun.snapshot().passed,!!guide,surfaceSupported(glide),coastPanel.level,coastPanel.pilot,activeWorld);
+  }
   if (runRules.status === 'running') {
     if (activeWorld instanceof WorldStreamer && worldSettings.theme === 'dragonspine' && flightState.elapsed >= nextDragonCheck) {
       nextDragonCheck = flightState.elapsed + 1;
@@ -1041,6 +1061,7 @@ const simulateFixedStep = timedFlightFunction('fixedStep', (dt: number, holdPosi
 const finishRun = (): void => {
   if (!flightState || runRules.status !== 'failed' || mode === 'failed') return;
   mode = 'failed';
+  rememberCoast();
   releaseFlightPointer();
   packageCaptureRequested = false;
   discardSurfaceMotion();
@@ -1070,6 +1091,7 @@ const resetFlightState = (): void => {
   if (!renderer || !activeWorld) return;
   motionPreview = false;
   pendingRadio = null;
+  rememberCoast(true);
   tidalRun=null;
   horizonRun=null;
   delete document.documentElement.dataset.horizonGates;
@@ -1149,8 +1171,12 @@ const startRun = async (): Promise<void> => {
   playerDiagnostic.reset();
   if(activeWorld instanceof WorldStreamer&&isTidal(activeWorld.settings.theme)&&flightEngine()===frontierEngine)
     tidalRun=new TidalRun(tidalName(activeWorld.settings.theme),activeWorld.settings.seed,frontierEngine,flightState.position,tidalOpening(activeWorld.settings.theme));
-  if(activeWorld instanceof WorldStreamer&&isCosmos(activeWorld.settings.theme)&&flightEngine()===geodesiaEngine){
-    horizonRun=new HorizonRun(cosmosName(activeWorld.settings.theme),activeWorld.settings.seed,runRules.config.mode==='free');
+  if(activeWorld instanceof WorldStreamer&&isCoast(activeWorld.settings.theme)&&!legacyMotion){
+    const map=activeWorld.settings.atlas;
+    const free=runRules.config.mode==='free';
+    horizonRun=new HorizonRun(cosmosName(activeWorld.settings.theme),activeWorld.settings.seed,
+      free&&(!map||map.rules.designSpeed>=FLIGHT.minSpeed),map);
+    if(map)continuumRun=new ContinuumRun(map,free,coasts.current);
     document.documentElement.dataset.horizonGates='0';
   }
   keyboard.setTapCapture(!!(tidalRun||horizonRun));
@@ -1162,7 +1188,8 @@ const startRun = async (): Promise<void> => {
   audio.setMuted(muted);
   ui.finishLoading();
   ui.showFlight();
-  if(horizonRun)ui.showToast(t(horizonRun.optionalAssist?'horizons.guide':'horizons.challenge'),false,3600);
+  if(horizonRun)ui.showToast(t(!horizonRun.optionalAssist?'horizons.challenge':
+    continuumRun&&coastPanel.level?'continuum.guide':'horizons.guide'),false,3600);
   if(tidalRun)ui.showToast(tidalGuide,false,3500);
   if(activeWorld instanceof MigrationDeck)ui.showToast('K Save · L Replay / K 存档 · L 回放');
   syncHud();
@@ -1230,6 +1257,7 @@ bindTidalTools({active:()=>tidalRun,renderer:()=>renderer,
   running:()=>mode==='running',pause:debugPause,resume:debugResume});
 
 const returnToTitle = async (): Promise<void> => {
+  rememberCoast(true);
   tidalRun=null;
   horizonRun=null;
   delete document.documentElement.dataset.horizonGates;
@@ -1290,6 +1318,7 @@ const debugSnapshot = (): DebugSnapshot => {
     cpuTimings: profileFlight ? { fixedStep: { ...cpuTimings.fixedStep }, surfaceQuery: { ...cpuTimings.surfaceQuery } } : null,
     dynamicStructures: activeWorld?.getDynamicSnapshot() ?? [],
     worldReleases:worldReleases.map(item=>({...item})),
+    continuum:continuumRun?.snapshot()??null,
     horizons:horizonRun?.snapshot()??null,
     migration:migration.snapshot(),
     journey: {...journey.snapshot(),...journeyHud.snapshot()},
@@ -1636,6 +1665,20 @@ skylineToggle.addEventListener('change', () => {
   rememberDistrict(false);
 });
 document.getElementById('metropolis-save')!.addEventListener('click', () => rememberDistrict(true));
+const coastPanel=bindContinuum(coasts,{
+  current:()=>activeWorld?.settings.atlas ? continuumRun?.export()??coasts.current : undefined,
+  open:(theme,seed=baseWorldSettings.seed,slot)=>{
+    if(!isContinuum(theme))return;
+    rememberCoast(true);
+    worldPanel.clearVisit();
+    try{clearDistrict(localStorage)}catch{}
+    const target=new URL(buildWorldShareUrl(location.href,{...baseWorldSettings,seedText:String(seed),theme,
+      generatorVersion:GENERATOR_VERSION,mode:'stable'}));
+    if(slot)target.searchParams.set('atlas',slot);
+    window.location.assign(target.href);
+  },
+  notify:message=>ui.showToast(message,true),
+});
 const worldCatalog = new WorldCatalog(worldResources, (id,current)=>worldPanel.flySaved(id,current),
   inspectWorldPack,openDistrict,async (theme,current)=>{
     if(activeWorld instanceof ImportedWorldAdapter && theme===(baseWorldSettings.theme??'city')){
@@ -1697,6 +1740,8 @@ function updateCourseCue(){
   if(horizonRun && mode==='running'){
     const {passed,total,crossed,following,speedCap}=horizonRun.snapshot();
     if(crossed<total)label='◇ '+passed+' / '+total+(label?'   ·   '+label:'');
+    const focus=continuumRun?.direction().focus;
+    if(focus&&coastPanel.level&&!label)label=t(`continuum.${focus.scene}`);
     if(channel){
       const cue=following?t('horizons.following')+(speedCap?'  '+Math.round(speedCap)+' m/s':''):t('horizons.follow');
       if(channelButton.textContent!==cue)channelButton.textContent=cue;
@@ -1784,11 +1829,12 @@ const frame = (now: number): void => {
       const flow = motion.engine==='legacy' && gliding && glide.normal
         ? {normal:glide.normal,turnRateRadps:glide.turnRate??0}
         : (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine || motion.engine === morphEngine ||
-          ((motion.engine === rigidEngine || motion.engine === frontierEngine || motion.engine === geodesiaEngine) && activeWorld instanceof WorldStreamer)) && surfaceSupported(glide) && glide.normal
+          ((motion.engine === rigidEngine || motion.engine === frontierEngine || motion.engine === geodesiaEngine || motion.engine === dynamisEngine) && activeWorld instanceof WorldStreamer)) && surfaceSupported(glide) && glide.normal
         ? { normal: glide.normal, turnRateRadps: motion.turnRateRadps } : undefined;
       audio.update(flightState.speed, flightState.boosting, proximityFeedback.intensity, gliding,
         flow && (motion.engine === 'jielliuq/0.5.0' || motion.engine === continuityEngine || motion.engine === morphEngine ||
-          ((motion.engine === rigidEngine || motion.engine === frontierEngine || motion.engine === geodesiaEngine) && activeWorld instanceof WorldStreamer)) ? motion.normalAccelerationMps2 / 230 : undefined);
+          ((motion.engine === rigidEngine || motion.engine === frontierEngine || motion.engine === geodesiaEngine || motion.engine === dynamisEngine) && activeWorld instanceof WorldStreamer)) ? motion.normalAccelerationMps2 / 230 : undefined);
+      renderer.directCoast(continuumRun?.direction());
       if (!pendingWorldSwap) renderer.migration(toRenderFlightState(flightState),migration.snapshot());
       if (!pendingWorldSwap) renderer.crossing(toRenderFlightState(flightState),journey,now);
       if (!pendingWorldSwap) renderer.renderFlight(
@@ -1910,7 +1956,8 @@ const boot = async (): Promise<void> => {
     advance: debugAdvance,
   };
 
-  if (params.get('theme')?.startsWith('v2w') && !integrated(params.get('theme'))) {
+  if (coasts.missing)ui.showToast(t('continuum.missing'),true,9000);
+  else if (params.get('theme')?.startsWith('v2w') && !integrated(params.get('theme'))) {
     ui.showToast('Unsupported V2W stream version or world · 不支持该生成器或世界', true, 9000);
   } else if (autoStart || debugInputEnabled) void startRun();
 };
@@ -1940,7 +1987,7 @@ navigator.mediaDevices?.addEventListener('devicechange', () => {
   voiceRadio.cancelPreview();
   voiceRadio.update(voiceAvailable(), symbiosis.radio.current(), true);
 });
-window.addEventListener('pagehide', () => {voiceRadio.dispose();music.dispose();});
+window.addEventListener('pagehide', () => {rememberCoast();voiceRadio.dispose();music.dispose();});
 
 window.addEventListener('skimmer:webgl-context-lost', () => {
   actionRouter.clear();

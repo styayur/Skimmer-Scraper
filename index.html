@@ -342,6 +342,14 @@
           <span data-i18n="flock.atlas">Flyway atlas</span><span id="atlas-count"></span>
         </button>
         <div id="flyway-atlas" hidden></div>
+        <section class="coast-choices" aria-labelledby="coast-heading">
+          <h3 id="coast-heading" data-i18n="continuum.title">Continuum · Living coasts</h3>
+          <div>
+            <button type="button" data-coast="v2w015-shipyard" data-i18n="continuum.shipyard">Copper Delta</button>
+            <button type="button" data-coast="v2w015-strait" data-i18n="continuum.strait">Windward Isles</button>
+            <button type="button" data-coast="v2w015-highport" data-i18n="continuum.highport">Hanging Quays</button>
+          </div>
+        </section>
         <div id="world-cards"></div>
         <button id="advanced-open" type="button" class="manage-entry" data-action="advanced"><span data-i18n="immersion.manage">Advanced worlds</span> <kbd>U</kbd></button>
       </aside>
@@ -351,6 +359,29 @@
           <button id="advanced-close" data-action="close" data-panel-focus class="icon-button" type="button" data-i18n="ui.close">Close</button>
         </div>
         <button id="world-catalog-favorite" class="text-button" type="button" aria-pressed="false" data-i18n="immersion.favorite">Pin current world</button>
+        <details id="coast-options">
+          <summary data-i18n="continuum.settings">Continuum · Flight director and world memory</summary>
+          <p id="coast-summary" class="world-description" role="status"></p>
+          <label class="world-field"><span data-i18n="continuum.level">Flight director in Free Flight</span>
+            <select id="coast-director">
+              <option value="0" data-i18n="ui.off">Off</option>
+              <option value="0.45" selected data-i18n="continuum.light">Subtle</option>
+              <option value="1" data-i18n="continuum.fullView">Vivid</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="coast-pilot" /> <span data-i18n="continuum.pilot">Show an imported wharf pass</span></label>
+          <p class="world-description" data-i18n="continuum.explain">Amber marks scenery. Aqua suggests a heading. You stay in control.</p>
+          <div class="world-inline-actions">
+            <button type="button" class="text-button" id="coast-export" data-i18n="continuum.export">Export map</button>
+            <button type="button" class="text-button" id="coast-vary" data-i18n="continuum.vary">Open a remixed copy</button>
+          </div>
+          <label class="world-field"><span data-i18n="continuum.import">Open a V2Wpro map</span>
+            <input type="file" id="coast-import" accept=".json,application/json" />
+          </label>
+          <label class="world-field"><span data-i18n="continuum.recent">Recent maps</span><select id="coast-recent"></select></label>
+          <button type="button" id="coast-resume" class="text-button" data-i18n="continuum.resume">Resume map</button>
+          <p class="world-description" data-i18n="continuum.storage">This device remembers eight maps. Export to keep a copy.</p>
+        </details>
         <section class="local-world" aria-label="Local GLB worlds" data-i18n-aria-label="ui.localGlbWorlds">
           <div id="metropolis-options" hidden>
             <label><input id="metropolis-skyline" type="checkbox" checked> <span data-i18n="metropolis.skyline">Hybrid · Gaussian backdrop</span></label>

@@ -15,10 +15,10 @@ export type TidalAir=ReturnType<typeof tidalAir>;
 
 // The producer clips the wet polygons against the bed. Only the reflected
 // light moves. Both waves are periodic at the 220 m tile boundary.
-export function tidalWater() {
+export function tidalWater(coast=false) {
   const material=new MeshStandardMaterial({color:0x267e85,roughness:.32,metalness:.22,side:DoubleSide,flatShading:true});
   const flow=new Vector2();
-  material.customProgramCacheKey=()=> 'tidal-water-1';
+  material.customProgramCacheKey=()=> coast?'continuum-water-1':'tidal-water-1';
   material.onBeforeRender=(_renderer,scene)=>{
     const air=scene.userData.tidalAir as TidalAir|undefined;
     if(air)flow.set(air.driftX*.21,air.driftZ*.21);
@@ -38,6 +38,15 @@ export function tidalWater() {
         float fade=1.-smoothstep(.6,2.6,fwidth(b));
         diffuseColor.rgb*=.92+.08*sin(5.*q.x+2.*q.y);
         totalEmissiveRadiance+=vec3(.025,.085,.085)+glint*fade*vec3(.5,.52,.38);
+        ${coast?`
+        vec2 slope=vec2(.093*cos(a),.068*cos(b))*fade;
+        vec3 eye=normalize(vViewPosition);
+        float fresnel=pow(1.-abs(eye.y),4.);
+        float crest=smoothstep(1.43,1.99,sin(a+.7)+sin(b+.4))*fade;
+        diffuseColor.rgb*=.74+.26*(.5+.5*cos(dot(q,vec2(4.,3.))));
+        totalEmissiveRadiance+=vec3(.17,.34,.39)*fresnel+vec3(.33,.52,.5)*crest;
+        totalEmissiveRadiance+=vec3(.31,.18,.09)*pow(max(.0,1.-abs(eye.y+slope.x+slope.y)),12.);
+        `:''}
       }`);
   };
   return material;

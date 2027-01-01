@@ -1,8 +1,11 @@
 import { TidalFleet } from './tidalFleet';
 import { ChunkedWorldAdapter as FrontierAdapter } from '#jielliuq-frontier/three';
+import { ChunkedWorldAdapter as DynamisAdapter } from '#jielliuq-dynamis/three';
+import { atlasSpawn } from '#v2w-mnemosyne/memory';
+import { coastAtlas, coastIdentity, isContinuum } from './continuum';
 import { ChunkedWorldAdapter as GeodesiaAdapter } from '#jielliuq-geodesia/three';
 import { HarborTraffic } from './harborTraffic';
-import { isCosmos, cosmosName, isTidal, tidalName, rigidStreamId, usesRigidStream, integrated, isStreamTheme, recipe, streamSpawn } from './integration';
+import { isCoast, isCosmos, cosmosName, isTidal, tidalName, rigidStreamId, usesRigidStream, integrated, isStreamTheme, recipe, streamSpawn } from './integration';
 import { CityHorizon } from './cityHorizon';
 import { ForgeHorizon } from './procedural/forgeHorizon';
 import { CrownbackFlight } from './crownbackFlight';
@@ -178,7 +181,7 @@ const isActive = (record: ManagedChunk): boolean => record.state === 'ACTIVE';
 export class WorldStreamer implements RenderableWorld {
   private readonly leaseId = ++nextStreamerLease;
   public readonly root = new THREE.Group();
-  public readonly adapter: ChunkedWorldAdapter | MorphAdapter | RigidAdapter | FrontierAdapter | GeodesiaAdapter;
+  public readonly adapter: ChunkedWorldAdapter | MorphAdapter | RigidAdapter | FrontierAdapter | GeodesiaAdapter | DynamisAdapter;
   private readonly surfaces: UnifiedSurfaceQuery;
   private readonly detail?: RealmDetail;
   private readonly cityHorizon?: CityHorizon;
@@ -230,11 +233,15 @@ export class WorldStreamer implements RenderableWorld {
   private disposed = false;
 
   public constructor(settings: WorldSettings, options: WorldStreamerOptions = {}) {
+    if (isContinuum(settings.theme)) {
+      settings = {...settings, atlas:coastAtlas(settings.theme,settings.seed,settings.atlas)};
+    } else if (settings.atlas) throw Error('Atlas requires a Continuum world');
     this.settings = settings;
     const rollback = options.legacyMotion && integrated(settings.theme);
     const rigid = !rollback && usesRigidStream(settings.theme);
     const morph = integrated(settings.theme) || (import.meta.env.MODE === 'morphogenesis' && isStreamTheme(settings.theme));
-    this.adapter = !rollback && isCosmos(settings.theme) ? new GeodesiaAdapter()
+    this.adapter = !rollback && settings.atlas ? new DynamisAdapter()
+      : !rollback && isCosmos(settings.theme) ? new GeodesiaAdapter()
       : !rollback && isTidal(settings.theme) ? new FrontierAdapter() : rigid ? new RigidAdapter() : morph && !rollback ? new MorphAdapter() : new ChunkedWorldAdapter();
     this.surfaces = new UnifiedSurfaceQuery(this.adapter);
     this.horizon = new RealmHorizon(settings);
@@ -260,8 +267,8 @@ export class WorldStreamer implements RenderableWorld {
     this.onChunkActivated = options.onChunkActivated ?? (() => {});
     this.onChunkRetired = options.onChunkRetired ?? (() => {});
     this.root.name = `world-stream-${settings.seed}`;
-    this.architecture = isCosmos(settings.theme)
-      ? new HarborTraffic(cosmosName(settings.theme), settings.seed, this.surfaces.dynamic)
+    this.architecture = isCoast(settings.theme)
+      ? new HarborTraffic(cosmosName(settings.theme), settings.seed, this.surfaces.dynamic, settings.atlas)
       : isTidal(settings.theme)
       ? new TidalFleet(tidalName(settings.theme),settings.seed,this.surfaces.dynamic)
       : settings.theme === 'dragonspine' ? new CrownbackFlight(settings.seed, this.surfaces.dynamic)
@@ -273,7 +280,7 @@ export class WorldStreamer implements RenderableWorld {
     this.source = options.source ?? (settings.generatedPassages && this.architecture instanceof ProceduralArchitecture
       ? new PassageChunkSource(baseSource(), settings.seed, this.architecture.ceiling) : baseSource());
     const ground = terrainHeightAt(SPAWN_X, SPAWN_Z, settings);
-    this.defaultSpawn = isStreamTheme(settings.theme) ? streamSpawn(settings.theme, settings.seed) : settings.theme === 'kinetic-city' ? kineticSpawn(settings.seed) : {
+    this.defaultSpawn = settings.atlas ? atlasSpawn(settings.atlas) : isStreamTheme(settings.theme) ? streamSpawn(settings.theme, settings.seed) : settings.theme === 'kinetic-city' ? kineticSpawn(settings.seed) : {
       position: { x: SPAWN_X, y: ground + 24, z: SPAWN_Z },
       yaw: 0,
       pitch: -0.015,
@@ -290,6 +297,7 @@ export class WorldStreamer implements RenderableWorld {
       settings.config.islandFrequency,
       settings.config.terrainAmplitude,
       ...(isStreamTheme(settings.theme) ? [recipe, settings.theme,
+        settings.atlas ? (rollback ? 'atlas-legacy-' : 'atlas-dynamis-') + coastIdentity(settings.atlas) :
         isCosmos(settings.theme) ? (rollback ? 'cosmos-1-legacy' : 'cosmos-1-geodesia') :
         isTidal(settings.theme) ? (rollback ? 'tidal-1-legacy' : 'tidal-1-geometric-dev1') :
         rollback ? 'integration-091-legacy' : rigid ? 'integration-091-' + rigidStreamId() : integrated(settings.theme) ? 'integration-091' :

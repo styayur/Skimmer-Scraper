@@ -1,4 +1,6 @@
-import { generateOutlook, isTidal, isCosmos, isStreamTheme, type Theme } from './integration';
+import { atlasTile, type Atlas } from '#v2w-mnemosyne/memory';
+import { coastAtlas,isContinuum } from './continuum';
+import { generateOutlook, isTidal, isCoast, isStreamTheme, type Theme } from './integration';
 import { BufferAttribute, BufferGeometry, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshLambertMaterial } from 'three';
 import type { Vec3 } from '../core/math';
 import { landscape, terrainGrid, type Stratum } from './landscape';
@@ -23,18 +25,20 @@ export class RealmHorizon {
   private readonly ahead?:TidalSurvey;
   private readonly outlook?:Theme;
   private readonly seed:number;
+  private readonly atlas?:Atlas;
   private center='';
   constructor(settings:WorldSettings) {
     this.layers=landscape(settings);
     this.seed=settings.seed;
+    if(isContinuum(settings.theme))this.atlas=coastAtlas(settings.theme,this.seed,settings.atlas);
     // Long, unbroken crossings are legible from several kilometres up.
     this.radius=settings.theme==='silk-expanse'?11:settings.theme==='celestial-archipelago'?9:5;
     if(isStreamTheme(settings.theme))this.outlook=settings.theme;
     this.divisions=settings.theme==='worldforge'||settings.theme==='dragonspine'||settings.theme==='luminous-subterra'
       ?16:settings.theme==='silk-expanse'||settings.theme==='celestial-archipelago'?8:settings.config.terrainAmplitude?6:1;
     this.group.name='continuous-landscape';
-    if((isTidal(settings.theme)||isCosmos(settings.theme))&&this.layers.length===0)
-      this.ahead=new TidalSurvey(settings.theme,this.seed,this.radius);
+    if((isTidal(settings.theme)||isCoast(settings.theme))&&this.layers.length===0)
+      this.ahead=new TidalSurvey(settings.theme,this.seed,this.radius,undefined,this.atlas);
   }
   private outskirts(cx:number,cz:number){
     // All four strips sample the same corners. A progressively wider spacing
@@ -76,7 +80,7 @@ export class RealmHorizon {
     if(packet)return unpackGeometry(packet);
     const base=this.outlook==='luminous-subterra' ? [] : this.layers;
     const grid=terrainGrid(base,i,j,this.divisions);
-    const far=this.outlook && generateOutlook(this.outlook,this.seed,i,j);
+    const far=this.atlas ? atlasTile(this.atlas,i,j,true) : this.outlook && generateOutlook(this.outlook,this.seed,i,j);
     const field=(name:'positions'|'colors')=>{
       const values=grid[name];
       if(!far)return new Float32BufferAttribute(values,3);

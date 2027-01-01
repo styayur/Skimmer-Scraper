@@ -1,3 +1,5 @@
+import type { Atlas } from '#v2w-mnemosyne/memory';
+import { coastAtlas, isContinuum } from './continuum';
 import { isStreamTheme, type Theme } from './integration';
 import { hashNumbers } from './deterministic';
 import { mulberry32 } from './rng';
@@ -36,6 +38,7 @@ export interface CityGenerationConfig {
 }
 
 export interface WorldSettings {
+  atlas?: Atlas;
   theme?: Theme | 'dragonspine' | 'worldforge' | 'kinetic-city';
   dragonSpans?: true;
   generatedPassages?: true;
@@ -231,6 +234,7 @@ export const worldSettingsFromSearch = (search: string | URLSearchParams): World
     generatorVersion: dragon || kinetic || isStreamTheme(theme) || theme === 'worldforge' ? GENERATOR_VERSION : generatorVersion,
   });
   if (theme === 'worldforge' || kinetic || isStreamTheme(theme)) settings.theme = theme;
+  if (isContinuum(theme)) settings.atlas = coastAtlas(theme, settings.seed);
   if (dragon) settings.theme = 'dragonspine';
   if (dragon && params.get('spans') === '1') settings.dragonSpans = true;
   if (!settings.theme && settings.generatorVersion === GENERATOR_VERSION && params.get('passages') === '1') {

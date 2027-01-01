@@ -7,7 +7,7 @@ type Path = (z:number)=>[number,number,number];
 const spacing=10;
 const wrap=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a));
 
-function prepare(path:Path,block:number) {
+function prepare(path:Path,block:number,planner:typeof planSurfaceRoute,speed:number) {
   // The producer lofts the deck at 10 m stations. Include a full approach
   // and braking interval on both sides of the block being flown.
   const start=block*110+550;
@@ -18,8 +18,8 @@ function prepare(path:Path,block:number) {
   const metres=new Float64Array(knots.length);
   for(let i=1;i<knots.length;i++)
     metres[i]=metres[i-1]+distance(knots[i-1].position,knots[i].position);
-  const plan=planSurfaceRoute(knots,{
-    cruiseSpeed:FLIGHT.boostSpeed,maxNormalAcceleration:5.8,maxAngularSpeed:.16,
+  const plan=planner(knots,{
+    cruiseSpeed:Math.max(FLIGHT.minSpeed,Math.min(FLIGHT.boostSpeed,speed)),maxNormalAcceleration:5.8,maxAngularSpeed:.16,
     acceleration:9,braking:12,jerk:82,snap:720,maxNormalJerk:10,
   });
   return {block,plan,station(z:number){
@@ -32,7 +32,8 @@ function prepare(path:Path,block:number) {
 // mutation, time, object lifetimes or the collision gate.
 export class ChannelGuide {
   private cache?:ReturnType<typeof prepare>;
-  constructor(private readonly path:Path){}
+  constructor(private readonly path:Path,private readonly planner=planSurfaceRoute,
+    private readonly speed:number=FLIGHT.boostSpeed){}
 
   canJoin({position,velocity,attitude,speed}:FlightState) {
     const [x,y]=this.path(position.z);
@@ -44,7 +45,7 @@ export class ChannelGuide {
     if (manual.pitch || manual.roll || manual.yaw || !this.canJoin(flight)) return;
     const {speed,attitude,position}=flight;
     const block=Math.floor(position.z/110);
-    if(this.cache?.block!==block)this.cache=prepare(this.path,block);
+    if(this.cache?.block!==block)this.cache=prepare(this.path,block,this.planner,this.speed);
     const {plan,station}=this.cache;
     const s=station(position.z);
     const here=plan.at(s);

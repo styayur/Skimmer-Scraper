@@ -1,4 +1,4 @@
-import { isCosmos, integrated, nameOf } from './integration';
+import { isCoast, integrated, nameOf } from './integration';
 import * as current from '#v2w-integration';
 import { Color } from 'three';
 import { karstHeights, tideway } from '#v2w-stream';
@@ -10,7 +10,7 @@ import { CHUNK_SIZE as size, type WorldSettings } from './worldConfig';
 export type Height = (x:number,z:number)=>number;
 export interface Stratum { height:Height; low:Color; high:Color; datum:number; relief:number }
 export function landscape(settings:WorldSettings):Stratum[] {
-  if (isCosmos(settings.theme)) return [];
+  if (isCoast(settings.theme)) return [];
   const {seed}=settings;
   const modern=integrated(settings.theme);
   const theme=integrated(settings.theme)?nameOf(settings.theme):settings.theme;

@@ -1,7 +1,9 @@
 import { landscape, terrainGrid, type Stratum } from './landscape';
 import { BufferAttribute, BufferGeometry, DoubleSide, Group, Mesh, MeshStandardMaterial } from 'three';
+import { atlasIdentity, atlasPath, atlasTile } from '#v2w-mnemosyne/memory';
+import { isContinuum, coastAtlas } from './continuum';
 import { cosmosPath } from '#v2w-cosmo/cosmos';
-import { integrated, cosmosName, isCosmos, isTidal, finish, tileSignature, generateTile, isStreamTheme, size, type Theme } from './integration';
+import { integrated, cosmosName, isCoast, isTidal, finish, tileSignature, generateTile, isStreamTheme, size, type Theme } from './integration';
 import { tidalWater } from '../render/tidalWeather';
 import { surfaceDetail } from './surfaceDetail';
 import { packGeometry, unpackGeometry } from './packedGeometry';
@@ -10,6 +12,7 @@ import type { GeneratedChunk } from './worldTypes';
 
 /** Single geometric authority. The worker may permute the BVH index but never the render vertices. */
 export class MorphChunkGenerator {
+  private readonly atlas;
   private readonly bed:Stratum[];
   private readonly water: ReturnType<typeof tidalWater> | null;
   private readonly theme: Theme;
@@ -20,11 +23,12 @@ export class MorphChunkGenerator {
   constructor(private readonly settings: WorldSettings) {
     if (size !== CHUNK_SIZE || !isStreamTheme(settings.theme)) throw Error('Invalid stream recipe');
     this.theme = settings.theme;
+    this.atlas = isContinuum(this.theme) ? coastAtlas(this.theme,settings.seed,settings.atlas) : undefined;
     this.bed=this.theme==='luminous-subterra'?[]:landscape(settings);
-    this.water = isTidal(this.theme) || isCosmos(this.theme) ? tidalWater() : null;
-    if (this.water && isCosmos(this.theme)) {
-      const waterColors = {'v2w014-shipyard': 0x185260, 'v2w014-strait': 0x247983, 'v2w014-highport': 0x304c63};
-      this.water.color.setHex(waterColors[this.theme]);
+    this.water = isTidal(this.theme) || isCoast(this.theme) ? tidalWater(!!this.atlas) : null;
+    if (this.water && isCoast(this.theme)) {
+      const waterColors = {'shipyard': 0x185260, 'strait': 0x247983, 'highport': 0x304c63};
+      this.water.color.setHex(waterColors[cosmosName(this.theme)]);
       this.water.roughness=.51;
       this.water.metalness=.09;
     }
@@ -32,7 +36,7 @@ export class MorphChunkGenerator {
   }
 
   prepare(chunkX: number, chunkZ: number, revision: number) {
-    const tile = generateTile(this.theme, this.settings.seed, chunkX, chunkZ);
+    const tile = this.atlas ? atlasTile(this.atlas,chunkX,chunkZ) : generateTile(this.theme, this.settings.seed, chunkX, chunkZ);
     if(this.bed.length){
       const floor=terrainGrid(this.bed,chunkX,chunkZ,8);
       const append=(src:Float32Array,values:number[])=>{
@@ -55,6 +59,7 @@ export class MorphChunkGenerator {
     const { bridges, islands, buildings, fingerprint, layout, hints, spans } = tile;
     const triangles = position.count / 3;
     return {
+      ...(this.atlas && {atlasId:atlasIdentity(this.atlas)}),
       theme: this.theme, seed: this.settings.seed, morph: true as const, key: 'chunk:' + chunkX + ':' + chunkZ + ':r' + revision,
       chunkX, chunkZ, revision, origin: { x: chunkX * size, y: 0, z: chunkZ * size },
       render: packGeometry(render), collision: packGeometry(collision), topology: { layout, hints: hints.map(h =>
@@ -79,7 +84,7 @@ export class MorphChunkGenerator {
       };
       const a = positions(render), b = positions(collision);
       const { chunkX, chunkZ, revision, origin } = packet;
-      if (packet.theme !== this.theme || packet.seed !== this.settings.seed ||
+      if (packet.atlasId !== (this.atlas && atlasIdentity(this.atlas)) || packet.theme !== this.theme || packet.seed !== this.settings.seed ||
           packet.key !== 'chunk:' + chunkX + ':' + chunkZ + ':r' + revision ||
           origin.x !== chunkX * size || origin.y !== 0 || origin.z !== chunkZ * size ||
           !(a instanceof Float32Array) || !(b instanceof Float32Array) ||
@@ -90,12 +95,12 @@ export class MorphChunkGenerator {
     }
     const group = new Group();
     const visual=unpackGeometry(render);
-    if (isCosmos(this.theme)) {
+    if (isCoast(this.theme)) {
       // Signed distance to the loft centre in metres. Interpolation on the
       // generated triangles keeps markings on the deck through every bend.
       const vertex=visual.getAttribute('position');
       const lateral=new Float32Array(vertex.count).fill(100);
-      const path=cosmosPath(cosmosName(this.theme),this.settings.seed);
+      const path=this.atlas ? atlasPath(this.atlas) : cosmosPath(cosmosName(this.theme),this.settings.seed);
       for(const span of metadata.surfaceSpans){
         if(!span.id.includes('.deck.')){
           if(/\.(quay|foundry|terrace|village)\./.test(span.id))lateral.fill(-100,span.first,span.end);

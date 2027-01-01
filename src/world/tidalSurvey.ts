@@ -1,5 +1,6 @@
 import type {Vec3} from '../core/math';
-import type {Tidal,Cosmos} from './integration';
+import type { Atlas } from '#v2w-mnemosyne/memory';
+import type {Tidal,Coast} from './integration';
 import type {SurveyRequest} from './surveyPacket';
 import {CHUNK_SIZE as size} from './worldConfig';
 import type {PackedGeometry} from './packedGeometry';
@@ -29,8 +30,9 @@ export class TidalSurvey {
   private pending?:string;
   private bytes=0;
   private static readonly budget=16*1024*1024;
-  constructor(private readonly theme:Tidal|Cosmos,private readonly seed:number,private readonly radius:number,
-    create:()=>Worker=()=>new Worker(new URL('./survey.worker.ts',import.meta.url),{type:'module'})){
+  constructor(private readonly theme:Tidal|Coast,private readonly seed:number,private readonly radius:number,
+    create:()=>Worker=()=>new Worker(new URL('./survey.worker.ts',import.meta.url),{type:'module'}),
+    private readonly atlas?:Atlas){
     try{
       this.worker=create();
       this.worker.onmessage=({data}:MessageEvent<SurveyReply>)=>{
@@ -60,7 +62,7 @@ export class TidalSurvey {
     if(!job)return;
     const [key,[x,z]]=job;
     this.pending=key;
-    try{this.worker.postMessage({theme:this.theme,seed:this.seed,x,z})}
+    try{this.worker.postMessage({theme:this.theme,seed:this.seed,x,z,...(this.atlas&&{atlas:this.atlas})})}
     catch{this.dispose()}
   }
   anticipate(p:Vec3,v:Vec3){

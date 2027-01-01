@@ -7,6 +7,7 @@ export interface SkyAtmosphere {
   update(time: number): void;
   follow(camera: THREE.Camera, ground?: THREE.Color): void;
   palette(top:number,mid:number,horizon:number):void;
+  setNight(amount:number):void;
   setSilk(value:boolean,cycle:number):void;
   setClouds(x:number,z:number,cover:number,active:boolean):void;
   setMirrorGround(palette: MirrorGroundPalette | null): void;
@@ -24,6 +25,7 @@ export const createSkyAtmosphere = (): SkyAtmosphere => {
     fog: false,
     uniforms: {
       uTime: { value: 0 },
+      uNight: {value:0},
       uSilk: { value: false },
       uCycle: { value: 0 },
       uSunDirection: { value: sunDirection },
@@ -52,6 +54,7 @@ export const createSkyAtmosphere = (): SkyAtmosphere => {
     fragmentShader: `
       precision highp float;
       uniform float uTime;
+      uniform float uNight;
       uniform bool uSilk;
       uniform vec4 uClouds;
       uniform float uCycle;
@@ -89,6 +92,13 @@ export const createSkyAtmosphere = (): SkyAtmosphere => {
         float sunCore = pow(max(dot(direction, uSunDirection), 0.0), 380.0);
         float sunGlow = pow(max(dot(direction, uSunDirection), 0.0), 18.0);
         vec3 haze = uSun * (sunGlow * 0.42 + sunCore * 2.8);
+        if(uNight>.001){
+          vec2 polar=vec2(atan(direction.x,-direction.z),asin(clamp(direction.y,-1.,1.)))*94.;
+          vec2 delta=fract(polar)-.5;
+          float speck=smoothstep(.95,1.,cloudCell(floor(polar)))*exp(-38.*dot(delta,delta));
+          color+=uNight*speck*smoothstep(.1,.4,direction.y)*vec3(.79,.92,1.);
+          haze=mix(haze,vec3(.46,.67,1.)*(sunGlow*.065+sunCore*.16+smoothstep(.99938,.99959,dot(direction,uSunDirection))),uNight);
+        }
         color += haze;
         color = mix(color, uHorizon, (1.0 - horizonBand) * 0.1);
         if(uClouds.w>.5 && direction.y>.015){
@@ -170,6 +180,7 @@ export const createSkyAtmosphere = (): SkyAtmosphere => {
     setClouds:(x,z,cover,active)=>{
       (skyMaterial.uniforms.uClouds!.value as THREE.Vector4).set(x,z,cover,active?1:0);
     },
+    setNight:amount=>{skyMaterial.uniforms.uNight!.value=amount},
     setSilk:(value,cycle)=>{
       skyMaterial.uniforms.uSilk!.value=value;
       skyMaterial.uniforms.uCycle!.value=cycle;

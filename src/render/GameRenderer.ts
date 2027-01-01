@@ -1,4 +1,6 @@
-import { integrated, isCosmos, isTidal, tidalName } from '../world/integration';
+import { ContinuumLight } from './continuumLight';
+import type { CoastView } from '../game/continuumRun';
+import { integrated, isCoast, isTidal, tidalName } from '../world/integration';
 import { tidalAir } from './tidalWeather';
 import { topology } from '../world/spatialTopology';
 import { Propulsion } from './propulsion';
@@ -88,6 +90,7 @@ export class GameRenderer {
   private readonly composer: EffectComposer;
   private readonly bloomPass: UnrealBloomPass;
   private readonly cameraRig: FlightCameraRig;
+  private readonly coast = new ContinuumLight();
   private readonly atmosphere: SkyAtmosphere;
   private readonly hemisphere = new THREE.HemisphereLight(0xffd5bd, 0x5c5365, 1.65);
   private sampleSpace?:ReturnType<typeof topology>;
@@ -180,7 +183,7 @@ export class GameRenderer {
     this.atmosphere = createSkyAtmosphere();
     if (!world.kind && supportsSkyInversion(world.settings)) this.mirrorSky.setWorld(world.settings, 0x21152e, 0x9f4f66);
     this.atmosphere.setMirrorGround(this.mirrorSky.ground);
-    this.scene.add(this.atmosphere.group, this.mirrorSky.group);
+    this.scene.add(this.coast.group,this.atmosphere.group, this.mirrorSky.group);
 
     this.scene.add(this.hemisphere);
     const sun = this.sun;
@@ -261,7 +264,7 @@ export class GameRenderer {
   // fragments than the scene. Keep the full geometry and all close-range
   // inlays; the High setting always restores both lighting passes.
   private get compactPort(){
-    return this.softwareRasterizer && this.quality.name==='balanced' && isCosmos(this.world?.settings.theme);
+    return this.softwareRasterizer && this.quality.name==='balanced' && isCoast(this.world?.settings.theme);
   }
   private configurePasses(){
     this.bloomPass.enabled = this.quality.bloom && !this.compactPort;
@@ -312,6 +315,7 @@ export class GameRenderer {
   public setCameraAnchor(anchor: Vec3 | null): void { this.cameraRig.setAnchor(anchor); }
   public releaseWorld(): void {
     this.skyline.release();
+    this.coast.reset();
     if (this.world) this.scene.remove(this.world.root);
     this.world = null;
     this.mirrorSky.clear();
@@ -360,7 +364,15 @@ export class GameRenderer {
     const theme=world.settings.theme;
     this.atmosphere.setSilk(theme==='silk-expanse',0);
     this.atmosphere.setClouds(0,0,0,false);
+    this.atmosphere.sunDirection.set(-.45,.24,-.86).normalize();
+    this.atmosphere.setNight(0);
     delete this.scene.userData.tidalAir;
+    if(world.settings.atlas){
+      this.atmosphere.setMirrorGround(null);
+      this.scene.fog=new THREE.FogExp2(0xc19396,.00114);
+      this.petals.points.visible=this.mirrorSky.group.visible=false;
+      this.bloomPass.strength=.115;
+    }
     if(isTidal(theme)){
       const cold=tidalName(theme)==='snowmelt';
       if(cold)this.atmosphere.palette(0x253757,0x78a2b9,0xffdfba);
@@ -463,6 +475,7 @@ export class GameRenderer {
     this.atmosphere.update(now);
     const spawn = this.world.getSpawn();
     this.lightSpace(spawn.position);
+    this.coast.reset();
     this.tidalLight(spawn.position,0);
     this.cameraRig.updateAttract(now, spawn.position, this.narrowEntrance);
     const bob = Math.sin(now * 0.0012) * 0.35;
@@ -481,17 +494,34 @@ export class GameRenderer {
     this.draw(now);
   }
 
+  public directCoast(view?:CoastView){this.coast.view=view}
+
   private tidalLight(p:Vec3,t:number) {
-    if(!this.world||(!isTidal(this.world.settings.theme)&&!isCosmos(this.world.settings.theme)))return;
+    if(!this.world||(!isTidal(this.world.settings.theme)&&!isCoast(this.world.settings.theme)))return;
     const origin=this.world.getRenderOrigin?.();
     const x=p.x+(origin?.x??0),z=p.z+(origin?.z??0);
-    const air=tidalAir(this.world.settings.seed,t,x,z);
+    const map=this.world.settings.atlas;
+    const air=tidalAir(this.world.settings.seed,t+(map?.tick??0)/120,x,z);
     this.scene.userData.tidalAir=air;
+    if(map&&this.scene.fog instanceof THREE.FogExp2){
+      const {day,cover,fog,phase,top,mid,horizon}=this.coast.frame(map,p,origin??{x:0,y:0,z:0},air,this.visualScale);
+      this.atmosphere.palette(top,mid,horizon);
+      this.atmosphere.setNight(1-day);
+      this.atmosphere.setClouds((x-air.driftX)/850,(z-air.driftZ)/850,cover,true);
+      this.atmosphere.sunDirection.set(-.45*Math.cos(phase),.11+.48*Math.abs(Math.sin(phase)),-.86).normalize();
+      this.sun.color.copy(this.coast.sun);
+      this.sun.intensity=.72+day*(3.22-1.1*cover);
+      this.hemisphere.color.setHex(horizon);
+      this.hemisphere.intensity=1.13+day*.86;
+      this.scene.fog.color.copy(this.coast.mist);
+      this.scene.fog.density=this.baseDensity*fog*(1-.55*THREE.MathUtils.smoothstep(p.y,180,1400));
+      return;
+    }
     this.atmosphere.setClouds((x-air.driftX)/850,(z-air.driftZ)/850,air.cover,true);
     this.sun.intensity=3.35-1.16*air.cover;
     this.hemisphere.intensity=1.7+.23*air.cover;
     if(this.scene.fog instanceof THREE.FogExp2)
-      this.scene.fog.density=(isCosmos(this.world.settings.theme) ? this.baseDensity*(.93+.42*air.cover) : .00075+.0005*air.cover)*(1-.42*THREE.MathUtils.smoothstep(p.y,240,1200));
+      this.scene.fog.density=(isCoast(this.world.settings.theme) ? this.baseDensity*(.93+.42*air.cover) : .00075+.0005*air.cover)*(1-.42*THREE.MathUtils.smoothstep(p.y,240,1200));
   }
 
   private lightSpace(p:Vec3){
@@ -675,6 +705,7 @@ export class GameRenderer {
     this.shieldMesh.geometry.dispose(); this.shieldMesh.material.dispose();
     this.companions.dispose();
     this.relayLine.geometry.dispose();this.relayLine.material.dispose();
+    this.coast.dispose();
     this.atmosphere.dispose();
     this.mirrorSky.dispose();
     this.petals.dispose();

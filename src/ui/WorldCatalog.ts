@@ -1,5 +1,6 @@
 import { t, selectedLocale, type MessageKey } from '../i18n';
-import { cosmosName, isCosmos, type Cosmos, integrated, isTidal, tidalName, tidalOpening, type Tidal, type Integrated } from '../world/integration';
+import { isContinuum } from '../world/continuum';
+import { cosmosName, isCoast, type Coast, integrated, isTidal, tidalName, tidalOpening, type Tidal, type Integrated } from '../world/integration';
 import type { WorldLibrary } from '../platform/worldLibrary';
 import { partnerWorlds } from '../platform/partnerWorlds';
 import { libraryPacks, nativePacksAvailable } from '../platform/worldPacks';
@@ -18,7 +19,7 @@ const versioned = {
   'v2w091-celestial-archipelago': 'ui.celestial',
   'v2w091-silk-expanse': 'ui.silk',
   'v2w091-luminous-subterra': 'ui.subterra',
-} as const satisfies Record<Exclude<Integrated,Tidal|Cosmos>, MessageKey>;
+} as const satisfies Record<Exclude<Integrated,Tidal|Coast>, MessageKey>;
 type Theme = typeof generated[number][0];
 interface Entry {
   id:string;
@@ -65,11 +66,14 @@ export class WorldCatalog {
   visit(id:string,name='',saved=false){
     this.previewPending=saved && id.startsWith('local:');
     this.active=id;
+    for(const button of document.querySelectorAll<HTMLElement>('[data-coast]'))
+      button.setAttribute('aria-pressed',String(id==='builtin:'+button.dataset.coast));
     const label=generated.find(([theme])=>id==='builtin:'+theme)?.[1] ??
       districts.find(item=>id==='district:'+item.key)?.name;
     const key = id.startsWith('builtin:') ? id.slice('builtin:'.length) : '';
     document.getElementById('title-world-name')!.textContent = integrated(key)
-      ? isCosmos(key) ? t(`ui.${cosmosName(key)}`)
+      ? isContinuum(key) ? t(`continuum.${cosmosName(key)}`)
+      : isCoast(key) ? t(`ui.${cosmosName(key)}`)
       : isTidal(key)
         ? t(tidalName(key)==='estuary'?'ui.estuary':'ui.snowmelt') + (selectedLocale==='zh-CN'?' · 潮门':' · Tidal') +
           (tidalOpening(key)?' +'+tidalOpening(key)+' m':'')
