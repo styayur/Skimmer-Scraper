@@ -1,0 +1,50 @@
+name: Diagnose the ordinary Gamepad clock against the signed-off main client
+on:
+  push:
+    branches: [codex/demiurge-delivery]
+    paths: [.github/workflows/pilot-progress.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  record:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [underground, migration]
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      ROLE: ${{ matrix.role }}
+      BASE: http://127.0.0.1:5168/
+      OUT: ${{ github.workspace }}/witness
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ab3a3c1b55c1844962d43b3f7224be58e445a1a3
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 53103456730 --name release-web-a2fd9bfcd02047cbd995d56e993e68aec79a1553 --dir dist
+          npm ci
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y ffmpeg
+          node --test scripts/qualification/watch-flight.test.mjs
+      - run: |
+          python -m http.server 5168 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/http.log" 2>&1 &
+          if [ "$ROLE" = underground ]; then
+            node scripts/fly-verisimilitude.mjs luminous-subterra dragonspine
+          else
+            node scripts/fly-emergence.mjs migration
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: inspect-${{ matrix.role }}
+          path: witness/*.json
+          if-no-files-found: ignore
