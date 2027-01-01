@@ -16,6 +16,8 @@ import {studyTidalFlight} from '#v2w-mnemosyne/study';
 
 // C2_RECORDED=1 replays the observed path with no straight-line prediction.
 // C2_SWIFT=1 reduces display work on CPU-only WebGL machines.
+// C2_PRODUCTION=1 checks the two fixed Pages deployments against released
+// Skimmer dist/ and the V2Wpro checkout. Neither local server is started.
 const [checkout,out,editor]=process.argv.slice(2);
 const runout=process.env.C2_RECORDED==='1'?0:48;
 const margin=runout ? .35 : .12;
@@ -31,7 +33,11 @@ assert.match(source.sourceCommit,/^[a-f0-9]{40}$/);
 await mkdir(out);
 const sitePath=editor??join(checkout,'dist');
 const editorSha256=sha(await readFile(join(sitePath,'app.js')));
-const game=await serve('dist'),site=await serve(sitePath);
+const production=process.env.C2_PRODUCTION==='1'
+  ? await (await import('./tidalDeployment.ts')).productionSites(checkout,sitePath,editorSha256)
+  : undefined;
+const game=production?.game??await serve('dist'),site=production?.site??await serve(sitePath);
+const navigate=production?.navigate??((_page,_url,action)=>action());
 const browser=await chromium.launch({channel:'chromium',args:['--enable-unsafe-swiftshader']});
 const errors=[];
 const rows=[];
@@ -42,7 +48,7 @@ async function open(url){
   page.setDefaultTimeout(150000);
   page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,250))});
-  await page.goto(url);
+  await navigate(page,url,()=>page.goto(url));
   return page;
 }
 const gameReady=page=>page.waitForFunction(()=>window.__SKIMMER_SCRAPER__?.snapshot().ready,null,{polling:200});
@@ -242,7 +248,7 @@ async function changeWorld(page,file){
   const url=new URL(await link.getAttribute('href'));
   assert.equal(url.search,new URL(page.url()).search);
   assert.equal(Boolean(url.hash),Boolean(file));
-  await Promise.all([page.waitForEvent('domcontentloaded'),link.click()]);
+  await navigate(page,url.href,()=>Promise.all([page.waitForEvent('domcontentloaded'),link.click()]));
   await gameReady(page);
   assert.equal(page.url(),url.href);
   const fingerprint=await page.evaluate(()=>window.__SKIMMER_SCRAPER__.snapshot().worldFingerprint);
@@ -250,7 +256,7 @@ async function changeWorld(page,file){
 }
 try{
   for(const [theme,seed] of [['snowmelt',8131],['estuary',8207]]){
-    const page=await open(game.url+'/?theme='+tidalKey(theme)+'&gen=4&seed='+seed);
+    const page=await open(game.url.replace(/\/$/,'')+'/?theme='+tidalKey(theme)+'&gen=4&seed='+seed);
     try{
       await gameReady(page);
       const renderer=await page.evaluate(()=>{
@@ -278,7 +284,12 @@ try{
       assert.deepEqual(errors,[]);
       rows.push({theme,seed,offset,renderer,glb,plan,forecast,before:before.summary,after:after.summary,
         originalSpawn,revisedSpawn,restored});
-      await dump(join(out,'reflight.json'),{source,editorSha256,browser:browser.version(),software,runout,margin,errors,rows});
+      if(production){
+        assert.equal(game.visits,3*rows.length);
+        assert.equal(site.visits,2*rows.length);
+      }
+      await dump(join(out,'reflight.json'),{source,editorSha256,...(production&&{production:{game,site}}),
+        browser:browser.version(),software,runout,margin,errors,rows});
     }catch(e){
       console.error(errors);
       await page.screenshot({path:join(out,theme+'-failure.jpg')}).catch(()=>{});
@@ -290,4 +301,4 @@ try{
     assert.equal(after.impacts.length,0);
     assert(after.final.z<=-232);
   }
-}finally{await browser.close();site.close();game.close()}
+}finally{await browser.close();if(!production){site.close();game.close()}}
