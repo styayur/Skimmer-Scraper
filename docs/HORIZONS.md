@@ -1,6 +1,6 @@
 # Horizons · 0.22.0
 
-[中文](#中文) · [Archive identities](../acceptance/v0.22.0.json) · [Controls](../README.md#first-flight)
+[Continuum](#continuum--0230) · [中文](#中文) · [Archive identities](../acceptance/v0.22.0.json) · [Controls](../README.md#first-flight)
 
 Open **G** on the title screen. The three routes share the same 220 m streaming grid. To try them in a local or installed build, append the listed query to the game address.
 
@@ -55,3 +55,43 @@ The [browser captures](../acceptance/horizons-web.json) record three short runs 
 引导器用水平与垂直两个平面内的圆弧逼近目标，按曲率调整前视距离，用未来弯向估算滚转，并从偏航输入中扣除滚转造成的转向。每前进 110 米更新一次 Geodesia 规划，按 10 米间隔采样 120 个桥面站点。速度命令同时参考当前位置、一个响应时间后的速度以及加速度与俯仰补偿。引导只生成操纵量和目标速度。覆盖不足时暂停推进，逐步碰撞检查仍然生效。
 
 上表对照零转向直飞、只引导方向和同时引导方向与速度的结果。三者都按住加速键。5.8 米每二次方秒是规划目标，受速度响应滞后影响，实测转弯加速度会略有超出。长航程测试使用真实碰撞几何，不含伴机与渲染。浏览器截图使用软件渲染，只验证画面、交互和碰撞覆盖。实际显卡性能和 Windows 安装结果需单独核验。
+
+## Continuum · 0.23.0
+
+On the title screen, open **G** and pick a living coast. Go to **U → Continuum** to set the Free Flight director to **Off**, **Subtle** (default) or **Vivid**. **J** independently follows the channel. Steering returns control. Challenge leaves the director and channel assistance off.
+
+| Coast | Example |
+| --- | --- |
+| Copper Delta | `?theme=v2w015-shipyard&seed=8131&gen=4` |
+| Windward Isles | `?theme=v2w015-strait&seed=8207&gen=4` |
+| Hanging Quays | `?theme=v2w015-highport&seed=334458&gen=4` |
+
+The amber diamond points out scenery. The aqua hexagon is optional. It appears only for an imported, impact-free wharf policy with a compatible speed, while flying forward along the opening section and with a locally clear prediction. The aircraft stays under your control. A suggestion can cross a hazard if actual motion differs from the prediction. Never rely on either marker for clearance.
+
+Use **Export map** to move a V2Wpro 0.15 Atlas between devices. A seed reproduces the starting geography. A local `atlas` URL points to a slot on this device. The eight-slot library accepts JSON up to 256 KiB and keeps up to 256 visited cells and 72 representative flight records per map. These are aggregates, so some repeated flights replace an earlier record or leave it unchanged. They include no input recording. Retry starts the same traffic and sky phase. Reopening a map resumes its furthest saved clock from the starting deck. Use **Open a remixed copy** to try another shore. Your current map remains a separate entry. Export before clearing site data or cycling through eight more maps.
+
+### How a sight is chosen
+
+At 120 Hz, the [director](../src/game/continuumRun.ts) accepts only covered flight steps. Every fifteenth step it fits a cubic to seven velocity samples spaced 125 ms apart. For each component with sample times centred at zero, the design matrix has rows `[1,t,t²,t³]`. The last three fitted coefficients times 1, 2 and 6 give acceleration, jerk and snap at a common instant 375 ms ago. The curvature estimate is `|v × a| / max(1, |v|³)`. A shield correction resets the sample window. The delayed fit influences presentation only.
+
+Near-surface time, height, steering changes and motion contribute to the estimated load. The two low-pass time constants are 1.5 and 15 seconds. Contacts add an eight-second decaying recovery term. Consecutive gates, time spent in one cell, archived outcomes and distance change the target openness. This is a design heuristic without individual physiological calibration.
+
+Once per simulated second a frozen eye pose starts a five-heading scan. A target and four intervening terrain samples per heading spread the cost over 25 steps. Height and development pressure approximate visibility. Familiar cells lose novelty in proportion to `1/√(1+visits)`. Turn cost and a score margin keep landmarks from switching on every scan. The depth buffer can still hide a target behind a structure. Cloud and mist adjustments fade in gradually. The day cycle and ship poses follow the saved clock even when the director is off.
+
+A requested remix uses Mnemosyne's recovery or exploration proposal. It evaluates four vacant brush sites on the travelled section using paired shore samples, terrain contrast, repeat visits and the change in landscape. It never replaces an existing brush. One Atlas undo restores the previous geography. All in-flight tiles, collision checks and distant surfaces continue to use the immutable map loaded at launch.
+
+This design borrows visibility scoring from [FUEL](https://github.com/HKUST-Aerial-Robotics/FUEL/blob/main/fuel_planner/active_perception/src/frontier_finder.cpp), revisit avoidance from [EPICON](https://github.com/ZikangYuan/epicon), and comparison of candidate maps against target features from [IPCGRL](https://github.com/bic4907/instructed_pcgrl/blob/main/instruct_rl/reward_set.py). [GCOPTER](https://github.com/ZJU-FAST-Lab/GCOPTER/blob/main/gcopter/include/gcopter/minco.hpp) motivates tracking high-order derivatives. Our local estimator neither solves a minimum-snap trajectory nor trains a policy. The [Dynamis sighting](../src/flight/continuumProbe.ts) performs a one-second bounded point-mass sweep. Unknown coverage withholds the cue.
+
+### Reproduce a flight
+
+Run `node scripts/horizons-flight.mjs test-results/coasts.json --continuum` with a fresh path in an existing directory. The [flight record](../acceptance/continuum-flight.json) uses the same seeds and motion comparisons as Horizons, with an extra pair of observers set to Off and Vivid. The observers must export identical histories from the same accepted trajectory. Each run checks origin geometry after returning. Scene counts are 8 Hz observations of the selected bearing, which may be hidden by buildings. They cannot tell us what a human pilot noticed.
+
+After building, run `npm run test:e2e -- living-coasts.spec.ts` to try the menu, file import, **J**, manual yaw and export in Chromium. The installed Windows smoke flies all three routes on the ordinary clock, switches the director, checks local memory and opens a remixed copy. Its single rendering sample per crossing is diagnostic only. The installation and upgrade checks run separately from software WebGL tests.
+
+### 连续世界
+
+在标题页按 **G** 进入三条新航线，按 **U** 展开「连续世界」。可将自由飞行导演设为关闭、轻柔或鲜明。独立的 **J** 航道引导可随时用方向键接管，挑战模式保持手动。琥珀色菱形指示景物。导入带有无碰撞低空试飞策略的地图后，可以打开青色六边形提示。它只预估一秒内的局部运动。遇到不确定的地形就隐藏，实际飞行请自行避障。
+
+地图库保存在本机，最多保留八张地图。每张地图最多记录 256 个访问区域和 72 条代表性航迹摘要。重试沿用本次加载时的船队和昼夜相位。重新打开地图时，从起飞区恢复到已保存的最远时刻。换设备请先导出地图，种子和本机槽位链接无法携带编辑记录。选择生成副本时，导演会参考低空失误、重复访问和两岸起伏，比较四处空闲笔刷位置，在副本上落笔。本次飞行周围的碰撞地貌保持不变。
+
+运动估计每秒采样八次，用七点三次最小二乘拟合同时求加速度、加加速度和四阶导数，估计延迟为 375 毫秒。接触护盾会重置窗口。短期与持续负荷、航灯连击、停留时间和历史结果共同调整视野目标。五个方位共 25 次地形采样分散到连续的模拟步中，选景时兼顾遮挡、转向代价和陌生程度。它是可调的景观提示，实际体感仍需玩家评估。
