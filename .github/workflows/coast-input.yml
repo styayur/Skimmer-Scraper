@@ -26,7 +26,10 @@ jobs:
           node-version: 24.24.0
           cache: npm
       - run: |
-          npm pack ./terrain/stream --silent
+          # Same isolated file permissions as the release builder. npm pack records modes.
+          mkdir -p repack
+          git -C terrain archive HEAD stream | (umask 077 && tar -x -C repack)
+          npm pack ./repack/stream --silent
           cmp v2w-stream-0.15.0.tgz vendor/v2w-stream-0.15.0.tgz
           curl -fsSL --retry 3 https://github.com/styayur/Jielliuq/releases/download/v0.12.0/jielliuq-0.12.0.tgz | cmp - vendor/jielliuq-0.12.0.tgz
           npm ci
