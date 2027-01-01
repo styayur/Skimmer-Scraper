@@ -13,7 +13,7 @@ Skimmer-Scraper imports aircraft entirely in the browser.
 
 ## Validation
 
-- Maximum file size: 48 MB.
+- Maximum file size: 48 MiB (50,331,648 bytes).
 - Maximum triangle count: 250,000.
 - GLB version 2 is required.
 - The container must contain a JSON chunk with at least one triangle primitive.
