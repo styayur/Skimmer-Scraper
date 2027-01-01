@@ -82,7 +82,7 @@ jobs:
           unzip -q consumer/*-static.zip -d game/dist
           unzip -q consumer/*-offline.zip -d editor/dist
           for archive in consumer/*.tgz;do cmp "$archive" "game/vendor/${archive##*/}";done
-          (cd consumer && npm init -y && npm install --ignore-scripts --no-audit ./*.tgz)
+          (cd consumer && npm init -y && npm install --ignore-scripts --no-audit ./*.tgz three@0.188.0)
           (cd editor && npm ci)
           (cd game && npm ci && npx playwright install --with-deps chromium)
       - if: matrix.route == 'course'
@@ -90,6 +90,8 @@ jobs:
       - if: matrix.route == 'repair'
         working-directory: game
         run: C2_PRODUCTION=1 C2_SWIFT=1 node scripts/tidal-reflight.mjs ../editor ../linked-live
+      - if: matrix.route == 'repair'
+        run: node .delivery/combined.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
