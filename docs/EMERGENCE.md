@@ -106,3 +106,9 @@ invalidates the run. Raw Chromium video is finalized before VP9 encoding. The
 transcoder retains all frames in presentation order, resolving equal timestamps
 at millisecond precision. A stalled phase, dropped frame, invalid glide or impact
 fails the capture. Use the recorded WebGL renderer to interpret timings.
+
+### Foreground recording on software WebGL
+
+A slow rendered frame may move the simulation by at most 100 ms. Treating a fixed amount of wall time as proof of a frozen game gave no evidence of whether the underground route was progressing. Both Gamepad recorders now send an observation from the existing frame callback every three wall seconds. After a separate 60-second limit for the first moving frame, the independent Node process checks for a quarter second of simulation progress and more than one metre of motion within 35 wall seconds. It also enforces a cumulative budget of 60 seconds plus ten seconds per second of verified progress, capped per route. A stalled renderer cannot suspend that clock. The original crossing, continuity, collision, distance and frame-count checks still apply. Use `node --test scripts/qualification/watch-flight.test.mjs` to exercise the clock independently of the renderer.
+
+软件渲染时，单帧最多推进 100 毫秒模拟。录制器在原有手柄回调中上报时间和位置，Node 在页面之外核对进度。首个运动帧须在 60 秒内到达，此后 35 秒内若未推进至少 0.25 秒模拟并移动超过 1 米，则判定停滞。累计时限还受实际进度与航线长度约束。原有穿越、碰撞、连续性、里程和逐帧核对保持不变。
