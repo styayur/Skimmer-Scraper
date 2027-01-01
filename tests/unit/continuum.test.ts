@@ -3,7 +3,7 @@ import {atlasIdentity,atlasSpawn,atlasTile,readAtlas,reviseAtlas} from '#v2w-mne
 import {isContinuum,coastAtlas} from '../../src/world/continuum';
 import {worldSettingsFromSearch} from '../../src/world/worldConfig';
 import {MorphChunkGenerator} from '../../src/world/morphChunk';
-import {ContinuumRun,motionLoad} from '../../src/game/continuumRun';
+import {ContinuumRun,motionLoad,remixCoast} from '../../src/game/continuumRun';
 import {ContinuumLibrary,playableAtlas} from '../../src/platform/continuumLibrary';
 import {createFlightState, NEUTRAL_INPUT} from '../../src/flight/flightModel';
 import {sighting} from '../../src/flight/continuumProbe';
@@ -79,7 +79,10 @@ it('keeps edited maps separate and bounds the local shelf',()=>{
   const storage={getItem:()=>content,setItem:(_:string,value:string)=>{content=value}} as unknown as Storage;
   const library=new ContinuumLibrary(map,undefined,storage);
   const revised=reviseAtlas(map,{kind:'zone',x:1,z:0,intensity:.1});
+  const secondTab=new ContinuumLibrary(map,undefined,storage);
   const {id}=library.add(revised);
+  secondTab.save(map);
+  expect(library.list()).toHaveLength(2);
   expect(new ContinuumLibrary(map,id,storage).current).toEqual(revised);
   expect(new ContinuumLibrary(map,null,storage).current).toEqual(map);
   expect(()=>library.save(revised)).toThrow();
@@ -115,4 +118,21 @@ it('withholds a wharf suggestion on uncertain sweeps or uncovered geometry',()=>
   expect(sighting(clear,state,aim)?.z).toBeCloseTo(aim.z,6);
   expect(sighting({...clear,glideChordClear:()=>false},state,aim)).toBeNull();
   expect(sighting({...clear,isGlideVolumeCovered:()=>false},state,aim)).toBeNull();
+});
+
+it('remixes the visited shore on a separate, reversible branch after a low pass',()=>{
+  const a=reviseAtlas(map,{kind:'style',x:0,z:-6,industry:.03,radius:4});
+  const low=reviseAtlas(a,{kind:'flight',flight:{theme:a.theme,seed:a.seed,
+    strategy:'manual',samples:1800,elapsed:15,distance:1000,meanSpeed:67,
+    peakBank:.22,nearFraction:.91,impacts:1,passed:2,peakHeight:30}});
+  let repeated=low;
+  for(let i=0;i<8;i++)repeated=reviseAtlas(repeated,{kind:'visit',x:0,z:-12,tick:i*120});
+  const choice=remixCoast(repeated);
+  expect(choice.reason).toEqual('recovery');
+  expect(remixCoast(repeated)).toEqual(choice);
+  expect(choice.station).toEqual(-12);
+  expect(choice.atlas.styles).toHaveLength(a.styles.length+1);
+  for(const s of a.styles)expect(choice.atlas.styles).toContainEqual(s);
+  expect(atlasIdentity(reviseAtlas(choice.atlas,{kind:'undo'}))).toEqual(atlasIdentity(a));
+  expect(remixCoast(a).reason).toEqual('exploration');
 });

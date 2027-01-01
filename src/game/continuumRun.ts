@@ -1,4 +1,4 @@
-import { atlasSurvey, pilotTarget, readAtlas, reviseAtlas, type Atlas, type Flight } from '#v2w-mnemosyne/memory';
+import { atlasSurvey, pilotTarget, proposeAtlas, readAtlas, reviseAtlas, type Atlas, type Flight } from '#v2w-mnemosyne/memory';
 import { clamp, damp, distance, type Vec3 } from '../core/math';
 import type { FlightInput, FlightState } from '../flight/flightModel';
 import { sighting } from '../flight/continuumProbe';
@@ -231,4 +231,43 @@ export class ContinuumRun {
     const result=reviseAtlas(this.memory,{kind:'clock',tick:Math.max(this.memory.tick,this.base.tick+this.tick),traffic});
     return reviseAtlas(result,{kind:'flight',flight});
   }
+}
+
+/** Only the explicit "remix a copy" action may call this. Mnemosyne
+ * proposes a direction. Evaluate it on the actual shores before choosing
+ * where to put the new brush. Every candidate preserves the editor's
+ * existing owners and is one undo away from the original geography. */
+export function remixCoast(a:Atlas) {
+  if(a.styles.length===48)throw RangeError('Atlas full');
+  const proposal=proposeAtlas(a);
+  const recovery=proposal.reason==='recovery';
+  const brush=proposal.atlas.styles.find(b=>!a.styles.some(s=>s.x===b.x&&s.z===b.z&&
+    JSON.stringify(s)===JSON.stringify(b)));
+  const familiarity=(z:number)=>a.visits.filter(v=>v.z===z&&Math.abs(v.x)<=1)
+    .reduce((n,v)=>n+v.count,0);
+  // Cover the illuminated route and the first stretch after its last gate.
+  const stations=Array.from({length:17},(_,i)=>-2-i);
+  stations.sort((u,v)=>familiarity(v)-familiarity(u)||Math.abs(u-(brush?.z??-5))-Math.abs(v-(brush?.z??-5)));
+  const options=[];
+  for(const z of stations){
+    const x=[0,-1,1].find(x=>!a.styles.some(s=>s.x===x&&s.z===z));
+    if(x===undefined)continue;
+    const atlas=reviseAtlas(a,{...brush,kind:'style',x,z,radius:brush?.radius??4,
+      verticality:recovery?.72:1.23,watershed:1,season:recovery?.28:.81});
+    let mean=0,contrast=0,change=0;
+    for(const sign of [-1,1]){
+      const X=size/2+sign*174,Z=size*(z+.5);
+      const pre=atlasSurvey(a,X,Z),post=atlasSurvey(atlas,X,Z);
+      const density=.7*post.pressure+.3*unit(post.height/110);
+      mean+=density/2;
+      contrast+=sign*density;
+      change+=.32*Math.abs(post.pressure-pre.pressure)+.18*unit(Math.abs(post.height-pre.height)/64);
+    }
+    const fit=1-Math.abs(mean-(recovery?.18:.58));
+    const repeat=1-1/Math.sqrt(1+familiarity(z));
+    const score=.55*fit+.2*repeat+.15*change+.1*Math.abs(contrast);
+    options.push({atlas,score,mean,station:z});
+    if(options.length===4)break;
+  }
+  return {...proposal,...options.reduce((a,b)=>a.score>=b.score?a:b)};
 }

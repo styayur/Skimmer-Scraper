@@ -21,7 +21,8 @@ export function tidalWater(coast=false) {
   material.customProgramCacheKey=()=> coast?'continuum-water-1':'tidal-water-1';
   material.onBeforeRender=(_renderer,scene)=>{
     const air=scene.userData.tidalAir as TidalAir|undefined;
-    if(air)flow.set(air.driftX*.21,air.driftZ*.21);
+    if(air&&coast)flow.set(air.driftX*.21%220,air.driftZ*.21%220);
+    else if(air)flow.set(air.driftX*.21,air.driftZ*.21);
     else flow.set(0,0);
   };
   material.onBeforeCompile=shader=>{
@@ -41,11 +42,12 @@ export function tidalWater(coast=false) {
         ${coast?`
         vec2 slope=vec2(.093*cos(a),.068*cos(b))*fade;
         vec3 eye=normalize(vViewPosition);
-        float fresnel=pow(1.-abs(eye.y),4.);
+        float grazing=abs(dot(eye,normal));
+        float fresnel=pow(max(0.,1.-grazing),4.);
         float crest=smoothstep(1.43,1.99,sin(a+.7)+sin(b+.4))*fade;
         diffuseColor.rgb*=.74+.26*(.5+.5*cos(dot(q,vec2(4.,3.))));
         totalEmissiveRadiance+=vec3(.17,.34,.39)*fresnel+vec3(.33,.52,.5)*crest;
-        totalEmissiveRadiance+=vec3(.31,.18,.09)*pow(max(.0,1.-abs(eye.y+slope.x+slope.y)),12.);
+        totalEmissiveRadiance+=vec3(.31,.18,.09)*pow(max(.0,1.-abs(grazing+slope.x+slope.y)),12.);
         `:''}
       }`);
   };

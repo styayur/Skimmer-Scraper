@@ -19,17 +19,23 @@ export class ContinuumLibrary {
   missing=false;
   current?:Atlas;
 
-  constructor(base?:Atlas,slot?:string|null,storage?:Storage){
+  private refresh() {
+    if(!this.storage)return;
     try{
-      this.storage=storage??window.localStorage;
       const value=JSON.parse(this.storage.getItem(shelf)??'[]');
+      const entries:Entry[]=[];
       if(Array.isArray(value))for(const row of value.slice(0,8)){
         try{
-          if(typeof row?.id==='string'&&/^[a-z0-9-]{1,48}$/.test(row.id))
-            this.entries.push({id:row.id,atlas:playableAtlas(row.atlas)});
+          if(typeof row?.id==='string'&&/^[a-z0-9-]{1,48}$/.test(row.id)&&!entries.some(e=>e.id===row.id))
+            entries.push({id:row.id,atlas:playableAtlas(row.atlas)});
         }catch{/* Retain other valid maps. */}
       }
-    }catch{/* Storage is optional. */}
+      this.entries=entries;
+    }catch{/* Preserve the last readable shelf. */}
+  }
+  constructor(base?:Atlas,slot?:string|null,storage?:Storage){
+    try{this.storage=storage??window.localStorage}catch{/* Storage is optional. */}
+    this.refresh();
     if(!base)return;
     const regular=defaultSlot(base);
     this.active=slot||regular;
@@ -43,8 +49,10 @@ export class ContinuumLibrary {
       this.missing=!!slot;
     }
   }
-  list(){return this.entries.slice()}
+  list(){this.refresh();return this.entries.slice()}
   private write(id:string,atlas:Atlas) {
+    // A map may have been opened in a different tab since our last visit.
+    this.refresh();
     const next=[{id,atlas},...this.entries.filter(e=>e.id!==id)].slice(0,8);
     if(!this.storage)throw Error('No local storage');
     this.storage.setItem(shelf,JSON.stringify(next));
@@ -52,7 +60,7 @@ export class ContinuumLibrary {
   }
   add(input:unknown) {
     const atlas=playableAtlas(input);
-    const id=crypto.randomUUID();
+    const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
     this.write(id,atlas);
     return {id,atlas};
   }

@@ -1,5 +1,6 @@
-import { atlasKey, proposeAtlas, type Atlas } from '#v2w-mnemosyne/memory';
+import { atlasKey, type Atlas } from '#v2w-mnemosyne/memory';
 import { ContinuumLibrary, maximumAtlasBytes } from '../platform/continuumLibrary';
+import { remixCoast } from '../game/continuumRun';
 import { t } from '../i18n';
 
 const key='skimmer-scraper.coast-director.v1';
@@ -65,7 +66,7 @@ export function bindContinuum(library:ContinuumLibrary,host:{
   };
   vary.onclick=()=>{
     const a=host.current();
-    if(a)try{open(library.add(proposeAtlas(a).atlas))}
+    if(a)try{open(library.add(remixCoast(a).atlas))}
     catch{host.notify(t('continuum.full'))}
   };
   save.onclick=()=>{
