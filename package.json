@@ -1,7 +1,7 @@
 {
   "name": "skimmer-scraper",
-  "version": "0.21.1",
-  "description": "Skimmer-Scraper — Immersion II. Fly through Tidal arches, skim moving decks and revisit your flight.",
+  "version": "0.22.0",
+  "description": "Skimmer-Scraper — Horizons. Follow channel lights from a working shipyard to the mountain docks.",
   "scripts": {
     "test": "vitest run",
     "dev": "vite --host 127.0.0.1",
@@ -145,6 +145,34 @@
     "#v2w-tidal/tidal": {
       "types": "./vendor/v2w-tidal/runtime/tidal.d.ts",
       "import": "./vendor/v2w-tidal/runtime/tidal.js"
+    },
+    "#v2w-cosmo": {
+      "types": "./vendor/v2w-cosmo/runtime/index.d.ts",
+      "import": "./vendor/v2w-cosmo/runtime/index.js"
+    },
+    "#v2w-cosmo/flight": {
+      "types": "./vendor/v2w-cosmo/runtime/flight.d.ts",
+      "import": "./vendor/v2w-cosmo/runtime/flight.js"
+    },
+    "#v2w-cosmo/cosmos": {
+      "types": "./vendor/v2w-cosmo/runtime/cosmos.d.ts",
+      "import": "./vendor/v2w-cosmo/runtime/cosmos.js"
+    },
+    "#v2w-cosmo/tidal": {
+      "types": "./vendor/v2w-cosmo/runtime/tidal.d.ts",
+      "import": "./vendor/v2w-cosmo/runtime/tidal.js"
+    },
+    "#v2w-cosmo/study": {
+      "types": "./vendor/v2w-cosmo/runtime/study.d.ts",
+      "import": "./vendor/v2w-cosmo/runtime/study.js"
+    },
+    "#jielliuq-geodesia": {
+      "types": "./vendor/jielliuq-geodesia/runtime/dist/index.d.ts",
+      "import": "./vendor/jielliuq-geodesia/runtime/dist/index.js"
+    },
+    "#jielliuq-geodesia/three": {
+      "types": "./vendor/jielliuq-geodesia/runtime/dist/three.d.ts",
+      "import": "./vendor/jielliuq-geodesia/runtime/dist/three.js"
     }
   }
 }

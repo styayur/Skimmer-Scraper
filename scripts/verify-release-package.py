@@ -6,7 +6,7 @@ import pathlib
 import sys
 import zipfile
 from release_identity import same_clean_source
-from stream_evidence import MISSION_VERSIONS, STREAM_VERSIONS, TIDAL_VERSIONS
+from stream_evidence import HORIZONS_VERSIONS, MISSION_VERSIONS, STREAM_VERSIONS, TIDAL_VERSIONS
 
 folder = pathlib.Path(sys.argv[1]).resolve()
 manifest_name = 'release-manifest.json'
@@ -155,6 +155,15 @@ for asset in manifest['assets']:
                 if manifest["version"] in TIDAL_VERSIONS:
                     from stream_evidence import verify_tidal
                     verify_tidal(json.loads(archive.read("installed/tidal-webview2.json")), report["installed"]["runtime"])
+                if manifest["version"] in HORIZONS_VERSIONS:
+                    from stream_evidence import verify_horizons
+                    coast = json.loads(archive.read("installed/horizons-webview2.json"))
+                    verify_horizons(coast, report["installed"]["runtime"])
+                    if coast["routes"] != report["installedHorizons"]:
+                        raise SystemExit("Mismatched installed Horizons routes")
+                    for route in coast["routes"]:
+                        if not archive.read("installed/" + route["theme"] + "-webview2.png").startswith(b"\x89PNG\r\n\x1a\n"):
+                            raise SystemExit("Missing Horizons image")
                 if (not same_clean_source(revision, installed["runtime"]["app"])
                         or installed["runtime"] != report["installed"]["runtime"]):
                     raise SystemExit("Installed stream did not use the qualified engine")

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.22.0 · Horizons
+
+- Open three coastal worlds with **G**. Bank beneath the cranes, cross the turbine islands or climb the terraced rail harbor.
+- Fly a sixteen-gate route in each world. In Free Flight, **J** lines up for the next bend. Steering takes over immediately. The deck and ferry hulls participate in collision and Surface Glide.
+- [Flight guide, guide limits, compatibility and tests](docs/HORIZONS.md)
+
 ## 0.21.1
 
 - Fix delayed recovery when a surface glide loses contact on an oblique approach. The next LB press can start a new approach. [Reproduction and tests](https://github.com/styayur/Skimmer-Scraper/issues/96#issuecomment-8195013235)

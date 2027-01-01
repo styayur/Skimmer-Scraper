@@ -9,7 +9,7 @@ import sys
 import zipfile
 
 from release_identity import same_clean_source
-from stream_evidence import MISSION_VERSIONS, STREAM_VERSIONS, TIDAL_VERSIONS
+from stream_evidence import HORIZONS_VERSIONS, MISSION_VERSIONS, STREAM_VERSIONS, TIDAL_VERSIONS
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("staging", type=Path, help="contains web, windows, matrix and flights directories")
@@ -73,7 +73,7 @@ archive = out / f"skimmer-scraper-{tag}-flight-evidence.zip"
 with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as evidence:
     for name in ["build-info.json", "LICENSE", "CREDITS.md", "licenses/PROJECT-MIT-v0.2.0.txt"]:
         evidence.write(web / name, name)
-    for name in ["scripts/fly-verisimilitude.mjs", "scripts/survey-verisimilitude.mjs", "scripts/qualification/visible-frame.mjs", "docs/VERISIMILITUDE.md"]:
+    for name in ["scripts/fly-verisimilitude.mjs", "scripts/survey-verisimilitude.mjs", "scripts/qualification/visible-frame.mjs", "scripts/qualification/flight-recording.mjs", "docs/VERISIMILITUDE.md"]:
         evidence.write(src / name, name)
     for name in ["desktop-smoke.json", "hashes.json", "city-webview2.png"]:
         evidence.write(installed / name, "installed/" + name)
@@ -85,6 +85,15 @@ with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as evidence
             from stream_evidence import verify_tidal
             verify_tidal(read(installed / "tidal-webview2.json"), smoke["runtime"])
             evidence.write(installed / "tidal-webview2.json", "installed/tidal-webview2.json")
+        if site["version"] in HORIZONS_VERSIONS:
+            from stream_evidence import verify_horizons
+            recorded = read(installed / "horizons-webview2.json")
+            verify_horizons(recorded, smoke["runtime"])
+            report["installedHorizons"] = recorded["routes"]
+            evidence.write(installed / "horizons-webview2.json", "installed/horizons-webview2.json")
+            for route in recorded["routes"]:
+                name = route["theme"] + "-webview2.png"
+                evidence.write(installed / name, "installed/" + name)
         report["streamRoutes"] = {}
         evidence.write(src / "scripts/stream_evidence.py", "scripts/stream_evidence.py")
         evidence.write(installed / "stream-webview2.json", "installed/stream-webview2.json")

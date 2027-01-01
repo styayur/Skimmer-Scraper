@@ -1,3 +1,4 @@
+import { cosmosTile, cosmosSpawn, readCosmosKey, type CosmosKey } from '#v2w-cosmo/cosmos';
 import { tidalTile, tidalSpawn, readTidalKey, type TidalKey } from '#v2w-tidal/tidal';
 import * as flight from '#v2w-integration/flight';
 // Versions are part of the share URL, saved identity and worker protocol.
@@ -11,10 +12,13 @@ export type Tidal=TidalKey;
 export const isTidal = (key:unknown):key is Tidal => !!readTidalKey(key);
 export const tidalName = (key:Tidal) => readTidalKey(key)!.theme;
 export const tidalOpening = (key:Tidal) => readTidalKey(key)!.opening;
-export type Integrated = `v2w091-${Name}` | Tidal;
+export type Cosmos = CosmosKey;
+export const isCosmos = (key:unknown):key is Cosmos => !!readCosmosKey(key);
+export const cosmosName = (key:Cosmos) => readCosmosKey(key)!.theme;
+export type Integrated = `v2w091-${Name}` | Tidal | Cosmos;
 export type Theme = legacy.Theme | Integrated;
 export function integrated(value: unknown): value is Integrated {
-  if (isTidal(value)) return true;
+  if (isTidal(value) || isCosmos(value)) return true;
   if (typeof value !== 'string' || !value.startsWith(prefix)) return false;
   const name = value.slice(prefix.length);
   return current.isStreamTheme(name) || current.isGeo(name);
@@ -25,28 +29,33 @@ export function isStreamTheme(value: unknown): value is Theme {
 // Only explicitly versioned worlds use this provider. Keep the review build
 // separate from production in saved scores and terrain fingerprints.
 export function usesRigidStream(theme: unknown, mode = import.meta.env.MODE) {
-  return !isTidal(theme) && (mode === 'production' || mode === 'convergence') && integrated(theme);
+  return !isTidal(theme) && !isCosmos(theme) && (mode === 'production' || mode === 'convergence') && integrated(theme);
 }
 export function rigidStreamId(mode = import.meta.env.MODE) {
   return mode === 'production' ? 'rigid-070-release' : 'rigid-070';
 }
 export const recipe = legacy.recipe;
 export const size = legacy.size;
-export const nameOf = (key: Theme) => isTidal(key) ? tidalName(key) : integrated(key) ? key.slice(prefix.length) as Name : key;
+const archivedName = (key: Exclude<Theme, Cosmos>) =>
+  isTidal(key) ? tidalName(key) : integrated(key) ? key.slice(prefix.length) as Name : key;
+export const nameOf = (key: Theme) => isCosmos(key) ? cosmosName(key) : archivedName(key);
 export const finish = (key: Theme) => {
-  const name = nameOf(key);
+  if (isCosmos(key)) return 'horizons';
+  const name = archivedName(key);
   return current.isGeo(name) ? 'river' : name;
 };
 export function streamSpawn(key: Theme, seed: number) {
+  if (isCosmos(key)) return cosmosSpawn(cosmosName(key),seed);
   if (isTidal(key)) return tidalSpawn(tidalName(key),seed);
   if (!integrated(key)) return legacy.streamSpawn(key, seed);
-  const name = nameOf(key);
+  const name = archivedName(key);
   return current.isGeo(name) ? flight.crossingSpawn(name, seed) : current.streamSpawn(name, seed);
 }
 export function generateTile(key: Theme, seed: number, x: number, z: number, far = false) {
+  if (isCosmos(key)) return cosmosTile(cosmosName(key),seed,x,z,far);
   if (isTidal(key)) return tidalTile(tidalName(key),seed,x,z,far,tidalOpening(key));
   if (!integrated(key)) return (far ? legacy.generateOutlook : legacy.generateTile)(key, seed, x, z);
-  const name = nameOf(key);
+  const name = archivedName(key);
   return current.isGeo(name) ? flight.crossingTile(name, seed, x, z, far)
     : (far ? current.generateOutlook : current.generateTile)(name, seed, x, z);
 }

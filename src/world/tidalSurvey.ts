@@ -1,5 +1,5 @@
 import type {Vec3} from '../core/math';
-import type {Tidal} from './integration';
+import type {Tidal,Cosmos} from './integration';
 import type {SurveyRequest} from './surveyPacket';
 import {CHUNK_SIZE as size} from './worldConfig';
 import type {PackedGeometry} from './packedGeometry';
@@ -29,7 +29,7 @@ export class TidalSurvey {
   private pending?:string;
   private bytes=0;
   private static readonly budget=16*1024*1024;
-  constructor(private readonly theme:Tidal,private readonly seed:number,private readonly radius:number,
+  constructor(private readonly theme:Tidal|Cosmos,private readonly seed:number,private readonly radius:number,
     create:()=>Worker=()=>new Worker(new URL('./survey.worker.ts',import.meta.url),{type:'module'})){
     try{
       this.worker=create();

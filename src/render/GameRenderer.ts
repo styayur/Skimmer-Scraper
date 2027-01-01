@@ -1,4 +1,4 @@
-import { integrated, isTidal, tidalName } from '../world/integration';
+import { integrated, isCosmos, isTidal, tidalName } from '../world/integration';
 import { tidalAir } from './tidalWeather';
 import { topology } from '../world/spatialTopology';
 import { Propulsion } from './propulsion';
@@ -257,10 +257,20 @@ export class GameRenderer {
     this.cameraRig.updateAttract(performance.now(), spawn.position);
   }
 
+  // On software WebGL the 1024² shadow pass and bloom pyramid cost more
+  // fragments than the scene. Keep the full geometry and all close-range
+  // inlays; the High setting always restores both lighting passes.
+  private get compactPort(){
+    return this.softwareRasterizer && this.quality.name==='balanced' && isCosmos(this.world?.settings.theme);
+  }
+  private configurePasses(){
+    this.bloomPass.enabled = this.quality.bloom && !this.compactPort;
+    this.renderer.shadowMap.enabled = !this.compactPort;
+  }
   public setQuality(name: RenderQuality['name']): void {
     this.quality = QUALITY_PRESETS[name];
     this.world?.setRenderQuality?.(name);
-    this.bloomPass.enabled = this.quality.bloom;
+    this.configurePasses();
     this.resize();
   }
 
@@ -338,9 +348,9 @@ export class GameRenderer {
     const dragon = world.settings.theme === 'dragonspine';
     const forge = world.settings.theme === 'worldforge';
     const abyss = (world as RenderableWorld & {district?: DistrictAssets}).district?.entry.key === 'verdant-abyss';
-    const changed = this.narrowEntrance !== abyss;
     this.narrowEntrance = abyss;
-    if (changed && this.softwareRasterizer) this.resize();
+    this.configurePasses();
+    if (this.softwareRasterizer) this.resize();
     this.petals.points.visible = !dragon && !forge && !abyss;
     this.mirrorSky.group.visible = !dragon && !forge && !abyss;
     this.sun.color.setHex(abyss ? 0xffefd2 : 0xffd3ac);
@@ -364,6 +374,9 @@ export class GameRenderer {
       this.petals.points.visible=this.mirrorSky.group.visible=false;
     }
     const palettes = {
+      'v2w014-shipyard': [0x122d4b, 0x60828d, 0xffbf86, 0xcfa691, .0012, 0xffc282, 0xdeeeff, 0x745e78],
+      'v2w014-strait': [0x1c5091, 0x72c6cf, 0xffe5b9, 0x99cbc8, .00106, 0xffead4, 0xc2f5ff, 0x73879c],
+      'v2w014-highport': [0x171c4d, 0x946481, 0xff996c, 0xcc8d86, .00122, 0xffba7a, 0xffdbdf, 0x72618e],
       'celestial-archipelago': [0x183678, 0x66bcdd, 0xffe1b2, 0x9dccdf, .00095, 0xffeed0, 0xbfefff, 0x826e96],
       'silk-expanse': [0x130f3e, 0x544483, 0xffaf90, 0x65528c, .00105, 0xffddc9, 0xb0dfff, 0x905386],
       'luminous-subterra': [0x234763, 0x98c5c4, 0xf2d7ac, 0x394761, .0011, 0x97b2fa, 0x96f4ff, 0x855f96],
@@ -469,7 +482,7 @@ export class GameRenderer {
   }
 
   private tidalLight(p:Vec3,t:number) {
-    if(!this.world||!isTidal(this.world.settings.theme))return;
+    if(!this.world||(!isTidal(this.world.settings.theme)&&!isCosmos(this.world.settings.theme)))return;
     const origin=this.world.getRenderOrigin?.();
     const x=p.x+(origin?.x??0),z=p.z+(origin?.z??0);
     const air=tidalAir(this.world.settings.seed,t,x,z);
@@ -478,7 +491,7 @@ export class GameRenderer {
     this.sun.intensity=3.35-1.16*air.cover;
     this.hemisphere.intensity=1.7+.23*air.cover;
     if(this.scene.fog instanceof THREE.FogExp2)
-      this.scene.fog.density=(.00075+.0005*air.cover)*(1-.42*THREE.MathUtils.smoothstep(p.y,240,1200));
+      this.scene.fog.density=(isCosmos(this.world.settings.theme) ? this.baseDensity*(.93+.42*air.cover) : .00075+.0005*air.cover)*(1-.42*THREE.MathUtils.smoothstep(p.y,240,1200));
   }
 
   private lightSpace(p:Vec3){
@@ -638,7 +651,7 @@ export class GameRenderer {
     const height = Math.max(1, this.canvas.clientHeight || window.innerHeight);
     // Bound fill cost on CPU renderers. Keep native DOM resolution, view distance,
     // projection and geometry. High quality retains the uncapped city buffer.
-    const softwarePixels = this.narrowEntrance ? 640 * 360
+    const softwarePixels = this.narrowEntrance || this.compactPort ? 640 * 360
       : this.quality.name === 'balanced' ? 800 * 450 : Infinity;
     const budget = this.softwareRasterizer ? Math.sqrt(softwarePixels / (width * height)) : Infinity;
     const pixelRatio = Math.min(window.devicePixelRatio || 1, this.quality.pixelRatioCap, budget);
