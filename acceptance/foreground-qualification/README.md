@@ -1,5 +1,7 @@
 # Foreground desktop flight qualification
 
+This record compares v0.10.0 with the first Kinetic City candidate. The [v0.11.0 release](https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.11.0) reports the separate controlled repeat. The original Windows failure below belongs to the first candidate.
+
 Run one Web and one Windows flight per source revision on the same interactive
 AMD Radeon 780M display. Each flight must accumulate at least 901 seconds in
 both the shipping fixed-step simulation and wall time. Use the same monitor
@@ -100,8 +102,12 @@ npm --prefix $CandidateCheckout ci
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 npm --prefix $CandidateCheckout run build
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+$WebDist = Join-Path $CandidateCheckout dist
 gh run download 46110688101 --repo styayur/Skimmer-Scraper --name "windows-x64-$Revision" --dir $ReceiptDir
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 ```
+
+GitHub keeps workflow artifacts for a limited time. If the original download has expired, use a verified copy of that artifact or record a new measurement under its own build identity.
 
 Use the complete manifest to verify a frozen copy before and after testing. For
 a new official build, run `--record` on the extracted Web artifact with its
@@ -117,7 +123,7 @@ with an NSIS-capable archive reader. Match `skimmer-scraper.exe` against its
 entry in `acceptance/installed-smoke/hashes.json`. Pass the extracted executable
 and `dist/build-info.json` from that artifact to the runner below.
 
-The following PowerShell commands take a full source SHA, an absolute dist
+Save the following block as a PowerShell script and run it from the repository root. Its parameters take a full source SHA, an absolute dist
 directory, a portable executable, its verified digest and a new output root.
 For a candidate Windows CI build, dispatch `windows-desktop.yml` on the candidate
 branch with `expected_sha` set to that exact SHA.
@@ -151,12 +157,16 @@ decrease and a 10% p95 frame-time increase over the full run. The report also
 shows the first 240 wall seconds when the flight stayed on the initial world.
 That interval helps interpret runs with different numbers of natural crossings.
 
+To replay the original samples, use these directories. Run each command separately. The Windows comparison is expected to exit with status 1 because it reproduces the failed mean-FPS gate.
+
 ```powershell
+$Baseline = "acceptance/foreground-qualification/v0.10.0"
+$Candidate = "acceptance/foreground-qualification/candidate-0a5272b"
 node scripts/compare-foreground.mjs --regression (Join-Path $Baseline web) (Join-Path $Candidate web)
 node scripts/compare-foreground.mjs --regression (Join-Path $Baseline windows) (Join-Path $Candidate windows)
 ```
 
-For the independent new-world budget, add `--world kinetic-city --seconds 180`
+For the independent new-world budget, replace `--seconds 901` with `--world kinetic-city --seconds 180`
 to each platform's runner command and give it a fresh output directory. This
 profile starts at the generated spawn, holds boost and places each threshold
 approach at the current horizontal position. It checks that chunks actually
@@ -172,7 +182,10 @@ at six per picture, and retained perception pictures at 16. Those three limits
 come from source inspection. The measured Kinetic City envelope has no v0.10
 counterpart. [Streamed hints](https://github.com/styayur/Skimmer-Scraper/blob/0a5272b36352a1300253080bd38cfb5d520c7e0d/src/world/worldStreamer.ts#L420-L439) · [Verified sites](https://github.com/styayur/Skimmer-Scraper/blob/0a5272b36352a1300253080bd38cfb5d520c7e0d/src/ai/semanticTargets.ts#L65-L73) · [Retained pictures](https://github.com/styayur/Skimmer-Scraper/blob/0a5272b36352a1300253080bd38cfb5d520c7e0d/src/ai/SymbiosisRuntime.ts#L170-L180)
 
+For the committed samples, use the following paths. For a new run, set `$KineticResults` to its output root instead.
+
 ```powershell
+$KineticResults = Join-Path $Candidate kinetic
 node scripts/compare-foreground.mjs --budget (Join-Path $KineticResults web) (Join-Path $KineticResults windows)
 ```
 

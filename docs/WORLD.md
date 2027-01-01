@@ -16,12 +16,16 @@
 - `world` — `stable` or `ephemeral`. Stable is the default and remains reproducible.
 - `gen` selects the geometry used by the seed. New games use generator 4. A share saves the active version, including versions 2 and 3.
 
-The world panel can randomize a seed, copy the raw seed, copy a complete share URL and restore the
-default seed. Applying a world reloads the static app with the same URL parameters, which keeps GitHub
-Pages project paths intact.
+Press **U** to open **Advanced worlds**. For a procedural city, enter a seed or
+choose **Random seed**. **Copy seed** copies just the input. Choose **Generate
+and reload** to apply it, then copy the URL from the browser address bar to share
+the generator, world mode and seed together. **Restore default seed** resets the
+input to 334458 and the mode to Stable. Applying the settings preserves the
+site path and rebuilds the query string.
 
-Version 2 links keep their original seed, preset and mode. Links with seed, preset or
-world parameters and no generator version also open version 2. The world panel shows the
+Version 2 links keep their original seed, preset and mode. City links with seed, preset or
+world parameters and no generator version also open version 2. Dragonspine,
+Kinetic City, WorldForge and versioned stream routes use generator 4. The world panel shows the
 legacy preset and can use the same seed in the current city. Explicit version 3 links reproduce the v0.6.0 city. Legacy preset shares continue to include
 `preset`. Player records are scoped by generator version, so a version 2 record remains
 available on the corresponding legacy link. To open the old default city, use

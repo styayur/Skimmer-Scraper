@@ -30,6 +30,9 @@ describe('bilingual flight UI', () => {
     for (const [, key] of html.matchAll(/data-i18n(?:-[\w-]+)?="([^"]+)"/g)) {
       expect(Object.hasOwn(en, key!), key).toBe(true);
     }
+    // The startup catalog replaces the static description in each language.
+    expect(html).toContain(`content="${en['ui.description']}"`);
+    expect(zh['ui.description']).toContain('Horizons');
     expect(translate('zh-CN', 'wingmate.name', { id: 3 })).toBe('风筝3');
     expect(translate('en-US', 'wingmate.name', { id: 3 })).toBe('KITE-3');
   });

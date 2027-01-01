@@ -1,6 +1,6 @@
 # Research notes
 
-Reviewed 2026-11-08. Research is not asset transfer.
+These notes describe the v0.1 design review on 2026-11-08. See [Credits](../CREDITS.md) for later additions and the licences of bundled materials.
 
 ## Skyward — flight feel and camera
 
@@ -40,8 +40,8 @@ Observed art direction:
 - vegetation silhouettes carry much of the identity.
 
 Skimmer-Scraper translates those principles into an original aerial setting: peach dusk gradients,
-celadon towers, rose neon, pale blossom clouds, water channels and floating garden islands. All
-geometry and textures in this repository are generated in code or authored for this project.
+celadon towers, rose neon, pale blossom clouds, water channels and floating garden islands. The v0.1
+city geometry and textures were generated in code or authored for this project.
 
 ## Accepted shortcuts and boundaries
 

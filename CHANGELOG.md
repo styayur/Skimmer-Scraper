@@ -1,15 +1,22 @@
 # Changelog
 
+Entries describe the source for each version. See [GitHub Releases](https://github.com/styayur/Skimmer-Scraper/releases) for published downloads, including earlier release candidates.
+
 ## 0.22.0 · Horizons
 
 - Open three coastal worlds with **G**. Bank beneath the cranes, cross the turbine islands or climb the terraced rail harbor.
 - Fly a sixteen-gate route in each world. In Free Flight, **J** lines up for the next bend. Steering takes over immediately. The deck and ferry hulls participate in collision and Surface Glide.
-- [Flight guide, guide limits, compatibility and tests](docs/HORIZONS.md)
+- [Flight controls, limits, compatibility and tests](docs/HORIZONS.md)
 
 ## 0.21.1
 
 - Fix delayed recovery when a surface glide loses contact on an oblique approach. The next LB press can start a new approach. [Reproduction and tests](https://github.com/styayur/Skimmer-Scraper/issues/96#issuecomment-8195013235)
 - Keep route seeds, flight records and local worlds compatible with 0.21.0.
+
+## 0.21.0 · Immersion II
+
+- Follow twelve gates on the [Tidal routes](docs/TIDAL.md) through Snowmelt or Estuary. **P** opens photo mode, **I** reviews the current segment and **K** exports a flight trace.
+- The `v2w013-` links use V2Wpro 0.13.0 and Jielliuq 0.10.0. The earlier `v2w091-` links retain their own versions. [Release notes](https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.21.0)
 
 ## 0.18.0
 
@@ -31,11 +38,24 @@
 - Connects Luminous Subterra to its watershed through open sinkholes. Preserves terminal profiles at distance and gives each built-in district a continuous ground layer.
 - [Spatial tests and flight recordings](docs/VERISIMILITUDE.md) · [Release notes](release-notes/v0.16.0.md) · [v0.15.0 Immersion baseline](release-notes/v0.15.0.md)
 
+## 0.15.0 · Immersion
+
+- Fly through the split sails to travel between nine worlds. Seven streamed worlds use Flow Assist. The two packaged districts keep their own motion engines.
+- Preview worlds with **G** or manage seeds and local models with **U**. [First flight, installation and rollback](release-notes/v0.15.0.md)
+
 ## 0.14.0-alpha.1 · Colorful Worlds
 
 - Adds Verdant Abyss with the descending Riftline and the climbing Waterfall Veil routes. Bundles Kinetic Metropolis and the new canyon for offline play, with separate saved visual settings and shared stock controls.
 - Pins the finite hybrid-world packages and Jielliuq 0.6.0-alpha.1. CI reproduces both upstream inputs, replays motion, compares built bytes and [reviews the archived Phase 1 evidence](acceptance/colorful-history.md).
 - [Play guide and limitations · 游玩说明与限制](release-notes/v0.14.0-alpha.1.md). Long frame gaps remain unresolved.
+
+## 0.13.0 · Continuum
+
+- Fly the finite Continuum District with Jielliuq 0.5.0. The gallery and helix keep 0.4.0. Unsupported assets retain the earlier flight model. [Release notes](https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.13.0)
+
+## 0.12.0 · Aperture
+
+- Choose an immersive, minimal or full flight display. The World library puts built-in, partner and local worlds together and shows each asset’s origin and compatibility. [Release notes](https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.12.0)
 
 ## 0.11.0 · Kinetic City
 
@@ -80,6 +100,10 @@
 - Kept the Ascendant terrain as Dragonspine, with historical link migration and compatible high-detail assets.
 - Windows NSIS packages remain unsigned.
 
+## 0.8.2 · Dragonspine Ascendant
+
+- Fly through rock arches, deep valleys and a cloud archipelago. The optional high-detail pack covers 121 tiles for seed 334458. Other seeds use the procedural world. [Release notes](https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.8.2)
+
 ## 0.8.1
 
 - City chunks prepare geometry and collision indices in a worker. Prefetching covers the view and the flight path, with collision taking priority.
@@ -95,9 +119,6 @@
 - Dragonspine Realm, cloud sea, floating shrines, natural arches and animated dragons with near-flight collision proxies.
 - Predictive terrain detail loading with bounded residency and shared collision across platforms.
 - Reduced in-flight text, full and fast Sky Inversion transitions and fifth-crossing records in the tutorial.
-
-
-## Unreleased
 
 ## 0.7.0 — 2026-11-23
 
@@ -143,7 +164,7 @@
 
 ### Added
 
-- Challenge grace from1–15 seconds in0.1s steps, Free Flight, swept physical shield,
+- Challenge grace from 1 to 15 seconds in 0.1-second steps, Free Flight, swept physical shield,
   isolated custom/assisted/journey scores and preserved historical solo records.
 - Precision/Classic flight, three camera views, per-model first-person anchors,
   configurable keyboard/gamepad response, mappings, hotplug and optional haptics.
@@ -172,8 +193,8 @@
 ### Candidate limits
 
 - Human controls/art/AI teamwork and transition pacing await review. Explicit
-  capture windows measured58.3ms max; earlier PNG-inclusive peaks are not used
-  to infer gameplay-only stalls. Physical gamepad judgment is not claimed.
+  capture windows measured up to 58.3 ms. Earlier peaks included PNG capture
+  and cannot establish the length of gameplay stalls. Physical gamepad judgment is not claimed.
 - OpenAI live authentication was unavailable; actual model evidence uses DeepSeek
   Flash/V4 Pro. No hosted inference service or bundled key is provided.
 
@@ -182,7 +203,7 @@
 - Cloudflare Pages deployment. The dedicated workflow, Wrangler config, and deploy script are removed.
   GitHub Pages remains the public host. No Cloudflare deployment is claimed.
 
-### Fixed
+### Test corrections
 
 - The world-streaming browser test now records the load HUD while buffering is true, instead of
   checking that transient label after the load can already have finished.

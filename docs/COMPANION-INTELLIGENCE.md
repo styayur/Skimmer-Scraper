@@ -14,6 +14,8 @@ The executive advances at 0.2-second simulation intervals. It issues short steer
 | REGROUP | Return to the pilot and maintain safe proximity for 0.4 seconds. |
 | FIND_PASSAGE | Check the pilot and wingmate approaches to a published route. Scout the waypoint, lead until the pilot reaches it, then regroup. |
 | INSPECT_LANDMARK, FIND_GLIDE_SURFACE | Approach an observed surface, loiter within observation range with a clear line to the waypoint for one continuous second, record the observation, then return. |
+| FIND_GLIDE_ROUTE, SCOUT_BRANCH, FIND_ESCAPE | Fly the verified survey path for a glide, fork or escape, record the result at the last waypoint, then regroup. |
+| GUIDE_LANDMARK | Hold at a safe distance from the landmark until the pilot reaches the rendezvous, then regroup. |
 | PATROL | Visit a published local route point, loiter, then return. |
 | WAIT_AND_REGROUP | Hold near the wingmate’s starting position for a bounded simulation-time interval, then regroup. |
 | SURFACE_RELAY | Recheck partner eligibility and call the existing finite-charge rescue or Free Flight training operation. |
@@ -43,7 +45,7 @@ Each active agent can appear once per assignment batch. Each Relay requires one 
 
 ## Perception and memory
 
-A perception contains up to three candidate routes, three measured partner surfaces and two observed structures. Geometry probes near and ahead of the pilot produce stand-off points. The procedural moving-garden identifier gives a floating island its classification. Unclassified collision geometry gets a generic structure label. Glide candidates require adjacent, similarly oriented glide contacts from the same surface. During approach and observation, missions recheck the surface identity, coverage and required glide continuity. Moving geometry that leaves its observation area can invalidate a task. The controller performs the final collision checks throughout flight.
+A perception can include three candidate routes, three measured partner surfaces, two observed structures and up to six additional verified sites. Geometry probes near and ahead of the pilot produce stand-off points. The procedural moving-garden identifier gives a floating island its classification. Unclassified collision geometry gets a generic structure label. Glide candidates require adjacent, similarly oriented glide contacts from the same surface. During approach and observation, missions recheck the surface identity, coverage and required glide continuity. Moving geometry that leaves its observation area can invalidate a task. The controller performs the final collision checks throughout flight.
 
 | Callsign | Identity and local behavior |
 | --- | --- |
@@ -53,7 +55,7 @@ A perception contains up to three candidate routes, three measured partner surfa
 
 The session retains ten dialogue turns, twenty-four episodic records and current working state. Ask about a wingmate’s background or request its last reply offline. The radio panel has a separate bounded display history. Model requests include only previous turns entered with model use enabled and a connected provider, with oldest turns dropped to fit the byte limit. Prior epochs are identified as historical. A restart clears session memory. Diagnostics record validated orders and outcomes without storing raw provider replies in the decision trace.
 
-Authored GLB semantic metadata and optional cross-session memory are deferred until label validation and player-controlled persistence have defined contracts. [Issue #77](https://github.com/styayur/Skimmer-Scraper/issues/77)
+For GLB markers, clearance checks and lease renewal, see [Companion world semantics](companion-semantics.md). [Journey Memory](journey-memory.md) explains how to opt into a local journal and how to control what a connected model can see. [Issue #77](https://github.com/styayur/Skimmer-Scraper/issues/77) records the original proposal.
 
 ## Budgets and radio integration
 
@@ -68,4 +70,4 @@ $env:SKIMMER_MISSION_BENCH = '1'
 npm test -- tests/unit/companionMissions.test.ts --maxWorkers=1
 ```
 
-The opt-in test writes `acceptance/v091/companion-mission-timing.json`. It runs the production executive and reactive controller against a synthetic loaded plane, with three independent missions, a fixed pilot pose and 120 Hz simulation. Eight runs warm up the worker. Another 128 four-second runs time executive calls that start with all three missions active, using a monotonic clock and worker-thread CPU samples. Mission setup, reactive physics and rendering are outside the timed interval. Windows CPU accounting is coarser than individual ticks, so the report gives aggregate CPU and separate elapsed-time percentiles. This fixture establishes a reproducible Node measurement. Browser streaming, GPU performance and real provider latency require separate qualification.
+Use a separate checkout to preserve the historical measurements. The opt-in test writes `acceptance/v091/companion-mission-timing.json`. It runs the production executive and reactive controller against a synthetic loaded plane, with three independent missions, a fixed pilot pose and 120 Hz simulation. Eight runs warm up the worker. Another 128 four-second runs time executive calls that start with all three missions active, using a monotonic clock and worker-thread CPU samples. Mission setup, reactive physics and rendering are outside the timed interval. Windows CPU accounting is coarser than individual ticks, so the report gives aggregate CPU and separate elapsed-time percentiles. This fixture establishes a reproducible Node measurement. Browser streaming, GPU performance and real provider latency require separate qualification.

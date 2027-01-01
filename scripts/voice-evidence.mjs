@@ -116,10 +116,12 @@ try {
   await page.locator('#voice-input').selectOption('deepseek');
   await page.locator('#voice-output').selectOption('deepseek');
   if (!physical) await page.locator('#voice-language').selectOption('en-US');
-  await page.locator('#voice-fallback').uncheck();
   await page.locator('#rules-close').click();
   assert.equal(await page.evaluate(() => window.__voiceEvidence.attempts), 0);
   const before = await snapshot();
+  assert.equal(before.cooperation.model.connected, true);
+  assert.equal(before.voice.input, 'deepseek');
+  assert.equal(before.voice.output, 'deepseek');
   captures.push({ stage: 'before', ...compact(before) });
   stage = 'recording';
   if (!physical) await page.keyboard.down('v');
@@ -173,7 +175,9 @@ try {
     return voice.playbackHistory.some(line => line.id === id && line.provider === 'deepseek');
   }, reply.id, { timeout: 32_000 });
   const spoken = await snapshot();
-  observations.modelReplyPlayback = spoken.voice.playbackHistory.find(line => line.id === reply.id);
+  // Fixed clips can fall back to local audio. Only the cloud reply qualifies here.
+  observations.modelReplyPlayback = spoken.voice.playbackHistory.find(line => line.id === reply.id && line.provider === 'deepseek');
+  assert(observations.modelReplyPlayback);
   captures.push({ stage, ...compact(spoken) });
   assert.equal(spoken.mode, 'running');
   assert.equal(errors.length, 0);

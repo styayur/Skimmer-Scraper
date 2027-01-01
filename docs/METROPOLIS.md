@@ -1,6 +1,6 @@
 # Kinetic Metropolis integration
 
-The development baseline is Skimmer-Scraper v0.13.0, commit `a05b8f24cf75f668ab3f5bcc5d53cff20bbedd67`. On 2026-12-12, remote main was `8f6a6ce79bb3d8c0d672fea48f246019803d4d83`. The official release contains source, static Web, Windows NSIS, manifest, SHA-256 sums and a waiver. The previous waiver applies to its own release. The project retains AGPL-3.0-only. [Release](https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.13.0)
+The development baseline for this study was Skimmer-Scraper v0.13.0, commit `a05b8f24cf75f668ab3f5bcc5d53cff20bbedd67`. On 2026-12-12, remote main was `8f6a6ce79bb3d8c0d672fea48f246019803d4d83`. That release contains source, static Web, Windows NSIS, manifest, SHA-256 sums and a waiver. The previous waiver applies to its own release. The project retains AGPL-3.0-only. [Release](https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.13.0)
 
 ## Flight client contract
 
@@ -16,7 +16,9 @@ The optional renderer uses Spark 2.4.0 and the game's existing Three 0.187.0 Web
 
 The existing Jielliuq 0.5.0 package handles its verified finite-static world. A new asset requires validation against actual imported geometry and host capabilities. Original layouts, saved visits, Continuum and Aperture pins remain independently addressable. Semantic anchors are bounded data. The flight client checks what a companion can actually reach before accepting a route.
 
-## Open work on main
+## Open questions at the 2026-12-12 baseline
+
+For the later district measurements and their limits, see [Vertical Core qualification](../acceptance/metropolis/STATUS.md), the [historical review](../acceptance/colorful-history.md) and the [Colorful Worlds Alpha release notes](../release-notes/v0.14.0-alpha.1.md).
 
 The Phase 1 package contains every physical surface of one finite district. The host can query the known-empty exterior while all collision triangles remain resident. Failure to decode the complete physical file blocks admission. Disposal revokes coverage. A trajectory must own a valid lease before the host accepts its step.
 
@@ -29,8 +31,8 @@ The skyline is a distant backdrop. With the camera inside the physical district 
 | [#96](https://github.com/styayur/Skimmer-Scraper/issues/96) | Motion Engine / Product Experience | Actual first safe free-flight tick by the original 2.300 s gate on the fixed oblique S-curve, with positive and negative controls |
 | [Draft #111](https://github.com/styayur/Skimmer-Scraper/pull/111) | Performance | Independent framebuffer change awaiting its owner's decision |
 
-Main's browser shards and aggregate CI passed at the audited SHA. Its Cargo and npm lockfile audit reported failure. Keep each result with the workflow and commit that produced it. [Checks](https://github.com/styayur/Skimmer-Scraper/commit/8f6a6ce79bb3d8c0d672fea48f246019803d4d83/checks)
+The browser shards and aggregate CI passed on `8f6a6ce`. Its Cargo and npm lockfile audit reported failure. Keep each result with the workflow and commit that produced it. [Checks](https://github.com/styayur/Skimmer-Scraper/commit/8f6a6ce79bb3d8c0d672fea48f246019803d4d83/checks)
 
-## Release evidence
+## Original release requirements
 
 The previous candidate records finite-static checks, software-browser integration and unresolved S-curve timing in `acceptance/continuum`. Metropolis requires its own seed and route panel, 0–3 companions, hybrid/mesh coverage, lifecycle and offline checks, Windows build, paired 1080p High Radeon 780M timing and memory, live controller and human city assessment. Keep unexecuted checks marked `NOT_EXECUTED`. A release uses published upstream pins, passing exact-main CI, manual Pages deployment with `expected_sha`, and verified Windows and itch.io artifacts.

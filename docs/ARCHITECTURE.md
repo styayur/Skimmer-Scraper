@@ -1,8 +1,12 @@
 # Architecture
 
-## Tidal development routes
+## Versioned routes
 
-[Route guide](TIDAL.md). An exact, versioned provider key selects the installed stream generator on the main thread and in workers. The generator owns the gate curves and poses of all three moving meshes. The flight package consumes its own streaming adapter and the registered moving surfaces. The host keeps input, presentation and gates. v2w091 continues to select its pinned package. The legacy switch remains available.
+[Horizons](HORIZONS.md) adds three routes to the 0.22.0 gallery. Earlier [Tidal](TIDAL.md) routes remain available through their versioned links. See the [package pins](../vendor/pins.json) for the generator and flight engine used by each family.
+
+### Tidal
+
+An exact, versioned provider key selects the installed stream generator on the main thread and in workers. The generator owns the gate curves and poses of all three moving meshes. The flight package consumes its own streaming adapter and the registered moving surfaces. The host keeps input, presentation and gates. v2w091 continues to select its pinned package. The legacy switch remains available.
 
 The photographic ring holds at most 481 samples. It may only render a previous pose within current collision coverage. A temporary display transform never updates the collision registry or pilot clock. Each export has up to 7,201 positions, independently of the photographic ring. It describes sampled movement and cannot reproduce unrecorded controls.
 
@@ -132,7 +136,7 @@ expires after eight simulation seconds and does not pause flight or require an a
 
 `SymbiosisRuntime` composes plain numeric perception → one shared team request →
 strict schema/epoch/TTL/geometry validator → short-lived local steering targets →
-flight outcome → bounded memory. Seven declarative actions are supported. No model
+flight outcome → bounded memory. The original team plan supports seven declarative actions. The [mission executive](COMPANION-INTELLIGENCE.md) also validates thirteen [mission types](../src/ai/missions.ts) and issues short steering leases. See [Journey Memory](journey-memory.md) for the separate local history. No model
 output is evaluated as code. Local collision and 120 Hz motion never await a network
 request. Cancellation invalidates the world epoch; expired/invalid plans fall back
 to the explicitly named local controller. Recorded plans are labelled as replay.
@@ -162,9 +166,7 @@ See [Voice radio](VOICE.md) for input permissions and formats.
 Trust starts at 0.5 and changes only through observed lead progress, separation,
 regrouping, impacts and verified Relay outcomes. It changes formation spacing,
 clearance, allowable planner risk and automatic rescue willingness. Surface Relay
-requires an actually covered, deployed partner within 70 m and within 32 m of a
-surface, clear line of sight, sufficient Trust, two finite charges and a 20 s
-cooldown. Challenge rescue adds at most 1.25 s, capped by configured grace; Free
+requires a deployed partner in loaded terrain within 70 m of the pilot. The partner must be more than 3.2 m and at most 32 m from an eligible surface. The controller checks line of sight and Trust. The team starts with two charges. A successful Relay spends one and starts a 20 s cooldown. Challenge rescue adds at most 1.25 s, capped by configured grace; Free
 Flight uses a resource-consuming training effect. Assisted scores stay isolated.
 
 `ModelClient` holds BYOK only in a private runtime field. No key storage, URLs,
@@ -176,14 +178,12 @@ requests are single-flight with timeout/backoff and lifetime call/token limits.
 The token reservation is conservative request UTF-8 bytes + 768 per request, not a
 billing estimate. Providers may prohibit CORS; there is no implicit key proxy.
 
-Reproduce paid live evidence with `node scripts/model-evidence.mjs` and an
-environment-only `DEEPSEEK_API_KEY`. The script disables traces/videos and writes
-sanitized numeric traces, usage, latency and decisions. `cooperation-evidence.mjs`
+The optional `node scripts/model-evidence.mjs` test makes paid requests. It needs desktop Chrome with D3D11. Serve a trusted local build with `npm run preview -- --port 4174 --strictPort`. In a second terminal, check that `SKIMMER_URL` is unset so the test uses that local preview. Supply `DEEPSEEK_API_KEY` through the environment only. Set `EVIDENCE_PREFIX` to a new filename prefix before running the test. Its default, `phase-4`, can overwrite historical files under `evidence/v0.3`. The script saves snapshots, usage, decisions and screenshots without recording browser traces or videos. Review the output before sharing it. `cooperation-evidence.mjs`
 compares no companion, a fixed FOLLOW policy and clearly labelled replay of a real
 model decision under the same seed and scripted input. These small samples do not
 establish model superiority. Synthetic browser responses only test boundaries.
 
-## v0.3 flight adapters
+## Flight adapters
 
 `RuleConfig` is normalized before takeoff and copied into the pure rule state.
 Free Flight and assisted/custom challenges never write the legacy solo score key.
@@ -193,8 +193,7 @@ is a browser adapter with button-edge actions and neutral disconnect fallback.
 `resolveShield` sweeps the collision envelope against the existing shared surface
 provider, rolls back contact, reflects velocity and validates corner correction.
 The renderer consumes impact intensity and owns only the short wireframe effect.
-Nose/Cockpit use separate defaults and optional per-model local position anchors;
-all first-person modes hide the model while preserving physics.
+The camera switches between Chase and Cockpit. Cockpit hides the model and can use a locally saved camera anchor for the selected aircraft. Neither view changes physics.
 
 ## Local autonomous companions
 
@@ -207,7 +206,7 @@ or scene object. Uncovered geometry suspends an agent in RECOVER rather than
 allowing blind traversal. Debug pose relocation translates the whole team; normal
 floating-origin changes affect only rendering.
 
-The player's collision gate remains its original 3×3 ring. Companions check the
+The player and companions share the [collision ring](STREAMING.md). Companions check the
 loaded cells covering their 60 m perception envelope in that same streamer.
 Up to three 80 m follower retention hints enter its existing priority queue,
 below player collision coverage and above distant scenery. The 41-chunk cap is
@@ -260,7 +259,7 @@ browser input -> FixedStepRunner (120 Hz)
 
 - `ChunkGenerator` deterministically emits render geometry and collision geometry in local chunk space.
   Buildings, bridges, ground and floating islands are in the same surface set.
-- `WorldStreamer` keeps a 3 x 3 collision ring, a larger visible ring and velocity-directed prefetch
+- `WorldStreamer` uses a 3 × 3 collision ring by default and 5 × 5 for integrated themes and the Morphogenesis stream trial. It schedules visible chunks and velocity-directed prefetch
   under a hard active-chunk budget. One chunk is generated per asynchronous task; stale queued work is
   cancelled and in-flight stale results are disposed.
 - Stable World supplies revision 0. Ephemeral World is composed from a bounded `ChunkRevisionHistory`;
@@ -277,12 +276,11 @@ browser input -> FixedStepRunner (120 Hz)
 
 ## Run rules
 
-- A solid surface within 32 m locks the player's proximity state and resets grace to 5 seconds.
-- Outside 32 m, grace decreases at simulation time. Re-entering the band restores it immediately.
-- Surface contact within the 3.2 m gameplay collision envelope fails the run immediately. The envelope is intentionally fixed across built-in and imported aircraft so survival comparisons remain fair.
-- Grace reaching 0 fails the run with a distinct “skyline lost you” state.
-- On failure, the browser stores only the best survival time in `localStorage`; there is no account,
-  telemetry profile or remote upload.
+- An eligible surface within 32 m restores the full grace period. Obstacles can cause impacts without granting proximity credit.
+- In Challenge, grace counts down in simulation time outside that band. The default is 5 seconds, adjustable from 1 to 15 seconds in tenths. Reaching zero ends the run with a distinct grace-expired state.
+- Free Flight keeps grace full and does not record a competitive score. Its shield is on by default and can be switched off. Challenge always disables the shield.
+- An unshielded impact within 3.2 m ends the run in either mode. Built-in and imported aircraft share this envelope.
+- See [rule configuration](../src/game/ruleConfig.ts) and [run rules](../src/game/runRules.ts). Challenge best times stay local and use separate keys for different score contexts.
 
 ## Rendering and presentation
 
@@ -306,12 +304,12 @@ drafts through the existing lifecycle handlers.
 ## Deterministic diagnostics
 
 The debug bridge (`window.__SKIMMER_SCRAPER__`) exposes snapshots, start/retry, pose reset and fixed
-time advancement when running a debug build. Playwright uses it to reproduce grace expiry and impact
+time advancement after startup in the web build. The `debug` URL parameter selects scripted input independently of the bridge. Playwright uses it to reproduce grace expiry and impact
 without relying on wall-clock frame rate.
 
 ## Local aircraft models
 
-- `src/model/glb.ts` validates the GLB container, rejects external URIs, enforces the 48 MB / 250k
+- `src/model/glb.ts` validates the GLB container, rejects external URIs, enforces the 48 MiB / 250k
   triangle budgets, and preserves authored materials while normalizing the model to an 8 m envelope.
 - `src/model/modelStore.ts` uses browser IndexedDB. Only local model IDs are kept in localStorage.
 - `src/model/aircraftLibrary.ts` owns import/remove/rotate/selection semantics. The composition root swaps

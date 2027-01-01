@@ -83,15 +83,30 @@ The installed Windows client also opened `?catalog=switchyard`, fetched the same
 
 ## Reproduce
 
+To check the archived counts from the game root without flying again, run the following commands with Python. The first recomputes the stock and paired results. The others check the corrected controller against the original, second and third panels. The second panel reuses its earlier stock traces.
+
+```sh
+study=acceptance/joint-flight/topogenesis
+candidate="$study/integrated-946d2f7e"
+python -B scripts/summarize-topogenesis.py "$study"
+python -B scripts/compare-flight-controllers.py "$candidate"
+python -B scripts/compare-flight-controllers.py "$candidate" --panel second-holdout --sealed-cases "$study/second-holdout.json" --panel-stock "$study/integrated-7845d30f/second-holdout-stock"
+python -B scripts/compare-flight-controllers.py "$candidate" --panel third-holdout --sealed-cases "$study/third-holdout.json"
+```
+
+### Repeat the flights
+
 Extract the original Skimmer v0.10.0 static ZIP and serve its directory on loopback. The recorded functional flights used Python 3.14.7, Python Playwright 1.63.0, Chromium 153.0.8010.12, software WebGL and a 640 × 360 viewport. Install Playwright and its Chromium with `python -m pip install playwright==1.63.0` and `python -m playwright install chromium`. The producer runs as a separate Node process. Install its lockfile dependencies in a v0.3.0 checkout and in a second checkout at the revision-2 commit in matrix.json. The latter generator preserves all three rule revisions.
 
 ```sh
 python -m http.server 4173 --bind 127.0.0.1 --directory path/to/v0.10.0-static
 ```
 
-From Skimmer, in a second terminal, copy matrix.json into an empty results directory. Substitute paths to the two independent producer checkouts.
+In a second terminal at the Skimmer root, start with an unused `results` directory. Substitute paths to the two independent producer checkouts.
 
 ```sh
+mkdir results
+cp acceptance/joint-flight/topogenesis/matrix.json results/
 python scripts/run-topogenesis.py baseline ../V2W-v030 results/baseline
 python scripts/run-topogenesis.py paired ../V2W-r2 results/aligned-r0 --revision 0
 python scripts/run-topogenesis.py paired ../V2W-r2 results/aligned-r1 --revision 1

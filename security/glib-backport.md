@@ -7,10 +7,10 @@ locally patched crate stay at 0.18.5. [Advisory](https://github.com/advisories/G
 
 ## Upstream upgrade review, 2026-11-28
 
-The latest stable Tauri (2.12.7) requires GTK `^0.18` and WebKitGTK `^2`.
-Its Wry runtime 2.12.5 requires GTK `^0.18`, WebKitGTK `=2.0` and Wry
+At the time of the review, Tauri 2.12.7 required GTK `^0.18` and WebKitGTK `^2`.
+Its Wry runtime 2.12.5 required GTK `^0.18`, WebKitGTK `=2.0` and Wry
 `^0.57.0`. GTK 0.18.2 and WebKitGTK 2.0.2 both require GLib 0.18.
-GTK 0.19.0 and WebKitGTK 3.0.0 now use GLib 0.22, and Wry 0.58.2 uses
+GTK 0.19.0 and WebKitGTK 3.0.0 use GLib 0.22, and Wry 0.58.2 uses
 WebKitGTK 3. A supported upgrade needs the Tauri and runtime constraints to
 advance together. Adding GLib 0.20 as a direct dependency leaves the old GTK
 types and dependency path in place. [Tauri manifest](https://docs.rs/crate/tauri/2.12.7/source/Cargo.toml)
@@ -54,9 +54,10 @@ with the donor and the working tree. The application lock represents GLib as a
 path package. The archive checksum remains in the provenance record.
 
 ```sh
-curl -fL https://static.crates.io/crates/glib/glib-0.18.5.crate -o /tmp/skimmer-glib-0.18.5.crate
-python3 scripts/verify-glib-backport.py /tmp/skimmer-glib-0.18.5.crate
-python3 scripts/glib-target-graphs.py /tmp/skimmer-glib-graphs
+work=$(mktemp -d) || exit 1
+curl -fL https://static.crates.io/crates/glib/glib-0.18.5.crate -o "$work/glib-0.18.5.crate" &&
+  python3 scripts/verify-glib-backport.py "$work/glib-0.18.5.crate" &&
+  python3 scripts/glib-target-graphs.py "$work/graphs"
 ```
 
 ## Native evidence and scanner disposition
@@ -67,8 +68,7 @@ forward, reverse and interleaved string iteration, and checks the visible
 application window on an isolated X11 display. Tauri's Unix window icon is the
 256-pixel PNG frame from the existing Windows icon. The job publishes the
 binary digest, linked libraries, runtime log, native test log, target-filtered
-Cargo metadata and reverse trees. The Windows desktop and Chromium suites run
-on the same pull request. [Linux verification workflow](../.github/workflows/linux-glib.yml)
+Cargo metadata and reverse trees. The [Windows workflow](../.github/workflows/windows-desktop.yml) has its own path filters. A change under `security/` alone does not trigger it. [Linux verification workflow](../.github/workflows/linux-glib.yml)
 
 At the base commit `991138b8c67c188bd47731d6c193142750225818`, the repository's
 only configured CodeQL analysis scanned GitHub Actions. Default CodeQL setup
@@ -85,7 +85,7 @@ With RustSec database `c5279d0b0c9e8b70df666eb6d1edbabcfd1176bd`, cargo-audit
 registry lock. Its report on the local path lock omitted that warning. Both
 reports carried the chrono and proc-macro-error maintenance warnings. A package
 source change affects scanner matching. The checksum reconstruction and native
-test provide the source and execution evidence. Keep #71 open while a scanner
-finding persists and recheck the authenticated default-branch alert after
-integration. Revisit the patch when stable Tauri accepts the updated GTK stack.
-[Issue #71](https://github.com/styayur/Skimmer-Scraper/issues/71)
+test provide the source and execution evidence. After integration, the [recorded check on issue #71](https://github.com/styayur/Skimmer-Scraper/issues/71#issuecomment-7234653999)
+reported alert #2 as **fixed** at 05:20:31 UTC on 2026-11-28, with no dismissal.
+[Issue #71](https://github.com/styayur/Skimmer-Scraper/issues/71) was then closed.
+This records the outcome at that revision. Revisit the patch when stable Tauri accepts the updated GTK stack.
