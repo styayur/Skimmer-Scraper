@@ -1,0 +1,62 @@
+name: Install the downloaded stable Windows release and compare with production
+on:
+  push:
+    branches: [codex/demiurge-delivery]
+    paths: [.delivery/client.json]
+permissions:
+  contents: read
+jobs:
+  flight:
+    runs-on: windows-2022
+    timeout-minutes: 32
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: .delivery
+      - id: stable
+        name: Download the report and installer anonymously, verify before execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=$(jq -er .tag .delivery/client.json)
+          sha=$(jq -er .sha .delivery/client.json)
+          [[ $tag =~ ^v0\.(22|23)\.0$ && $sha =~ ^[0-9a-f]{40}$ ]]
+          root="https://github.com/$GITHUB_REPOSITORY/releases/download/$tag"
+          setup="Skimmer-Scraper_${tag#v}_x64-setup.exe"
+          mkdir observations
+          curl -fsSL --retry 4 --retry-all-errors "$root/$tag.json" -o published.json
+          curl -fsSL --retry 4 --retry-all-errors "$root/$setup" -o setup.exe
+          jq -e --arg sha "$sha" --arg tag "$tag" '.sourceCommit==$sha and ("v"+.version)==$tag and .installed.runtime.app.sourceCommit==$sha' published.json
+          digest=$(jq -er .installer .delivery/client.json)
+          [[ $digest =~ ^[0-9a-f]{64}$ && $digest == "$(jq -er .installerSha256 published.json)" ]]
+          echo "$digest  setup.exe" | sha256sum -c
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.stable.outputs.sha }}
+          path: game
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - run: npm ci
+        working-directory: game
+      - name: Launch a new current-user installation, re-fly the coasts and check local playback in both clients
+        shell: pwsh
+        run: |
+          $folder = Join-Path $env:RUNNER_TEMP 'VerifiedStable'
+          $p = Start-Process -FilePath (Resolve-Path 'setup.exe').Path -ArgumentList '/S',"/D=$folder" -Wait -PassThru -WindowStyle Hidden
+          if ($p.ExitCode -ne 0) { throw "Install failed, exit $($p.ExitCode)" }
+          $exe = Join-Path $folder 'skimmer-scraper.exe'
+          $packet = Get-Content published.json -Raw | ConvertFrom-Json
+          if ((Get-FileHash $exe -Algorithm SHA256).Hash -ne $packet.installed.executableSha256) { throw 'Unexpected client payload' }
+          node .delivery/reinstall.mjs $exe
+          if ($LASTEXITCODE -ne 0) { throw 'Public client trial failed' }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: public-clients-${{ steps.stable.outputs.sha }}
+          path: observations
+          if-no-files-found: error
