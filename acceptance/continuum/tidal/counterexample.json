@@ -1,0 +1,153 @@
+{
+  "source": {
+    "version": "0.23.0",
+    "sourceCommit": "c8455924beaf96f068f20aab16d343f0ff703421",
+    "sourceCommitTime": "2027-01-01T14:24:32+08:00",
+    "dirty": false,
+    "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/c8455924beaf96f068f20aab16d343f0ff703421",
+    "toolchain": {
+      "node": "v24.22.3",
+      "platform": "linux",
+      "architecture": "x64"
+    },
+    "streamPrefix": "v2w091-",
+    "streamEngine": "jielliuq/0.7.0",
+    "provider": "v2w-stream/0.9.1",
+    "continuum": {
+      "prefix": "v2w015-",
+      "provider": "v2w-stream/0.15.0",
+      "engine": "jielliuq/0.12.0"
+    },
+    "horizons": {
+      "prefix": "v2w014-",
+      "provider": "v2w-stream/0.14.0",
+      "engine": "jielliuq/0.11.0"
+    },
+    "tidal": {
+      "prefix": "v2w013-",
+      "provider": "v2w-stream/0.13.0",
+      "engine": "jielliuq/0.10.0"
+    }
+  },
+  "browser": "156.0.8078.79",
+  "software": true,
+  "errors": [],
+  "rows": [
+    {
+      "theme": "snowmelt",
+      "seed": 8131,
+      "offset": 42,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "glb": {
+        "sha256": "dd4b48d56c5eb58f42c6e58326c3bbe5205efa7a53b7a9cb99d3520c6027a054",
+        "tiles": 12,
+        "vertices": 222558
+      },
+      "plan": {
+        "format": "v2w-tidal-repair/1",
+        "theme": "snowmelt",
+        "seed": 8131,
+        "opening": 0,
+        "edits": [
+          {
+            "cell": -1,
+            "side": 1,
+            "rib": 0,
+            "shift": 2.0099591132879833,
+            "lift": -0.14477132976669027
+          }
+        ]
+      },
+      "before": {
+        "tick": 592,
+        "theme": "v2w013-snowmelt",
+        "seed": 8131,
+        "rules": {
+          "mode": "free",
+          "graceSeconds": 5,
+          "shield": true,
+          "assisted": true
+        },
+        "engine": "jielliuq/0.10.0",
+        "final": {
+          "x": 140.50699710294768,
+          "y": 180.91173999540447,
+          "z": -139.66271207789092
+        },
+        "at": 4.933333333333368,
+        "speed": 39.19642406423491,
+        "coverage": true,
+        "fingerprint": 1517353937,
+        "debug": false,
+        "impacts": [
+          589
+        ],
+        "sha256": "7f95d5cc62ae2f044c6fa4965fc5b651f8904618cca51fa492f7052a303601c3",
+        "state": "revision",
+        "status": {
+          "opening": 0,
+          "status": "HIT",
+          "tick": 589,
+          "fraction": 0.06874714015161629,
+          "surface": "0,-1",
+          "chord": "attempted",
+          "feature": "snowmelt.8131.tidal.-1.1.0",
+          "editable": true
+        }
+      },
+      "after": {
+        "tick": 592,
+        "theme": "v2w013-snowmelt",
+        "seed": 8131,
+        "rules": {
+          "mode": "free",
+          "graceSeconds": 5,
+          "shield": true,
+          "assisted": true
+        },
+        "engine": "jielliuq/0.10.0",
+        "final": {
+          "x": 140.45356058841148,
+          "y": 180.85448867017703,
+          "z": -140.8374016622641
+        },
+        "at": 4.933333333333368,
+        "speed": 38.90812198583129,
+        "coverage": true,
+        "fingerprint": 2653519941,
+        "repair": {
+          "format": "v2w-tidal-repair/1",
+          "theme": "snowmelt",
+          "seed": 8131,
+          "opening": 0,
+          "edits": [
+            {
+              "cell": -1,
+              "side": 1,
+              "rib": 0,
+              "shift": 2.0099591132879833,
+              "lift": -0.14477132976669027
+            }
+          ]
+        },
+        "debug": false,
+        "impacts": [
+          590
+        ],
+        "sha256": "890e7bcbf8d7e7b41d4e47802f139bb00b3ca678feb4634fde916b39bc762be5",
+        "state": "hold",
+        "status": {
+          "opening": 0,
+          "status": "HIT",
+          "tick": 590,
+          "fraction": 0.2490045179656299,
+          "surface": "0,-1",
+          "chord": "attempted",
+          "feature": "snowmelt.8131.tidal.-1.1.0",
+          "editable": true
+        }
+      },
+      "restored": 1517353937
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "hz": 120,
+  "renderer": false,
+  "companions": 0,
+  "maximumReferenceErrorM": 8.526512829121202e-14,
+  "columns": [
+    "targetOffsetM",
+    "controlTicks",
+    "ticks",
+    "endZ",
+    "leastAttemptedEndpointM",
+    "closestTick",
+    "shieldTick",
+    "continuousShieldTick"
+  ],
+  "rows": [
+    {
+      "theme": "snowmelt",
+      "seed": 8131,
+      "input": "7f95d5cc62ae2f044c6fa4965fc5b651f8904618cca51fa492f7052a303601c3",
+      "runout": 0,
+      "margin": 0,
+      "edits": [],
+      "flights": [
+        [42, 4, 589, -140.46799, 2.76995, 589, 589, 589]
+      ]
+    },
+    {
+      "theme": "snowmelt",
+      "seed": 8131,
+      "input": "7f95d5cc62ae2f044c6fa4965fc5b651f8904618cca51fa492f7052a303601c3",
+      "runout": 48,
+      "margin": 0.35,
+      "edits": [
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 0,
+          "shift": 5.628,
+          "lift": 0
+        },
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 1,
+          "shift": 1.628,
+          "lift": 0
+        }
+      ],
+      "previous": "e48736e50e04816404a06d6bc4d951496470a1e7f4f618acb3fa8c56beb17005",
+      "observed": 1184,
+      "projected": 96,
+      "supports": {
+        "intersections": [
+          "snowmelt.8131.ecology.cell.0.-1 ~ snowmelt.8131.tidal.-1.1.0",
+          "snowmelt.8131.tidal.-1.1.0 ~ snowmelt.8131.tidal.-1.1.1",
+          "snowmelt.8131.tidal.-1.1.0 ~ snowmelt.8131.watershed.cell.0.-1",
+          "snowmelt.8131.tidal.-1.1.1 ~ snowmelt.8131.tidal.-1.1.2",
+          "snowmelt.8131.tidal.-1.1.1 ~ snowmelt.8131.watershed.cell.0.-1"
+        ],
+        "sameDirectionEdgePairs": [
+          4,
+          4
+        ]
+      },
+      "flights": [
+        [42, 4, 755, -232.26759, 3.67434, 615, null, null],
+        [42, 2, 755, -232.26607, 3.63326, 615, null, null],
+        [42, 6, 755, -232.21155, 3.83821, 615, null, null],
+        [41.5, 4, 755, -232.36783, 4.19387, 615, null, null],
+        [41.75, 4, 755, -232.2999, 3.968, 615, null, null],
+        [42.25, 4, 755, -232.20213, 3.40271, 615, null, null],
+        [42.5, 4, 615, -154.7067, 3.23333, 615, 615, 615],
+        [42.75, 4, 612, -152.99646, 3.19421, 612, 612, 612]
+      ]
+    },
+    {
+      "theme": "estuary",
+      "seed": 8207,
+      "input": "dff193a728a263fa59f0dbbc8a0cfa3070180b7a9bb68347b4fc89a7552f3145",
+      "runout": 0,
+      "margin": 0,
+      "edits": [],
+      "flights": [
+        [42, 4, 593, -140.60573, 2.95254, 593, 593, 593]
+      ]
+    },
+    {
+      "theme": "estuary",
+      "seed": 8207,
+      "input": "dff193a728a263fa59f0dbbc8a0cfa3070180b7a9bb68347b4fc89a7552f3145",
+      "runout": 48,
+      "margin": 0.35,
+      "edits": [
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 0,
+          "shift": 5.397,
+          "lift": 0
+        },
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 1,
+          "shift": 1.397,
+          "lift": 0
+        }
+      ],
+      "previous": "20276a7828ca25477106b75191468e73af0e84b8e76daac214288eb7797fecf3",
+      "observed": 1192,
+      "projected": 96,
+      "supports": {
+        "intersections": [
+          "estuary.8207.tidal.-1.1.0 ~ estuary.8207.tidal.-1.1.1",
+          "estuary.8207.tidal.-1.1.0 ~ estuary.8207.watershed.cell.0.-1",
+          "estuary.8207.tidal.-1.1.1 ~ estuary.8207.tidal.-1.1.2",
+          "estuary.8207.tidal.-1.1.1 ~ estuary.8207.watershed.cell.0.-1"
+        ],
+        "sameDirectionEdgePairs": [
+          4,
+          4
+        ]
+      },
+      "flights": [
+        [42, 4, 759, -232.39795, 3.70573, 620, null, null],
+        [42, 2, 759, -232.42869, 3.64251, 620, null, null],
+        [42, 6, 759, -232.42147, 3.79349, 620, null, null],
+        [41.5, 4, 759, -232.50144, 4.16198, 620, null, null],
+        [41.75, 4, 759, -232.44793, 3.94601, 620, null, null],
+        [42.25, 4, 759, -232.32568, 3.44481, 620, null, null],
+        [42.5, 4, 619, -154.70272, 3.25817, 619, 619, 619],
+        [42.75, 4, 617, -153.53051, 3.23102, 617, 617, 617]
+      ]
+    }
+  ]
+}
