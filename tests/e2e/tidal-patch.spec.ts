@@ -1,0 +1,53 @@
+import {expect,test} from '@playwright/test';
+import {createWorldFixture} from '../fixtures/worldGlb';
+
+test.use({viewport:{width:784,height:442},deviceScaleFactor:.6});
+test('a Tidal retry and rollback keep a saved local GLB in the library without reopening it',async({page})=>{
+  test.setTimeout(420_000);
+  const errors:string[]=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  const ready=()=>page.waitForFunction(()=>window.__SKIMMER_SCRAPER__?.snapshot().ready,null,{polling:200,timeout:120_000});
+  const snapshot=()=>page.evaluate(()=>window.__SKIMMER_SCRAPER__!.snapshot());
+  const visit=()=>page.evaluate(()=>sessionStorage.getItem('skimmer-scraper.imported-visit.v1'));
+  const openPatch=async()=>{
+    if(!await page.locator('#advanced-panel').isVisible())await page.keyboard.press('u');
+    if(!await page.locator('#tidal-import').isVisible())await page.locator('#coast-options summary').click();
+  };
+  const change=async(id:string)=>{
+    await Promise.all([page.waitForEvent('domcontentloaded'),page.locator(id).click()]);
+    await ready();
+  };
+  // Match the imported patch's exact query. Each navigation changes only
+  // the fragment, so a stale reload hint could restore an unrelated GLB.
+  await page.goto('/?theme=v2w013-snowmelt&gen=4&seed=8131');
+  await ready();
+  const before=await snapshot();
+  await page.keyboard.press('u');
+  await page.locator('#local-world-library > summary').click();
+  await page.locator('#local-world-file').setInputFiles({
+    name:'saved-arches.glb',mimeType:'model/gltf-binary',buffer:createWorldFixture('arches'),
+  });
+  await page.locator('#local-world-analyze').click();
+  await page.locator('#local-world-save').check();
+  await page.locator('#local-world-apply').click();
+  await expect.poll(async()=>(await snapshot()).localWorld?.manifest.name,{timeout:45_000}).toBe('saved-arches');
+  const saved=(await snapshot()).localWorld!.manifest.id;
+  await expect.poll(visit).not.toBeNull();
+  await openPatch();
+  await page.locator('#tidal-import').setInputFiles('acceptance/continuum/tidal/snowmelt-original-repair.json');
+  await change('#tidal-retry');
+  expect(new URL(page.url()).hash).toMatch(/^#repair=/);
+  expect(await visit()).toBeNull();
+  const after=await snapshot();
+  expect(after.localWorld).toBeNull();
+  expect(after.worldFingerprint).not.toEqual(before.worldFingerprint);
+  await openPatch();
+  await change('#tidal-original');
+  expect(new URL(page.url()).hash).toBe('');
+  const restored=await snapshot();
+  expect(restored.localWorld).toBeNull();
+  expect(restored.worldFingerprint).toEqual(before.worldFingerprint);
+  await page.keyboard.press('g');
+  await expect(page.locator('[data-world-id="local:'+saved+'"]')).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
