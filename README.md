@@ -23,6 +23,12 @@ The shield absorbs impacts by default. For a timed run, choose **Challenge**. St
 | Flight settings · [atlas](docs/EMERGENCE.md) · worlds · hangar | F · G · U · M |
 | Flight guide · radio | H · T |
 
+## Continuum · 0.23.0
+
+Press **G** to start at **Copper Delta**, **Windward Isles** or **Hanging Quays**. Follow the amber marker to an overlook or fly your own route. Use **U → Continuum** to turn the director off, adjust its strength, export a map or try a new shoreline based on places you have visited. A copy keeps its own history. Up to eight recent maps stay on this device.
+
+[Explore the living coasts](docs/HORIZONS.md#continuum--0230) · [Retry a Tidal flight](docs/TIDAL.md) · [Edit a map in V2Wpro](https://styayur.github.io/V2Wpro/)
+
 ## Horizons · 0.22.0
 
 Press **G** to choose **Ember Shipyard**, **Turbine Strait** or **Cloudrail Harbor**. The sixteen pairs of lights mark a route above a winding deck. In Free Flight, press **J** to follow it, hold **Shift** to try the bend speed guide, then steer to take over. Challenge leaves the controls with you. The three coasts have their own seeds and records alongside the nine-sky atlas. [Flight guide, direct links and tests](docs/HORIZONS.md)
