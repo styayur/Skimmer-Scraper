@@ -1,3 +1,4 @@
+import {checkedPatch} from './tidalPatch';
 import { TidalFleet } from './tidalFleet';
 import { ChunkedWorldAdapter as FrontierAdapter } from '#jielliuq-frontier/three';
 import { ChunkedWorldAdapter as DynamisAdapter } from '#jielliuq-dynamis/three';
@@ -233,6 +234,7 @@ export class WorldStreamer implements RenderableWorld {
   private disposed = false;
 
   public constructor(settings: WorldSettings, options: WorldStreamerOptions = {}) {
+    if (settings.repair) settings={...settings,repair:checkedPatch(settings.repair,settings.theme,settings.seed)};
     if (isContinuum(settings.theme)) {
       settings = {...settings, atlas:coastAtlas(settings.theme,settings.seed,settings.atlas)};
     } else if (settings.atlas) throw Error('Atlas requires a Continuum world');
@@ -288,6 +290,7 @@ export class WorldStreamer implements RenderableWorld {
     };
     this.fingerprint = fingerprintValues(
       settings.seed,
+      ...(settings.repair ? ['tidal-2', JSON.stringify(settings.repair)] : []),
       settings.generatorVersion,
       settings.preset,
       settings.config.buildingDensity,

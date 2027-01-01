@@ -1,3 +1,4 @@
+import type { TidalRepair } from '#v2w-mnemosyne/repair-tile';
 import type {Vec3} from '../core/math';
 import type { Atlas } from '#v2w-mnemosyne/memory';
 import type {Tidal,Coast} from './integration';
@@ -32,12 +33,12 @@ export class TidalSurvey {
   private static readonly budget=16*1024*1024;
   constructor(private readonly theme:Tidal|Coast,private readonly seed:number,private readonly radius:number,
     create:()=>Worker=()=>new Worker(new URL('./survey.worker.ts',import.meta.url),{type:'module'}),
-    private readonly atlas?:Atlas){
+    private readonly atlas?:Atlas,private readonly repair?:TidalRepair){
     try{
       this.worker=create();
       this.worker.onmessage=({data}:MessageEvent<SurveyReply>)=>{
         if(!this.worker)return;
-        if(!data||data.theme!==theme||data.seed!==seed||data.x+':'+data.z!==this.pending||!data.packet){
+        if(!data||JSON.stringify(data.repair)!==JSON.stringify(this.repair)||data.theme!==theme||data.seed!==seed||data.x+':'+data.z!==this.pending||!data.packet){
           this.dispose();
           return;
         }
@@ -62,7 +63,7 @@ export class TidalSurvey {
     if(!job)return;
     const [key,[x,z]]=job;
     this.pending=key;
-    try{this.worker.postMessage({theme:this.theme,seed:this.seed,x,z,...(this.atlas&&{atlas:this.atlas})})}
+    try{this.worker.postMessage({theme:this.theme,seed:this.seed,x,z,...(this.repair&&{repair:this.repair}),...(this.atlas&&{atlas:this.atlas})})}
     catch{this.dispose()}
   }
   anticipate(p:Vec3,v:Vec3){

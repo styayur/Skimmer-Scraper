@@ -701,3 +701,5 @@ html[data-photo="tidal"] #app > :not(#game-canvas) { visibility: hidden !importa
 }
 #tidal-study a { background: var(--teal); color: #0d1e29; }
 #tidal-study :is(a,button):is(:hover,:focus-visible) { outline: 2px solid var(--peach); outline-offset: 2px; }
+
+.tidal-links a:not([hidden]) { display: block; padding: .45rem 0; color: var(--teal); text-underline-offset: .2em; }

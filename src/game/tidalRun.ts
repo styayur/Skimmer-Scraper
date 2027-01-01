@@ -1,3 +1,4 @@
+import type { TidalRepair } from '#v2w-mnemosyne/repair-tile';
 import { tidalRoute, tidalVersion } from '#v2w-tidal/tidal';
 import type { Vec3, Attitude } from '../core/math';
 
@@ -22,7 +23,7 @@ export class TidalRun {
   private score=0;
 
   constructor(private readonly theme:'estuary'|'snowmelt',private readonly seed:number,
-              private readonly engine:string,spawn:Vec3,private readonly opening:0|8|16|24=0){
+              private readonly engine:string,spawn:Vec3,private readonly opening:0|8|16|24=0,private readonly repair?:TidalRepair){
     this.gates=tidalRoute(theme,seed);
     this.previous={...spawn};
     this.positions.push(this.previous);
@@ -53,7 +54,9 @@ export class TidalRun {
       seconds:(this.ticks-1+u)/120,offset};
   }
   diagnostic(){
-    return structuredClone({format:'v2w-tidal-flight/1',world:tidalVersion,generator:'v2w-stream/0.13.0',
+    return structuredClone({world:tidalVersion,
+      ...(this.repair ? {format:'v2w-tidal-flight/2',generator:'v2w-stream/0.15.0',repair:this.repair}
+        : {format:'v2w-tidal-flight/1',generator:'v2w-stream/0.13.0'}),
       engine:this.engine,hz:120,seed:this.seed,theme:this.theme,opening:this.opening,positions:this.positions,impacts:this.impacts,attempts:this.attempts,
       events:this.events.filter(e=>e.tick<=7200),truncated:this.ticks>7200});
   }

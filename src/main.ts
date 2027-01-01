@@ -1,3 +1,5 @@
+import {readPatch} from './world/tidalPatch';
+import {bindPatchPanel} from './ui/TidalPatchPanel';
 import { PilotMap } from './ui/PilotMap';
 import { FlywayAtlas } from './ui/FlywayAtlas';
 import { Migration } from './game/migration';
@@ -255,6 +257,11 @@ let shieldCooldown = 0;
 const debugInputEnabled = params.has('debug');
 const autoStart = params.get('autostart') === '1';
 const baseWorldSettings = worldSettingsFromSearch(window.location.search);
+let invalidPatch=false;
+try{
+  const patch=readPatch(location.hash,baseWorldSettings.theme,baseWorldSettings.seed);
+  if(patch)baseWorldSettings.repair=patch;
+}catch{invalidPatch=true}
 const coasts = new ContinuumLibrary(baseWorldSettings.atlas,params.get('atlas'));
 if(coasts.current)baseWorldSettings.atlas=coasts.current;
 let worldSettings = journeyWorld(baseWorldSettings,0);
@@ -1170,7 +1177,7 @@ const startRun = async (): Promise<void> => {
   mode = 'running';
   playerDiagnostic.reset();
   if(activeWorld instanceof WorldStreamer&&isTidal(activeWorld.settings.theme)&&flightEngine()===frontierEngine)
-    tidalRun=new TidalRun(tidalName(activeWorld.settings.theme),activeWorld.settings.seed,frontierEngine,flightState.position,tidalOpening(activeWorld.settings.theme));
+    tidalRun=new TidalRun(tidalName(activeWorld.settings.theme),activeWorld.settings.seed,frontierEngine,flightState.position,tidalOpening(activeWorld.settings.theme),activeWorld.settings.repair);
   if(activeWorld instanceof WorldStreamer&&isCoast(activeWorld.settings.theme)&&!legacyMotion){
     const map=activeWorld.settings.atlas;
     const free=runRules.config.mode==='free';
@@ -1373,6 +1380,7 @@ const debugSnapshot = (): DebugSnapshot => {
     proximityZone: proximityFeedback.zone,
     visualStimulation: preferences.visualStimulation,
     recordingHintVisible: !preferences.recordingHintDismissed,
+    ...(worldSettings.repair&&{repair:structuredClone(worldSettings.repair)}),
     worldPreset: worldSettings.preset,
     worldMode: worldSettings.mode,
     generatorVersion: worldSettings.generatorVersion,
@@ -1665,6 +1673,8 @@ skylineToggle.addEventListener('change', () => {
   rememberDistrict(false);
 });
 document.getElementById('metropolis-save')!.addEventListener('click', () => rememberDistrict(true));
+bindPatchPanel(baseWorldSettings.repair,message=>ui.showToast(message,true));
+if(invalidPatch)ui.showToast(t('continuum.badPatch'),true);
 const coastPanel=bindContinuum(coasts,{
   current:()=>activeWorld?.settings.atlas ? continuumRun?.export()??coasts.current : undefined,
   open:(theme,seed=baseWorldSettings.seed,slot)=>{

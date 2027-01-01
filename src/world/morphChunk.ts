@@ -1,3 +1,4 @@
+import {patchTile} from './tidalPatch';
 import { landscape, terrainGrid, type Stratum } from './landscape';
 import { BufferAttribute, BufferGeometry, DoubleSide, Group, Mesh, MeshStandardMaterial } from 'three';
 import { atlasIdentity, atlasPath, atlasTile } from '#v2w-mnemosyne/memory';
@@ -36,7 +37,8 @@ export class MorphChunkGenerator {
   }
 
   prepare(chunkX: number, chunkZ: number, revision: number) {
-    const tile = this.atlas ? atlasTile(this.atlas,chunkX,chunkZ) : generateTile(this.theme, this.settings.seed, chunkX, chunkZ);
+    const tile = this.settings.repair ? patchTile(this.settings.repair,chunkX,chunkZ)
+      : this.atlas ? atlasTile(this.atlas,chunkX,chunkZ) : generateTile(this.theme, this.settings.seed, chunkX, chunkZ);
     if(this.bed.length){
       const floor=terrainGrid(this.bed,chunkX,chunkZ,8);
       const append=(src:Float32Array,values:number[])=>{
@@ -59,6 +61,7 @@ export class MorphChunkGenerator {
     const { bridges, islands, buildings, fingerprint, layout, hints, spans } = tile;
     const triangles = position.count / 3;
     return {
+      ...(this.settings.repair && {repairId:JSON.stringify(this.settings.repair)}),
       ...(this.atlas && {atlasId:atlasIdentity(this.atlas)}),
       theme: this.theme, seed: this.settings.seed, morph: true as const, key: 'chunk:' + chunkX + ':' + chunkZ + ':r' + revision,
       chunkX, chunkZ, revision, origin: { x: chunkX * size, y: 0, z: chunkZ * size },
@@ -84,7 +87,8 @@ export class MorphChunkGenerator {
       };
       const a = positions(render), b = positions(collision);
       const { chunkX, chunkZ, revision, origin } = packet;
-      if (packet.atlasId !== (this.atlas && atlasIdentity(this.atlas)) || packet.theme !== this.theme || packet.seed !== this.settings.seed ||
+      if (packet.repairId !== (this.settings.repair && JSON.stringify(this.settings.repair)) ||
+          packet.atlasId !== (this.atlas && atlasIdentity(this.atlas)) || packet.theme !== this.theme || packet.seed !== this.settings.seed ||
           packet.key !== 'chunk:' + chunkX + ':' + chunkZ + ':r' + revision ||
           origin.x !== chunkX * size || origin.y !== 0 || origin.z !== chunkZ * size ||
           !(a instanceof Float32Array) || !(b instanceof Float32Array) ||

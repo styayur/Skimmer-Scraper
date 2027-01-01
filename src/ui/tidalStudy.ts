@@ -6,6 +6,7 @@ const zh=selectedLocale==='zh-CN';
 
 export function openTidalStudy(run:TidalRun,close:()=>void){
   const trace=run.diagnostic();
+  const revised='repair' in trace && !!trace.repair;
   const panel=document.createElement('aside');
   panel.id='tidal-study';
   const label=document.createElement('small'),heading=document.createElement('h2');
@@ -15,7 +16,7 @@ export function openTidalStudy(run:TidalRun,close:()=>void){
   back.textContent=zh?'继续飞行   Esc':'Resume   Esc';
   back.onclick=close;
   actions.append(back);
-  label.textContent=(zh?'航线检查':'Flight review')+'   /   '+trace.seed+'   /   '+((trace.positions.length-1)/120).toFixed(2)+' s';
+  label.textContent=(zh?'航线检查':'Flight review')+(revised?(zh?' · 局部修订':' · Revised'):'')+'   /   '+trace.seed+'   /   '+((trace.positions.length-1)/120).toFixed(2)+' s';
   heading.textContent=zh?'正在回读航迹…':'Checking the flight…';
   body.textContent=zh?'在本机逐段复查碰撞。':'Rechecking each recorded segment on this device.';
   heading.id='tidal-study-title';
@@ -47,6 +48,12 @@ export function openTidalStudy(run:TidalRun,close:()=>void){
       heading.textContent=zh?'本段没有检测到碰撞':'No contact on this segment';
       body.textContent=zh?'已复查记录中的 '+first.ticks+' 段运动。前方仍需自行判断。':
         'Checked '+first.ticks+' recorded segments. The path ahead remains untested.';
+      return;
+    }
+    if(revised){
+      panel.dataset.result='hold';
+      heading.textContent=zh?'修订后仍有接触':'Contact on the revised route';
+      body.textContent=zh?'导出本次航迹，在编辑器中检查碰撞位置。':'Export this flight and inspect the contact in the editor.';
       return;
     }
     const route=tidalRevision(trace,report);

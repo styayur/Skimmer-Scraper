@@ -378,6 +378,13 @@
           <label class="world-field"><span data-i18n="continuum.import">Open a V2Wpro map</span>
             <input type="file" id="coast-import" accept=".json,application/json" />
           </label>
+          <label class="world-field"><span data-i18n="continuum.patch">Import a local Tidal repair</span>
+            <input type="file" id="tidal-import" accept=".json,application/json" />
+          </label>
+          <div class="tidal-links">
+            <a id="tidal-retry" hidden></a>
+            <a id="tidal-original" hidden data-i18n="continuum.undo">Return to the original arches</a>
+          </div>
           <label class="world-field"><span data-i18n="continuum.recent">Recent maps</span><select id="coast-recent"></select></label>
           <button type="button" id="coast-resume" class="text-button" data-i18n="continuum.resume">Resume map</button>
           <p class="world-description" data-i18n="continuum.storage">This device remembers eight maps. Export to keep a copy.</p>

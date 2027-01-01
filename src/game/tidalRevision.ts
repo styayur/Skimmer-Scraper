@@ -10,7 +10,7 @@ export type Study=ReturnType<typeof studyTidalFlight>;
 export function tidalRevision(trace:RecordedFlight,result:Study){
   const {revision,trials,impactAudit}=result;
   const initial=trials[0],last=trials.at(-1);
-  if(!revision||trace.truncated||result.theme!==trace.theme||result.seed!==trace.seed||
+  if('repair' in trace||!revision||trace.truncated||result.theme!==trace.theme||result.seed!==trace.seed||
      result.world!==trace.world||result.format!=='v2w-tidal-study/1'||
      revision.seed!==trace.seed||initial?.opening!==trace.opening||
      initial.status!=='HIT'||!initial.editable||initial.chord!=='attempted'||

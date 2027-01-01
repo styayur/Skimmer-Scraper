@@ -1,4 +1,8 @@
 export const en = {
+  "continuum.patch": "Import a V2Wpro Tidal repair",
+  "continuum.retry": "Fly revised arches",
+  "continuum.undo": "Return to original arches",
+  "continuum.badPatch": "Cannot open this repair. Check its theme, seed and opening.",
   "continuum.title": "Continuum · Living coasts",
   "continuum.shipyard": "Copper Delta",
   "continuum.strait": "Windward Isles",

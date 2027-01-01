@@ -1,3 +1,4 @@
+import type { TidalRepair } from '#v2w-mnemosyne/repair-tile';
 import type { Atlas } from '#v2w-mnemosyne/memory';
 import { coastAtlas, isContinuum } from './continuum';
 import { isStreamTheme, type Theme } from './integration';
@@ -39,6 +40,7 @@ export interface CityGenerationConfig {
 
 export interface WorldSettings {
   atlas?: Atlas;
+  repair?: TidalRepair;
   theme?: Theme | 'dragonspine' | 'worldforge' | 'kinetic-city';
   dragonSpans?: true;
   generatedPassages?: true;

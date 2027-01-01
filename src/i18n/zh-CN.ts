@@ -1,6 +1,10 @@
 import type { en } from './en-US';
 
 export const zh = {
+  "continuum.patch": "导入 V2Wpro 潮门局部修订",
+  "continuum.retry": "试飞修订航线",
+  "continuum.undo": "返回原始拱门",
+  "continuum.badPatch": "无法打开此修订。请核对世界、种子和开口。",
   "continuum.title": "连续世界 · 山海航线",
   "continuum.shipyard": "赤铜河口",
   "continuum.strait": "迎风列岛",

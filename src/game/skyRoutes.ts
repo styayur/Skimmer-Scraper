@@ -29,6 +29,8 @@ export function routedWorld(settings:WorldSettings,route:Crossing):WorldSettings
   const next=settings.generatorVersion===GENERATOR_VERSION ? {...settings}
     : resolveWorldSettings({seed:settings.seedText, mode:settings.mode});
   delete next.theme;
+  delete next.repair;
+  delete next.atlas;
   delete next.generatedPassages;
   delete next.dragonSpans;
   if(route!=='city')next.theme=route;

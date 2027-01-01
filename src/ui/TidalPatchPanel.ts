@@ -1,0 +1,28 @@
+import {patchFromFile,patchUrl} from '../world/tidalPatch';
+import type {TidalRepair} from '#v2w-mnemosyne/repair-tile';
+import {t} from '../i18n';
+
+export function bindPatchPanel(active:TidalRepair|undefined,notify:(message:string)=>void) {
+  const file=document.querySelector<HTMLInputElement>('#tidal-import')!;
+  const original=document.querySelector<HTMLAnchorElement>('#tidal-original')!;
+  const retry=document.querySelector<HTMLAnchorElement>('#tidal-retry')!;
+  if(active){
+    original.href=patchUrl(location.href,active,true);
+    original.hidden=false;
+  }
+  file.onchange=async()=>{
+    const input=file.files?.[0];
+    retry.hidden=true;
+    retry.removeAttribute('href');
+    if(!input)return;
+    try{
+      if(input.size>16384)throw Error('Excessive patch');
+      const plan=patchFromFile(JSON.parse(await input.text()));
+      if(file.files?.[0]!==input)return;
+      retry.textContent=t('continuum.retry')+' · '+plan.theme+' / '+plan.seed+' · '+plan.edits.length;
+      retry.href=patchUrl(location.href,plan);
+      retry.hidden=false;
+    }catch{notify(t('continuum.badPatch'))}
+    finally{if(file.files?.[0]===input)file.value=''}
+  };
+}
