@@ -98,6 +98,7 @@ test('cancel an unfinished shore survey or open its reversible copy',async({page
   const vary=page.locator('#coast-vary');
   // Hide the panel in the same task, before the worker can answer.
   const cancelled=await vary.evaluate(button=>{
+    if(!(button instanceof HTMLButtonElement))throw Error("Expected a button");
     button.click();
     const running=button.getAttribute('aria-busy');
     document.getElementById('advanced-close')!.click();
