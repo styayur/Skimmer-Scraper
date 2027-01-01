@@ -58,12 +58,12 @@ covers the most recently used 256 entries; older revisits use the epoch fallback
 
 ## Scores
 
-Personal bests are scoped by:
+The base key for personal bests is
 
 ```text
 skimmer-scraper.best.v2:<mode>:<preset>:gen<version>:<encoded seed>
 ```
 
-Stable and ephemeral maps, presets, seeds and generator versions therefore keep separate local bests.
+Stable and ephemeral maps, presets, seeds and generator versions keep separate local bests. The [score key builder](../src/game/storage.ts) adds the mode, grace period and assistance setting for nonstandard rules. Surface Glide, Sky Journey and local world assets can add further suffixes.
 The v0.1 global best is migrated once into the default Stable / Sakura / generator-2 / default-seed
 record. No score or world-history data leaves the browser.
