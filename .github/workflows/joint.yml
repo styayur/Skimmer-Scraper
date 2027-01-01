@@ -1,0 +1,101 @@
+name: Fly between the three stable sites with anonymous release assets
+on:
+  push:
+    branches: [codex/demiurge-delivery]
+    paths: [.delivery/joint.json]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [course, repair]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: .delivery
+          persist-credentials: false
+      - id: get
+        name: Confirm all public tags, asset counts, final Latest and exact dependencies
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p consumer receipts
+          game=$(jq -re .game .delivery/joint.json)
+          [[ $game =~ ^[0-9a-f]{40}$ ]]
+          echo "game=$game" >> "$GITHUB_OUTPUT"
+          release(){
+            repo=$1
+            tag=$2
+            sha=$3
+            info="receipts/$1-$2.json"
+            gh api "repos/styayur/$repo/releases/tags/$tag" > "$info"
+            jq -e --arg tag "$tag" --argjson count "$4" '.tag_name==$tag and .draft==false and .prerelease==false and (.assets|length)==$count and all(.assets[];.size>0 and (.digest|startswith("sha256:")))' "$info"
+            [[ $(gh api "repos/styayur/$repo/commits/$tag" --jq .sha) == "$sha" ]]
+            if [[ $5 == latest ]];then
+              [[ $(gh api "repos/styayur/$repo/releases/latest" --jq .tag_name) == "$tag" ]]
+            fi
+          }
+          release Jielliuq v0.11.0 a2d9eb0f73b909858edd257b03fe08afc692e17d 13 previous
+          release Jielliuq v0.12.0 86778255fba6597afb4f4bfb89e437efbc257093 13 latest
+          release V2Wpro v0.14.0 aa98bd37a0ef642953277437382f01c00a86656f 7 previous
+          release V2Wpro v0.15.0 27bc2b05be037c080b7af819d9d7372ed6c5e00e 7 latest
+          release Skimmer-Scraper v0.22.0 a2fd9bfcd02047cbd995d56e993e68aec79a1553 10 previous
+          release Skimmer-Scraper v0.23.0 "$game" 10 latest
+          download(){
+            file=$(jq -er --arg suffix "$1" '.assets[]|select(.name|endswith($suffix))|.name' "$info")
+            [[ $file =~ ^[a-zA-Z0-9._-]+$ ]]
+            digest=$(jq -er --arg file "$file" '.assets[]|select(.name==$file)|.digest' "$info")
+            curl --retry 4 --retry-all-errors -fsSL "https://github.com/styayur/$repo/releases/download/$tag/$file" -o "consumer/$file"
+            echo "${digest#sha256:}  consumer/$file" | sha256sum --check
+          }
+          download -static.zip
+          for pair in V2Wpro/v0.15.0 Jielliuq/v0.12.0;do
+            repo=${pair%/*}
+            tag=${pair#*/}
+            info="receipts/$repo-$tag.json"
+            download ".tgz"
+            if [[ $repo == V2Wpro ]]; then download "-offline.zip"; fi
+          done
+          curl --retry 3 -fsSL https://styayur.github.io/Jielliuq/release.json -o consumer/lab.json
+          jq -e '.sourceCommit=="86778255fba6597afb4f4bfb89e437efbc257093" and .version=="0.12.0"' consumer/lab.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.get.outputs.game }}
+          path: game
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: styayur/V2Wpro
+          ref: 27bc2b05be037c080b7af819d9d7372ed6c5e00e
+          path: editor
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - run: |
+          set -euo pipefail
+          unzip -q consumer/*-static.zip -d game/dist
+          unzip -q consumer/*-offline.zip -d editor/dist
+          for archive in consumer/*.tgz;do cmp "$archive" "game/vendor/${archive##*/}";done
+          (cd consumer && npm init -y && npm install --ignore-scripts --no-audit ./*.tgz)
+          (cd editor && npm ci)
+          (cd game && npm ci && npx playwright install --with-deps chromium)
+      - if: matrix.route == 'course'
+        run: node .delivery/joint.mjs
+      - if: matrix.route == 'repair'
+        working-directory: game
+        run: C2_PRODUCTION=1 C2_SWIFT=1 node scripts/tidal-reflight.mjs ../editor ../linked-live
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: public-${{ matrix.route }}
+          path: |
+            joint-live
+            linked-live
+            receipts
+          retention-days: 21
