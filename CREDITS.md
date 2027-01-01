@@ -2,7 +2,7 @@
 
 ## Continuum
 
-The living coasts use [V2Wpro stream 0.15.0](https://github.com/styayur/V2Wpro/tree/27bc2b05be037c080b7af819d9d7372ed6c5e00e/stream) under MIT and [Jielliuq 0.12.0](https://github.com/styayur/Jielliuq/tree/86778255fba6597afb4f4bfb89e437efbc257093) under AGPL-3.0-only. See the [archive hashes and flight evidence](acceptance/v0.23.0.json), [integrity pins](vendor/pins.json) and [generated notices](licenses/DEPENDENCIES.json). The coast director and lighting are original. Earlier links retain their original providers.
+The living coasts use [V2Wpro stream 0.15.0](https://github.com/styayur/V2Wpro/tree/f80b333ee5ede622a2af62ebf9465091b49d944d/stream) under MIT and [Jielliuq 0.12.0](https://github.com/styayur/Jielliuq/tree/86778255fba6597afb4f4bfb89e437efbc257093) under AGPL-3.0-only. See the [archive hashes and flight evidence](acceptance/v0.23.0.json), [integrity pins](vendor/pins.json) and [generated notices](licenses/DEPENDENCIES.json). The coast director and lighting are original. Earlier links retain their original providers.
 
 ## Horizons
 
