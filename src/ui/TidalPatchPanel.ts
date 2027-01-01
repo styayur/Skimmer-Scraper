@@ -6,6 +6,12 @@ export function bindPatchPanel(active:TidalRepair|undefined,notify:(message:stri
   const file=document.querySelector<HTMLInputElement>('#tidal-import')!;
   const original=document.querySelector<HTMLAnchorElement>('#tidal-original')!;
   const retry=document.querySelector<HTMLAnchorElement>('#tidal-retry')!;
+  // A second edit or a rollback can differ only in the fragment. The browser
+  // then skips boot, leaving the previous collision world behind the new URL.
+  // Cover ordinary links and history navigation, including a pasted revision.
+  window.addEventListener('hashchange',event=>{
+    if([event.oldURL,event.newURL].some(url=>new URL(url).hash.startsWith('#repair=')))location.reload();
+  });
   if(active){
     original.href=patchUrl(location.href,active,true);
     original.hidden=false;
