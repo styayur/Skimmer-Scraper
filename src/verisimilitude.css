@@ -308,6 +308,7 @@
   min-width:0;min-height:2.75rem;padding:.5rem .16rem;border:1px solid #fff3;border-radius:.7rem;
   background:linear-gradient(150deg,#673a35,#30232a);font:550 .87rem var(--body);color:#fff8ee;cursor:pointer;
 }
+#app .coast-choices button[data-pinned]::before {content:"★ ";color:var(--mint)}
 #app .coast-choices button:nth-child(2){background:linear-gradient(150deg,#135a60,#242a39)}
 #app .coast-choices button:nth-child(3){background:linear-gradient(150deg,#584166,#312940)}
 #app .coast-choices button:is(:hover,:focus-visible,[aria-pressed=true]) {border-color:var(--mint);color:var(--mint)}

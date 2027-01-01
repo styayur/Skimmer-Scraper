@@ -49,6 +49,7 @@ export class ContinuumLibrary {
       this.missing=!!slot;
     }
   }
+  get currentSlot(){return this.active}
   list(){this.refresh();return this.entries.slice()}
   private write(id:string,atlas:Atlas) {
     // A map may have been opened in a different tab since our last visit.

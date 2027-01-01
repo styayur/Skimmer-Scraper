@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#160f1d" />
     <meta
       name="description" data-i18n-content="ui.description"
-      content="Skimmer-Scraper — Horizons. Follow channel lights, bank over ferries and skim bridges between island ports."
+      content="Skimmer-Scraper — Continuum. Follow the lights through three coastal worlds, fly over moving freighters and make a new map from your flights."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title data-i18n="ui.skimmerScraperCloseSurfaceFlight">Skimmer-Scraper — Close-Surface Flight</title>
@@ -369,8 +369,8 @@
               <option value="1" data-i18n="continuum.fullView">Vivid</option>
             </select>
           </label>
-          <label><input type="checkbox" id="coast-pilot" /> <span data-i18n="continuum.pilot">Show an imported wharf pass</span></label>
-          <p class="world-description" data-i18n="continuum.explain">Amber marks scenery. Aqua suggests a heading. You stay in control.</p>
+          <label><input type="checkbox" id="coast-pilot" aria-describedby="coast-explanation" /> <span data-i18n="continuum.pilot">Show an imported wharf pass</span></label>
+          <p class="world-description" id="coast-explanation" data-i18n="continuum.explain">Amber marks scenery. Aqua suggests a heading. You stay in control.</p>
           <div class="world-inline-actions">
             <button type="button" class="text-button" id="coast-export" data-i18n="continuum.export">Export map</button>
             <button type="button" class="text-button" id="coast-vary" data-i18n="continuum.vary">Open a remixed copy</button>
@@ -388,6 +388,7 @@
           <label class="world-field"><span data-i18n="continuum.recent">Recent maps</span><select id="coast-recent"></select></label>
           <button type="button" id="coast-resume" class="text-button" data-i18n="continuum.resume">Resume map</button>
           <p class="world-description" data-i18n="continuum.storage">This device remembers eight maps. Export to keep a copy.</p>
+          <button type="button" class="text-button" data-i18n="continuum.help" data-help-section="guide-world">Guide to coasts, maps and Tidal repairs</button>
         </details>
         <section class="local-world" aria-label="Local GLB worlds" data-i18n-aria-label="ui.localGlbWorlds">
           <div id="metropolis-options" hidden>

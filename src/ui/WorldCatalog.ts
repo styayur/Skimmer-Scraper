@@ -66,8 +66,6 @@ export class WorldCatalog {
   visit(id:string,name='',saved=false){
     this.previewPending=saved && id.startsWith('local:');
     this.active=id;
-    for(const button of document.querySelectorAll<HTMLElement>('[data-coast]'))
-      button.setAttribute('aria-pressed',String(id==='builtin:'+button.dataset.coast));
     const label=generated.find(([theme])=>id==='builtin:'+theme)?.[1] ??
       districts.find(item=>id==='district:'+item.key)?.name;
     const key = id.startsWith('builtin:') ? id.slice('builtin:'.length) : '';
@@ -91,6 +89,11 @@ export class WorldCatalog {
   }
 
   private save(){
+    for(const button of document.querySelectorAll<HTMLElement>('[data-coast]')){
+      const id='builtin:'+button.dataset.coast;
+      button.setAttribute('aria-pressed',String(this.active===id));
+      button.toggleAttribute('data-pinned',this.history.favorites.includes(id));
+    }
     this.favorite.setAttribute('aria-pressed',String(this.history.favorites.includes(this.active)));
     try{localStorage.setItem(historyKey,JSON.stringify(this.history));}catch{}
   }

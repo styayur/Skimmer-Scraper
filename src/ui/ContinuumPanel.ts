@@ -4,6 +4,8 @@ import { remixCoast } from '../game/continuumRun';
 import { t } from '../i18n';
 
 const key='skimmer-scraper.coast-director.v1';
+// Two imported copies can have the same theme, seed and revision.
+const copyTag=(id:string)=>/^[0-9a-f]{32}$/.test(id)?' #'+id.slice(0,6):'';
 
 export function bindContinuum(library:ContinuumLibrary,host:{
   current:()=>Atlas|undefined;
@@ -23,10 +25,11 @@ export function bindContinuum(library:ContinuumLibrary,host:{
     if(['0','0.45','1'].includes(saved.level))select.value=saved.level;
     pilot.checked=saved.pilot===true;
   }catch{}
-  let strength=Number(select.value),policy=pilot.checked;
+  let strength=Number(select.value),policy=pilot.checked,hasPass=false;
   select.onchange=pilot.onchange=()=>{
     strength=Number(select.value);
     policy=pilot.checked;
+    pilot.disabled=!strength||!hasPass;
     try{localStorage.setItem(key,JSON.stringify({level:select.value,pilot:pilot.checked}))}catch{}
   };
   document.querySelectorAll<HTMLButtonElement>('[data-coast]').forEach(button=>{
@@ -35,14 +38,15 @@ export function bindContinuum(library:ContinuumLibrary,host:{
   function refresh(){
     const active=host.current();
     vary.disabled=save.disabled=!active;
-    summary.textContent=active?t('continuum.summary',{name:t(`continuum.${active.theme}`),cells:active.visits.length,
+    summary.textContent=active?t('continuum.summary',{name:t(`continuum.${active.theme}`)+copyTag(library.currentSlot),cells:active.visits.length,
       flights:active.archive.length}):t('continuum.scope');
     const list=library.list();
     recent.replaceChildren(...list.map(({id,atlas:a})=>new Option(
-      t(`continuum.${a.theme}`)+ '  ·  '+a.seed+'  /  '+a.revision,id)));
+      t(`continuum.${a.theme}`)+copyTag(id)+'  ·  '+a.seed+'  /  '+a.revision,id,false,id===library.currentSlot)));
     recent.disabled=resume.disabled=!list.length;
     recent.parentElement!.hidden=resume.hidden=!list.length;
-    pilot.disabled=!active?.archive.some(f=>f.pilot&&!f.impacts&&f.pilot.speed<=active.rules.designSpeed);
+    hasPass=!!active?.archive.some(f=>f.pilot&&!f.impacts&&f.pilot.speed<=active.rules.designSpeed);
+    pilot.disabled=!strength||!hasPass;
   }
   document.getElementById('advanced-panel')!.addEventListener('skimmer:open',refresh);
   refresh();
@@ -66,8 +70,13 @@ export function bindContinuum(library:ContinuumLibrary,host:{
   };
   vary.onclick=()=>{
     const a=host.current();
-    if(a)try{open(library.add(remixCoast(a).atlas))}
-    catch{host.notify(t('continuum.full'))}
+    if(!a)return;
+    try{
+      const copy=remixCoast(a).atlas;
+      // A first visit can be remixed on the title screen before any flight.
+      library.save(a);
+      open(library.add(copy));
+    }catch{host.notify(t('continuum.full'))}
   };
   save.onclick=()=>{
     const a=host.current();

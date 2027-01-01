@@ -16,6 +16,12 @@ test('open an edited coast, fly between the lights, take over and return a porta
   await expect(page.locator('[data-coast="v2w015-shipyard"]')).toHaveAttribute('aria-pressed','true');
   await page.keyboard.press('u');
   await page.locator('#coast-options summary').click();
+  await page.locator('#world-catalog-favorite').click();
+  await expect(page.locator('[data-coast="v2w015-shipyard"]')).toHaveAttribute('data-pinned','');
+  await page.locator('#coast-options [data-help-section]').click();
+  await expect(page.locator('#guide-world')).toBeFocused();
+  await expect(page.locator('#guide-world').locator('..')).toContainText('256 KiB');
+  await page.keyboard.press('Escape');
   await page.locator('#coast-director').selectOption('0');
   // Portable V2Wpro 0.15 data from evolveCourse(makeAtlas('highport',66107),2).
   // Two passes survived. The failed one should also survive the map round trip.
@@ -35,6 +41,10 @@ test('open an edited coast, fly between the lights, take over and return a porta
   expect(before.continuum).toMatchObject({focus:null,cue:null,emphasis:0,wing:67});
   await page.keyboard.press('u');
   await page.locator('#coast-options summary').click();
+  const slot=new URL(page.url()).searchParams.get('atlas')!;
+  await expect(page.locator('#coast-summary')).toContainText('#'+slot.slice(0,6));
+  await expect(page.locator('#coast-recent')).toHaveValue(slot);
+  await expect(page.locator('#coast-pilot')).toBeDisabled();
   await page.locator('#coast-director').selectOption('1');
   await page.locator('#coast-pilot').check();
   await page.keyboard.press('Escape');
