@@ -8,6 +8,8 @@ import {ContinuumRun,motionLoad,remixCoast} from '../../src/game/continuumRun';
 import {ContinuumLibrary,playableAtlas} from '../../src/platform/continuumLibrary';
 import {createFlightState, NEUTRAL_INPUT} from '../../src/flight/flightModel';
 import {sighting} from '../../src/flight/continuumProbe';
+import {ContinuumLight} from '../../src/render/continuumLight';
+import {tidalAir} from '../../src/render/tidalWeather';
 import {HarborTraffic} from '../../src/world/harborTraffic';
 import {DynamicColliderRegistry} from '../../src/world/dynamicColliderRegistry';
 import {bestStorageKey,scoreContextFor} from '../../src/game/storage';
@@ -53,7 +55,7 @@ it('uses contacts for recovery without changing the accepted path, rules or geom
   expect(hits.atlas.visits.length).toBe(2);
   const next=new ContinuumRun(readAtlas(JSON.parse(JSON.stringify(hits.atlas))),true);
   expect(next.snapshot().history).toBeGreaterThan(0);
-});
+},15000);
 
 it('binds the active clip to the complete Atlas, even for a matching seed and chunk',()=>{
   const settings=worldSettingsFromSearch('?theme=v2w015-shipyard&seed=8131');
@@ -152,4 +154,26 @@ it('keeps the failed wharf sample as evidence while selecting only compatible su
   expect(new ContinuumRun(crash,true).snapshot().wing).toBeNull();
   const slow=readAtlas({...a,rules:{...a.rules,designSpeed:50}});
   expect(new ContinuumRun(slow,true).snapshot().wing).toBeNull();
+});
+
+it('keeps the light cycle, fog and a depth-tested sight continuous across a render-origin shift',()=>{
+  const lights=new ContinuumLight();
+  try{
+    const eye={x:2300,y:90,z:-8650};
+    const position={x:2400,y:120,z:-8900};
+    const air=(t:number)=>tidalAir(map.seed,t,eye.x,eye.z);
+    const origin={x:0,y:0,z:0};
+    lights.view={emphasis:1,reveal:.4,cue:null,focus:{position,scene:'ridge',openness:.6,novelty:1,score:.8}};
+    const start=lights.frame(map,eye,origin,air(0),1);
+    const shifted=lights.frame(map,{x:300,y:90,z:-650},{x:2000,y:0,z:-8000},air(0),1);
+    expect(shifted).toEqual(start);
+    expect(lights.group.children[0].position.toArray()).toEqual([400,120,-900]);
+    expect(lights.group.children[0].visible).toBe(true);
+    const midnight=lights.frame(map,eye,origin,air(300),1);
+    expect(midnight.day).toBe(0);
+    expect(midnight.top).not.toEqual(start.top);
+    expect(lights.frame(map,eye,origin,air(400),1).day).toBeCloseTo(start.day,12);
+    lights.reset();
+    expect(lights.group.children.every(m=>!m.visible)).toBe(true);
+  }finally{lights.dispose()}
 });

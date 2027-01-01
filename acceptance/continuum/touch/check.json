@@ -1,0 +1,92 @@
+{
+  "platform": "Chromium Linux mobile emulation",
+  "landscape": {
+    "guide": {
+      "x": 728.921875,
+      "y": 72.796875,
+      "width": 99.078125,
+      "height": 44
+    },
+    "pause": {
+      "x": 780,
+      "y": 16,
+      "width": 48,
+      "height": 48
+    },
+    "rudder": {
+      "x": 712.8125,
+      "y": 323.609375,
+      "width": 112,
+      "height": 48
+    }
+  },
+  "portrait": {
+    "guide": {
+      "x": 287.078125,
+      "y": 72.796875,
+      "width": 86.921875,
+      "height": 44
+    },
+    "pause": {
+      "x": 326,
+      "y": 16,
+      "width": 48,
+      "height": 48
+    },
+    "rudder": {
+      "x": 258.8125,
+      "y": 777.609375,
+      "width": 112,
+      "height": 48
+    }
+  },
+  "errors": [],
+  "kind": "Local development smoke. Touch and orientation are emulated on Linux with software WebGL. No device or frame-rate qualification.",
+  "browser": "Debian Chromium 156.0.8078.79",
+  "angle": "swiftshader",
+  "locale": "zh-CN",
+  "build": {
+    "version": "0.23.0",
+    "sourceCommit": "e17801c8f74cc87fd1b588d273c3f47f052e0506",
+    "sourceCommitTime": "2027-01-01T14:35:40+08:00",
+    "dirty": true,
+    "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/e17801c8f74cc87fd1b588d273c3f47f052e0506",
+    "toolchain": {
+      "node": "v24.22.3",
+      "platform": "linux",
+      "architecture": "x64"
+    },
+    "streamPrefix": "v2w091-",
+    "streamEngine": "jielliuq/0.7.0",
+    "provider": "v2w-stream/0.9.1",
+    "continuum": {
+      "prefix": "v2w015-",
+      "provider": "v2w-stream/0.15.0",
+      "engine": "jielliuq/0.12.0"
+    },
+    "horizons": {
+      "prefix": "v2w014-",
+      "provider": "v2w-stream/0.14.0",
+      "engine": "jielliuq/0.11.0"
+    },
+    "tidal": {
+      "prefix": "v2w013-",
+      "provider": "v2w-stream/0.13.0",
+      "engine": "jielliuq/0.10.0"
+    }
+  },
+  "entry": "/?autostart=1&theme=v2w015-highport&seed=334458&gen=4",
+  "actions": [
+    "Wait for the guide and touch controls to be visible at 844 by 390.",
+    "Check non-overlap with Pause and rudder. Capture landscape and tap the guide.",
+    "Check channel following. Rotate to 390 by 844, check non-overlap and capture portrait.",
+    "Tap the guide again and verify manual flight. Tap Pause and verify the pause panel."
+  ],
+  "dimensions": "CSS pixels sampled before each screenshot. The guide can expand as its live speed label appears.",
+  "sha256": {
+    "landscape.png": "a59ec42d4d8f43e5184afee3927351a2c8be0a0c695bb0fe8f7d4cafc6c263ae",
+    "portrait.png": "c646a7f34ae0d22f7ca92b79bc6db4dfc13eca6563392f468d7873c1753e83aa",
+    "index-B_O320af.js": "c8dce5ae08a54ba4b4acdab15bee8305f6ab5c2cc2c72789b2b6609e1d621704",
+    "index-CilB-pTi.css": "acb7d3bdd5a19c2c2fc582bdeb27908b6461d52abf3dfa9c28abc328f884bb9b"
+  }
+}

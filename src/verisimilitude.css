@@ -282,6 +282,25 @@
   #channel-guide { top:max(13vh,4rem);right:1rem }
 }
 
+#app:has(#channel-guide:not([hidden])) .toast:not(.is-error) {
+  width:max-content;text-wrap:balance;pointer-events:none;
+}
+@media(any-pointer:coarse) {
+  /* Keep the guide below Pause, including landscape phones over 740px. */
+  #channel-guide {
+    top:calc(max(1rem,env(safe-area-inset-top)) + 3.55rem);
+    right:max(1rem,env(safe-area-inset-right));min-height:2.75rem;
+  }
+  #app:has(#channel-guide:not([hidden])) .toast:not(.is-error) {
+    max-width:max(10rem,min(32rem,calc(100vw - 19rem)));padding:.45rem .7rem;
+  }
+}
+@media(any-pointer:coarse) and (orientation:portrait) {
+  #app:has(#channel-guide:not([hidden])) .toast:not(.is-error) {
+    max-width:calc(100vw - 2rem);bottom:calc(max(1.15rem,env(safe-area-inset-bottom)) + 7.6rem);
+  }
+}
+
 #app .coast-choices {margin: .6rem 0 1rem}
 #app .coast-choices h3 {margin: 0 0 .55rem; font-size:.92rem; font-weight:560; color:var(--mint)}
 .coast-choices > div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.42rem}

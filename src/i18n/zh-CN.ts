@@ -27,7 +27,7 @@ export const zh = {
   "continuum.full": "无法保存副本。请检查笔刷上限和本地存储空间。",
   "continuum.missing": "本地地图不可用，已显示该种子的原始海岸。",
   "continuum.unsaved": "世界记忆暂存于本次会话。请到世界设置导出副本。",
-  "continuum.guide": "琥珀色标记沿途景物。按 J 跟随航道，转向即可接管。",
+  "continuum.guide": "琥珀色指向景物。J 跟随航道，转向接管。",
   "continuum.water": "海面",
   "continuum.ridge": "山脊",
   "continuum.harbour": "港城",
