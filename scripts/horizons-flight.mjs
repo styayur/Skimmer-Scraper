@@ -2,22 +2,23 @@ import {createServer} from 'vite';
 import {writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {cosmosKey,cosmosPath,cosmosThemes} from '#v2w-cosmo/cosmos';
-import {atlasIdentity,atlasKey,atlasPath} from '#v2w-mnemosyne/memory';
+import {atlasIdentity,atlasKey,atlasPath,atlasSurvey,proposeAtlas,reviseAtlas} from '#v2w-mnemosyne/memory';
 import pins from '../vendor/pins.json' with {type:'json'};
 
 // Real client controllers, unaltered worker-equivalent geometry, no renderer
 // or companions. Loading waits are allowed, but no uncovered step can count.
 const target=process.argv[2];
-const living=process.argv[3]==='--continuum';
+const remixes=process.argv[3]==='--remix';
+const living=remixes||process.argv[3]==='--continuum';
 const {createFlightState,NEUTRAL_INPUT,DEFAULT_CONTROLS}=living ?
   await import('#jielliuq-dynamis') : await import('#jielliuq-geodesia');
 assert(target,'Provide a new JSON output path');
-const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false},optimizeDeps:{noDiscovery:true}});
+const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}});
 try {
   const load=path=>server.ssrLoadModule('/src/'+path+'.ts');
   const {WorldStreamer}=await load('world/worldStreamer');
   const {worldSettingsFromSearch}=await load('world/worldConfig');
-  const {ContinuumRun}=await load('game/continuumRun');
+  const {ContinuumRun,remixCoast}=await load('game/continuumRun');
   const {HorizonRun}=await load('game/horizonRun');
   const {resolveShield}=await load('game/shield');
   const {advancePackagedStream,geodesiaEngine,dynamisEngine}=await load('flight/packagedMotion');
@@ -122,8 +123,44 @@ try {
         rebaseCount,originFingerprint:back,events};
     }finally{world.dispose()}
   }
+  const deps=(living ? ['jielliuq-dynamis','v2w-mnemosyne'] : ['jielliuq-geodesia','v2w-cosmo']).map(key=>pins[key]);
   const rows=[];
-  for(const [i,name] of cosmosThemes.entries()){
+  if(remixes){
+    const {coastAtlas}=await load('world/continuum');
+    // Synthetic histories isolate the response of the brush. Sample eight
+    // points per station, all separate from the director's two scoring rays.
+    const seeds=[8131,8207,334458,17,104729,4294967295];
+    for(const theme of cosmosThemes)for(const seed of seeds)for(const visited of [-3,-6,-12,-16]){
+      let base=coastAtlas(atlasKey(theme),seed);
+      for(let i=0;i<8;i++)base=reviseAtlas(base,{kind:'visit',x:0,z:visited,tick:i*120});
+      function density(map){
+        let sum=0;
+        for(const dx of [-205,-145,145,205])for(const dz of [.25,.75]){
+          const q=atlasSurvey(map,110+dx,(visited+dz)*220);
+          sum+=.7*q.pressure+.3*Math.min(1,Math.max(0,q.height/110));
+        }
+        return sum/8;
+      }
+      const original=density(base);
+      for(const impacts of [0,1]){
+        const trial=reviseAtlas(base,{kind:'flight',flight:{theme,seed,strategy:'manual',samples:1800,
+          elapsed:15,distance:1000,meanSpeed:67,peakBank:.22,nearFraction:.91,impacts,passed:2,peakHeight:30}});
+        const proposal=proposeAtlas(trial),branch=remixCoast(trial);
+        assert.equal(proposal.reason,branch.reason);
+        assert.equal(atlasIdentity(reviseAtlas(branch.atlas,{kind:'undo'})),atlasIdentity(base));
+        rows.push({theme,seed,visited,impacts,target:impacts ? .18 : .58,station:branch.station,
+          original,proposal:density(proposal.atlas),site:density(branch.initial),adjusted:density(branch.atlas)});
+      }
+    }
+    for(const impacts of [0,1]){
+      const sample=rows.filter(r=>r.impacts===impacts);
+      const error=(r,key)=>Math.abs(r[key]-r.target);
+      const mae=key=>sample.reduce((sum,r)=>sum+error(r,key),0)/sample.length;
+      console.log({impacts,n:sample.length,proposal:mae('proposal'),site:mae('site'),adjusted:mae('adjusted'),
+        reduced:sample.filter(r=>error(r,'adjusted')<error(r,'proposal')).length,
+        increased:sample.filter(r=>error(r,'adjusted')>error(r,'proposal')).length});
+    }
+  }else for(const [i,name] of cosmosThemes.entries()){
     const seed=[8131,8207,334458][i];
     for(const mode of ['straight','unpaced','guided']){
       const row=await fly(name,seed,mode,i===0&&mode==='guided'?17400:5400);
@@ -131,6 +168,6 @@ try {
       rows.push(row);
     }
   }
-  const deps=(living ? ['jielliuq-dynamis','v2w-mnemosyne'] : ['jielliuq-geodesia','v2w-cosmo']).map(key=>pins[key]);
-  await writeFile(target,JSON.stringify({hz:120,boost:true,renderer:false,companions:0,deps,rows},null,2)+'\n',{flag:'wx'});
+  const report=remixes ? {synthetic:true,deps,rows} : {hz:120,boost:true,renderer:false,companions:0,deps,rows};
+  await writeFile(target,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
 }finally{await server.close()}
