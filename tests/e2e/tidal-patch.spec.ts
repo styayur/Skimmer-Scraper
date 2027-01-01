@@ -1,3 +1,4 @@
+import {readFile} from 'node:fs/promises';
 import {expect,test} from '@playwright/test';
 import {createWorldFixture} from '../fixtures/worldGlb';
 
@@ -49,5 +50,42 @@ test('a Tidal retry and rollback keep a saved local GLB in the library without r
   expect(restored.worldFingerprint).toEqual(before.worldFingerprint);
   await page.keyboard.press('g');
   await expect(page.locator('[data-world-id="local:'+saved+'"]')).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
+test('opt-in Tidal fit warns about changed vegetation and exports only the local edits',async({page})=>{
+  test.setTimeout(300_000);
+  const errors:string[]=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  const root='acceptance/continuum/tidal/';
+  await page.goto('/?theme=v2w013-snowmelt&gen=4&seed=8131');
+  await page.waitForFunction(()=>window.__SKIMMER_SCRAPER__?.snapshot().ready,null,{polling:200,timeout:120_000});
+  await page.keyboard.press('u');
+  await page.locator('#coast-options summary').click();
+  await expect(page.locator('#tidal-files')).toBeHidden();
+  await page.locator('#tidal-compare').click();
+  await page.locator('#tidal-files').setInputFiles([root+'snowmelt-original-flight.json',
+    root+'calibration/snowmelt-left-simulated-flight.json',root+'calibration/snowmelt-right-simulated-flight.json']);
+  await page.locator('#tidal-solve').click();
+  const evaluation=page.locator('#tidal-evaluation'),retry=page.locator('#tidal-sample-retry');
+  await expect(retry).toBeVisible({timeout:65_000});
+  await expect(evaluation).toContainText('144');
+  await expect(evaluation).toContainText('植被');
+  const target=new URL((await retry.getAttribute('href'))!);
+  const [file]=await Promise.all([page.waitForEvent('download'),page.locator('#tidal-save').click()]);
+  const plan=JSON.parse(await readFile(await file.path(),'utf8'));
+  expect(plan).toEqual(JSON.parse(new URLSearchParams(target.hash.slice(1)).get('repair')!));
+  expect(plan).toMatchObject({format:'v2w-tidal-repair/2',seed:8131,opening:0});
+  expect(plan).not.toHaveProperty('positions');
+  await page.locator('#tidal-margin').selectOption('preserve');
+  await expect(retry).toBeHidden();
+  await expect(page.locator('#tidal-save')).toBeHidden();
+  await page.locator('#tidal-solve').click();
+  await expect(retry).toBeVisible({timeout:65_000});
+  await expect(evaluation).not.toContainText('植被');
+  await page.locator('#tidal-files').setInputFiles([root+'snowmelt-original-flight.json',root+'snowmelt-revised-flight.json']);
+  await page.locator('#tidal-solve').click();
+  await expect(evaluation).toContainText('原始 K',{timeout:65_000});
+  await expect(retry).toBeHidden();
   expect(errors).toEqual([]);
 });
