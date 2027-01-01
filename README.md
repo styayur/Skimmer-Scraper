@@ -27,6 +27,10 @@ The shield absorbs impacts by default. For a timed run, choose **Challenge**. St
 
 ## Continuum · 0.23.0
 
+Living coasts, the optional director and multi-flight arch repairs require 0.23.0. A V2Wpro 0.15 Atlas carries your visited places and recorded policies.
+
+![Amber Heights with a pilot suggestion from a V2Wpro course](acceptance/continuum/wharf-aim.png)
+
 Press **G** to start at **Copper Delta**, **Windward Isles** or **Hanging Quays**. Follow the amber marker to an overlook or fly your own route. Use **U → Continuum** to turn the director off, adjust its strength, export a map or try a new shoreline based on places you have visited. A copy keeps its own history. Up to eight recent maps stay on this device.
 
 [Explore the living coasts](docs/HORIZONS.md#continuum--0230) · [Retry a Tidal flight](docs/TIDAL.md) · [Edit a map in V2Wpro](https://styayur.github.io/V2Wpro/)
