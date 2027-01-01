@@ -1,3 +1,4 @@
+import {browserOptions} from './qualification/flight-recording.mjs';
 // Staged inspection only. Run after the spatial Playwright suite with
 // SKIMMER_SPATIAL_REPORT set to the same directory. Never record video here.
 import { chromium } from 'playwright';
@@ -11,7 +12,7 @@ assert(root,'Specify SKIMMER_SPATIAL_REPORT first');
 const stats=[];
 const reports=(await readdir(root)).filter(name=>name.endsWith('.json'));
 assert.equal(reports.length,9);
-const browser=await chromium.launch({args:['--use-angle=d3d11','--enable-webgl','--ignore-gpu-blocklist']});
+const browser=await chromium.launch(browserOptions);
 try {
   for(const name of reports){
     const {flight:{world},checks}=JSON.parse(await readFile(join(root,name),'utf8'));

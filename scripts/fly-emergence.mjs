@@ -1,14 +1,15 @@
+import {browserOptions,record} from './qualification/flight-recording.mjs';
 // Normal-rate runs. Input goes exclusively through the standard Gamepad API.
 // The telemetry bridge is read-only here, including on the first and last frame.
 import {chromium} from 'playwright';
 import {createHash} from 'node:crypto';
-import {mkdir,readFile,rename,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import assert from 'node:assert/strict';
 
 const out=resolve(process.env.OUT);
 await mkdir(out,{recursive:true});
-const browser=await chromium.launch({args:['--use-angle=d3d11','--enable-webgl','--ignore-gpu-blocklist']});
+const browser=await chromium.launch(browserOptions);
 const size={width:1152,height:648};
 try{
   for(const mission of process.argv.length>2?process.argv.slice(2):['migration','expedition']){
@@ -16,8 +17,10 @@ try{
     const long=mission==='expedition';
     const seed=long?1968017453:334458;
     const url=new URL('?theme=luminous-subterra&gen=4&seed='+seed,process.env.BASE??'http://127.0.0.1:5168/');
-    const context=await browser.newContext({locale:'zh-CN',viewport:size,recordVideo:{dir:out,size}});
+    const context=await browser.newContext({locale:'zh-CN',viewport:size});
     const page=await context.newPage();
+    const file=join(out,mission+'.webm');
+    const finish=await record(page,file,size);
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     page.on('console',m=>{
@@ -89,10 +92,7 @@ try{
       }
       requestAnimationFrame(tick);
     }),long);
-    const video=page.video();
-    await context.close();
-    const file=join(out,mission+'.webm');
-    await rename(await video.path(),file);
+    await finish();
     const sha256=createHash('sha256').update(await readFile(file)).digest('hex');
     const last=trace.at(-1);
     const joined=trace.find(s=>s.to && s.confirm);

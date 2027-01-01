@@ -82,3 +82,27 @@ python scripts/record-stream.py ../V2Wpro STAGING/web STAGING/streams/shaft shaf
 The verifier decodes the three recordings and recomputes distances from browser samples. Contact uses gliding distance in three dimensions. Turns and the vertical shaft use horizontal distance and exclude origin shifts. Inspect the shaft ascent and return separately. Retain any failed attempts outside the release directory.
 
 For v0.18.0 run `python scripts/verify-release-package.py DIRECTORY --published` on the final assets and the new download. This also requires the comparison sheet, the deployment evidence ZIP with `web-inventory.json` and `live/live-proof.json`, and matching file hashes for the CI build, static ZIP, Pages artifact and public responses. The pre-deployment assembly omits that flag.
+
+## Recording Horizons
+
+Keep the commands above. Starting with 0.22.0 the producer is
+[V2Wpro e3a5727](https://github.com/styayur/V2Wpro/tree/e3a5727581f1423fe53da084f8491d99aaf467d0).
+Configure LF before checkout, run `npm ci` in each checkout, install the locked
+Playwright Chromium and put FFmpeg and FFprobe on PATH. Use a new output directory
+for each recording. The 0.9.1 terrain and 0.7.0 flight rules still govern the three routes.
+
+Windows checked out the old pilot as CRLF. Reapplying the index after checkout can
+leave these bytes in place. A separate failure on Linux and Windows involved the gap
+between the last observed start input and the next usable observation. In the failed
+Windows capture the clock jumped from about 0.2 to 5.07 s. The first collision had
+already occurred. The unfinished recording then outlived the control loop.
+The old combined diagnostic cannot identify whether the original working tree,
+the destination, or both caused the initial refusal.
+
+The recorder now samples each rendered frame in the page and sends key transitions
+via Playwright. It observes trusted key events, checks instantaneous coverage, and
+uses elevation feedback on the oblique leg. A missing sample interval over 0.5 s
+invalidates the run. Raw Chromium video is finalized before VP9 encoding. The
+transcoder retains all frames in presentation order, resolving equal timestamps
+at millisecond precision. A stalled phase, dropped frame, invalid glide or impact
+fails the capture. Use the recorded WebGL renderer to interpret timings.
