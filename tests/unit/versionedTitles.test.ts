@@ -14,7 +14,13 @@ for (const [language, names] of [
     vi.stubGlobal('navigator', { language });
     const title = { textContent: '' };
     const button = { addEventListener: vi.fn(), setAttribute: vi.fn() };
-    vi.stubGlobal('document', { getElementById: (id: string) => id === 'title-world-name' ? title : button });
+    const coasts = ['shipyard', 'strait', 'highport'].map(name => ({
+      dataset: { coast: 'v2w015-' + name }, setAttribute: vi.fn(), toggleAttribute: vi.fn(),
+    }));
+    vi.stubGlobal('document', {
+      getElementById: (id: string) => id === 'title-world-name' ? title : button,
+      querySelectorAll: (selector: string) => selector === '[data-coast]' ? coasts : [],
+    });
     vi.stubGlobal('localStorage', { getItem: () => null, setItem: vi.fn() });
     const { WorldCatalog } = await import('../../src/ui/WorldCatalog');
     const catalog = new WorldCatalog({} as WorldLibrary, vi.fn(), vi.fn(), vi.fn(), vi.fn(), vi.fn(), vi.fn());
@@ -22,7 +28,18 @@ for (const [language, names] of [
       catalog.visit('builtin:v2w091-' + name);
       expect(title.textContent).toBe(names[i] + ' · V2Wpro 0.9.1');
     });
+    const coastNames = language === 'zh-CN'
+      ? ['赤铜河口', '迎风列岛', '悬岸山港'] : ['Copper Delta', 'Windward Isles', 'Hanging Quays'];
+    coasts.forEach(({ dataset }, i) => {
+      catalog.visit('builtin:' + dataset.coast);
+      expect(title.textContent).toBe(coastNames[i]);
+      coasts.forEach((item, j) => {
+        expect(item.setAttribute).toHaveBeenLastCalledWith('aria-pressed', String(i === j));
+        expect(item.toggleAttribute).toHaveBeenLastCalledWith('data-pinned', false);
+      });
+    });
     catalog.visit('builtin:silk-expanse');
+    for (const item of coasts) expect(item.setAttribute).toHaveBeenLastCalledWith('aria-pressed', 'false');
     expect(title.textContent).toBe(names[3]);
     for (const id of ['local:v2w091-estuary', 'builtin:v2w091-unknown', 'builtin:v2w092-snowmelt']) {
       catalog.visit(id, 'Saved name');
