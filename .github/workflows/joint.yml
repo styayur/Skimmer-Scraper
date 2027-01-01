@@ -43,7 +43,7 @@ jobs:
           release Jielliuq v0.11.0 a2d9eb0f73b909858edd257b03fe08afc692e17d 13 previous
           release Jielliuq v0.12.0 86778255fba6597afb4f4bfb89e437efbc257093 13 latest
           release V2Wpro v0.14.0 aa98bd37a0ef642953277437382f01c00a86656f 7 previous
-          release V2Wpro v0.15.0 27bc2b05be037c080b7af819d9d7372ed6c5e00e 7 latest
+          release V2Wpro v0.15.0 f80b333ee5ede622a2af62ebf9465091b49d944d 7 latest
           release Skimmer-Scraper v0.22.0 6ceb7935e460939ae1a2305a481863116a49f92c 10 previous
           release Skimmer-Scraper v0.23.0 "$game" 10 latest
           download(){
@@ -71,7 +71,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: styayur/V2Wpro
-          ref: 27bc2b05be037c080b7af819d9d7372ed6c5e00e
+          ref: f80b333ee5ede622a2af62ebf9465091b49d944d
           path: editor
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
