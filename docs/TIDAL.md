@@ -13,6 +13,8 @@ Run `npm ci`, `npm run build` and `npm run preview -- --port 53646 --strictPort`
 
 **Projected path.** Select **Project 0.4 s beyond contact** to extend each attempted velocity for 48 steps at 120 Hz. The editor reports these predictions separately. This design moves ribs outwards by at most 6.5 m. Adjacent shifts differ by at most 4 m. The actual pilot can turn away from this tangent. Test the change in flight.
 
+**Several flights.** Fly a little to each side of the same original approach. Include an arch contact. In **U → Continuum → Fit arches to several flights**, choose 2–6 distinct K files together, up to 3 MB each. Choose 0.12, 0.35 or 0.50 m, or **Keep existing surface contacts**, then **Check locally**. This creates a fresh proposal from your selected original recordings. It never reads flight history automatically. Review the largest displacement and sensitivity warning. Save the repair JSON to reuse in Skimmer or try the revised arches. The JSON contains edits only. To recompute in V2Wpro use the same original files, the displayed margin, 0.4 s projection and zero track offset. To check the retry itself, export K again and open that single revised flight in the editor.
+
 1. 在融雪或河口起飞，首分钟内按 **K**，保留原始航迹 JSON。发生护盾碰撞时，文件分别记录预期终点和弹开后的位置。
 2. 在 V2Wpro 0.15 打开可编辑世界，按 **E → 潮汐重放**。选择 1 至 6 条种子、主题和开口一致的原始航迹。将允许航迹偏移设为零，设置附加余量并选择下方一种检查方式。点 **求解并重放**，比较原始与候选剖面，再选 **应用到潮汐并本地保存 → 保存已应用修订**。编辑器支持本地撤销和重做。静态 GLB 不含移动甲板。
 3. 在 Skimmer 按 **U**，展开 **连续世界 · 飞行导演与世界记忆**，点 **导入 V2Wpro 潮门局部修订**，选择刚保存的修订 JSON。点 **试飞修订航线** 后重新起飞。网址片段记录几何改动，请留存 JSON。修订世界单独保存最高分。
@@ -21,6 +23,8 @@ Run `npm ci`, `npm run build` and `npm run preview -- --port 53646 --strictPort`
 **实测范围。** 默认逐段检查已飞过的路径、每次碰撞前的运动意图及护盾修正后的轨迹。单根拱肋最多横移 4 米、升降 3 米。离开实测范围的第一步仍可能撞到同一拱肋。
 
 **直线外推。** 勾选 **碰撞后直线外推 0.4 秒**，按各次碰撞前的速度预测 48 步，每秒 120 步。预测结果与实测记录分开统计。此模式只允许拱肋向外平移，最多 6.5 米，相邻位移差不超过 4 米。实际转向可能偏离切线，仍需重飞验证。
+
+**多条原始航迹。** 在同一原始航线分别稍向左右偏飞，至少一次碰到拱肋。在 **U → 连续世界 → 用多条航迹修订拱门** 中同时选择 2 至 6 份不同的 K 文件，每份最大 3 MB。选 0.12、0.35、0.50 米或「保持原有表面接触」，点「本地试算」。仅使用所选原始记录，不会自动读取历史航迹。确认最大位移和敏感性提示，保存修订 JSON 以便在 Skimmer 重用，或直接试飞。修订文件只含几何改动。要在 V2Wpro 中重新求解，请使用同样的原始记录和面板显示的余量，开启直线外推 0.4 秒，允许航迹偏移填零。要核验实飞，请再按 K，把单条修订后航迹交给编辑器。
 
 Keep the gold tips on either side of the nose. A centre pass is scored within 18 metres of a gate, without impact on the crossing step. Keep flying after the twelfth gate. The moving decks support gliding. Swifts are decorative and fly in three formations.
 
@@ -164,3 +168,46 @@ The two changed lofts preserved their closed edges and the set of other surface 
 上表每个方案仅用一次 42 米偏航记录求解，随后改变目标偏移或按键更新间隔。独立模拟保留游戏的区块加载和护盾，另用半径 3.26 米的球连续扫掠静态和移动障碍。两条原始轨迹复算至首次碰撞，位置误差均小于 10⁻¹² 米。0.35 米外推方案在原控制条件下，融雪与河口的最近尝试端点距表面分别为 3.617 和 3.684 米。端点采样可能遗漏弦段内部的近点，因此另做连续扫掠。模拟在首次越过 Z = −232 米时停止，浏览器则完成当前的四步按键间隔。
 
 额外加入历史记录后，0.35 米余量下融雪和河口每根受影响拱肋分别多移动 58 毫米和 22 毫米，42.50 米偏移仍会碰撞。测试区块内的接触对象集合和闭合边保持一致。原几何中相邻拱肋已经相交，每根肋也有四对同向边。结果不能证明承载能力、网格朝向一致或未飞路段安全。
+
+## How much clearance to add · 多航迹与接触约束
+
+The earlier 42.50 and 42.75 m impacts motivate a second experiment. For each valley take the distance `d` travelled in the last attempted step of the 42 m browser flight, about 0.55 m. Fly the original world twice more in the simulator, with targets `42 − d` and `42 + d` and the same four-tick steering interval. Only the target changes. The game records the resulting trajectories. These two simulated flights join the browser download in the three-input rows. This scale is a reproducible perturbation, with no estimate of human steering error. Skimmer's multi-file panel uses only the files selected by the player.
+
+Each three-input solve checks 1,773 observed or attempted segments in Snowmelt and 1,785 in Estuary, plus 144 forecast steps per valley. The [normal-speed checks](../acceptance/continuum/tidal/calibration/report.json) add six cases to the earlier eight. They use `42 ± 2d` every four ticks and 42.50 and 42.75 m every two or six ticks. The [boost checks](../acceptance/continuum/tidal/calibration/controls.json) hold boost from tick 68 for targets 42, 42.50 and 42.75 m at four-tick intervals. Peak speeds rise from about 66.42 to 101.45–101.84 m/s. Both unedited worlds fail all three boost checks. A pass requires Z ≤ −232 m with neither a shield impact nor a separate 3.26 m sphere sweep hit. The reference approach is included, so counts describe related cases and cannot estimate a success probability.
+
+| Files, margin / 文件数、余量 | Snowmelt normal, boost / 融雪常速、加速 | Estuary normal, boost / 河口常速、加速 | Sum of squared shifts, m² / 位移平方和，融雪、河口 |
+| --- | --- | --- | --- |
+| 1, 0.35 m | 8/14, 1/3 | 7/14, 1/3 | 33.49, 30.78 |
+| 1, 0.50 m | 9/14, 2/3 | 10/14, 2/3 | 35.68, 32.85 |
+| 3, 0.12 m | 11/14, 2/3 | 12/14, 2/3 | 37.58, 35.44 |
+| 3, 0.35 m | 13/14, 3/3 | 13/14, 3/3 | 41.23, 38.95 |
+| 3, 0.50 m | 13/14, 3/3 | 14/14, 3/3 | 43.74, 41.36 |
+| 3, keep contacts / 保持接触 | 11/14, 3/3 | 14/14, 3/3 | 38.83, 41.36 |
+
+**Trade-off.** At 0.35 m the three-flight fit moves each rib a further 0.506 m in Snowmelt and 0.559 m in Estuary. Both earlier misses now clear. Both valleys still have an impact near 43.10 m. The Snowmelt plan loses one contact between rib 0 and vegetation at both 0.35 and 0.50 m. Even at 0.50 m the 43.10 m flight hits at tick 615. The 0.12 m option keeps the original contact groups in both valleys but fails the 42.75 m boost trial in each.
+
+**Keep existing surface contacts** tests margins from 0.50 down to 0.15 m in 0.05 m steps, then 0.12 m. It accepts the first feasible fit with the same set of intersecting static surface groups in the changed full-detail cells. The choice uses no evaluation outcomes. All multi-file fits reject a new intersection group or loss of structural contact. A fixed margin can lose contact with vegetation and displays a warning when this happens. Group membership does not describe joint strength or even the area of contact.
+
+This rule chose 0.20 m in Snowmelt and 0.50 m in Estuary. At 42.75 m the Snowmelt flight hit at tick 615 with two- or four-tick updates at normal speed. Boost changed the path and cleared that approach. Both selected plans still triggered the compiler's extra 5 cm challenge warning. A faster run can follow a different line. The study provides no safe speed or clearance bound.
+
+上次在 42.50 和 42.75 米偏移处撞击后，取 42 米浏览器记录中首次碰撞前最后一步的预期行程 `d`，约 0.55 米。在原始世界中保持四步按键间隔，分别以 `42 − d` 和 `42 + d` 为目标再模拟飞行，由游戏记录器保存实际产生的轨迹。三条输入包括一条浏览器下载和这两条模拟记录。该扰动尺度便于复算，不能估计真人操控误差。游戏面板只使用玩家主动选择的原始记录。
+
+三条输入在融雪、河口各检查 1,773 和 1,785 个实测或尝试弦段，另各外推 144 步。常速组在之前八项基础上补测六项，包括四步更新的 `42 ± 2d`，以及两步或六步更新的 42.50 和 42.75 米。加速组从第 68 步开始按住加速键，每四步更新，目标为 42、42.50 和 42.75 米。峰值速度从约 66.42 增至 101.45 至 101.84 米每秒。原始世界的两组加速试验各自三次全撞。必须抵达 Z ≤ −232 米，护盾和独立的 3.26 米连续球扫掠均无碰撞，才记为通过。样本包含原始参考路线，彼此相关，不能据此估算成功概率。
+
+0.35 米余量下，相比单条输入，三条输入让融雪和河口两根肋各多移 0.506 米和 0.559 米。之前两个偏移均能通过，两地在 43.10 米附近仍会碰撞。融雪的 0.35 和 0.50 米方案都让第 0 根肋脱离原本相交的植被。即使加到 0.50 米，43.10 米航迹仍在第 615 步撞击。0.12 米方案在两地均保持了原有接触对象，42.75 米加速试飞均失败。
+
+「保持原有表面接触」从 0.50 米开始，每次减 0.05 米试到 0.15 米，最后试 0.12 米。它选出第一个能通过求解且保留原有静态接触对象集合的方案，不读取试飞结果。只检查被改动的高精度区块。多文件方案一律拒绝新增接触对象或失去结构接触。固定余量允许脱离植被，面板会明确提示。接触对象集合无法说明承载力或接触面积。
+
+该规则在融雪选出 0.20 米，在河口选出 0.50 米。融雪常速下，两步和四步更新的 42.75 米航迹均在第 615 步碰撞，加速后走线改变并通过。两个方案都触发了编译器额外 5 厘米的敏感性警告。这项试验无法给出安全速度或余量保证。
+
+### Reproduce · 复算
+
+Use fresh folders for the first two commands. The last command reads both archived reports and recompiles the [eleven distinct plans](../acceptance/continuum/tidal/calibration/rebuilt.json) with the producer's own adapter. Install dependencies with `npm ci` in a trusted clean V2Wpro 0.15.0 checkout at `27bc2b0`. Each plan key lists the valley, input count, forecast ticks and margin in metres.
+
+前两条命令各用一个新目录，依次产生上表的常速和加速对照报告。最后一条读取已存的两份报告，使用独立的 V2Wpro 0.15.0 仓库和它自己的适配器重算 11 个不同方案。请先在可信、干净的发行提交 `27bc2b0` 上执行 `npm ci`。各方案键依次记录航线、输入数量、外推步数和余量米数。
+
+```sh
+node scripts/tidal-sensitivity.mjs acceptance/continuum/tidal fit --calibrate
+node scripts/tidal-sensitivity.mjs acceptance/continuum/tidal check --controls
+node scripts/tidal-rebuild.mjs ../V2Wpro acceptance/continuum/tidal
+```

@@ -1,0 +1,876 @@
+{
+  "hz": 120,
+  "renderer": false,
+  "companions": 0,
+  "maximumReferenceErrorM": 8.526512829121202e-14,
+  "columns": [
+    "targetOffsetM",
+    "controlTicks",
+    "ticks",
+    "endZ",
+    "leastAttemptedEndpointM",
+    "closestTick",
+    "shieldTick",
+    "continuousShieldTick",
+    "peakSpeedMps"
+  ],
+  "rows": [
+    {
+      "theme": "snowmelt",
+      "seed": 8131,
+      "input": "7f95d5cc62ae2f044c6fa4965fc5b651f8904618cca51fa492f7052a303601c3",
+      "runout": 0,
+      "margin": 0,
+      "edits": [],
+      "boostStartTick": 68,
+      "preserve": false,
+      "flights": [
+        [42, 4, 436, -140.52657, 2.59587, 436, 436, 436, 101.52472],
+        [42.5, 4, 436, -140.37481, 2.51669, 436, 436, 436, 101.52472],
+        [42.75, 4, 436, -140.27171, 2.54983, 436, 436, 436, 101.52472]
+      ]
+    },
+    {
+      "theme": "snowmelt",
+      "seed": 8131,
+      "input": "7f95d5cc62ae2f044c6fa4965fc5b651f8904618cca51fa492f7052a303601c3",
+      "runout": 48,
+      "margin": 0.35,
+      "edits": [
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 0,
+          "shift": 5.57,
+          "lift": 0
+        },
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 1,
+          "shift": 1.57,
+          "lift": 0
+        }
+      ],
+      "boostStartTick": 68,
+      "preserve": false,
+      "calibration": [],
+      "observed": 593,
+      "projected": 48,
+      "costM2": 33.4898,
+      "supports": {
+        "intersections": [
+          "snowmelt.8131.ecology.cell.0.-1 ~ snowmelt.8131.tidal.-1.1.0",
+          "snowmelt.8131.tidal.-1.1.0 ~ snowmelt.8131.tidal.-1.1.1",
+          "snowmelt.8131.tidal.-1.1.0 ~ snowmelt.8131.watershed.cell.0.-1",
+          "snowmelt.8131.tidal.-1.1.1 ~ snowmelt.8131.tidal.-1.1.2",
+          "snowmelt.8131.tidal.-1.1.1 ~ snowmelt.8131.watershed.cell.0.-1"
+        ],
+        "sameDirectionEdgePairs": [
+          4,
+          4
+        ],
+        "unchanged": true,
+        "removed": [],
+        "added": []
+      },
+      "flights": [
+        [42, 4, 543, -232.01141, 3.76153, 453, null, null, 101.80746],
+        [42.5, 4, 453, -154.80575, 3.20274, 453, 453, 453, 101.57826],
+        [42.75, 4, 451, -153.00942, 3.19342, 451, 451, 451, 101.57248]
+      ]
+    },
+    {
+      "theme": "snowmelt",
+      "seed": 8131,
+      "input": "7f95d5cc62ae2f044c6fa4965fc5b651f8904618cca51fa492f7052a303601c3",
+      "runout": 48,
+      "margin": 0.5,
+      "edits": [
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 0,
+          "shift": 5.72,
+          "lift": 0
+        },
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 1,
+          "shift": 1.72,
+          "lift": 0
+        }
+      ],
+      "boostStartTick": 68,
+      "preserve": false,
+      "calibration": [],
+      "observed": 593,
+      "projected": 48,
+      "costM2": 35.67679999999999,
+      "supports": {
+        "intersections": [
+          "snowmelt.8131.ecology.cell.0.-1 ~ snowmelt.8131.tidal.-1.1.0",
+          "snowmelt.8131.tidal.-1.1.0 ~ snowmelt.8131.tidal.-1.1.1",
+          "snowmelt.8131.tidal.-1.1.0 ~ snowmelt.8131.watershed.cell.0.-1",
+          "snowmelt.8131.tidal.-1.1.1 ~ snowmelt.8131.tidal.-1.1.2",
+          "snowmelt.8131.tidal.-1.1.1 ~ snowmelt.8131.watershed.cell.0.-1"
+        ],
+        "sameDirectionEdgePairs": [
+          4,
+          4
+        ],
+        "unchanged": true,
+        "removed": [],
+        "added": []
+      },
+      "flights": [
+        [42, 4, 543, -232.01141, 3.91127, 453, null, null, 101.80746],
+        [42.5, 4, 544, -232.78464, 3.35251, 453, null, null, 101.81006],
+        [42.75, 4, 452, -153.86444, 3.21599, 452, 452, 452, 101.57539]
+      ]
+    },
+    {
+      "theme": "snowmelt",
+      "seed": 8131,
+      "input": "7f95d5cc62ae2f044c6fa4965fc5b651f8904618cca51fa492f7052a303601c3",
+      "runout": 48,
+      "margin": 0.12,
+      "edits": [
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 0,
+          "shift": 5.846,
+          "lift": 0
+        },
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 1,
+          "shift": 1.846,
+          "lift": 0
+        }
+      ],
+      "boostStartTick": 68,
+      "preserve": false,
+      "calibration": [
+        {
+          "file": "snowmelt-left-simulated-flight.json",
+          "sha256": "4e5c65c95cea236ca403a7b21d51f5f9f1ddb112d898257bd71f7b3a3a6cc9c8",
+          "flight": [41.44976196123144, 4, 589, -140.60654, 2.78901, 589, 589, 589, 66.42063]
+        },
+        {
+          "file": "snowmelt-right-simulated-flight.json",
+          "sha256": "9f0bcbe1bf64937ef9f493a2b408d75ec35a20c6008f1010f7eec0539f5be943",
+          "flight": [42.55023803876856, 4, 589, -140.30587, 2.75385, 589, 589, 589, 66.42063]
+        }
+      ],
+      "observed": 1773,
+      "projected": 144,
+      "costM2": 37.583432,
+      "supports": {
+        "intersections": [
+          "snowmelt.8131.ecology.cell.0.-1 ~ snowmelt.8131.tidal.-1.1.0",
+          "snowmelt.8131.tidal.-1.1.0 ~ snowmelt.8131.tidal.-1.1.1",
+          "snowmelt.8131.tidal.-1.1.0 ~ snowmelt.8131.watershed.cell.0.-1",
+          "snowmelt.8131.tidal.-1.1.1 ~ snowmelt.8131.tidal.-1.1.2",
+          "snowmelt.8131.tidal.-1.1.1 ~ snowmelt.8131.watershed.cell.0.-1"
+        ],
+        "sameDirectionEdgePairs": [
+          4,
+          4
+        ],
+        "unchanged": true,
+        "removed": [],
+        "added": []
+      },
+      "flights": [
+        [42, 4, 543, -232.01141, 4.03705, 453, null, null, 101.80746],
+        [42.5, 4, 544, -232.78464, 3.47831, 453, null, null, 101.81006],
+        [42.75, 4, 453, -154.6845, 3.24337, 453, 453, 453, 101.57826]
+      ]
+    },
+    {
+      "theme": "snowmelt",
+      "seed": 8131,
+      "input": "7f95d5cc62ae2f044c6fa4965fc5b651f8904618cca51fa492f7052a303601c3",
+      "runout": 48,
+      "margin": 0.35,
+      "edits": [
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 0,
+          "shift": 6.076,
+          "lift": 0
+        },
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 1,
+          "shift": 2.076,
+          "lift": 0
+        }
+      ],
+      "boostStartTick": 68,
+      "preserve": false,
+      "calibration": [
+        {
+          "file": "snowmelt-left-simulated-flight.json",
+          "sha256": "4e5c65c95cea236ca403a7b21d51f5f9f1ddb112d898257bd71f7b3a3a6cc9c8",
+          "flight": [41.44976196123144, 4, 589, -140.60654, 2.78901, 589, 589, 589, 66.42063]
+        },
+        {
+          "file": "snowmelt-right-simulated-flight.json",
+          "sha256": "9f0bcbe1bf64937ef9f493a2b408d75ec35a20c6008f1010f7eec0539f5be943",
+          "flight": [42.55023803876856, 4, 589, -140.30587, 2.75385, 589, 589, 589, 66.42063]
+        }
+      ],
+      "observed": 1773,
+      "projected": 144,
+      "costM2": 41.227551999999996,
+      "supports": {
+        "intersections": [
+          "snowmelt.8131.tidal.-1.1.0 ~ snowmelt.8131.tidal.-1.1.1",
+          "snowmelt.8131.tidal.-1.1.0 ~ snowmelt.8131.watershed.cell.0.-1",
+          "snowmelt.8131.tidal.-1.1.1 ~ snowmelt.8131.tidal.-1.1.2",
+          "snowmelt.8131.tidal.-1.1.1 ~ snowmelt.8131.watershed.cell.0.-1"
+        ],
+        "sameDirectionEdgePairs": [
+          4,
+          4
+        ],
+        "unchanged": false,
+        "removed": [
+          "snowmelt.8131.ecology.cell.0.-1 ~ snowmelt.8131.tidal.-1.1.0"
+        ],
+        "added": []
+      },
+      "flights": [
+        [42, 4, 543, -232.01141, 4.26667, 453, null, null, 101.80746],
+        [42.5, 4, 544, -232.78464, 3.70797, 453, null, null, 101.81006],
+        [42.75, 4, 544, -232.64682, 3.47283, 453, null, null, 101.81006]
+      ]
+    },
+    {
+      "theme": "snowmelt",
+      "seed": 8131,
+      "input": "7f95d5cc62ae2f044c6fa4965fc5b651f8904618cca51fa492f7052a303601c3",
+      "runout": 48,
+      "margin": 0.5,
+      "edits": [
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 0,
+          "shift": 6.227,
+          "lift": 0
+        },
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 1,
+          "shift": 2.227,
+          "lift": 0
+        }
+      ],
+      "boostStartTick": 68,
+      "preserve": false,
+      "calibration": [
+        {
+          "file": "snowmelt-left-simulated-flight.json",
+          "sha256": "4e5c65c95cea236ca403a7b21d51f5f9f1ddb112d898257bd71f7b3a3a6cc9c8",
+          "flight": [41.44976196123144, 4, 589, -140.60654, 2.78901, 589, 589, 589, 66.42063]
+        },
+        {
+          "file": "snowmelt-right-simulated-flight.json",
+          "sha256": "9f0bcbe1bf64937ef9f493a2b408d75ec35a20c6008f1010f7eec0539f5be943",
+          "flight": [42.55023803876856, 4, 589, -140.30587, 2.75385, 589, 589, 589, 66.42063]
+        }
+      ],
+      "observed": 1773,
+      "projected": 144,
+      "costM2": 43.73505800000001,
+      "supports": {
+        "intersections": [
+          "snowmelt.8131.tidal.-1.1.0 ~ snowmelt.8131.tidal.-1.1.1",
+          "snowmelt.8131.tidal.-1.1.0 ~ snowmelt.8131.watershed.cell.0.-1",
+          "snowmelt.8131.tidal.-1.1.1 ~ snowmelt.8131.tidal.-1.1.2",
+          "snowmelt.8131.tidal.-1.1.1 ~ snowmelt.8131.watershed.cell.0.-1"
+        ],
+        "sameDirectionEdgePairs": [
+          4,
+          4
+        ],
+        "unchanged": false,
+        "removed": [
+          "snowmelt.8131.ecology.cell.0.-1 ~ snowmelt.8131.tidal.-1.1.0"
+        ],
+        "added": []
+      },
+      "flights": [
+        [42, 4, 543, -232.01141, 4.41743, 453, null, null, 101.80746],
+        [42.5, 4, 544, -232.78464, 3.85874, 453, null, null, 101.81006],
+        [42.75, 4, 544, -232.64682, 3.62348, 453, null, null, 101.81006]
+      ]
+    },
+    {
+      "theme": "snowmelt",
+      "seed": 8131,
+      "input": "7f95d5cc62ae2f044c6fa4965fc5b651f8904618cca51fa492f7052a303601c3",
+      "runout": 48,
+      "margin": 0.2,
+      "edits": [
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 0,
+          "shift": 5.926,
+          "lift": 0
+        },
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 1,
+          "shift": 1.926,
+          "lift": 0
+        }
+      ],
+      "boostStartTick": null,
+      "preserve": true,
+      "calibration": [
+        {
+          "file": "snowmelt-left-simulated-flight.json",
+          "sha256": "4e5c65c95cea236ca403a7b21d51f5f9f1ddb112d898257bd71f7b3a3a6cc9c8",
+          "flight": [41.44976196123144, 4, 589, -140.60654, 2.78901, 589, 589, 589, 66.42063]
+        },
+        {
+          "file": "snowmelt-right-simulated-flight.json",
+          "sha256": "9f0bcbe1bf64937ef9f493a2b408d75ec35a20c6008f1010f7eec0539f5be943",
+          "flight": [42.55023803876856, 4, 589, -140.30587, 2.75385, 589, 589, 589, 66.42063]
+        }
+      ],
+      "observed": 1773,
+      "projected": 144,
+      "costM2": 38.826952000000006,
+      "supports": {
+        "intersections": [
+          "snowmelt.8131.ecology.cell.0.-1 ~ snowmelt.8131.tidal.-1.1.0",
+          "snowmelt.8131.tidal.-1.1.0 ~ snowmelt.8131.tidal.-1.1.1",
+          "snowmelt.8131.tidal.-1.1.0 ~ snowmelt.8131.watershed.cell.0.-1",
+          "snowmelt.8131.tidal.-1.1.1 ~ snowmelt.8131.tidal.-1.1.2",
+          "snowmelt.8131.tidal.-1.1.1 ~ snowmelt.8131.watershed.cell.0.-1"
+        ],
+        "sameDirectionEdgePairs": [
+          4,
+          4
+        ],
+        "unchanged": true,
+        "removed": [],
+        "added": []
+      },
+      "flights": [
+        [42, 4, 755, -232.26759, 3.97102, 615, null, null, 66.42063],
+        [42, 2, 755, -232.26607, 3.92987, 615, null, null, 66.42129],
+        [42, 6, 755, -232.21155, 4.1346, 615, null, null, 66.4141],
+        [41.5, 4, 755, -232.36783, 4.49113, 615, null, null, 66.42063],
+        [41.75, 4, 755, -232.2999, 4.26496, 615, null, null, 66.42063],
+        [42.25, 4, 755, -232.20213, 3.69877, 615, null, null, 66.42063],
+        [42.5, 4, 755, -232.11954, 3.51895, 616, null, null, 66.42063],
+        [42.75, 4, 615, -154.65698, 3.23938, 615, 615, 615, 66.42063],
+        [40.899523922462876, 4, 755, -232.48504, 5.01431, 615, null, null, 66.42063],
+        [43.100476077537124, 4, 611, -152.39543, 3.24581, 611, 611, 611, 66.42063],
+        [42.5, 2, 755, -232.1541, 3.432, 616, null, null, 66.42094],
+        [42.5, 6, 755, -232.13173, 3.64623, 616, null, null, 66.4141],
+        [42.75, 2, 615, -154.67211, 3.19772, 615, 615, 615, 66.42094],
+        [42.75, 6, 755, -232.05591, 3.38336, 616, null, null, 66.4141]
+      ]
+    },
+    {
+      "theme": "snowmelt",
+      "seed": 8131,
+      "input": "7f95d5cc62ae2f044c6fa4965fc5b651f8904618cca51fa492f7052a303601c3",
+      "runout": 48,
+      "margin": 0.2,
+      "edits": [
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 0,
+          "shift": 5.926,
+          "lift": 0
+        },
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 1,
+          "shift": 1.926,
+          "lift": 0
+        }
+      ],
+      "boostStartTick": 68,
+      "preserve": true,
+      "calibration": [
+        {
+          "file": "snowmelt-left-simulated-flight.json",
+          "sha256": "4e5c65c95cea236ca403a7b21d51f5f9f1ddb112d898257bd71f7b3a3a6cc9c8",
+          "flight": [41.44976196123144, 4, 589, -140.60654, 2.78901, 589, 589, 589, 66.42063]
+        },
+        {
+          "file": "snowmelt-right-simulated-flight.json",
+          "sha256": "9f0bcbe1bf64937ef9f493a2b408d75ec35a20c6008f1010f7eec0539f5be943",
+          "flight": [42.55023803876856, 4, 589, -140.30587, 2.75385, 589, 589, 589, 66.42063]
+        }
+      ],
+      "observed": 1773,
+      "projected": 144,
+      "costM2": 38.826952000000006,
+      "supports": {
+        "intersections": [
+          "snowmelt.8131.ecology.cell.0.-1 ~ snowmelt.8131.tidal.-1.1.0",
+          "snowmelt.8131.tidal.-1.1.0 ~ snowmelt.8131.tidal.-1.1.1",
+          "snowmelt.8131.tidal.-1.1.0 ~ snowmelt.8131.watershed.cell.0.-1",
+          "snowmelt.8131.tidal.-1.1.1 ~ snowmelt.8131.tidal.-1.1.2",
+          "snowmelt.8131.tidal.-1.1.1 ~ snowmelt.8131.watershed.cell.0.-1"
+        ],
+        "sameDirectionEdgePairs": [
+          4,
+          4
+        ],
+        "unchanged": true,
+        "removed": [],
+        "added": []
+      },
+      "flights": [
+        [42, 4, 543, -232.01141, 4.11692, 453, null, null, 101.80746],
+        [42.5, 4, 544, -232.78464, 3.55819, 453, null, null, 101.81006],
+        [42.75, 4, 544, -232.64682, 3.32318, 453, null, null, 101.81006]
+      ]
+    },
+    {
+      "theme": "estuary",
+      "seed": 8207,
+      "input": "dff193a728a263fa59f0dbbc8a0cfa3070180b7a9bb68347b4fc89a7552f3145",
+      "runout": 0,
+      "margin": 0,
+      "edits": [],
+      "boostStartTick": 68,
+      "preserve": false,
+      "flights": [
+        [42, 4, 438, -140.69543, 2.83512, 438, 438, 438, 101.4453],
+        [42.5, 4, 438, -140.45775, 2.8338, 438, 438, 438, 101.4453],
+        [42.75, 4, 438, -140.34386, 2.84472, 438, 438, 438, 101.4453]
+      ]
+    },
+    {
+      "theme": "estuary",
+      "seed": 8207,
+      "input": "dff193a728a263fa59f0dbbc8a0cfa3070180b7a9bb68347b4fc89a7552f3145",
+      "runout": 48,
+      "margin": 0.35,
+      "edits": [
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 0,
+          "shift": 5.375,
+          "lift": 0
+        },
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 1,
+          "shift": 1.375,
+          "lift": 0
+        }
+      ],
+      "boostStartTick": 68,
+      "preserve": false,
+      "calibration": [],
+      "observed": 597,
+      "projected": 48,
+      "costM2": 30.78125,
+      "supports": {
+        "intersections": [
+          "estuary.8207.tidal.-1.1.0 ~ estuary.8207.tidal.-1.1.1",
+          "estuary.8207.tidal.-1.1.0 ~ estuary.8207.watershed.cell.0.-1",
+          "estuary.8207.tidal.-1.1.1 ~ estuary.8207.tidal.-1.1.2",
+          "estuary.8207.tidal.-1.1.1 ~ estuary.8207.watershed.cell.0.-1"
+        ],
+        "sameDirectionEdgePairs": [
+          4,
+          4
+        ],
+        "unchanged": true,
+        "removed": [],
+        "added": []
+      },
+      "flights": [
+        [42, 4, 546, -232.81486, 3.9007, 455, null, null, 101.84405],
+        [42.5, 4, 455, -154.59518, 3.18879, 455, 455, 455, 101.544],
+        [42.75, 4, 453, -152.80979, 3.22413, 453, 453, 453, 101.53334]
+      ]
+    },
+    {
+      "theme": "estuary",
+      "seed": 8207,
+      "input": "dff193a728a263fa59f0dbbc8a0cfa3070180b7a9bb68347b4fc89a7552f3145",
+      "runout": 48,
+      "margin": 0.5,
+      "edits": [
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 0,
+          "shift": 5.525,
+          "lift": 0
+        },
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 1,
+          "shift": 1.525,
+          "lift": 0
+        }
+      ],
+      "boostStartTick": 68,
+      "preserve": false,
+      "calibration": [],
+      "observed": 597,
+      "projected": 48,
+      "costM2": 32.85125000000001,
+      "supports": {
+        "intersections": [
+          "estuary.8207.tidal.-1.1.0 ~ estuary.8207.tidal.-1.1.1",
+          "estuary.8207.tidal.-1.1.0 ~ estuary.8207.watershed.cell.0.-1",
+          "estuary.8207.tidal.-1.1.1 ~ estuary.8207.tidal.-1.1.2",
+          "estuary.8207.tidal.-1.1.1 ~ estuary.8207.watershed.cell.0.-1"
+        ],
+        "sameDirectionEdgePairs": [
+          4,
+          4
+        ],
+        "unchanged": true,
+        "removed": [],
+        "added": []
+      },
+      "flights": [
+        [42, 4, 546, -232.81486, 4.05042, 455, null, null, 101.84405],
+        [42.5, 4, 546, -232.58532, 3.33766, 455, null, null, 101.84405],
+        [42.75, 4, 454, -153.6568, 3.22643, 454, 454, 454, 101.5387]
+      ]
+    },
+    {
+      "theme": "estuary",
+      "seed": 8207,
+      "input": "dff193a728a263fa59f0dbbc8a0cfa3070180b7a9bb68347b4fc89a7552f3145",
+      "runout": 48,
+      "margin": 0.12,
+      "edits": [
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 0,
+          "shift": 5.704,
+          "lift": 0
+        },
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 1,
+          "shift": 1.704,
+          "lift": 0
+        }
+      ],
+      "boostStartTick": 68,
+      "preserve": false,
+      "calibration": [
+        {
+          "file": "estuary-left-simulated-flight.json",
+          "sha256": "66f256ffe8d8de5d249fc2adbfd4cf2bdb2bc5ab3a002435f4187e958a3ab109",
+          "flight": [41.44989120004225, 4, 593, -140.74887, 2.9692, 593, 593, 593, 66.02946]
+        },
+        {
+          "file": "estuary-right-simulated-flight.json",
+          "sha256": "c68e63704c8a336fbac4427c32a9441b191aaa8afe2a516d4a8125a6b1adc0d6",
+          "flight": [42.55010879995775, 4, 593, -140.45007, 2.94564, 593, 593, 593, 66.02946]
+        }
+      ],
+      "observed": 1785,
+      "projected": 144,
+      "costM2": 35.439232,
+      "supports": {
+        "intersections": [
+          "estuary.8207.tidal.-1.1.0 ~ estuary.8207.tidal.-1.1.1",
+          "estuary.8207.tidal.-1.1.0 ~ estuary.8207.watershed.cell.0.-1",
+          "estuary.8207.tidal.-1.1.1 ~ estuary.8207.tidal.-1.1.2",
+          "estuary.8207.tidal.-1.1.1 ~ estuary.8207.watershed.cell.0.-1"
+        ],
+        "sameDirectionEdgePairs": [
+          4,
+          4
+        ],
+        "unchanged": true,
+        "removed": [],
+        "added": []
+      },
+      "flights": [
+        [42, 4, 546, -232.81486, 4.2291, 455, null, null, 101.84405],
+        [42.5, 4, 546, -232.58532, 3.51542, 455, null, null, 101.84405],
+        [42.75, 4, 455, -154.50538, 3.25845, 455, 455, 455, 101.544]
+      ]
+    },
+    {
+      "theme": "estuary",
+      "seed": 8207,
+      "input": "dff193a728a263fa59f0dbbc8a0cfa3070180b7a9bb68347b4fc89a7552f3145",
+      "runout": 48,
+      "margin": 0.35,
+      "edits": [
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 0,
+          "shift": 5.934,
+          "lift": 0
+        },
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 1,
+          "shift": 1.934,
+          "lift": 0
+        }
+      ],
+      "boostStartTick": 68,
+      "preserve": false,
+      "calibration": [
+        {
+          "file": "estuary-left-simulated-flight.json",
+          "sha256": "66f256ffe8d8de5d249fc2adbfd4cf2bdb2bc5ab3a002435f4187e958a3ab109",
+          "flight": [41.44989120004225, 4, 593, -140.74887, 2.9692, 593, 593, 593, 66.02946]
+        },
+        {
+          "file": "estuary-right-simulated-flight.json",
+          "sha256": "c68e63704c8a336fbac4427c32a9441b191aaa8afe2a516d4a8125a6b1adc0d6",
+          "flight": [42.55010879995775, 4, 593, -140.45007, 2.94564, 593, 593, 593, 66.02946]
+        }
+      ],
+      "observed": 1785,
+      "projected": 144,
+      "costM2": 38.952712,
+      "supports": {
+        "intersections": [
+          "estuary.8207.tidal.-1.1.0 ~ estuary.8207.tidal.-1.1.1",
+          "estuary.8207.tidal.-1.1.0 ~ estuary.8207.watershed.cell.0.-1",
+          "estuary.8207.tidal.-1.1.1 ~ estuary.8207.tidal.-1.1.2",
+          "estuary.8207.tidal.-1.1.1 ~ estuary.8207.watershed.cell.0.-1"
+        ],
+        "sameDirectionEdgePairs": [
+          4,
+          4
+        ],
+        "unchanged": true,
+        "removed": [],
+        "added": []
+      },
+      "flights": [
+        [42, 4, 546, -232.81486, 4.45871, 455, null, null, 101.84405],
+        [42.5, 4, 546, -232.58532, 3.74399, 455, null, null, 101.84405],
+        [42.75, 4, 546, -232.46503, 3.47367, 456, null, null, 101.84405]
+      ]
+    },
+    {
+      "theme": "estuary",
+      "seed": 8207,
+      "input": "dff193a728a263fa59f0dbbc8a0cfa3070180b7a9bb68347b4fc89a7552f3145",
+      "runout": 48,
+      "margin": 0.5,
+      "edits": [
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 0,
+          "shift": 6.084,
+          "lift": 0
+        },
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 1,
+          "shift": 2.084,
+          "lift": 0
+        }
+      ],
+      "boostStartTick": 68,
+      "preserve": false,
+      "calibration": [
+        {
+          "file": "estuary-left-simulated-flight.json",
+          "sha256": "66f256ffe8d8de5d249fc2adbfd4cf2bdb2bc5ab3a002435f4187e958a3ab109",
+          "flight": [41.44989120004225, 4, 593, -140.74887, 2.9692, 593, 593, 593, 66.02946]
+        },
+        {
+          "file": "estuary-right-simulated-flight.json",
+          "sha256": "c68e63704c8a336fbac4427c32a9441b191aaa8afe2a516d4a8125a6b1adc0d6",
+          "flight": [42.55010879995775, 4, 593, -140.45007, 2.94564, 593, 593, 593, 66.02946]
+        }
+      ],
+      "observed": 1785,
+      "projected": 144,
+      "costM2": 41.35811199999999,
+      "supports": {
+        "intersections": [
+          "estuary.8207.tidal.-1.1.0 ~ estuary.8207.tidal.-1.1.1",
+          "estuary.8207.tidal.-1.1.0 ~ estuary.8207.watershed.cell.0.-1",
+          "estuary.8207.tidal.-1.1.1 ~ estuary.8207.tidal.-1.1.2",
+          "estuary.8207.tidal.-1.1.1 ~ estuary.8207.watershed.cell.0.-1"
+        ],
+        "sameDirectionEdgePairs": [
+          4,
+          4
+        ],
+        "unchanged": true,
+        "removed": [],
+        "added": []
+      },
+      "flights": [
+        [42, 4, 546, -232.81486, 4.60845, 455, null, null, 101.84405],
+        [42.5, 4, 546, -232.58532, 3.89311, 455, null, null, 101.84405],
+        [42.75, 4, 546, -232.46503, 3.6227, 456, null, null, 101.84405]
+      ]
+    },
+    {
+      "theme": "estuary",
+      "seed": 8207,
+      "input": "dff193a728a263fa59f0dbbc8a0cfa3070180b7a9bb68347b4fc89a7552f3145",
+      "runout": 48,
+      "margin": 0.5,
+      "edits": [
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 0,
+          "shift": 6.084,
+          "lift": 0
+        },
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 1,
+          "shift": 2.084,
+          "lift": 0
+        }
+      ],
+      "boostStartTick": null,
+      "preserve": true,
+      "calibration": [
+        {
+          "file": "estuary-left-simulated-flight.json",
+          "sha256": "66f256ffe8d8de5d249fc2adbfd4cf2bdb2bc5ab3a002435f4187e958a3ab109",
+          "flight": [41.44989120004225, 4, 593, -140.74887, 2.9692, 593, 593, 593, 66.02946]
+        },
+        {
+          "file": "estuary-right-simulated-flight.json",
+          "sha256": "c68e63704c8a336fbac4427c32a9441b191aaa8afe2a516d4a8125a6b1adc0d6",
+          "flight": [42.55010879995775, 4, 593, -140.45007, 2.94564, 593, 593, 593, 66.02946]
+        }
+      ],
+      "observed": 1785,
+      "projected": 144,
+      "costM2": 41.35811199999999,
+      "supports": {
+        "intersections": [
+          "estuary.8207.tidal.-1.1.0 ~ estuary.8207.tidal.-1.1.1",
+          "estuary.8207.tidal.-1.1.0 ~ estuary.8207.watershed.cell.0.-1",
+          "estuary.8207.tidal.-1.1.1 ~ estuary.8207.tidal.-1.1.2",
+          "estuary.8207.tidal.-1.1.1 ~ estuary.8207.watershed.cell.0.-1"
+        ],
+        "sameDirectionEdgePairs": [
+          4,
+          4
+        ],
+        "unchanged": true,
+        "removed": [],
+        "added": []
+      },
+      "flights": [
+        [42, 4, 759, -232.39795, 4.39157, 620, null, null, 66.02946],
+        [42, 2, 759, -232.42869, 4.32827, 620, null, null, 66.03199],
+        [42, 6, 759, -232.42147, 4.47929, 620, null, null, 66.02946],
+        [41.5, 4, 759, -232.50144, 4.84731, 620, null, null, 66.02946],
+        [41.75, 4, 759, -232.44793, 4.63163, 620, null, null, 66.02946],
+        [42.25, 4, 759, -232.32568, 4.13087, 620, null, null, 66.02946],
+        [42.5, 4, 759, -232.26563, 3.89082, 620, null, null, 66.02946],
+        [42.75, 4, 759, -232.2027, 3.65112, 620, null, null, 66.02946],
+        [40.8997824000845, 4, 758, -232.12356, 5.45938, 619, null, null, 66.02946],
+        [43.1002175999155, 4, 759, -232.11225, 3.29606, 620, null, null, 66.02946],
+        [42.5, 2, 759, -232.31116, 3.84125, 620, null, null, 66.03199],
+        [42.5, 6, 759, -232.29973, 3.96715, 620, null, null, 66.02946],
+        [42.75, 2, 759, -232.238, 3.58928, 620, null, null, 66.03199],
+        [42.75, 6, 759, -232.19473, 3.76177, 620, null, null, 66.02946]
+      ]
+    },
+    {
+      "theme": "estuary",
+      "seed": 8207,
+      "input": "dff193a728a263fa59f0dbbc8a0cfa3070180b7a9bb68347b4fc89a7552f3145",
+      "runout": 48,
+      "margin": 0.5,
+      "edits": [
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 0,
+          "shift": 6.084,
+          "lift": 0
+        },
+        {
+          "cell": -1,
+          "side": 1,
+          "rib": 1,
+          "shift": 2.084,
+          "lift": 0
+        }
+      ],
+      "boostStartTick": 68,
+      "preserve": true,
+      "calibration": [
+        {
+          "file": "estuary-left-simulated-flight.json",
+          "sha256": "66f256ffe8d8de5d249fc2adbfd4cf2bdb2bc5ab3a002435f4187e958a3ab109",
+          "flight": [41.44989120004225, 4, 593, -140.74887, 2.9692, 593, 593, 593, 66.02946]
+        },
+        {
+          "file": "estuary-right-simulated-flight.json",
+          "sha256": "c68e63704c8a336fbac4427c32a9441b191aaa8afe2a516d4a8125a6b1adc0d6",
+          "flight": [42.55010879995775, 4, 593, -140.45007, 2.94564, 593, 593, 593, 66.02946]
+        }
+      ],
+      "observed": 1785,
+      "projected": 144,
+      "costM2": 41.35811199999999,
+      "supports": {
+        "intersections": [
+          "estuary.8207.tidal.-1.1.0 ~ estuary.8207.tidal.-1.1.1",
+          "estuary.8207.tidal.-1.1.0 ~ estuary.8207.watershed.cell.0.-1",
+          "estuary.8207.tidal.-1.1.1 ~ estuary.8207.tidal.-1.1.2",
+          "estuary.8207.tidal.-1.1.1 ~ estuary.8207.watershed.cell.0.-1"
+        ],
+        "sameDirectionEdgePairs": [
+          4,
+          4
+        ],
+        "unchanged": true,
+        "removed": [],
+        "added": []
+      },
+      "flights": [
+        [42, 4, 546, -232.81486, 4.60845, 455, null, null, 101.84405],
+        [42.5, 4, 546, -232.58532, 3.89311, 455, null, null, 101.84405],
+        [42.75, 4, 546, -232.46503, 3.6227, 456, null, null, 101.84405]
+      ]
+    }
+  ]
+}
