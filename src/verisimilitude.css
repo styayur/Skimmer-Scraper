@@ -293,4 +293,8 @@
 #app .coast-choices button:nth-child(3){background:linear-gradient(150deg,#584166,#312940)}
 #app .coast-choices button:is(:hover,:focus-visible,[aria-pressed=true]) {border-color:var(--mint);color:var(--mint)}
 #app #coast-options {margin:.55rem 0;border-block:1px solid var(--line)}
+#app #coast-options label:has(> input[type=checkbox]) {
+  display:flex;align-items:center;gap:.45rem;min-height:2.7rem;line-height:1.35;
+}
+#app #coast-options .world-description {margin:.3rem 0 .65rem;min-height:unset}
 #coast-options :is(select,input[type=file]) {max-width:100%;padding:.4rem;border:1px solid var(--line);background:var(--void);color:var(--paper)}

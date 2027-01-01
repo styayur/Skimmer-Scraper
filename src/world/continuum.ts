@@ -1,3 +1,4 @@
+import { hashString } from './deterministic';
 import { atlasIdentity, atlasKey, makeAtlas, readAtlas, readAtlasKey, reviseAtlas,
   type Atlas, type AtlasKey } from '#v2w-mnemosyne/memory';
 
@@ -20,5 +21,13 @@ export function coastAtlas(key: AtlasKey, seed: number, imported?: Atlas) {
   return reviseAtlas(reviseAtlas(makeAtlas(theme,seed),origin),inland);
 }
 
+// Keep score keys under the portable pilot save's 1,200-character limit.
+// This is a local label. Worker packets still compare the complete identity.
+export function compactIdentity(value:string) {
+  const reverse=value.split('').reverse().join('');
+  return [value.length,hashString(value),hashString(reverse),hashString(value+'|'+reverse)]
+    .map(n=>n.toString(36)).join('-');
+}
+
 /** The moving actors also depend on the initial clock and traffic. */
-export const coastIdentity=(atlas:Atlas)=>[atlasIdentity(atlas),atlas.tick,atlas.traffic].join('|');
+export const coastIdentity=(atlas:Atlas)=>[compactIdentity(atlasIdentity(atlas)),atlas.tick,atlas.traffic].join('|');
