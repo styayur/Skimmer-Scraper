@@ -9,7 +9,7 @@ import sys
 import zipfile
 
 from release_identity import same_clean_source
-from stream_evidence import HORIZONS_VERSIONS, MISSION_VERSIONS, STREAM_VERSIONS, TIDAL_VERSIONS
+from stream_evidence import CONTINUUM_VERSIONS, HORIZONS_VERSIONS, MISSION_VERSIONS, STREAM_VERSIONS, TIDAL_VERSIONS
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("staging", type=Path, help="contains web, windows, matrix and flights directories")
@@ -92,6 +92,16 @@ with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as evidence
             report["installedHorizons"] = recorded["routes"]
             evidence.write(installed / "horizons-webview2.json", "installed/horizons-webview2.json")
             for route in recorded["routes"]:
+                name = route["theme"] + "-webview2.png"
+                evidence.write(installed / name, "installed/" + name)
+        if site["version"] in CONTINUUM_VERSIONS:
+            from continuum_evidence import verify_continuum
+            record = read(installed / "continuum-webview2.json")
+            verify_continuum(record, smoke["runtime"])
+            report["installedContinuum"] = record
+            evidence.write(src / "scripts/continuum_evidence.py", "scripts/continuum_evidence.py")
+            evidence.write(installed / "continuum-webview2.json", "installed/continuum-webview2.json")
+            for route in record["routes"]:
                 name = route["theme"] + "-webview2.png"
                 evidence.write(installed / name, "installed/" + name)
         report["streamRoutes"] = {}

@@ -6,7 +6,7 @@ import pathlib
 import sys
 import zipfile
 from release_identity import same_clean_source
-from stream_evidence import HORIZONS_VERSIONS, MISSION_VERSIONS, STREAM_VERSIONS, TIDAL_VERSIONS
+from stream_evidence import CONTINUUM_VERSIONS, HORIZONS_VERSIONS, MISSION_VERSIONS, STREAM_VERSIONS, TIDAL_VERSIONS
 
 folder = pathlib.Path(sys.argv[1]).resolve()
 manifest_name = 'release-manifest.json'
@@ -164,6 +164,15 @@ for asset in manifest['assets']:
                     for route in coast["routes"]:
                         if not archive.read("installed/" + route["theme"] + "-webview2.png").startswith(b"\x89PNG\r\n\x1a\n"):
                             raise SystemExit("Missing Horizons image")
+                if manifest["version"] in CONTINUUM_VERSIONS:
+                    from continuum_evidence import verify_continuum
+                    living = json.loads(archive.read("installed/continuum-webview2.json"))
+                    verify_continuum(living, report["installed"]["runtime"])
+                    if living != report["installedContinuum"]:
+                        raise SystemExit("Mismatched installed Continuum record")
+                    for route in living["routes"]:
+                        if not archive.read("installed/" + route["theme"] + "-webview2.png").startswith(b"\x89PNG\r\n\x1a\n"):
+                            raise SystemExit("Missing Continuum image")
                 if (not same_clean_source(revision, installed["runtime"]["app"])
                         or installed["runtime"] != report["installed"]["runtime"]):
                     raise SystemExit("Installed stream did not use the qualified engine")

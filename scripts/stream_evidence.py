@@ -10,7 +10,8 @@ PILOT = "a680638010c07f3ac1c60619765154bebb29d195ebcca10439125949ed245651"
 
 FRAME_RECORDER = "eb2d5e0fef1dddb403df46d1037bb34baeb071bfa05861307826b018909c140c"
 FRAME_SOURCE = "e3a5727581f1423fe53da084f8491d99aaf467d0"
-HORIZONS_VERSIONS = ("0.22.0",)
+CONTINUUM_VERSIONS = ("0.23.0",)
+HORIZONS_VERSIONS = ("0.22.0", *CONTINUUM_VERSIONS)
 TIDAL_VERSIONS = ("0.21.0", "0.21.1", *HORIZONS_VERSIONS)
 STREAM_VERSIONS = ("0.18.0", *TIDAL_VERSIONS)
 MISSION_VERSIONS = ("0.17.0", *STREAM_VERSIONS)
@@ -38,6 +39,9 @@ def verify_build(site):
     if site["version"] in HORIZONS_VERSIONS:
         check(site.get("horizons") == dict(prefix="v2w014-", provider="v2w-stream/0.14.0", engine="jielliuq/0.11.0"),
               "Horizons package identity")
+    if site["version"] in CONTINUUM_VERSIONS:
+        check(site.get("continuum") == dict(prefix="v2w015-", provider="v2w-stream/0.15.0", engine="jielliuq/0.12.0"),
+              "Continuum package identity")
 
 
 def verify_horizons(smoke, runtime):

@@ -122,6 +122,18 @@ class StreamEvidence(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_motion('turns', frozen, self.site)
 
+    def test_continuum_cannot_mix_generation_or_motion_identities(self):
+        app = dict(self.site, version="0.23.0",
+                   tidal=dict(prefix="v2w013-", provider="v2w-stream/0.13.0", engine="jielliuq/0.10.0"),
+                   horizons=dict(prefix="v2w014-", provider="v2w-stream/0.14.0", engine="jielliuq/0.11.0"),
+                   continuum=dict(prefix="v2w015-", provider="v2w-stream/0.15.0", engine="jielliuq/0.12.0"))
+        verify_build(app)
+        for key in ["tidal", "horizons", "continuum"]:
+            for field in app[key]:
+                altered = dict(app[key], **{field: "stale"})
+                with self.subTest(key=key, field=field), self.assertRaises(ValueError):
+                    verify_build({**app, key: altered})
+
     def test_current_recorder_needs_a_complete_frame_history(self):
         from stream_evidence import recorder_hash, FRAME_RECORDER
         app = dict(self.site, version="0.22.0",
