@@ -2,9 +2,11 @@
 
 Skim rooftops, dive under bridges and follow flocks through nine connected skies. Fly solo or bring up to three wingmates. No account required.
 
-**[Play in your browser](https://styayur.github.io/Skimmer-Scraper/)** · [Windows x64](https://github.com/styayur/Skimmer-Scraper/releases/latest) · [Title screen](docs/game-off/en-US-title.png) · [Watch a crossing](https://github.com/styayur/Skimmer-Scraper/releases/download/v0.17.0/migration.webm) · [简体中文](README.zh-CN.md)
+**[Play in your browser](https://styayur.github.io/Skimmer-Scraper/)** · [Windows x64](https://github.com/styayur/Skimmer-Scraper/releases/latest) · [Title screen · 0.9.1 preview](docs/game-off/en-US-title.png) · [Watch a crossing](https://github.com/styayur/Skimmer-Scraper/releases/download/v0.17.0/migration.webm) · [简体中文](README.zh-CN.md)
 
 ![Flying with wingmates over the city](docs/game-off/en-US-flight.png)
+
+*Flight view from the [0.9.1 preview](docs/GAME-OFF.md#listing-screenshots).*
 
 [![CI](https://github.com/styayur/Skimmer-Scraper/actions/workflows/ci.yml/badge.svg)](https://github.com/styayur/Skimmer-Scraper/actions/workflows/ci.yml) [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-38776b)](LICENSE)
 
@@ -24,6 +26,8 @@ The shield absorbs impacts by default. For a timed run, choose **Challenge**. St
 | Flight guide · radio | H · T |
 
 ## Horizons · 0.22.0
+
+These routes require 0.22.0. To try them from source, follow [Run locally](#run-locally). The [0.21.1 downloads](https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.21.1) predate Horizons.
 
 Press **G** to choose **Ember Shipyard**, **Turbine Strait** or **Cloudrail Harbor**. The sixteen pairs of lights mark a route above a winding deck. In Free Flight, press **J** to follow it, hold **Shift** to try the bend speed guide, then steer to take over. Challenge leaves the controls with you. The three coasts have their own seeds and records alongside the nine-sky atlas. [Flight guide, direct links and tests](docs/HORIZONS.md)
 
