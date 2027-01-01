@@ -85,6 +85,9 @@ try {
     assert.equal(rows[1].shieldImpacts,0);
     assert.ok(rows[1].position.z>75);
     await page.screenshot({path:path.join(output,'migration.png')});
+  } else if (libraryCheck === 'continuum') {
+    const { checkContinuum } = await import('./desktop-continuum.mjs');
+    await checkContinuum(page, output, runtime, errors);
   } else if (libraryCheck === 'partner-catalog') {
     const { checkDesktopCatalog } = await import('./desktop-partner-check.mjs');
     await checkDesktopCatalog(page, output, runtime);
@@ -202,7 +205,7 @@ try {
     });
     assert.equal(flight.companions, 3);
     await page.screenshot({ path: path.join(output, 'city-webview2.png') });
-    if(['0.17.0','0.18.0','0.21.0','0.21.1','0.22.0'].includes(runtime.app.version)){
+    if(['0.17.0','0.18.0','0.21.0','0.21.1','0.22.0','0.23.0'].includes(runtime.app.version)){
       await page.waitForFunction(()=>!!window.__SKIMMER_SCRAPER__.snapshot().migration.flock);
       await page.keyboard.press('g');
       await page.locator('#atlas-toggle').click();
@@ -254,7 +257,7 @@ try {
     }
     const { checkDesktopDistrict } = await import('./desktop-district-check.mjs');
     await checkDesktopDistrict(page, output, runtime);
-    if (['0.18.0','0.21.0','0.21.1','0.22.0'].includes(runtime.app.version)) {
+    if (['0.18.0','0.21.0','0.21.1','0.22.0','0.23.0'].includes(runtime.app.version)) {
       await page.goto(runtime.origin + '/?autostart=1&theme=v2w091-estuary&seed=8131&gen=4');
       const frame = await page.waitForFunction(() => {
         const s = window.__SKIMMER_SCRAPER__?.snapshot();
@@ -273,7 +276,7 @@ try {
       assert.deepEqual(errors, []);
       await writeFile(path.join(output,'stream-webview2.json'), JSON.stringify({runtime,sample},null,2));
     }
-    if (['0.21.0','0.21.1','0.22.0'].includes(runtime.app.version)) {
+    if (['0.21.0','0.21.1','0.22.0','0.23.0'].includes(runtime.app.version)) {
       assert.deepEqual(runtime.app.tidal,{prefix:'v2w013-',provider:'v2w-stream/0.13.0',engine:'jielliuq/0.10.0'});
       const routes = [];
       for (const [theme, seed] of [['v2w013-snowmelt',8131],['v2w013-estuary',8207]]) {
@@ -305,9 +308,13 @@ try {
       }
       await writeFile(path.join(output,'tidal-webview2.json'),JSON.stringify({runtime,routes,errors},null,2));
     }
-    if (runtime.app.version === '0.22.0') {
+    if (['0.22.0','0.23.0'].includes(runtime.app.version)) {
       const { checkHorizons } = await import('./desktop-horizons.mjs');
       await checkHorizons(page, output, runtime, errors);
+    }
+    if (runtime.app.version === '0.23.0') {
+      const { checkContinuum } = await import('./desktop-continuum.mjs');
+      await checkContinuum(page, output, runtime, errors);
     }
   }
 } finally {

@@ -19,6 +19,8 @@ on:
     paths:
       - 'src-tauri/**'
       - 'src/platform/**'
+      - 'scripts/desktop-*.mjs'
+      - 'scripts/continuum_evidence.py'
       - '.github/workflows/windows-desktop.yml'
 
 permissions:
@@ -73,6 +75,8 @@ jobs:
           if (!(Test-Path -LiteralPath $client)) { throw 'Installed flight client is missing' }
           node scripts/desktop-smoke.mjs $client acceptance/installed-smoke
           if ($LASTEXITCODE -ne 0) { throw 'Installed WebView2 smoke failed' }
+          python scripts/continuum_evidence.py acceptance/installed-smoke
+          if ($LASTEXITCODE -ne 0) { throw 'Installed Continuum verification failed' }
           Get-FileHash -Algorithm SHA256 $bundle[0].FullName,$client |
             Select-Object @{Name='File';Expression={Split-Path $_.Path -Leaf}},Hash |
             ConvertTo-Json | Set-Content acceptance/installed-smoke/hashes.json

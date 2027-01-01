@@ -23,6 +23,8 @@ const records = {
   [prefix + 'journey.v3']: JSON.stringify({ fifthUnlocked: true }),
 };
 const memoryKey = 'skimmer.journey-memory.v1';
+const coastKey = prefix + 'continuum.v1';
+const directorKey = prefix + 'coast-director.v1';
 // Freeze the original generator's bytes so every installed version sees the same saved world.
 const fixture = await readFile(new URL('./lifecycle-arches.glb', import.meta.url));
 const worldId = hash(fixture);
@@ -56,7 +58,7 @@ async function exportPilot(page, filename, expected) {
   const saved = JSON.parse(raw);
   assert.equal(saved.format, 'skimmer-pilot');
   assert.equal(saved.schema, 1);
-  assert(!Object.hasOwn(saved.records, memoryKey));
+  for (const key of [memoryKey, coastKey, directorKey]) assert(!Object.hasOwn(saved.records, key));
   for (const [key, value] of Object.entries(expected)) assert.equal(saved.records[key], value, key);
   await writeFile(path.join(out, filename), raw);
   return hash(raw);
@@ -111,6 +113,33 @@ async function witnessState(page, expected) {
   return state;
 }
 
+// Start the candidate's first coast before enabling Journey Memory. This
+// keeps the existing city visit and pilot-export checks independent.
+async function createCoast(page, identity) {
+  const { flyCoast } = await import('../desktop-continuum.mjs');
+  assert.equal(await page.evaluate(key => localStorage.getItem(key), coastKey), null);
+  const frame = await flyCoast(page, identity.origin, 'shipyard', 8131, .45);
+  await page.keyboard.press('u');
+  await page.locator('#coast-options > summary').click();
+  await page.locator('#coast-director').selectOption('1');
+  await page.goto(identity.url);
+  await ready(page);
+  return frame;
+}
+
+async function readCoast(page) {
+  const raw = await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), [coastKey, directorKey]);
+  const maps = JSON.parse(raw[0]);
+  assert.equal(maps?.length, 1);
+  const { id, atlas } = maps[0];
+  assert.equal(id, 'shipyard-8131');
+  assert.equal(atlas.theme, 'shipyard');
+  assert.equal(atlas.seed, 8131);
+  assert(atlas.tick >= 180 && atlas.visits.length && atlas.archive.some(f => f.passed > 0));
+  assert.equal(JSON.parse(raw[1]).level, '1');
+  return { sha256: hash(JSON.stringify(raw)), tick: atlas.tick, visits: atlas.visits.length, flights: atlas.archive.length };
+}
+
 async function memorySettings(page) {
   await page.keyboard.press('f');
   for (const id of ['advanced-flight-settings', 'journey-memory-settings']) {
@@ -151,6 +180,7 @@ try {
       expected[best] = '140';
       await importPilot(page, await readFile(path.join(out, 'original-pilot.json')));
       if (candidate) {
+        if (identity.build.version === '0.23.0') report.coastFlight = await createCoast(page, identity);
         await memorySettings(page);
         await page.locator('#journey-memory-enabled').check();
         await page.waitForFunction(key => JSON.parse(localStorage.getItem(key))?.enabled, memoryKey);
@@ -201,6 +231,20 @@ try {
       assert.equal(hash(await readMemory(page)), report.journey.sha256);
     }
     report.pilotSha256 = await exportPilot(page, stage + '-pilot.json', expected);
+    if (candidate && !original) {
+      const first = upgrade ? report : await readJson('upgrade.json');
+      if (first.identity.build.version === '0.23.0') {
+        // Historical versions only retain the unknown keys. The candidate
+        // must also read both settings back into its normal controls.
+        report.coast = await readCoast(page);
+        assert(report.coast.tick >= first.coastFlight.tick);
+        if (!upgrade) assert.deepEqual(report.coast, first.coast);
+        if (!rolledBack) {
+          assert.equal(await page.locator('#coast-director').inputValue(), '1');
+          assert.equal(await page.locator('#coast-recent').inputValue(), 'shipyard-8131');
+        }
+      }
+    }
   });
   report.passed = true;
 } catch (error) {
