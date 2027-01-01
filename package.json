@@ -1,7 +1,7 @@
 {
   "name": "skimmer-scraper",
-  "version": "0.22.0",
-  "description": "Skimmer-Scraper — Horizons. Follow channel lights from a working shipyard to the mountain docks.",
+  "version": "0.23.0",
+  "description": "Skimmer-Scraper — Continuum. Revisit your coasts and fly a revised passage.",
   "scripts": {
     "test": "vitest run",
     "dev": "vite --host 127.0.0.1",
@@ -173,6 +173,46 @@
     "#jielliuq-geodesia/three": {
       "types": "./vendor/jielliuq-geodesia/runtime/dist/three.d.ts",
       "import": "./vendor/jielliuq-geodesia/runtime/dist/three.js"
+    },
+    "#v2w-mnemosyne": {
+      "types": "./vendor/v2w-mnemosyne/runtime/index.d.ts",
+      "import": "./vendor/v2w-mnemosyne/runtime/index.js"
+    },
+    "#v2w-mnemosyne/flight": {
+      "types": "./vendor/v2w-mnemosyne/runtime/flight.d.ts",
+      "import": "./vendor/v2w-mnemosyne/runtime/flight.js"
+    },
+    "#v2w-mnemosyne/memory": {
+      "types": "./vendor/v2w-mnemosyne/runtime/memory.d.ts",
+      "import": "./vendor/v2w-mnemosyne/runtime/memory.js"
+    },
+    "#v2w-mnemosyne/repair": {
+      "types": "./vendor/v2w-mnemosyne/runtime/repair.d.ts",
+      "import": "./vendor/v2w-mnemosyne/runtime/repair.js"
+    },
+    "#v2w-mnemosyne/repair-tile": {
+      "types": "./vendor/v2w-mnemosyne/runtime/repair-tile.d.ts",
+      "import": "./vendor/v2w-mnemosyne/runtime/repair-tile.js"
+    },
+    "#v2w-mnemosyne/cosmos": {
+      "types": "./vendor/v2w-mnemosyne/runtime/cosmos.d.ts",
+      "import": "./vendor/v2w-mnemosyne/runtime/cosmos.js"
+    },
+    "#v2w-mnemosyne/tidal": {
+      "types": "./vendor/v2w-mnemosyne/runtime/tidal.d.ts",
+      "import": "./vendor/v2w-mnemosyne/runtime/tidal.js"
+    },
+    "#v2w-mnemosyne/study": {
+      "types": "./vendor/v2w-mnemosyne/runtime/study.d.ts",
+      "import": "./vendor/v2w-mnemosyne/runtime/study.js"
+    },
+    "#jielliuq-dynamis": {
+      "types": "./vendor/jielliuq-dynamis/runtime/dist/index.d.ts",
+      "import": "./vendor/jielliuq-dynamis/runtime/dist/index.js"
+    },
+    "#jielliuq-dynamis/three": {
+      "types": "./vendor/jielliuq-dynamis/runtime/dist/three.d.ts",
+      "import": "./vendor/jielliuq-dynamis/runtime/dist/three.js"
     }
   }
 }
