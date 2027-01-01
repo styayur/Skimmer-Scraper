@@ -1,4 +1,4 @@
-import { atlasSurvey, pilotTarget, proposeAtlas, readAtlas, reviseAtlas, type Atlas, type Flight } from '#v2w-mnemosyne/memory';
+import { atlasSurvey, pilotTarget, proposeAtlas, readAtlas, reviseAtlas, type Atlas, type Flight, type Style } from '#v2w-mnemosyne/memory';
 import { clamp, damp, distance, type Vec3 } from '../core/math';
 import type { FlightInput, FlightState } from '../flight/flightModel';
 import { sighting } from '../flight/continuumProbe';
@@ -220,7 +220,7 @@ export class ContinuumRun {
   snapshot(){
     return {tick:this.tick,visits:this.memory.visits.length,impacts:this.impacts,streak:this.streak,history:this.strain,
       recent:this.fast,sustained:this.slow,load:{...this.load},openness:this.eyesight,
-      dwell:this.dwell,hasPilot:!!this.pilot,...this.view};
+      dwell:this.dwell,hasPilot:!!this.pilot,wing:this.pilot?.wing??null,...this.view};
   }
   export(){
     if(!this.tick)return this.memory;
@@ -248,12 +248,10 @@ export function remixCoast(a:Atlas) {
   // Cover the illuminated route and the first stretch after its last gate.
   const stations=Array.from({length:17},(_,i)=>-2-i);
   stations.sort((u,v)=>familiarity(v)-familiarity(u)||Math.abs(u-(brush?.z??-5))-Math.abs(v-(brush?.z??-5)));
-  const options=[];
-  for(const z of stations){
-    const x=[0,-1,1].find(x=>!a.styles.some(s=>s.x===x&&s.z===z));
-    if(x===undefined)continue;
-    const atlas=reviseAtlas(a,{...brush,kind:'style',x,z,radius:brush?.radius??4,
-      verticality:recovery?.72:1.23,watershed:1,season:recovery?.28:.81});
+  const target=recovery ? .18 : .58;
+  function evaluate(style:Style){
+    const atlas=reviseAtlas(a,{kind:'style',...style});
+    const {z}=style;
     let mean=0,contrast=0,change=0;
     for(const sign of [-1,1]){
       const X=size/2+sign*174,Z=size*(z+.5);
@@ -263,11 +261,36 @@ export function remixCoast(a:Atlas) {
       contrast+=sign*density;
       change+=.32*Math.abs(post.pressure-pre.pressure)+.18*unit(Math.abs(post.height-pre.height)/64);
     }
-    const fit=1-Math.abs(mean-(recovery?.18:.58));
+    const fit=1-Math.abs(mean-target);
     const repeat=1-1/Math.sqrt(1+familiarity(z));
     const score=.55*fit+.2*repeat+.15*change+.1*Math.abs(contrast);
-    options.push({atlas,score,mean,station:z});
+    return {atlas,score,mean,station:z,style};
+  }
+  const options=[];
+  for(const z of stations){
+    const x=[0,-1,1].find(x=>!a.styles.some(s=>s.x===x&&s.z===z));
+    if(x===undefined)continue;
+    options.push(evaluate({...brush,x,z,radius:brush?.radius??4,
+      verticality:recovery ? .72 : 1.23,watershed:1,season:recovery ? .28 : .81}));
     if(options.length===4)break;
   }
-  return {...proposal,...options.reduce((a,b)=>a.score>=b.score?a:b)};
+  const site=options.reduce((a,b)=>a.score>=b.score?a:b);
+  // Pressure clips at dense ports and an explicit district can override
+  // the brush. Estimate the local response with one bounded secant, then
+  // resample. Every trial starts from the same parent to preserve undo.
+  const {industry}=site.style;
+  const error=target-site.mean;
+  let chosen=site;
+  if(industry!==undefined&&Math.abs(error)>.025){
+    const [lo,hi]=recovery ? [.02,.4] : [.4,1];
+    const limit=error<0 ? lo : hi;
+    const edge=evaluate({...site.style,industry:limit});
+    const response=edge.mean-site.mean;
+    if(Math.abs(response)>1e-6&&response*error>0){
+      const ratio=unit(error/response);
+      const corrected=ratio===1 ? edge : evaluate({...site.style,industry:industry+ratio*(limit-industry)});
+      if(Math.abs(target-corrected.mean)+.025<Math.abs(error))chosen=corrected;
+    }
+  }
+  return {...proposal,...chosen,initial:site.atlas};
 }

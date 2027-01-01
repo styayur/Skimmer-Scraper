@@ -1,5 +1,6 @@
+import wharf from '../fixtures/wharf-highport-66107.json';
 import {expect,it} from 'vitest';
-import {atlasIdentity,atlasSpawn,atlasTile,readAtlas,reviseAtlas} from '#v2w-mnemosyne/memory';
+import {atlasIdentity,atlasSpawn,atlasSurvey,atlasTile,readAtlas,reviseAtlas} from '#v2w-mnemosyne/memory';
 import {isContinuum,coastAtlas} from '../../src/world/continuum';
 import {worldSettingsFromSearch} from '../../src/world/worldConfig';
 import {MorphChunkGenerator} from '../../src/world/morphChunk';
@@ -131,8 +132,24 @@ it('remixes the visited shore on a separate, reversible branch after a low pass'
   expect(choice.reason).toEqual('recovery');
   expect(remixCoast(repeated)).toEqual(choice);
   expect(choice.station).toEqual(-12);
+  expect(choice.style.industry).toBeGreaterThanOrEqual(.02);
+  expect(choice.style.industry).toBeLessThanOrEqual(.4);
+  const before=[-174,174].reduce((sum,dx)=>{
+    const q=atlasSurvey(choice.initial,110+dx,-11.5*220);
+    return sum+.35*q.pressure+.15*Math.max(0,Math.min(1,q.height/110));
+  },0);
+  expect(Math.abs(choice.mean-.18)).toBeLessThan(Math.abs(before-.18)-.025);
   expect(choice.atlas.styles).toHaveLength(a.styles.length+1);
   for(const s of a.styles)expect(choice.atlas.styles).toContainEqual(s);
   expect(atlasIdentity(reviseAtlas(choice.atlas,{kind:'undo'}))).toEqual(atlasIdentity(a));
   expect(remixCoast(a).reason).toEqual('exploration');
+});
+
+it('keeps the failed wharf sample as evidence while selecting only compatible suggestions',()=>{
+  const a=readAtlas(wharf);
+  expect(new ContinuumRun(a,true).snapshot().wing).toBe(67);
+  const crash=readAtlas({...a,archive:a.archive.filter(f=>f.impacts)});
+  expect(new ContinuumRun(crash,true).snapshot().wing).toBeNull();
+  const slow=readAtlas({...a,rules:{...a.rules,designSpeed:50}});
+  expect(new ContinuumRun(slow,true).snapshot().wing).toBeNull();
 });
