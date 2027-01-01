@@ -243,18 +243,22 @@ export function remixCoast(a:Atlas) {
   const recovery=proposal.reason==='recovery';
   const brush=proposal.atlas.styles.find(b=>!a.styles.some(s=>s.x===b.x&&s.z===b.z&&
     JSON.stringify(s)===JSON.stringify(b)));
-  const familiarity=(z:number)=>a.visits.filter(v=>v.z===z&&Math.abs(v.x)<=1)
-    .reduce((n,v)=>n+v.count,0);
-  // Cover the illuminated route and the first stretch after its last gate.
-  const stations=Array.from({length:17},(_,i)=>-2-i);
-  stations.sort((u,v)=>familiarity(v)-familiarity(u)||Math.abs(u-(brush?.z??-5))-Math.abs(v-(brush?.z??-5)));
+  // Retain the pilot's actual east/west displacement after a turn or
+  // render-origin change. A one-off launch at the deck carries no signal.
+  // Prioritise repeated visits, then the most recent district. Keep the
+  // lighted route as a fallback for maps with no inland history.
+  const travelled=a.visits.filter(v=>!(Math.abs(v.x)<=1&&Math.abs(v.z)<=1&&v.count===1)
+    &&Math.max(Math.abs(v.x),Math.abs(v.z))<49999998)
+    .sort((a,b)=>b.count-a.count||b.tick-a.tick);
+  const defaults=Array.from({length:17},(_,i)=>({x:0,z:-2-i,count:0}));
+  defaults.sort((a,b)=>Math.abs(a.z-(brush?.z??-5))-Math.abs(b.z-(brush?.z??-5)));
   const target=recovery ? .18 : .58;
-  function evaluate(style:Style){
+  function evaluate(style:Style,column:number,count:number){
     const atlas=reviseAtlas(a,{kind:'style',...style});
     const {z}=style;
     let mean=0,contrast=0,change=0;
     for(const sign of [-1,1]){
-      const X=size/2+sign*174,Z=size*(z+.5);
+      const X=size*(column+.5)+sign*174,Z=size*(z+.5);
       const pre=atlasSurvey(a,X,Z),post=atlasSurvey(atlas,X,Z);
       const density=.7*post.pressure+.3*unit(post.height/110);
       mean+=density/2;
@@ -262,16 +266,17 @@ export function remixCoast(a:Atlas) {
       change+=.32*Math.abs(post.pressure-pre.pressure)+.18*unit(Math.abs(post.height-pre.height)/64);
     }
     const fit=1-Math.abs(mean-target);
-    const repeat=1-1/Math.sqrt(1+familiarity(z));
+    const repeat=1-1/Math.sqrt(1+count);
     const score=.55*fit+.38*repeat+.15*change+.1*Math.abs(contrast);
-    return {atlas,score,mean,station:z,style};
+    return {atlas,score,mean,station:z,column,style};
   }
-  const options=[];
-  for(const z of stations){
-    const x=[0,-1,1].find(x=>!a.styles.some(s=>s.x===x&&s.z===z));
+  const options:ReturnType<typeof evaluate>[]=[];
+  for(const {x:column,z,count} of [...travelled,...defaults]){
+    if(options.some(o=>o.column===column&&o.station===z))continue;
+    const x=[column,column-1,column+1].find(x=>!a.styles.some(s=>s.x===x&&s.z===z));
     if(x===undefined)continue;
     options.push(evaluate({...brush,x,z,radius:brush?.radius??4,
-      verticality:recovery ? .72 : 1.23,watershed:1,season:recovery ? .28 : .81}));
+      verticality:recovery ? .72 : 1.23,watershed:1,season:recovery ? .28 : .81},column,count));
     if(options.length===4)break;
   }
   const selected=options.reduce((a,b)=>a.score>=b.score?a:b);
@@ -284,7 +289,7 @@ export function remixCoast(a:Atlas) {
     let mean=0;
     const q=1/Math.sqrt(3);
     for(const side of [-1,1])for(const u of [-q,q])for(const v of [-q,q]){
-      const x=size*(.5+side*(.75+.25*u)),z=size*(style.z+.5+.5*v);
+      const x=size*(selected.column+.5+side*(.75+.25*u)),z=size*(style.z+.5+.5*v);
       const p=atlasSurvey(atlas,x,z);
       mean+=(.7*p.pressure+.3*unit(p.height/110))/8;
     }

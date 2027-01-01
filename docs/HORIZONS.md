@@ -78,7 +78,9 @@ Near-surface time, height, steering changes and motion contribute to the estimat
 
 Once per simulated second a frozen eye pose starts a five-heading scan. A target and four intervening terrain samples per heading spread the cost over 25 steps. Height and development pressure approximate visibility. Familiar cells lose novelty in proportion to `1/√(1+visits)`. Turn cost and a score margin keep landmarks from switching on every scan. The depth buffer can still hide a target behind a structure. Cloud and mist adjustments fade in gradually. The day cycle and ship poses follow the saved clock even when the director is off.
 
-A requested remix uses Mnemosyne's recovery or exploration proposal. It evaluates four vacant brush sites on the travelled section using paired shore samples, terrain contrast, repeat visits and the change in landscape. After choosing a site it tests an industry limit, then uses one bounded secant step to approach the target. It accepts an adjustment only when remeasuring those two samples improves the error by more than 0.025. It never replaces an existing brush. One Atlas undo restores the previous geography. All in-flight tiles, collision checks and distant surfaces continue to use the immutable map loaded at launch.
+A requested remix starts with Mnemosyne's recovery or exploration proposal. A background worker compares up to four sites, prioritising return visits and recency even well beyond the lighted deck. The ranking combines terrain contrast, visits and change with a two-point approximation of development pressure. A launch without history falls back to the channel. Existing brushes keep their owners. Close the panel to cancel. Every accepted edit affects a separate map and takes one Atlas undo to reverse. In-flight tiles and collision geometry always use the immutable map from launch.
+
+A single ray can fall directly inside a freight cut. For the selected site, integrate two strips extending 110 to 220 metres left and right from the visited cell centre over its full 220-metre length. Map the two Gauss–Legendre nodes ±1/√3 to each axis. Averaging eight evaluations is exact on tensor cubics. The actual response is only piecewise smooth because of drainage, traffic and clipping. Probe the industry limit and move along that secant within the allowed interval. Accept the candidate only if resampling improves absolute error by more than 0.01. The limit also bounds the step when a target is unattainable.
 
 This design borrows visibility scoring from [FUEL](https://github.com/HKUST-Aerial-Robotics/FUEL/blob/main/fuel_planner/active_perception/src/frontier_finder.cpp), revisit avoidance from [EPICON](https://github.com/ZikangYuan/epicon/blob/main/global_planner/frontier_manager/src/global_planning.cpp), and comparison of candidate maps against target features from [IPCGRL](https://github.com/bic4907/instructed_pcgrl/blob/main/instruct_rl/reward_set.py). [GCOPTER](https://github.com/ZJU-FAST-Lab/GCOPTER/blob/main/gcopter/include/gcopter/minco.hpp) motivates tracking high-order derivatives. Our local estimator neither solves a minimum-snap trajectory nor trains a policy. The [Dynamis sighting](../src/flight/continuumProbe.ts) performs a one-second bounded point-mass sweep. Unknown coverage withholds the cue.
 
@@ -88,12 +90,12 @@ Run `node scripts/horizons-flight.mjs test-results/coasts.json --continuum` with
 
 Use `node scripts/horizons-flight.mjs test-results/shores.json --remix` for the [synthetic map comparison](../acceptance/continuum-remix.json). Across three coasts, six seeds and four stations, each history has eight visits and one low pass. At eight separate shore points we measured the mean of `0.7 × pressure + 0.3 × clamp(height/110, 0, 1)`. The table gives mean absolute error from a design target, using the same points after each edit.
 
-| Prior low pass | Target | Mnemosyne proposal | Site and profile | With bounded adjustment |
-| --- | --- | --- | --- | --- |
-| Clear | 0.58 | 0.1431 | 0.0771 | 0.0426 |
-| Impact | 0.18 | 0.2577 | 0.1237 | 0.0484 |
+| Prior low pass | Target | Mnemosyne proposal | Site and profile | Centre-ray adjustment¹ | Area adjustment |
+| --- | --- | --- | --- | --- | --- |
+| Clear | 0.58 | 0.1431 | 0.0749 | 0.0426 | 0.0359 |
+| Impact | 0.18 | 0.2577 | 0.1237 | 0.0484 | 0.0442 |
 
-The final map improved on the initial proposal in 134 of 144 cases. One tied and nine became worse. In Shipyard 8207 at station −16, for example, the proposal left an already close value at 0.5703. Our exploration brush shifted it to 0.5320. The proposal often leaves the later test stations untouched. This comparison measures the response near an explicitly revisited place, with no inference about pilot preference or collision risk.
+¹ The [previous centre-ray approach](https://github.com/styayur/Skimmer-Scraper/blob/9e8b74c/acceptance/continuum-remix.json) improved 134 of 144 cases. The revised visit weight and area estimate together improved 136 cases over the SDK proposal. Eight exploration cases became worse. Shipyard 8207 at station −16 still moved from 0.5703 to 0.5320 against a target of 0.58. The proposal often leaves later stations untouched. This is a landscape response comparison on synthetic histories. It does not measure pilot preference or safety.
 
 After building, run `npm run test:e2e -- living-coasts.spec.ts` to try the menu, file import, **J**, manual yaw and export in Chromium. Its [fixture](../tests/fixtures/wharf-highport-66107.json) contains the three retained policies from two rounds of V2Wpro wharf search in Highport 66107. The client selects the +67 m policy and carries all three records through export, including the −71 m impact. The installed Windows smoke flies all three routes on the ordinary clock, switches the director, checks local memory and opens a remixed copy. Its single rendering sample per crossing is diagnostic only. The installation and upgrade checks run separately from software WebGL tests.
 
@@ -101,8 +103,8 @@ After building, run `npm run test:e2e -- living-coasts.spec.ts` to try the menu,
 
 在标题页按 **G** 或轻触世界库进入三条新航线，按 **U** 展开「连续世界」。触屏可用暂停键下方的航道按钮加入或解除引导。可将自由飞行导演设为关闭、轻柔或鲜明。独立的 **J** 航道引导可随时用方向键接管，挑战模式保持手动。琥珀色菱形指示景物。导入带有无碰撞低空试飞策略的地图后，可以打开青色六边形提示。它只预估一秒内的局部运动。遇到不确定的地形就隐藏，实际飞行请自行避障。
 
-地图库保存在本机，最多保留八张地图。每张地图最多记录 256 个访问区域和 72 条代表性航迹摘要。重试沿用本次加载时的船队和昼夜相位。重新打开地图时，从起飞区恢复到已保存的最远时刻。换设备请先导出地图，种子和本机槽位链接无法携带编辑记录。选择生成副本时，导演会参考低空失误、重复访问和两岸起伏，比较四处空闲笔刷位置，在副本上落笔，再以一次有界割线估计调整工业强度。本次飞行周围的碰撞地貌保持不变。
+地图库保存在本机，最多保留八张地图。每张地图最多记录 256 个访问区域和 72 条代表性航迹摘要。重试沿用本次加载时的船队和昼夜相位。重新打开地图时，从起飞区恢复到已保存的最远时刻。换设备请先导出地图，种子和本机槽位链接无法携带编辑记录。选择生成副本时，导演会参考低空失误、重复访问和两岸起伏，优先比较最近反复飞过的区域，也保留远离主航道的横向位置。后台选定位置后，用两岸八点高斯求积估算局部开发程度，再用有界割线调整工业强度。关闭面板即可取消。本次飞行周围的碰撞地貌保持不变。
 
 运动估计每秒采样八次，用七点三次最小二乘拟合同时求加速度、加加速度和四阶导数，估计延迟为 375 毫秒。接触护盾会重置窗口。短期与持续负荷、航灯连击、停留时间和历史结果共同调整视野目标。五个方位共 25 次地形采样分散到连续的模拟步中，选景时兼顾遮挡、转向代价和陌生程度。它是可调的景观提示，实际体感仍需玩家评估。
 
-用 `--remix` 可重现上表的合成历史对照。八个检查点与择址点分开，误差表示两岸开发压力及地形起伏的加权值与设定目标的距离。144 例中，最终副本相对原始建议有 134 例改善，1 例相同，9 例变差。后段部分站位不在原建议的影响范围内。该对照只衡量具体地点的景观调整幅度，不能推断玩家偏好或碰撞概率。
+用 `--remix` 可重现上表的合成历史对照。八个检查点与择址、求积点均分开，误差表示两岸开发压力及地形起伏的加权值与设定目标的距离。144 例中，旧版中线取样有 134 例改善。更新重访权重并改用面积估算后，相对原始建议有 136 例改善，8 例变差，全部发生在探索模式。后段部分站位不在原建议的影响范围内。该对照只衡量具体地点的景观调整幅度，不能推断玩家偏好或碰撞概率。

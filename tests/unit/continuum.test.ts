@@ -177,3 +177,16 @@ it('keeps the light cycle, fog and a depth-tested sight continuous across a rend
     expect(lights.group.children.every(m=>!m.visible)).toBe(true);
   }finally{lights.dispose()}
 });
+
+it('targets a repeatedly visited inland district well past the last gate and preserves its neighbours',()=>{
+  const point={x:16,z:-72};
+  let inland=reviseAtlas(map,{kind:'style',...point,radius:3,canopy:.82});
+  for(let i=0;i<9;i++)inland=reviseAtlas(inland,{kind:'visit',...point,tick:i*360});
+  inland=reviseAtlas(inland,{kind:'visit',x:0,z:0,tick:4000});
+  const branch=remixCoast(inland);
+  expect([branch.column,branch.station]).toEqual([point.x,point.z]);
+  expect(branch.style.x).not.toBe(point.x);
+  expect(branch.atlas.styles).toEqual(expect.arrayContaining(inland.styles));
+  expect(atlasSurvey(branch.atlas,110,80)).toEqual(atlasSurvey(inland,110,80));
+  expect(atlasIdentity(reviseAtlas(branch.atlas,{kind:'undo'}))).toEqual(atlasIdentity(inland));
+});
