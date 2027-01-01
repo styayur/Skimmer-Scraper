@@ -1,0 +1,73 @@
+name: Exercise edited coasts in Chromium before review
+on:
+  push:
+    branches: [codex/demiurge-delivery]
+    paths: [.delivery/preview.json]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.choose.outputs.sha }}
+      tests: ${{ steps.choose.outputs.tests }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: .delivery
+          persist-credentials: false
+      - id: choose
+        run: |
+          sha=$(jq -re .sha .delivery/preview.json)
+          [[ $sha =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          if jq -e .complete .delivery/preview.json; then
+            echo 'tests=[1,2,3,4,5,6,7,8,9,10]' >> "$GITHUB_OUTPUT"
+          else
+            echo 'tests=[0]' >> "$GITHUB_OUTPUT"
+          fi
+  coastal:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      matrix:
+        test: ${{ fromJSON(needs.plan.outputs.tests) }}
+      max-parallel: 5
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - run: npm ci
+      - if: matrix.test <= 1
+        run: |
+          npm run typecheck
+          npm test
+      - run: |
+          npx playwright install --with-deps chromium
+          npm run build
+      - name: Exercise the actual game
+        env:
+          SHARD: ${{ matrix.test }}
+        run: |
+          if [[ $SHARD = 0 ]]; then
+            npm run test:e2e -- living-coasts.spec.ts tidal-patch.spec.ts
+          else
+            npm run test:e2e -- --shard="$SHARD/10"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: living-coasts-${{ matrix.test }}
+          path: |
+            test-results/**/wharf-aim.png
+            test-results/**/continuum.png
+            test-results/**/test-failed*.png
+            test-results/**/error-context.md
+          if-no-files-found: ignore
