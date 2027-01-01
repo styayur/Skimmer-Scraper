@@ -17,6 +17,7 @@ export const en = {
   "continuum.pilot": "Show an imported wharf pass",
   "continuum.explain": "Amber marks a sight. Aqua suggests a heading from an imported pass. Check the way yourself. J follows the channel separately.",
   "continuum.export": "Export map",
+  "continuum.planning": "Comparing the shores…",
   "continuum.vary": "Open a remixed copy",
   "continuum.import": "Open a V2Wpro map",
   "continuum.recent": "Recent maps",

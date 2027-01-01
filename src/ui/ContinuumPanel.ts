@@ -1,6 +1,5 @@
 import { atlasKey, type Atlas } from '#v2w-mnemosyne/memory';
 import { ContinuumLibrary, maximumAtlasBytes } from '../platform/continuumLibrary';
-import { remixCoast } from '../game/continuumRun';
 import { t } from '../i18n';
 
 const key='skimmer-scraper.coast-director.v1';
@@ -48,7 +47,18 @@ export function bindContinuum(library:ContinuumLibrary,host:{
     hasPass=!!active?.archive.some(f=>f.pilot&&!f.impacts&&f.pilot.speed<=active.rules.designSpeed);
     pilot.disabled=!strength||!hasPass;
   }
-  document.getElementById('advanced-panel')!.addEventListener('skimmer:open',refresh);
+  const panel=document.getElementById('advanced-panel')!;
+  let pending:Worker|undefined;
+  function cancel(){
+    pending?.terminate();
+    pending=undefined;
+    vary.removeAttribute('aria-busy');
+    vary.textContent=t('continuum.vary');
+    vary.disabled=save.disabled;
+  }
+  panel.addEventListener('skimmer:open',refresh);
+  panel.addEventListener('skimmer:close',cancel);
+  panel.addEventListener('skimmer:suspend',cancel);
   refresh();
   function open({id,atlas}:{id:string;atlas:Atlas}){
     host.open(atlasKey(atlas.theme),atlas.seed,id);
@@ -70,13 +80,28 @@ export function bindContinuum(library:ContinuumLibrary,host:{
   };
   vary.onclick=()=>{
     const a=host.current();
-    if(!a)return;
+    if(!a||pending)return;
+    const fail=()=>{cancel();host.notify(t('continuum.full'))};
     try{
-      const copy=remixCoast(a).atlas;
-      // A first visit can be remixed on the title screen before any flight.
-      library.save(a);
-      open(library.add(copy));
-    }catch{host.notify(t('continuum.full'))}
+      const worker=new Worker(new URL('../game/coastRemix.worker.ts',import.meta.url),{type:'module'});
+      pending=worker;
+      vary.disabled=true;
+      vary.setAttribute('aria-busy','true');
+      vary.textContent=t('continuum.planning');
+      worker.onmessage=({data}:MessageEvent<Atlas|null>)=>{
+        if(pending!==worker)return;
+        cancel();
+        if(panel.hidden)return;
+        if(!data)return fail();
+        try{
+          // A first visit can be remixed on the title screen before any flight.
+          library.save(a);
+          open(library.add(data));
+        }catch{fail()}
+      };
+      worker.onmessageerror=worker.onerror=()=>{if(pending===worker)fail()};
+      worker.postMessage(a);
+    }catch{fail()}
   };
   save.onclick=()=>{
     const a=host.current();

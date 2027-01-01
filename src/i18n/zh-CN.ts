@@ -19,6 +19,7 @@ export const zh = {
   "continuum.pilot": "显示地图里的低空试飞提示",
   "continuum.explain": "琥珀色标记景物，青色标记来自导入航迹的参考方向。请自行观察避障。按 J 可独立开启航道引导。",
   "continuum.export": "导出地图",
+  "continuum.planning": "正在比较两岸地貌…",
   "continuum.vary": "按飞行历史生成副本",
   "continuum.import": "打开 V2Wpro 世界记忆",
   "continuum.recent": "最近地图",

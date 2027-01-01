@@ -263,7 +263,7 @@ export function remixCoast(a:Atlas) {
     }
     const fit=1-Math.abs(mean-target);
     const repeat=1-1/Math.sqrt(1+familiarity(z));
-    const score=.55*fit+.2*repeat+.15*change+.1*Math.abs(contrast);
+    const score=.55*fit+.38*repeat+.15*change+.1*Math.abs(contrast);
     return {atlas,score,mean,station:z,style};
   }
   const options=[];
@@ -274,22 +274,38 @@ export function remixCoast(a:Atlas) {
       verticality:recovery ? .72 : 1.23,watershed:1,season:recovery ? .28 : .81}));
     if(options.length===4)break;
   }
-  const site=options.reduce((a,b)=>a.score>=b.score?a:b);
+  const selected=options.reduce((a,b)=>a.score>=b.score?a:b);
+  // A centre ray often samples a freight cutting or a delta. Integrate the
+  // two strips outside the protected channel with two Gauss points on each
+  // axis. Dividing by the strip area leaves equal weights. This integrates
+  // every bicubic exactly, without assuming the clipped terrain is smooth.
+  function measure(style:Style){
+    const atlas=reviseAtlas(a,{kind:'style',...style});
+    let mean=0;
+    const q=1/Math.sqrt(3);
+    for(const side of [-1,1])for(const u of [-q,q])for(const v of [-q,q]){
+      const x=size*(.5+side*(.75+.25*u)),z=size*(style.z+.5+.5*v);
+      const p=atlasSurvey(atlas,x,z);
+      mean+=(.7*p.pressure+.3*unit(p.height/110))/8;
+    }
+    return {...selected,atlas,style,mean};
+  }
+  const site=measure(selected.style);
   // Pressure clips at dense ports and an explicit district can override
   // the brush. Estimate the local response with one bounded secant, then
   // resample. Every trial starts from the same parent to preserve undo.
   const {industry}=site.style;
   const error=target-site.mean;
   let chosen=site;
-  if(industry!==undefined&&Math.abs(error)>.025){
+  if(industry!==undefined&&Math.abs(error)>.01){
     const [lo,hi]=recovery ? [.02,.4] : [.4,1];
     const limit=error<0 ? lo : hi;
-    const edge=evaluate({...site.style,industry:limit});
+    const edge=measure({...site.style,industry:limit});
     const response=edge.mean-site.mean;
     if(Math.abs(response)>1e-6&&response*error>0){
       const ratio=unit(error/response);
-      const corrected=ratio===1 ? edge : evaluate({...site.style,industry:industry+ratio*(limit-industry)});
-      if(Math.abs(target-corrected.mean)+.025<Math.abs(error))chosen=corrected;
+      const corrected=ratio===1 ? edge : measure({...site.style,industry:industry+ratio*(limit-industry)});
+      if(Math.abs(target-corrected.mean)+.01<Math.abs(error))chosen=corrected;
     }
   }
   return {...proposal,...chosen,initial:site.atlas};

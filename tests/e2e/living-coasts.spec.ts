@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { atlasIdentity, readAtlas } from '#v2w-mnemosyne/memory';
+import { atlasIdentity, readAtlas, reviseAtlas } from '#v2w-mnemosyne/memory';
 
 test('open an edited coast, fly between the lights, take over and return a portable map',async ({page},info)=>{
   test.setTimeout(360_000);
@@ -83,5 +83,40 @@ test('open an edited coast, fly between the lights, take over and return a porta
   expect(atlas.visits.length).toBeGreaterThan(0);
   expect(atlas.archive.filter(f=>f.pilot)).toEqual(map.archive);
   expect(atlas.archive.some(f=>!f.pilot&&f.passed>0)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('cancel an unfinished shore survey or open its reversible copy',async({page})=>{
+  test.setTimeout(240_000);
+  const errors:string[]=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  const ready=()=>page.waitForFunction(()=>window.__SKIMMER_SCRAPER__?.snapshot().ready,null,{timeout:120_000});
+  await page.goto('/?seed=8207&theme=v2w015-strait&gen=4');
+  await ready();
+  await page.keyboard.press('u');
+  await page.locator('#coast-options summary').click();
+  const vary=page.locator('#coast-vary');
+  // Hide the panel in the same task, before the worker can answer.
+  const cancelled=await vary.evaluate(button=>{
+    button.click();
+    const running=button.getAttribute('aria-busy');
+    document.getElementById('advanced-close')!.click();
+    return [running,button.getAttribute('aria-busy')];
+  });
+  expect(cancelled).toEqual(['true',null]);
+  await page.keyboard.press('u');
+  if(!await vary.isVisible())await page.locator('#coast-options summary').click();
+  await expect(vary).toBeEnabled();
+  await vary.click();
+  await page.waitForURL(/theme=v2w015-strait.*atlas=/);
+  await ready();
+  const slot=new URL(page.url()).searchParams.get('atlas');
+  const rows=await page.evaluate(()=>JSON.parse(localStorage.getItem('skimmer-scraper.continuum.v1')??'[]'));
+  expect(rows).toHaveLength(2);
+  expect(rows[0].id).toBe(slot);
+  expect(rows[1].id).toBe('strait-8207');
+  const branch=readAtlas(rows[0].atlas),source=readAtlas(rows[1].atlas);
+  expect(branch.styles).toHaveLength(source.styles.length+1);
+  expect(atlasIdentity(reviseAtlas(branch,{kind:'undo'}))).toEqual(atlasIdentity(source));
   expect(errors).toEqual([]);
 });
