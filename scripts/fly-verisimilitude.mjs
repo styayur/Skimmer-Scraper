@@ -1,3 +1,4 @@
+import {browserOptions,record} from './qualification/flight-recording.mjs';
 // Uncut Chromium recordings, from the title through ordinary flight. Only
 // read telemetry. All control goes through the standard Gamepad API.
 import { chromium } from 'playwright';
@@ -11,7 +12,7 @@ const worlds=['luminous-subterra','city','kinetic-city','worldforge','dragonspin
 const url=process.env.BASE??'http://127.0.0.1:5168/';
 const out=resolve(process.env.OUT??'test-results/flight16');
 const size={width:1280,height:720};
-const browser=await chromium.launch({args:['--use-angle=d3d11','--enable-webgl','--ignore-gpu-blocklist']});
+const browser=await chromium.launch(browserOptions);
 await mkdir(out,{recursive:true});
 let failed=false;
 try {
@@ -23,8 +24,10 @@ try {
     target.searchParams.set('gen','4');
     if(world!=='city')target.searchParams.set(district?'district':'theme',world);
     if(world==='dragonspine')target.searchParams.set('spans','1');
-    const context=await browser.newContext({viewport:size,locale:'zh-CN',recordVideo:{dir:out,size}});
+    const context=await browser.newContext({viewport:size,locale:'zh-CN'});
     const page=await context.newPage();
+    const file=resolve(out,world+'.webm');
+    const finish=await record(page,file,size);
     const errors=[];
     page.on('pageerror',e=>errors.push(String(e)));
     await page.addInitScript(()=>{
@@ -93,10 +96,7 @@ try {
       };
       requestAnimationFrame(frame);
     }),world);
-    const video=page.video();
-    await context.close();
-    const file=resolve(out,world+'.webm');
-    await rename(await video.path(),file);
+    await finish();
     const sha256=createHash('sha256').update(await readFile(file)).digest('hex');
     const last=trace.at(-1);
     let previous={p:before.p,t:0,ms:0},since,gliding=0,continuous=true;

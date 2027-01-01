@@ -2,7 +2,7 @@
 
 ## Horizons
 
-The coastal routes use [V2Wpro stream 0.14.0](https://github.com/styayur/V2Wpro/tree/eb3a8cc58e59c6514fc5266b9d0024a0a5677ff8/stream) under MIT and [Jielliuq 0.11.0](https://github.com/styayur/Jielliuq/tree/029d77a9b480b379e1ca9b95bdff6e15d969b53d) under AGPL-3.0-only. [Archive hashes](acceptance/v0.22.0.json), [integrity pins](vendor/pins.json) and [generated notices](licenses/DEPENDENCIES.json) identify the exact inputs. The ferries, channel lights, deck shader and game captures are original. No external game models, recordings or textures are bundled with these routes.
+The coastal routes use [V2Wpro stream 0.14.0](https://github.com/styayur/V2Wpro/tree/aa98bd37a0ef642953277437382f01c00a86656f/stream) under MIT and [Jielliuq 0.11.0](https://github.com/styayur/Jielliuq/tree/a2d9eb0f73b909858edd257b03fe08afc692e17d) under AGPL-3.0-only. [Archive hashes](acceptance/v0.22.0.json), [integrity pins](vendor/pins.json) and [generated notices](licenses/DEPENDENCIES.json) identify the exact inputs. The ferries, channel lights, deck shader and game captures are original. No external game models, recordings or textures are bundled with these routes.
 
 ## Tidal routes
 

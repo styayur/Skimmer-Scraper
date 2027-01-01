@@ -1,9 +1,10 @@
+import {browserOptions} from './qualification/flight-recording.mjs';
 // Matched short WebGL samples. Keep wall intervals, not smoothed FPS.
 import { chromium } from 'playwright';
 import { writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 
-const browser=await chromium.launch({args:['--use-angle=d3d11','--enable-webgl','--ignore-gpu-blocklist']});
+const browser=await chromium.launch(browserOptions);
 const samples=[];
 try {
   for(const world of ['city','silk-expanse','celestial-archipelago','luminous-subterra']){
