@@ -1,4 +1,6 @@
-# Surface Instinct issue disposition
+# Surface Instinct issue disposition at v0.9.2
+
+The table records the decisions at that release. Follow the issue links for later changes. Subsequent checks include the [Linux GLib fix](../../security/glib-backport.md) and [Windows upgrade and rollback tests](../v011/windows-lifecycle/candidate-0a5272b/receipts.json). See [Journey Memory](../../docs/journey-memory.md) for the later opt-in feature.
 
 | Issue | Disposition | Evidence or remaining work |
 | --- | --- | --- |

@@ -1,11 +1,11 @@
 # Authored passage modules
 
 A static GLB can define reusable flight geometry using two empty nodes with
-glTF extras of {"skimmerSocket":"entry"} and {"skimmerSocket":"exit"}.
+glTF extras of `{"skimmerSocket":"entry"}` and `{"skimmerSocket":"exit"}`.
 The sockets mark floor level along the centre line, facing north and 12–55 m
 apart. The analyzer uses the same semantic roles as the GLB world importer.
 It extracts collision from authored triangles and checks a 10 m wide,
-9 m tall clearance volume with a BVH. Each source asset has an ID and
+9 m tall clearance volume from 1 to 10 m above the floor with a BVH. Each source asset has an ID and
 a SHA-256 digest. These inputs fit the project's original architecture
 assets and can be exported from Blender or another glTF authoring tool.
 
@@ -18,18 +18,19 @@ materials are shared between copies. The recipe manifest records the sorted
 asset hashes, seed and grammar version. Serialize it alongside the source
 assets to reproduce the assembled modules.
 
-Export a recipe using the existing Node toolchain:
+Run `npm ci`, then export a recipe from the bundled module. Use a new output path.
 
-    node scripts/export-passage-recipe.mjs recipe.json 334458 gate-a.glb gate-b.glb
+    node scripts/export-passage-recipe.mjs recipe.json 334458 public/world-modules/celadon-court.glb
 
-Use the module ID as the GLB filename. The exporter checks source GLB data and
+For your own recipe, supply 1–16 GLBs of up to 8 MiB each. Use a module ID of
+1–64 lowercase letters, digits or hyphens as each filename stem. The exporter checks source GLB data and
 writes a new manifest with the content hashes. Its Node-based loader supports
 static modules with untextured materials.
 
 ## City flight
 
-Enable **城市生成式空中通道（实验）** in the World menu, or add `passages=1` to a
-generation-4 City link. The option has its own record category and follows the
+Press **U** in the city, enable **Generated city air passages (experimental)**
+and select **Generate and reload**, or add `passages=1` to a generation-4 City link. The option has its own record category and follows the
 pilot through Sky Inversion. The ordinary city and Dragonspine keep their
 existing worlds, and user GLBs stay in the local library.
 

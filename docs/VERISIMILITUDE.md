@@ -1,6 +1,6 @@
 # Verisimilitude flight guide and verification
 
-The route names below describe space a pilot can fly through. In each world, the two halves of a split sail connect to other destinations. The ordered pairs and local height fields live in [spatialTopology.ts](../src/world/spatialTopology.ts). Height samples drive daylight and ambience. Only intersection with a directed aperture or the existing inversion rules can start a journey transfer.
+The route names below describe space a pilot can fly through. In each world, the two halves of a split sail connect to other destinations. The ordered pairs and local height fields live in [spatialTopology.ts](../src/world/spatialTopology.ts). Height samples drive daylight and ambience. In v0.16.0 a directed aperture crossing or Sky Inversion could trigger a transfer. Later builds also let you [follow a flock](EMERGENCE.md#first-crossing).
 
 | World | Route to try | Structural checks |
 | --- | --- | --- |
@@ -20,10 +20,11 @@ The streamed scene keeps a world-space terrain grid around the resident cells. E
 
 ## Reproduce in PowerShell
 
-Use a clean checkout, Node 24, Playwright Chromium and a local production preview. Omit SKIMMER_D3D11 on software CI.
+Use a clean checkout, Node 24, Python 3.11 or later and a local production preview. The current recorder needs FFmpeg on PATH or its executable path in `FFMPEG`. Omit SKIMMER_D3D11 on software CI.
 
 ```powershell
 npm ci
+npx playwright install chromium
 npm run typecheck
 npm test
 npm run build
@@ -49,6 +50,6 @@ The [unit tests](../tests/unit/verisimilitude.test.ts) sample height fields and 
 
 [Download the nine original WebM files and telemetry](https://github.com/styayur/Skimmer-Scraper/releases/download/v0.16.0/skimmer-scraper-v0.16.0-flight-evidence.zip). [Watch the two-well flight](https://github.com/styayur/Skimmer-Scraper/releases/download/v0.16.0/luminous-subterra.webm).
 
-The [recorder](../scripts/fly-verisimilitude.mjs) starts a fresh browser context on the normal title screen, clicks Start, then supplies axes and buttons through the standard Gamepad API. It calls only the read-only snapshot method. The simulation runs on its normal clock. The capture includes loading and the opening menu. Each JSON pairs a SHA-256 digest with renderer, build, elapsed time, controls, position and shield history. The cave check requires separate upward and downward passages in rows 0 and −2. Other flights require sustained glide. No clip is stitched or accelerated.
+The [recorder](../scripts/fly-verisimilitude.mjs) starts a fresh browser context on the normal title screen, clicks Start, then supplies axes and buttons through a virtual controller exposed by the Gamepad API. It calls only the read-only snapshot method. The simulation runs on its normal clock. The capture includes loading and the opening menu. Each JSON pairs a SHA-256 digest with renderer, build, elapsed time, controls, position and shield history. The cave check requires separate upward and downward passages in rows 0 and −2. Other flights require sustained glide. No clip is stitched or accelerated.
 
 These are automated Chromium runs. They sample a generation and specific routes. They cannot establish physical controller feel, fleet-wide performance or exhaustive coverage of every seed. See [release limits](../release-notes/v0.16.0.md).

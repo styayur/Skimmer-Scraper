@@ -19,7 +19,7 @@ Shared loft prototypes are assembled once per world. Material batching keeps rep
 
 ## Reproduce the visual check
 
-Run the v0.6.0 tag and the candidate on separate local preview ports. Pass each preview URL to `node scripts/capture-world-art.mjs <url> <generator> <directory>`, using `3 v060` and `4 pr4`. Run `python scripts/compare-world-art.py` with Pillow to assemble the comparison. Both runs use headed Chrome and the same seed, viewport and requested poses. Read the camera transforms in the accompanying JSON to compare the actual views.
+Use a separate checkout for this historical comparison. The scripts write to `evidence/v0.7/` and `acceptance/v0.7/`. Serve the v0.6.0 tag and the [v0.7.0 candidate](V070-ACCEPTANCE.md) on separate local preview ports. Pass each preview URL to `node scripts/capture-world-art.mjs <url> <generator> <directory>`, using `3 v060` and `4 pr4`. Run `python scripts/compare-world-art.py` with Pillow 10.1 or later to assemble the comparison. Both runs use headed Chrome and the same seed, viewport and requested poses. Read the camera transforms in the accompanying JSON to compare the actual views.
 
 The screenshots include the title, canyon, bridge decks, island, moving station, inverted city, dusk skyline, Chase, Cockpit and all five arrivals. The different generator versions place individual buildings and islands at different coordinates. The comparison holds the viewpoint fixed across versions. The shots document an engineering visual review.
 

@@ -1,12 +1,22 @@
 # V2Wpro streaming review
 
-This branch stacks on #142 at d570d292abc00c86909fa1c418d4f0b598fd2482. It does not authorize a deployment. The default build keeps the Jielliuq 0.6.0 streaming integration. Only a separate Vite build in convergence mode selects the pinned 0.7.0 runtime and matching chunk adapter for v2w091 worlds. A different score and fingerprint namespace prevents mixing runs. Rebuild normally to roll back. The legacy query switch remains available. The V2Wpro provider remains 0.9.1. The consumer accepts no new remote code or project payload.
+The original trial followed #142 at `d570d292abc00c86909fa1c418d4f0b598fd2482`. The build and rollback instructions in this section apply to that trial. The [0.18.0 release](../../release-notes/v0.18.0.md) later enabled the 0.7.0 runtime for `v2w091-` routes in production. The default build keeps the Jielliuq 0.6.0 streaming integration. Only a separate Vite build in convergence mode selects the pinned 0.7.0 runtime and matching chunk adapter for v2w091 worlds. A different score and fingerprint namespace prevents mixing runs. Rebuild normally to roll back. The legacy query switch remains available. The V2Wpro provider remains 0.9.1. The consumer accepts no new remote code or project payload.
 
 ## Reproduction
 
-From a clean checkout of 8a4c36f172e2f477ad00469fd6cb3fd63e887296, run npm ci, npm run typecheck, npm test -- --maxWorkers=2, npm run build and npm run test:e2e. Build the review site before the browser suite writes screenshots to tracked paths. Use node node_modules/vite/bin/vite.js build --mode convergence --outDir ../review-build.
+Use a clean game checkout at `8a4c36f172e2f477ad00469fd6cb3fd63e887296` and an unused sibling directory for `review-build`. Build **both** sites before the browser suite writes screenshots to tracked paths.
 
-Run the following from the matching V2Wpro codex/convergence checkout with Playwright Chromium installed. Use new output directories. The scripts check the source commit, dirty flag, provider stamp and in-game engine and capture telemetry and video.
+~~~powershell
+npm ci
+npm run typecheck
+npm test -- --maxWorkers=2
+npm run build
+node node_modules/vite/bin/vite.js build --mode convergence --outDir ../review-build
+npx playwright install chromium
+npm run test:e2e
+~~~
+
+Run the following from a sibling V2Wpro checkout. The [0.10.0 source](https://github.com/styayur/V2Wpro/tree/ecaf48fe345df6ff258a4e9492bb9b301c014081) retains the `REVIEW_HEAD` scripts from the Convergence study. Run `npm ci` and `npx playwright install chromium` there too. Use new output directories. The scripts check the source commit, dirty flag, provider stamp and in-game engine and capture telemetry and video.
 
 ~~~powershell
 $env:REVIEW_HEAD='8a4c36f172e2f477ad00469fd6cb3fd63e887296'
@@ -30,4 +40,4 @@ The estuary uses the designed crossing lane. This does not qualify arbitrary rel
 
 ## Follow-up verification
 
-The review branch now includes the merged #142 worker and collision fixes. For a versioned stream, `motion=legacy` uses the legacy collision adapter and a separate score key and fingerprint in both builds. This switch leaves the generator, shared world URL and existing saved records intact. Run `npm test -- tests/unit/streamIdentity.test.ts tests/unit/streamWorker.test.ts` to check the rollback, old links and worker fault handling. The table above records the original build only.
+The follow-up review included the merged #142 worker and collision fixes. For a versioned stream, `motion=legacy` uses the legacy collision adapter and a separate score key and fingerprint in both builds. This switch leaves the generator, shared world URL and existing saved records intact. Run `npm test -- tests/unit/streamIdentity.test.ts tests/unit/streamWorker.test.ts` to check the rollback, old links and worker fault handling. The table above records the original build only.

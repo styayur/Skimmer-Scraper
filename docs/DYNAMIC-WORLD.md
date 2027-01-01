@@ -11,7 +11,8 @@ in world space, including nonuniform scale. The same queries serve the pilot,
 wingmates, proximity, shields and Surface Relay. Static geometry remains in
 the chunk BVHs. Colliders are released when their world is retired.
 
-In **World → Local GLB**, choose an animation clip, play or pause the preview,
+Press **U** and expand **Local GLB worlds**. After analyzing a file, choose an
+animation clip, play or pause the preview,
 set looping, or assign a custom path to a node. Rigid transforms update
 collision during flight. The analyzer labels skinned and morphing meshes that
 use a reference-shape collision approximation. You can mark unclear nodes as

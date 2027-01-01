@@ -1,5 +1,10 @@
 # Assemble a Skimmer v0.11.0 distribution
 
+Use this procedure to reproduce the v0.11.0 assembly only. See the
+[published release](https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.11.0)
+for the final results. The rehearsal below used a different build. For current
+releases, follow [Deployment](DEPLOYMENT.md).
+
 Run the helpers from a checkout of the release tools with Python 3.11+, Git and the locked npm dependencies. The product checkout, site files, Windows workflow artifact and output directory can all be separate. Set the variables below to absolute paths. Repeat preparations receive numbered directories under the same output root. A failed finish keeps its intermediate directory for diagnosis.
 
 ## Prepare the measured artifacts

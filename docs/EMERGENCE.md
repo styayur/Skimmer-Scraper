@@ -30,10 +30,11 @@ Each sky has three habitats. The surface point that completes a skim fixes both 
 
 ## Repeat the checks
 
-Use Node 24, Python 3.11 or newer and Playwright Chromium. Build a clean checkout. In PowerShell run the following, omitting SKIMMER_D3D11 on a software runner.
+Use Node 24, Python 3.11 or newer and Playwright Chromium. Put FFmpeg on PATH or set `FFMPEG` to the executable. Build a clean checkout. In PowerShell run the following, omitting SKIMMER_D3D11 on a software runner.
 
 ```powershell
 npm ci
+npx playwright install chromium
 npm run typecheck
 npm test -- --maxWorkers=3
 npm run build
@@ -42,6 +43,8 @@ $env:SKIMMER_D3D11 = '1'
 $env:SKIMMER_SPATIAL_REPORT = Join-Path $env:TEMP 'emergence-matrix'
 npm run test:e2e
 ```
+
+For release captures, first check that the build matches the [qualified Web artifact](DEPLOYMENT.md#qualify-the-0220-candidate). Keep `atlas.png`, `discovery.png` and `atlas-mobile.png` from the Playwright results before starting a new test run.
 
 Serve the exact same distribution with `npm run preview -- --port 5168 --strictPort` in a second shell. Run the following in the original terminal.
 
@@ -59,13 +62,13 @@ The survey stages poses. All 63 screenshots are decoded after postprocessing, sa
 
 The seven procedural generators accept the URL seed. Vertical Core and Verdant Abyss keep the seed from the installed district manifest, respectively 11 and 630317. Repeat those two with different URL seeds to verify that their layouts and flight traces remain fixed.
 
-The flight scripts measure two kinds of input. The Playwright passage tests inject fixed-step inputs. The two recorders start at the title and use ordinary Gamepad API buttons and axes with read-only telemetry. Expedition climbs through the first well, heads north beyond 12 km, then turns east, south and west. Its checks require continuous motion, no shield impacts, at least one floating-origin shift, 500 retired cells and 21 km. A migration explicitly accepts a discovered route. Time during the world handoff is excluded from the survival clock. The frame sampler uses keyboard input, reports actual requestAnimationFrame intervals between seconds 1 and 8, and includes streaming stalls. These are automated observations. No human controller impressions are inferred.
+The flight scripts measure two kinds of input. The Playwright passage tests inject fixed-step inputs. The two recorders start at the title, supply a virtual controller through the Gamepad API and read telemetry without changing flight state. Expedition climbs through the first well, heads north beyond 12 km, then turns east, south and west. Its checks require continuous motion, no shield impacts, at least one floating-origin shift, more than 500 retired cells and at least 21 km. A migration explicitly accepts a discovered route. Time during the world handoff is excluded from the survival clock. The frame sampler uses keyboard input, reports actual requestAnimationFrame intervals between seconds 1 and 8, and includes streaming stalls. These are automated observations. No human controller impressions are inferred.
 
 ## Release and recovery
 
 Require successful merged-source CI, Windows desktop dispatch, an installed WebView2 smoke including the atlas, matching clean source stamps, and the Web flight checks. Assemble with `python scripts/assemble-verisimilitude.py STAGING --windows-run WINDOWS_RUN --ci-run CI_RUN`. The assembler expects extracted `web` and `windows` artifacts, `matrix` and `flights` output, the three `ui` screenshots and the reference and candidate samples in `baseline.json` and `candidate.json`. Verify the staged package, follow [the Pages procedure](DEPLOYMENT.md), and compare the live inventory to the staged Web tree before tagging.
 
-Keep the v0.16.0 static ZIP, checksums and installer available. While that version is latest, the deployment workflow can restore it with `restore_latest=true`. After a newer release is latest, revert the release changes through a protected PR, qualify the restored commit on main and redeploy. Do not move the historical tag. Save the pre-upgrade pilot export and local worlds separately. Earlier versions may reject an export containing the new atlas key.
+For the original v0.17.0 rollout, keep the v0.16.0 static ZIP, checksums and installer available. While that version is latest, the deployment workflow can restore it with `restore_latest=true`. After a newer release is latest, revert the release changes through a protected PR, qualify the restored commit on main and redeploy. Do not move the historical tag. Save the pre-upgrade pilot export and local worlds separately. Earlier versions may reject an export containing the new atlas key.
 
 ## Versioned stream worlds in v0.18.0
 
@@ -87,9 +90,11 @@ For v0.18.0 run `python scripts/verify-release-package.py DIRECTORY --published`
 
 Keep the commands above. Starting with 0.22.0 the producer is
 [V2Wpro e3a5727](https://github.com/styayur/V2Wpro/tree/e3a5727581f1423fe53da084f8491d99aaf467d0).
+Use v0.21.1 as the [frame comparison baseline](../acceptance/v0.22.0.json) for 0.22.0.
 Configure LF before checkout, run `npm ci` in each checkout, install the locked
 Playwright Chromium and put FFmpeg and FFprobe on PATH. Use a new output directory
-for each recording. The 0.9.1 terrain and 0.7.0 flight rules still govern the three routes.
+for each recording. The three recording commands still test the 0.9.1 terrain and
+0.7.0 flight rules. For the three coastal worlds, see the separate [Horizons tests](HORIZONS.md#reproduction-and-limits).
 
 Windows checked out the old pilot as CRLF. Reapplying the index after checkout can
 leave these bytes in place. A separate failure on Linux and Windows involved the gap

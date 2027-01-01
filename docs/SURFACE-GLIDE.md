@@ -14,9 +14,11 @@ At 48 and 76 m/s, the aircraft followed an 18 m radius cylinder for three second
 
 The [physical XInput trace](../acceptance/v092/physical-pad.json) records button 4 initiating a redirect, capture and a subsequent release in Edge on Windows. Its build identity is embedded in the receipt.
 
-Launch in Free Flight, press LB near a wall, and release after a climb. In open air tap twice to cancel, then hold LB through the window to check it expires only once. Pause mid-window and resume, remap the button and repeat. Check boost and push-to-talk bindings separately. Record the controller model, mapping, platform and whether a person operated it.
+Launch in Free Flight, press LB near a wall, and press LB again after a climb to leave the wall. In open air tap twice to cancel, then hold LB through the window to check it expires only once. Pause mid-window and resume, remap the button and repeat. Check boost and push-to-talk bindings separately. Record the controller model, mapping, platform and whether a person operated it.
 
 ## Historical Surface Glide 2.0 baseline
+
+The remaining sections describe the 0.9.1 controller and its recorded trials. See the [0.9.2 sweep](../acceptance/v092/surface-sweep.json) for the later emergency turns and escapes.
 
 Press **Space** or **LB** while flying toward a wall. Arm early enough to leave room for a turn. With neutral controls the aircraft climbs a vertical face. Bank or yaw during the approach to choose a side. On contact, bank and yaw steer along the surface, pitch adjusts clearance, and boost changes target speed. Press the same control again to launch. A wall with a clear, connected roof can support a continuous climb, corner transfer and rooftop run.
 
@@ -53,10 +55,12 @@ Further work on continuous turns through complex concave geometry tracks swept-c
 
 The first applied redirect tick locks the run to **Surface Glide Assisted**, even if the pilot cancels before attachment or the shield absorbs an impact on that tick. Direct attachment also locks the category. Arming and disarming in open air leaves the run in its starting category. The latch lasts until the next run and uses the existing local score keys for historical unassisted and assisted bests.
 
-## Reproducing the physics sweep
+## Running the physics sweep
+
+Run `npm ci` at the repository root first. Use a fresh report path outside the checkout. The current test runs 108 cases at six caps (180, 260, 320, 440, 560 and 680 m/s²). It counts open-air escapes separately. The tables below preserve the older three-cap run.
 
 ```powershell
-$env:SKIMMER_GLIDE_SWEEP_REPORT = 'acceptance/v091/surface-glide-sweep.json'
+$env:SKIMMER_GLIDE_SWEEP_REPORT = Join-Path $env:TEMP ('glide-' + [guid]::NewGuid() + '.json')
 npx vitest run tests/unit/surfaceTrajectory.test.ts --maxWorkers=1
 Remove-Item Env:SKIMMER_GLIDE_SWEEP_REPORT
 ```
@@ -85,10 +89,13 @@ These elapsed times come from one single-worker run on the finite-wall fixture. 
 
 ## Reproducing the gameplay trace
 
-Run against an up-to-date web build from the repository root.
+Run from the repository root. Playwright starts the preview and clears its output directory, so use a new directory for each run.
 
 ```powershell
-npx playwright test tests/e2e/surface-glide-tower.spec.ts --workers=1 --output=acceptance/v091/surface-glide-browser
+npm run build
+npx playwright install chromium
+$output = Join-Path $env:TEMP ('tower-' + [guid]::NewGuid())
+npx playwright test tests/e2e/surface-glide-tower.spec.ts --workers=1 --output "$output"
 ```
 
 The scenario imports a generated local GLB through the world library, sets a manual head-on spawn, and verifies the tower face against the active collision geometry. Playwright presses Space to arm and again to launch. The browser clock advances in 32 ms increments while the normal render loop drives the 120 Hz simulation. Assertions cover redirect-time score classification, upward velocity, clearance, momentum at release, camera selection and zero shield impacts through free flight.

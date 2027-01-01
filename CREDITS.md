@@ -6,7 +6,7 @@ The coastal routes use [V2Wpro stream 0.14.0](https://github.com/styayur/V2Wpro/
 
 ## Tidal routes
 
-The opt-in routes use [V2Wpro stream 0.13.0](https://github.com/styayur/V2Wpro/tree/11e8bef40df19f3df9321e08be0724216d8cce42/stream) under MIT and [Jielliuq 0.10.0](https://github.com/styayur/Jielliuq/tree/871ab2206e43310d8b810cc2cb6e66d64d6d3181) under AGPL-3.0-only. Each archive carries its own notices. See vendor/pins.json for package integrity and licenses/DEPENDENCIES.json for runtime notices. The arch profiles, flock geometry and camera controls are original. No external game assets, model checkpoints or new recordings are included.
+The opt-in routes use [V2Wpro stream 0.13.0](https://github.com/styayur/V2Wpro/tree/1b8a61777cb0303027787ca4971aeededda2ca27/stream) under MIT and [Jielliuq 0.10.0](https://github.com/styayur/Jielliuq/tree/847298a3a1bf596ac365c2e660f11be40d5c17f5) under AGPL-3.0-only. The [Tidal source pins and archive digests](acceptance/v0.22.0.json) identify the bundled versions. Each archive carries its own notices. See vendor/pins.json for package integrity and licenses/DEPENDENCIES.json for runtime notices. The arch profiles, flock geometry and camera controls are original. No external game assets, model checkpoints or new recordings are included.
 
 Candidate static distributions include the complete project AGPL license,
 historical MIT notice, the runtime/font notices and lockfile dependency inventory.
@@ -31,22 +31,22 @@ generation service, textures or runtime dependencies were added for this feature
 - Sky, facade textures, signage, blossom, particles, aircraft materials, engine sound and wind noise
   are generated at runtime by this repository. Imported GLB files remain user-owned local data and are
   not shipped with the game. The aircraft and four world test fixtures are original assets.
-- src/audio/synth.ts contains an original WebAudio engine/wind synthesis graph; no audio recordings are
-  bundled.
+- `src/audio/synth.ts` generates engine and wind sounds with the Web Audio API.
+  The game also ships rendered companion voices and world music, credited below.
 
 ## Runtime and build dependencies
 
 | Package | Version | License | Use |
 | --- | --- | --- | --- |
 | [three](https://github.com/mrdoob/three.js) | 0.187.0 | MIT | WebGL2 scene graph and rendering |
-| [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) | 0.9.18 | MIT | exact closest-surface queries |
-| [Vite](https://github.com/vitejs/vite) | 8.3.8 | MIT | development server and static build |
-| [Vitest](https://github.com/vitest-dev/vitest) | 5.1.0 | MIT | unit/integration tests |
-| [Playwright](https://github.com/microsoft/playwright) | 1.65.1 | Apache-2.0 | browser interaction and screenshot tests |
+| [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) | 0.10.1 | MIT | exact closest-surface queries |
+| [Vite](https://github.com/vitejs/vite) | 8.4.4 | MIT | development server and static build |
+| [Vitest](https://github.com/vitest-dev/vitest) | 5.1.2 | MIT | unit/integration tests |
+| [Playwright](https://github.com/microsoft/playwright) | 1.66.0 | Apache-2.0 | browser interaction and screenshot tests |
 | [TypeScript](https://github.com/microsoft/TypeScript) | 7.0.2 | Apache-2.0 | type checking |
-| [fake-indexeddb](https://github.com/dumbmatter/fakeIndexedDB) | 6.2.8 | Apache-2.0 | IndexedDB tests |
-| [Syne](https://fontsource.org/fonts/syne) | 5.3.0 | SIL OFL 1.1 | display typography |
-| [IBM Plex Sans](https://fontsource.org/fonts/ibm-plex-sans) | 5.3.0 | SIL OFL 1.1 | interface typography |
+| [fake-indexeddb](https://github.com/dumbmatter/fakeIndexedDB) | 6.2.9 | Apache-2.0 | IndexedDB tests |
+| [Syne](https://fontsource.org/fonts/syne) | 5.3.1 | SIL OFL 1.1 | display typography |
+| [IBM Plex Sans](https://fontsource.org/fonts/ibm-plex-sans) | 5.3.1 | SIL OFL 1.1 | interface typography |
 | [gtk-rs GLib](https://crates.io/crates/glib/0.18.5) | 0.18.5 | MIT | Linux GTK3 bindings with the [Vextessera source backport](https://github.com/styayur/vextessera/tree/c3c5b32edb915f2173b7fb2436e3facb64e67b71/vendor/glib) |
 
 The Linux desktop source includes the gtk-rs contributors’ [copyright notice](vendor/glib/COPYRIGHT)
@@ -173,7 +173,7 @@ The `jielliuq-continuity` archive (`vendor/jielliuq-0.6.0-alpha.1.tgz`) includes
 
 ### Kinetic City and Dragonspine canyon spans
 
-Jielliuq 0.3.0 (AGPL-3.0-only) supplies finite static-world motion and continuous sphere sweeps. The unmodified release package is vendored as `vendor/jielliuq-0.3.0.tgz`, SHA-256 `fbb47979a48016cc9e144eee1549a49e7521e0a9331dd7fb073495147544a3d5`. It includes corresponding source and license; upstream source: https://github.com/styayur/Jielliuq/tree/v0.3.0 . Only the original gallery and helix geometry is enabled. Altered geometry, dynamic worlds and unverified assets retain Legacy Flight.
+The original Aperture integration used Jielliuq 0.3.0 (AGPL-3.0-only) for finite static-world motion and continuous sphere sweeps. The unmodified release package is vendored as `vendor/jielliuq-0.3.0.tgz`, SHA-256 `fbb47979a48016cc9e144eee1549a49e7521e0a9331dd7fb073495147544a3d5`. It includes corresponding source and license; upstream source: https://github.com/styayur/Jielliuq/tree/v0.3.0 . That integration enabled only the original gallery and helix geometry. Altered geometry, dynamic worlds and unverified assets retained Legacy Flight. The [current Aperture pin](vendor/pins.json) uses 0.4.0.
 
 The [producer lock](src/world/kinetic/upstream.json) records the V2Wpro source revision and the digest of the [bundled exchange manifest](public/contracts/v2wpro-0.4.0.json). The manifest binds the WorldIR and flight schemas, six-module library, three partner GLBs and the included source recipes and profiles. Run `python scripts/verify-v2w-release.py PATH_TO_V2WPRO --require-tag` to check the release tag and all listed bytes from the independent producer repository.
 
@@ -188,7 +188,7 @@ The three stream themes and surface shaders are adapted from Skimmer-Scraper com
 
 ## Integration stream
 
-[V2Wpro](https://github.com/styayur/V2Wpro) by styayur, MIT. The pinned
+[V2Wpro stream](https://github.com/styayur/V2Wpro/tree/508e92edd41fd610b826201c77e24b2458c44d18/stream) by styayur, MIT. The pinned
 0.9.1 release archive includes its license. SHA-256
 `d9b852dfb0ab954d0f26989598c4aae9654ba6296b80ef8bc10cc41974ef16ed`.
 Use `?theme=v2w091-snowmelt&seed=66107` or `?theme=v2w091-estuary&seed=8131`

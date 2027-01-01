@@ -1,10 +1,14 @@
 # Aperture candidate / 候选验收
 
-Skimmer 0.12.0 consumes the exact vendored Jielliuq 0.4.0 package. This is a development candidate until joint release gates pass. No production deployment or stable tag is authorized by a successful build alone.
+This checklist covers the Aperture candidate with Jielliuq 0.4.0. The
+[published v0.12.0 release](https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.12.0)
+used `dede8dae`. All 71 Chromium tests passed on that merged source. The
+real-GPU comparison stopped at the idle CPU check and the five human checks
+below were never run. The owner waived those requirements for this release only.
 
-Skimmer 0.12.0 使用锁定的 Jielliuq 0.4.0 包。候选提交、Draft PR 和预览构建用于完成验收；它们不等于正式发行。
+本表记录 Aperture 候选版的验收要求，使用 Jielliuq 0.4.0。正式版 v0.12.0 基于合并后的 `dede8dae` 发布，71 项 Chromium 测试全部通过。实机显卡对比在空闲 CPU 检查时中止，以下五项人工检查均未执行。仓库所有者仅对这次发行豁免了这些要求。
 
-## Gates / 门禁
+## Candidate requirements / 候选版验收要求
 
 | Gate | Required evidence |
 | --- | --- |
@@ -29,4 +33,4 @@ Use the independent candidate portable build. Record its SHA and executable hash
 
 Copy `acceptance/aperture/manual-results.template.json` outside the source tree and fill it with observations, device names and evidence paths. Leave unperformed rows as `not_executed`. A failure needs reproduction steps, not a changed threshold.
 
-The candidate must be requalified on the merged SHA before stable release. Once Aperture is released and its public hashes verified, freeze those identities before starting Continuum.
+For the next release, see [Continuum](CONTINUUM.md). It had a separate qualification record.

@@ -1,6 +1,10 @@
 # v0.3 licensing provenance
 
-Audit baseline: e9a2c2cd6d722e1bb92bc67b263f731a4c8da2a2. Git history identifies
+The original audit covered commit `e9a2c2cd6d722e1bb92bc67b263f731a4c8da2a2`.
+For dependencies and assets added since then, see [Credits](../CREDITS.md)
+and the [dependency inventory](../licenses/DEPENDENCIES.json).
+
+Git history at that revision identifies
 styayur as the original application contributor; the other author is Dependabot,
 whose changes update dependency metadata and Actions pins. No separately authored
 third-party application source was found. The repository owner expressly authorized
@@ -14,7 +18,7 @@ v0.1.0 and v0.2.0 tags/releases are preserved.
 
 Third-party components retain their own terms, copyright notices and attribution.
 Installed package license metadata is inventoried in licenses/DEPENDENCIES.json;
-runtime dependencies use MIT and the bundled fonts use OFL-1.1. Development tools
+the v0.3 runtime dependencies used MIT and its bundled fonts used OFL-1.1. Development tools
 include Apache-2.0 and other permissive licenses. Their notices remain in their
 packages. Player-imported GLBs are local user data, not relicensed project assets.
 
@@ -29,9 +33,10 @@ by the distribution browser test. No reference-game code or assets were copied.
 
 ## Aperture dependency inventory
 
-The Aperture development branch adds the unmodified Jielliuq 0.3.0 package
+The first Aperture integration used the unmodified Jielliuq 0.3.0 package
 under AGPL-3.0-only. Its source archive, license and package digest are recorded
-in `CREDITS.md` and `vendor/jielliuq-0.3.0.tgz`.
+in `CREDITS.md` and `vendor/jielliuq-0.3.0.tgz`. The [current package pins](../vendor/pins.json)
+select Jielliuq 0.4.0 for `jielliuq-aperture`.
 
 After changing dependencies, run `npm run licenses:update` and review
 `licenses/DEPENDENCIES.json`. The inventory includes every lockfile package,

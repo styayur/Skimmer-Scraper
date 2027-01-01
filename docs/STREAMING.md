@@ -10,8 +10,8 @@ The collision and render working sets are deliberately different:
 
 | Ring | Default | Purpose |
 | --- | --- | --- |
-| Collision | 3 x 3 chunks | Guarantees that the current chunk and every immediate neighbour can be queried. |
-| Render | 5 x 5 neighborhood plus the forward edge | Supplies nearby visual detail and starts work on the visible side first. |
+| Collision | 3 × 3 chunks | Covers the current chunk and its immediate neighbours. Integrated stream themes use 5 × 5. |
+| Render | 5 × 5 neighborhood plus the forward edge | Supplies nearby visual detail and starts work on the visible side first. |
 | Hard active budget | 41 chunks | Bounds render geometry and per-chunk BVH count. |
 
 A chunk is 220 m square. The flight model forecasts 4.5 seconds using the current attitude, velocity,
@@ -20,7 +20,7 @@ integration for acceleration, banking and pitch. The active flight continues ste
 The scheduler uses this order.
 
 1. The pilot's current collision neighborhood.
-2. The next collision neighborhoods along the predicted path. A longer measured activation time
+2. The next collision neighborhoods along the predicted path, including both intermediate strips when crossing a corner. A longer measured activation time
    starts collision prefetch earlier, within a 2.7-second limit for this tier.
 3. The safety envelopes around deployed wingmates.
 4. Nearby visible terrain, ordered toward the aircraft's heading.
@@ -42,7 +42,7 @@ UNLOADED -> QUEUED -> GENERATING -> ACTIVE -> RETIRING -> DISPOSED
 ```
 
 - `QUEUED`: desired but not generating.
-- `GENERATING`: exactly one inline generation task is allowed in flight in v0.2.
+- `GENERATING`: each streamer has one generation slot, shared by worker and inline requests.
 - `ACTIVE`: render group is under the streamed root and the local collision geometry has a BVH.
 - `RETIRING`: the chunk left the desired set while generation was still in flight. The same request
   can return to `GENERATING` if the aircraft turns back before it finishes. Otherwise its result is
@@ -50,17 +50,25 @@ UNLOADED -> QUEUED -> GENERATING -> ACTIVE -> RETIRING -> DISPOSED
 - Queued chunks that become stale are removed before generation starts.
 - Revisiting a chunk never creates a duplicate active record; the chunk key is `chunkX:chunkZ`.
 
-The current source yields one browser task before synchronously building one chunk. This prevents the
-whole city from being generated in a physics tick. Source generation time includes the browser task
-yield. Total activation time also includes creating the collision BVH and attaching the render group.
-The inline source separately measures time spent in the synchronous generator on the main thread.
+City, Kinetic City, WorldForge and streaming themes can use a Web Worker. The
+worker returns geometry and a serialized collision tree. The main thread checks
+the chunk coordinates and revision, assembles the meshes and restores the tree.
+A request can run inline while the worker starts or after it fails. A silent
+worker times out after five seconds. Dragonspine and browsers without Worker
+support use the inline source, which yields to the browser before generation.
+
+The streamer records worker build time and synchronous main-thread work
+separately. Source latency includes the wait for generation. Activation also
+covers collision registration and attaching the render group.
 Geometry size and mesh counts are measured when a chunk activates and reused for runtime statistics.
 
 ## Collision safety and buffering
 
-Before a fixed step is committed, the streamer must report complete coverage for the current 3 x 3
-collision ring. The next position is checked as well. If coverage is missing, simulation time, the
-grace timer and the survival timer pause; the HUD displays `WORLD STREAM / 区块缓冲`. No empty-space
+Before a fixed step is committed, the streamer must report complete coverage for the current
+collision ring. The default is 3 × 3. [The host](../src/main.ts) requests 5 × 5
+for [integrated themes](../src/world/integration.ts) and for the Morphogenesis
+stream trial. The next position is checked as well. If coverage is missing, simulation time, the
+grace timer and the survival timer pause; the HUD displays `World streaming` or `区块缓冲`. No empty-space
 grace failure is emitted while collision data is unavailable.
 
 Because the flight model's maximum travel per rendered frame is well below one 220 m chunk, the active
