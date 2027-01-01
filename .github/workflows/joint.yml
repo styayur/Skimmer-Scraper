@@ -44,7 +44,7 @@ jobs:
           release Jielliuq v0.12.0 86778255fba6597afb4f4bfb89e437efbc257093 13 latest
           release V2Wpro v0.14.0 aa98bd37a0ef642953277437382f01c00a86656f 7 previous
           release V2Wpro v0.15.0 27bc2b05be037c080b7af819d9d7372ed6c5e00e 7 latest
-          release Skimmer-Scraper v0.22.0 a2fd9bfcd02047cbd995d56e993e68aec79a1553 10 previous
+          release Skimmer-Scraper v0.22.0 6ceb7935e460939ae1a2305a481863116a49f92c 10 previous
           release Skimmer-Scraper v0.23.0 "$game" 10 latest
           download(){
             file=$(jq -er --arg suffix "$1" '.assets[]|select(.name|endswith($suffix))|.name' "$info")
