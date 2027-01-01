@@ -6,6 +6,8 @@
 
 ![与伴机一起飞越城市](docs/game-off/zh-CN-flight.png)
 
+*截图来自 [0.9.1 预览版](docs/GAME-OFF.md#listing-screenshots)。*
+
 [![CI](https://github.com/styayur/Skimmer-Scraper/actions/workflows/ci.yml/badge.svg)](https://github.com/styayur/Skimmer-Scraper/actions/workflows/ci.yml) [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-38776b)](LICENSE)
 
 ## 第一次起飞
@@ -24,6 +26,8 @@
 | 飞行指南 · 电台 | H · T |
 
 ## 远航 · 0.22.0
+
+这三条航线需要 0.22.0。要从源码试飞，请按[本地运行](#本地运行)中的步骤启动游戏。[0.21.1 发行包](https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.21.1)尚未包含远航。
 
 按 **G** 选择**赤焰船坞**、**风轮海峡**或**云轨山港**。沿弯曲桥面上方的十六对航灯飞行。自由飞行中按 **J** 跟随航道，按住 **Shift** 体验弯道限速，转向即可接管。挑战模式全程手动。三片海岸独立保留种子和纪录，原有九境迁徙图鉴保持不变。[航线、操作与实测](docs/HORIZONS.md#中文)
 
