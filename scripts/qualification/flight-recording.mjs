@@ -29,3 +29,62 @@ export async function record(page, file, size){
     await unlink(raw);
   };
 }
+
+// Playwright's normal execution timeout does not cover a hung page.evaluate.
+// A frozen renderer cannot run an in-page timeout either. Check independent
+// host time against observed simulation and spatial progress. Allow at most
+// ten real seconds per earned second, with a finite start and route budget.
+export function flightDeadline(limit) {
+  let previous=0, progressAt, position;
+  return (ms,t,p)=>{
+    if(!Number.isFinite(t)||t<previous-1e-6||!p||![p.x,p.y,p.z].every(Number.isFinite))
+      return 'invalid flight clock or position';
+    // The first useful frame can follow compilation of the entire flight
+    // shader set. Bound that stage separately, before timing the pilot.
+    if(progressAt===undefined){
+      if(ms>60000)return 'no running frame for 60 seconds';
+      if(!t)return;
+      progressAt=ms;
+    }
+    if(ms-progressAt>35000)return 'no flight progress for 35 seconds';
+    if(ms>60000+10000*Math.min(previous,limit))return 'flight below minimum sustained rate';
+    if(!position)position=p;
+    if(t-previous>=.25 && Math.hypot(p.x-position.x,p.y-position.y,p.z-position.z)>1){
+      previous=t;
+      progressAt=ms;
+      position=p;
+    }
+  };
+}
+
+export async function watchFlight(page,name,limit,run){
+  const start=performance.now();
+  const check=flightDeadline(limit);
+  let last={t:0,p:{x:0,y:0,z:0},mode:'starting'},nextLog=0;
+  let interval,fail;
+  const failure=new Promise((_,reject)=>{fail=reject});
+  const observe=()=>{
+    const ms=performance.now()-start;
+    const reason=check(ms,last.t,last.p);
+    if(reason)fail(Error(name+': '+reason+' after '+Math.round(ms)+' ms. Last snapshot '+JSON.stringify(last)));
+    if(ms>=nextLog){
+      console.log(name,Math.round(ms/1000)+'s',JSON.stringify(last));
+      nextLog=ms+15000;
+    }
+  };
+  const listen=msg=>{
+    const text=msg.text();
+    if(msg.type()==='debug'&&text.startsWith('flight-progress ')){
+      try{last=JSON.parse(text.slice('flight-progress '.length));observe()}
+      catch(e){fail(e)}
+    }
+  };
+  page.on('console',listen);
+  try {
+    interval=setInterval(observe,1000);
+    return await Promise.race([run(),failure]);
+  } finally {
+    clearInterval(interval);
+    page.off('console',listen);
+  }
+}
