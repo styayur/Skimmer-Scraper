@@ -38,7 +38,12 @@ jobs:
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "tasks=$(jq -cer '.tasks' "$cfg")" >> "$GITHUB_OUTPUT"
   flights:
-    runs-on: ubuntu-latest
+    # Keep the original 5 s single-frame interruption test. Both sides of
+    # the frame comparison use the same installed browser and video driver.
+    runs-on: ${{ matrix.role == 'frames' && 'windows-2022' || 'ubuntu-latest' }}
+    defaults:
+      run:
+        shell: bash
     needs: identity
     strategy:
       fail-fast: false
@@ -78,14 +83,21 @@ jobs:
         run: |
           if test -d producer; then cd producer; fi
           npm ci
-          npx playwright install --with-deps chromium
-          sudo apt-get install -y ffmpeg
+          if [[ $ROLE == frames ]]; then
+            npx playwright install chromium
+          else
+            npx playwright install --with-deps chromium
+            sudo apt-get install -y ffmpeg
+          fi
       - name: Revisit every route and retain the raw observations
         run: |
           mkdir -p staging
           if test -d producer; then
             python scripts/record-stream.py producer dist "staging/streams/$ROLE" "$ROLE"
             exit
+          fi
+          if [[ $ROLE == frames && $RUNNER_OS == Windows ]]; then
+            RUNNER_TEMP=$(cygpath -u "$RUNNER_TEMP")
           fi
           python -m http.server 5168 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/http.log" 2>&1 &
           export BASE=http://127.0.0.1:5168/ OUT=$PWD/staging/flights
