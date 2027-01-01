@@ -1,0 +1,48 @@
+name: Re-fly public Tidal arches with the stable browser and coastal compiler
+on:
+  push:
+    branches: [codex/demiurge-delivery]
+    paths: [.github/workflows/tidal-pair.yml]
+permissions:
+  contents: read
+jobs:
+  witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 026f5b1cc97acebc38b22a2ebccde2d7c2dfb601
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: styayur/V2Wpro
+          ref: aa98bd37a0ef642953277437382f01c00a86656f
+          persist-credentials: false
+          path: compiler
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - name: Verify the existing installation archive
+        run: |
+          base=https://github.com/styayur/Skimmer-Scraper/releases/download/v0.21.1
+          file=skimmer-scraper-v0.21.1-static.zip
+          curl -fsSL --retry 3 -o "$file" "$base/$file"
+          curl -fsSL --retry 3 "$base/SHA256SUMS.txt" | grep "  $file$" | sha256sum -c
+          unzip -q "$file" -d dist
+          jq -e --arg sha "$(git rev-parse HEAD)" '.sourceCommit==$sha and .dirty==false' dist/build-info.json
+      - run: |
+          npm ci
+          npm ci --prefix compiler
+          npx playwright install --with-deps chromium
+      - name: Follow both crossings, open the review, accept the new link and retry
+        run: |
+          sed "s/'--use-angle=d3d11'/'--use-angle=swiftshader','--enable-unsafe-swiftshader'/" scripts/tidal-repair.mjs > scripts/linux-pair.mjs
+          node scripts/linux-pair.mjs compiler/tools/tidal-feedback.js tidal --panel
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: paired-tidal
+          path: tidal
+          if-no-files-found: ignore
