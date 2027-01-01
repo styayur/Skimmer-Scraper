@@ -121,7 +121,7 @@ jobs:
               file="skimmer-scraper-$tag-static.zip"
               curl -fsSL --retry 3 -o "$file" "$base/$file"
               curl -fsSL --retry 3 "$base/SHA256SUMS.txt" | grep "  $file$" | sha256sum -c
-              unzip -q "$file" -d baseline
+              python -m zipfile -e "$file" baseline
               python -m http.server 5169 --bind 127.0.0.1 --directory baseline > "$RUNNER_TEMP/baseline.log" 2>&1 &
               BASE=http://127.0.0.1:5169/ OUT=staging/baseline.json node scripts/sample-emergence.mjs
               OUT=staging/candidate.json node scripts/sample-emergence.mjs ;;
