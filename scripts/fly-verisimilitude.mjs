@@ -1,4 +1,4 @@
-import {browserOptions,record} from './qualification/flight-recording.mjs';
+import {browserOptions,record,watchFlight} from './qualification/flight-recording.mjs';
 // Uncut Chromium recordings, from the title through ordinary flight. Only
 // read telemetry. All control goes through the standard Gamepad API.
 import { chromium } from 'playwright';
@@ -50,7 +50,8 @@ try {
     assert.equal(before.debugInput,false);
     assert.equal(before.local??before.theme??'city',district?(world==='vertical-core'?'Vertical Core':'Verdant Abyss'):world);
     await page.click('#start-button');
-    const trace=await page.evaluate(world=>new Promise((done,reject)=>{
+    const trace=await watchFlight(page,world,world==='luminous-subterra'?20:6.4,()=>page.evaluate(world=>new Promise((done,reject)=>{
+      let nextSample=0;
       const pad=navigator.getGamepads()[0],frames=[];
       let stage=0,last=-1;
       const begin=performance.now();
@@ -58,7 +59,11 @@ try {
       const frame=()=>{
         const s=window.__SKIMMER_SCRAPER__.snapshot();
         const t=s.runTime,now=performance.now()-begin;
-        if(now>90000)return reject(Error('flight stalled'));
+        if(now>=nextSample){
+          console.debug('flight-progress '+JSON.stringify({t,p:s.position,mode:s.mode,stage,
+            coverage:s.streaming?.coverageComplete,buffering:s.buffering,impacts:s.shieldImpacts}));
+          nextSample=now+3000;
+        }
         if(s.mode==='title'&&!frames.length)return requestAnimationFrame(frame);
         let pitch=0,yaw=0,glide=false,boost=false;
         const {y,z}=s.position;
@@ -95,7 +100,7 @@ try {
         requestAnimationFrame(frame);
       };
       requestAnimationFrame(frame);
-    }),world);
+    }),world));
     await finish();
     const sha256=createHash('sha256').update(await readFile(file)).digest('hex');
     const last=trace.at(-1);

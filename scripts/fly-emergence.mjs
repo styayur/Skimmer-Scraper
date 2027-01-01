@@ -1,4 +1,4 @@
-import {browserOptions,record} from './qualification/flight-recording.mjs';
+import {browserOptions,record,watchFlight} from './qualification/flight-recording.mjs';
 // Normal-rate runs. Input goes exclusively through the standard Gamepad API.
 // The telemetry bridge is read-only here, including on the first and last frame.
 import {chromium} from 'playwright';
@@ -45,7 +45,8 @@ try{
     assert.equal(before.mode,'title');
     assert.equal(before.seed,seed);
     await page.click('#start-button');
-    const trace=await page.evaluate(long=>new Promise((resolve,reject)=>{
+    const trace=await watchFlight(page,mission,long?240:16,()=>page.evaluate(long=>new Promise((resolve,reject)=>{
+      let nextSample=0;
       const pad=navigator.getGamepads()[0],data=[];
       const start=performance.now();
       const axis=v=>Math.abs(v)<.002?0:Math.sign(v)*(.14+.86*Math.min(1,Math.abs(v))**(1/1.4));
@@ -53,7 +54,11 @@ try{
       function tick(){
         const s=window.__SKIMMER_SCRAPER__.snapshot();
         const t=s.runTime,ms=Math.round(performance.now()-start);
-        if(ms>(long?750000:105000))return reject(Error('Watchdog expired'));
+        if(ms>=nextSample){
+          console.debug('flight-progress '+JSON.stringify({t,p:s.position,mode:s.mode,leg,
+            coverage:s.streaming?.coverageComplete,buffering:s.buffering,impacts:s.shieldImpacts}));
+          nextSample=ms+3000;
+        }
         if(!data.length&&s.mode==='title')return requestAnimationFrame(tick);
         const p=s.position;
         const m=s.migration;
@@ -91,7 +96,7 @@ try{
         requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
-    }),long);
+    }),long));
     await finish();
     const sha256=createHash('sha256').update(await readFile(file)).digest('hex');
     const last=trace.at(-1);
@@ -110,8 +115,8 @@ try{
     const passed=!errors.length&&!invalid.length&&(long
       ? last.leg===4&&metres>=21000&&last.rebases>=1&&last.retired>500
       : !!joined&&joined.branch==='climb'&&last.theme===joined.to&&last.crossings===1&&last.phase==='ASCENT');
-    const record={mission,before,sha256,passed,metres,errors,invalid,trace};
-    await writeFile(join(out,mission+'.json'),JSON.stringify(record));
+    const report={mission,before,sha256,passed,metres,errors,invalid,trace};
+    await writeFile(join(out,mission+'.json'),JSON.stringify(report));
     console.log(mission,passed?'PASS':'CHECK',metres,last,errors,invalid.slice(0,2));
     if(!passed)process.exitCode=1;
   }
